@@ -4,7 +4,7 @@ A snapshot of the research code that produced the list of the 11,044,268 isometr
 lattices of dimension 32: the descent over frames, the full scan that gives each lattice its fingerprint, the clean-up
 walk, and the final completeness check against the mass formula. The files are those of the development repository
 (not public) as of 28 December 2026, the day after the computation, copied without their history. Apart from two docstring and default-path
-edits, two comments in `budget10k/fast_frames.py` and the paths in `completeness/final-config.json`, the files are unchanged, so the code is the code that ran, with a few later additions (such as the stratified rescan `verify.py check --rescan --strata`). `MANIFEST.sha256` lists every file.
+edits, two comments in `budget10k/fast_frames.py` and the paths in `completeness/final-config.json`, the files are unchanged, so the code is the code that ran, with a few later additions (such as the stratified rescan `verify.py check --rescan --strata`). The additional check `fano-all/` is in the version of 29 December 2026. `MANIFEST.sha256` lists every file.
 
 The programs are under the Apache License 2.0 (`LICENSE`), and the data and result files (such as `cloud/largest-groups.jsonl`, `tables/classes-k12.jsonl`, `tables/classes-k13.jsonl` and `fano-all/results.jsonl`) under CC BY 4.0; see `LICENSES.md`. Comments are left as they were: some are in Japanese, and some refer
 to development notes and pull requests that are not public. [Internal references](#internal-references) explains them.
@@ -37,7 +37,7 @@ to development notes and pull requests that are not public. [Internal references
 | `checks/` | Programs of three sampled checks of the finished rows (runs `rescan-1`, `frames2s1-0`, `aut-cert-1`), written after the search. `checks/README.md` gives the commands and the exit codes |
 | `tables/` | The Gram matrices of the 20 (k = 13) and 531 (k = 12) complement classes whose tables the descent used, with the SHA-256 of the production table files, and `rebuild.py`, which rebuilds the tables and compares them (below) |
 | `examples/class2/` | A small example of the descent and the final check (below) |
-| `fano-all/`, `fanosib/`, `eleven/`, `two32/` | The count of √2J in the complements of frames of size 11 (computation record, section 3.5; not used in the proof). `fano-all/f11.c` is the frame scanner of the verification kit (`verify/frames.c`, an earlier version) that also writes out up to 8 cosets with k(c) = 11; `fano-all/fanocheck.py` uses the modules `fanosib/bridge.py`, `fanosib/lagrange.py`, `eleven/direct.py` and `two32/neighbors.py` (below) |
+| `fano-all/`, `fanosib/`, `eleven/`, `two32/` | The count of √2J in the complements of frames of size 11 (computation record, section 3.5; not used in the proof). `fano-all/f11.c` is the frame scanner of the verification kit (`verify/frames.c`, an earlier version) that also writes out up to 8 cosets with k(c) = 11, those with the smallest numbers; `fano-all/fanocheck.py` uses the modules `fanosib/bridge.py`, `fanosib/lagrange.py`, `eleven/direct.py` and `two32/neighbors.py` (below) |
 
 Not included: the scripts that started cloud instances, distributed task lists, synchronised the records between
 instances and watched cost; benchmarks and one-off experiments; the development notes.
@@ -136,9 +136,9 @@ python3 fano-all/fanocheck.py ROWS.jsonl 2 > results.jsonl     # 2 = frames per 
 
 ROWS.jsonl holds rows of the published data (`label`, `aut_order`, `k_max`, `a`, `gram_lower`); `fanocheck.py` runs
 `fano-all/f11` from its own folder and imports the three other folders by their place next to `fano-all/`, so keep
-the layout. For each lattice and frame, `res` is [number of T with root system A₃⁷, fewest lines in a T, number of T
-with 42 lines]. `fano-all/results.jsonl` is the output of the run of 28 December 2026 on the 77 lattices (about 1
-hour on 4 cores). It needs SciPy in addition to the requirements above.
+the layout. For each lattice and frame, `res` is [number of the coset, number of T with root system A₃⁷, fewest lines in
+a T, number of T with 42 lines]. `fano-all/results.jsonl` is the output of the run of 29 December 2026 on the 77 lattices
+(about 40 minutes on 4 cores). It needs SciPy in addition to the requirements above.
 
 ## Internal references
 
