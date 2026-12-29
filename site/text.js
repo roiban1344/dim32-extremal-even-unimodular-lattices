@@ -53,9 +53,9 @@ const en = {
 
   search: 'Search', home: 'Database of the extremal even unimodular lattices of dimension 32',
   searchIntro: (n, term) => `The complete list of the ${term('extremal even unimodular lattices')} of dimension 32: ${n} isometry classes. Each lattice has its Gram matrix, its automorphism group and its ${term('frame distribution', 'dist')}, an invariant that distinguishes all lattices of the list.`,
-  openLabel: 'Open a lattice', goHint: 'Label, number, name or fingerprint', go: 'Open', goNone: 'No lattice has this label, number, name or fingerprint.', name: 'Name', example: kind => `${kind}, e.g.`,
+  openLabel: 'Open a lattice', goHint: 'Label, number, name or fingerprint', go: 'Open', goNone: 'No lattice has this label, number, name or fingerprint.', several: n => `${n} lattices have this name in the literature:`, name: 'Name', example: kind => `${kind}, e.g.`,
   ways: 'Other ways into the list', way: {identify: ['Identify a lattice', 'Find your own Gram matrix in the list'], tables: ['Tables', `Numbers of lattices by ${ORD} and ${K}`], data: ['Download the data', 'All Gram matrices, or a table of the invariants']},
-  results: n => `${n} lattices`, csv: 'CSV', csvTitle: 'Download the table of all results as CSV', csvNote: data => `The CSV has the columns of the table for all results. The Gram matrices of the whole list are under ${data}.`, columns: 'Columns',
+  results: n => `${n} lattices`, csv: 'CSV', csvTitle: 'Download the table of all results as CSV', csvNote: data => `The CSV has the columns of the table for all results, with all names and references of each lattice. The Gram matrices of the whole list are under ${data}.`, columns: 'Columns',
   removeFilter: 'Remove condition', clear: 'Clear all',
   loading: (all, got) => got ? `Loading ${got} of ${all}…` : `Loading ${all}…`,
   range: (from, to, n) => `${from}–${to} of ${n}`, noResults: 'No lattice meets all conditions.', noResultsHint: 'Remove a condition or widen a range.', label: 'Label', reverse: 'Reverse the order of the labels', nameOrRef: 'Name or reference',
@@ -75,11 +75,13 @@ const en = {
   tablesIntro: 'Each number opens the list of these lattices.', byK: `By the size ${K} of the largest frames`, byAut: `By the order ${ORD} of the automorphism group`, lattices: 'Lattices',
 
   identifyTitle: 'Identify a lattice', identifyIntro: term => `Which lattice of the list is isometric to yours? The ${term('frame distribution', 'dist')} decides it: two lattices of the database are isometric exactly when their frame distributions agree. It is computed from a Gram matrix on your computer, and looked up here.`,
-  step1: 'Compute the fingerprint from the Gram matrix', step1Text: (kit, doi) => `The program <code>identify.py</code> of the ${kit} (also part of the data set, ${doi}) prints the fingerprint of any Gram matrix, in about two minutes. Any basis will do. It needs Python 3.8 or later and NumPy (<code>pip install numpy</code>). A faster version in C is described in the README of the kit.`,
+  step1: 'Compute the fingerprint from the Gram matrix', step1Text: (kit, doi) => `The program <code>identify.py</code> of the ${kit} (also part of the data set, ${doi}) computes the fingerprint and the frame distribution from any Gram matrix, in about two minutes. Any basis will do. It needs Python 3.8 or later and NumPy (<code>pip install numpy</code>). A faster version in C is described in the README of the kit.`,
   gramFile: lattice => `The file <code>gram.txt</code> has the 1,024 entries of the matrix, row by row. Brackets and commas are ignored, so the output of Sage, Magma or PARI/GP can be used. For an example, open ${lattice} and copy its Gram matrix as text.`,
+  outputLine: 'It prints one line for each matrix: the fingerprint, then the frame distribution in brackets. Copy the whole line. For the example it begins and ends like this:',
   kit: 'verification kit', anyLattice: 'the page of a lattice',
-  step2: 'Look it up', identifyHint: 'Fingerprint or frame distribution', identifyHelp: `The fingerprint has 32 hexadecimal digits. A frame distribution is entered as ${m`a_1, a_2, …, a_kmax`}: integers separated by commas or spaces, zeros included, with or without [ ].`, fill: 'Fill in an example', found: 'Your lattice is',
-  badInput: 'Not a frame distribution: enter at most 32 integers ≥ 0 separated by commas or spaces, or 32 hexadecimal digits.',
+  step2: 'Look it up', identifyHint: 'Output of identify.py, fingerprint or frame distribution', identifyHelp: `Paste the line that <code>identify.py</code> printed, or only one of its two parts. The fingerprint has 32 hexadecimal digits. A frame distribution is entered as ${m`a_1, a_2, …, a_kmax`}: integers separated by commas or spaces, zeros included, with or without [ ].`, fill: 'Fill in an example', exampleFailed: 'The example could not be loaded. Check the connection and try again.', found: 'Your lattice is',
+  badInput: 'Not a frame distribution: enter at most 32 integers ≥ 0 separated by commas or spaces, 32 hexadecimal digits, or one line printed by identify.py.',
+  mismatch: 'The fingerprint and the frame distribution of this line do not belong together. Copy the line again.',
   notFrame: (got, want) => `Not a frame distribution: ${m`Σ k·a_k`} is ${got}, but must be ${want}.`, noFingerprint: t => `No lattice has the fingerprint ${t}.`,
 
   dataIntro: (doi, license) => `The site reads the published files directly. Each line is one lattice in JSON, in the order of the labels. The same files are on Zenodo, with programs that verify the list: ${doi}. License: ${license}.`,
@@ -104,8 +106,8 @@ const en = {
 
   content: 'Content', contentText: n => `The database has one entry for each isometry class of even unimodular lattices of dimension 32 without vectors of norm 2: ${n} entries.`,
   completeness: 'Completeness', completenessText: `The entries are pairwise not isometric, because their frame distributions differ. The sum of ${m`1/|Aut L|`} over the entries equals the mass of these lattices, ${MASS}, computed by ${KING}. The orders ${ORD} rest on the classification of the lattices with ${MATH.nontrivial}.`,
-  definitions: 'Definitions', citation: 'Citation', citationText: label => `Please cite the data set, and give the label of a lattice, for example ${label}. The Zenodo records name the author.`,
-  paper: 'Paper', paperText: 'text and source', dataSet: 'Data set', computations: 'Computations', version: 'version 1', code: 'Source code', codeText: repo => `The programs, the paper source and the Lean proofs are at ${repo}.`,
+  definitions: 'Definitions', citation: 'Citation', citationText: label => `If you use the list or a lattice in it, please cite the data set, and give the label of the lattice, for example ${label}. If you use a theorem or a method, cite the paper. The Zenodo records name the author.`,
+  paper: 'Paper', paperPdf: 'PDF in English and Japanese', paperSource: 'TeX source', dataSet: 'Data set', computations: 'Computations', version: 'version 1', code: 'Source code', codeText: repo => `The programs, the paper source and the Lean proofs are at ${repo}.`,
 };
 
 const ja = {
@@ -151,9 +153,9 @@ const ja = {
 
   search: '検索', home: '32次元極値<wbr>偶ユニモジュラー格子<wbr>データベース',
   searchIntro: (n, term) => `32次元の${term('極値偶ユニモジュラー格子')}の完全な一覧。全 ${n} 個の同型類の Gram 行列、自己同型群、${term('フレームの分布', 'dist')}（一覧の格子をすべて区別する不変量）を収録。`,
-  openLabel: '格子のページを開く', goHint: 'ラベル、通し番号、名前、指紋', go: '開く', goNone: 'このラベル、通し番号、名前、指紋の格子はなし', name: '名前', example: kind => `${kind}の例`,
+  openLabel: '格子のページを開く', goHint: 'ラベル、通し番号、名前、指紋', go: '開く', goNone: 'このラベル、通し番号、名前、指紋の格子はなし', several: n => `文献でこの名前を持つ格子は ${n} 個：`, name: '名前', example: kind => `${kind}の例`,
   ways: '検索以外の使い方', way: {identify: ['格子の同定', '手元の Gram 行列と同型な格子の検索'], tables: ['集計表', `${ORD} と ${K} ごとの格子の個数`], data: ['データのダウンロード', '全格子の Gram 行列、または不変量の表']},
-  results: n => `${n} 件`, csv: 'CSV', csvTitle: '検索結果の表をすべて CSV でダウンロード', csvNote: data => `CSV の内容は、検索結果の全件と表示中の列。全格子の Gram 行列は「${data}」からダウンロード可能。`, columns: '列',
+  results: n => `${n} 件`, csv: 'CSV', csvTitle: '検索結果の表をすべて CSV でダウンロード', csvNote: data => `CSV の内容は、検索結果の全件と表示中の列。名前と文献は、各格子のすべてを収録。全格子の Gram 行列は「${data}」からダウンロード可能。`, columns: '列',
   removeFilter: '条件を削除', clear: 'すべて解除',
   loading: (all, got) => got ? `読み込み中… ${got} / ${all}` : `読み込み中… ${all}`,
   range: (from, to, n) => `${n} 件中 ${from}–${to} 件`, noResults: 'すべての条件を満たす格子はなし', noResultsHint: '条件の削除、または範囲の拡大が必要', label: 'ラベル', reverse: 'ラベルの順序を反転', nameOrRef: '名前・文献',
@@ -173,11 +175,13 @@ const ja = {
   tablesIntro: '格子の個数の集計。各個数は、該当する格子の検索結果へのリンク。', byK: `最大フレームの大きさ ${K} ごとの個数`, byAut: `自己同型群の位数 ${ORD} ごとの個数`, lattices: '格子の個数',
 
   identifyTitle: '格子の同定', identifyIntro: term => `手元の格子と同型な格子を、一覧から特定。判定の基準は${term('フレームの分布', 'dist')}（一致すれば同型、異なれば非同型）。Gram 行列からの計算は手元のコンピューター、一覧との照合はこのページで実行。`,
-  step1: 'Gram 行列から指紋を計算', step1Text: (kit, doi) => `使用するプログラムは、${kit}（データセット ${doi} にも収録）の <code>identify.py</code>。入力は任意の基底の Gram 行列、出力は指紋。計算時間は約2分。Python 3.8 以降と NumPy（<code>pip install numpy</code>）が必要。より速い C 版の使い方は、検証キットの README に記載。`,
+  step1: 'Gram 行列から指紋を計算', step1Text: (kit, doi) => `使用するプログラムは、${kit}（データセット ${doi} にも収録）の <code>identify.py</code>。入力は任意の基底の Gram 行列、出力は指紋とフレームの分布。計算時間は約2分。Python 3.8 以降と NumPy（<code>pip install numpy</code>）が必要。より速い C 版の使い方は、検証キットの README に記載。`,
   gramFile: lattice => `<code>gram.txt</code> の内容は、行ごとに並べた行列の 1,024 個の成分。角括弧とコンマは無視するため、Sage、Magma、PARI/GP の出力をそのまま使用可能。入力例：${lattice}からテキスト形式でコピーした Gram 行列。`,
+  outputLine: '出力は、1つの行列につき1行。指紋の後に、角括弧で囲んだフレームの分布が続く。行全体をコピーして、次の手順で使用。入力例に対する出力：',
   kit: '検証キット', anyLattice: '格子のページ',
-  step2: '一覧と照合', identifyHint: '指紋またはフレームの分布', identifyHelp: `指紋は16進32桁。フレームの分布は ${m`a_1, a_2, …, a_kmax`} の形で、コンマまたは空白区切りの整数。0 は省略不可、[ ] は省略可。`, fill: '例を入力', found: '同型な格子：',
-  badInput: 'フレームの分布ではない入力。有効な形式は、コンマまたは空白区切りの0以上の整数（32個以下）、または16進32桁。',
+  step2: '一覧と照合', identifyHint: 'identify.py の出力、指紋、フレームの分布のいずれか', identifyHelp: `<code>identify.py</code> の出力の行全体、または指紋とフレームの分布の一方だけを入力。指紋は16進32桁。フレームの分布は ${m`a_1, a_2, …, a_kmax`} の形で、コンマまたは空白区切りの整数。0 は省略不可、[ ] は省略可。`, fill: '例を入力', exampleFailed: '例の読み込みに失敗。通信状態を確認して再試行。', found: '同型な格子：',
+  badInput: 'フレームの分布ではない入力。有効な形式は、コンマまたは空白区切りの0以上の整数（32個以下）、16進32桁、identify.py の出力の1行。',
+  mismatch: '指紋とフレームの分布が対応しない行。出力の行全体を再度コピーする必要がある。',
   notFrame: (got, want) => `フレームの分布ではない入力。${m`Σ k·a_k`} の値は ${got}（正しい値は ${want}）。`, noFingerprint: t => `指紋が ${t} の格子はなし。`,
 
   dataIntro: (doi, license) => `このサイトが直接読み込む公開データファイル。1行が1つの格子を表す JSON で、ラベルの順。同じファイルと、一覧を検証するプログラムを Zenodo で公開：${doi}。ライセンス：${license}。`,
@@ -202,8 +206,8 @@ const ja = {
 
   content: '内容', contentText: n => `ノルム 2 のベクトルを持たない32次元偶ユニモジュラー格子の同型類、全 ${n} 件。1つの同型類につき1件を収録。`,
   completeness: '完全性', completenessText: `収録した格子は、フレームの分布が互いに異なるため、どの2つも同型でない。全件にわたる ${m`1/|Aut L|`} の和は、${KING} が計算した、これらの格子の質量 ${MASS} に等しい。位数 ${ORD} の根拠は、${MATH.nontrivial} の格子の分類。`,
-  definitions: '定義', citation: '引用', citationText: label => `データセットを引用し、個々の格子はラベル（例：${label}）で表記。著者名は Zenodo の記録に記載。`,
-  paper: '論文', paperText: '本文とソース', dataSet: 'データセット', computations: '計算記録', version: 'version 1', code: 'ソースコード', codeText: repo => `プログラム、論文のソース、Lean による証明の公開先：${repo}。`,
+  definitions: '定義', citation: '引用', citationText: label => `一覧や個々の格子を利用した場合は、データセットを引用し、格子をラベル（例：${label}）で表記。定理や手法を利用した場合は、論文を引用。著者名は Zenodo の記録に記載。`,
+  paper: '論文', paperPdf: 'PDF（英語版と日本語訳）', paperSource: 'TeX ソース', dataSet: 'データセット', computations: '計算記録', version: 'version 1', code: 'ソースコード', codeText: repo => `プログラム、論文のソース、Lean による証明の公開先：${repo}。`,
 };
 
 export const TEXT = {en, ja};

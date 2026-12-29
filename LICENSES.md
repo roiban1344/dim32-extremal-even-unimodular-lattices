@@ -14,4 +14,8 @@ Examples: the programs in `literature/scripts/` and `data/examples/` are under t
 CC BY 4.0, among them `cloud/largest-groups.jsonl`, `tables/classes-k12.jsonl`, `tables/classes-k13.jsonl` and
 `fano-all/results.jsonl`.
 
+`site/icons.svg` contains icons of other projects under their own licenses: Lucide (ISC License; some icons come from Feather,
+MIT License) and the mark of GitHub from Octicons (MIT License). Their copyright notices and license texts are at the top of that
+file. The mark of the site, which is the symbol `mark` in that file and `site/favicon.svg`, is our own and under CC BY 4.0.
+
 Copyright 2026 roiban1344.

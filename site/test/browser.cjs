@@ -47,7 +47,7 @@ async function run(browser, name, options) {
   await p.click('#tb tbody tr:first-child td:first-child'); await p.waitForSelector(`h1:text-is("${top}")`); await p.click('#group + dl a[href*="group="]'); await count('67,284');
   await p.goto(U + '?group=Q8'); await count('793');
   const [d] = await Promise.all([p.waitForEvent('download'), p.click('#csv')]);
-  const csv = fs.readFileSync(await d.path(), 'utf8').trim().split('\n'); assert.equal(csv.length, 794); assert.match(csv[1], /^32\.8\.\d+\.\d+\.\d+,\d+,8,\d+,\d+$/);
+  const csv = fs.readFileSync(await d.path(), 'utf8').trim().split('\n'); assert.equal(csv.length, 794); assert.match(csv[1], /^32\.8\.\d+\.\d+\.\d+,\d+,8,Q8,\d+,\d+,/);
   await p.fill('#go-q', 'bw32'); await p.press('#go-q', 'Enter'); await p.waitForSelector('h1.lab');
   assert.equal(await p.innerText('h1'), '32.48126558103142400.32.2295.1'); assert.match(await p.innerText('#v'), /48,126,558,103,142,400/); assert.match(await p.innerText('#v'), /2-rank\s+(\d+|not yet computed)/); assert.match(await p.innerText('#v'), /Koch, B\. B\. Venkov/); await shot('bw32');
   assert.ok(await p.evaluate(() => { const a = document.querySelector('.ak'); return a.children.length === 32 && a.scrollWidth <= a.clientWidth; }), 'frame distribution'); await p.click('#fc'); await p.waitForSelector('#fc:has-text("Copied")');
@@ -92,6 +92,37 @@ async function run(browser, name, options) {
   await p.goto(U + '?k_max=32'); await p.click('#tb a'); await p.waitForSelector('h1.lab'); await p.click('#lang'); await p.waitForSelector('.crumb a:text("検索結果")'); await p.click('#lang'); await p.waitForSelector('.crumb a:text("Search results")'); await p.click('.crumb a:text("Search results")'); await p.waitForSelector('#tb a'); assert.equal(p.url(), U + '?k_max=32');
   for (const at of ['', 'ja/']) { await p.goto(U + at + 'data'); await p.click('#v a[href="data#table"]'); await p.click('#v .side a[href$="#program"], #v a[href="data#program"]'); await p.click('#v a[href="data#table"]'); await p.click('#lang'); await p.waitForSelector('#table'); assert.equal(p.url(), U + (at ? '' : 'ja/') + 'data#table'); assert.ok(await p.evaluate(() => Math.abs(document.getElementById('table').getBoundingClientRect().top) < 200)); }
   assert.deepEqual(errors, []); console.log(`${name}: ok`); await context.close();
+}
+async function inputs(browser, at) { // at: '' or 'ja/'. What is entered, pasted or linked leads to the right lattice, and no earlier answer stays
+  const context = await browser.newContext({acceptDownloads: true}), p = await context.newPage(), errors = [], B = U + at, BW = '32.48126558103142400.32.2295.1', ONE = '32.2.11.224.1';
+  p.on('pageerror', e => errors.push(e.message));
+  const FP = 'cf099a0bc0f1c1d126beef7ed8a879bd', A = '[749125496, 419660751, 169894576, 55177794, 15127400, 3581110, 741504, 132269, 19856, 2299, 224]';
+  // identify: the line of identify.py, its parts, a line whose parts do not fit
+  await p.goto(B + 'identify'); await p.waitForSelector('#fd');
+  const ask = async (t, label) => { await p.fill('#fd', t); assert.equal(await p.innerText('#im'), ''); await p.click('#id'); if (label) await p.waitForSelector(`#im a:text-is("${label}")`); else { await p.waitForSelector('#im.error:not(:empty)'); assert.equal(await p.locator('#im a').count(), 0); } };
+  for (const t of [`${FP} ${A}`, `  ${FP.toUpperCase()}\t${A}\n`, FP, A]) await ask(t, ONE);
+  for (const t of [`8e79cd916c2c53508c9d6a093599047a ${A}`, `${FP} [1, 2, 3]`, `${FP} ${A} ${A}`, `${FP.slice(1)} ${A}`]) await ask(t);
+  await ask('8e79cd916c2c53508c9d6a093599047a', BW); await p.click('#ex'); await p.waitForFunction(() => document.getElementById('fd').value.startsWith('749125496')); assert.equal(await p.innerText('#im'), '');
+  // an answer that comes after the input was changed is dropped, and so is an example
+  const hold = async glob => { let free; const wait = new Promise(f => { free = f; }), seen = new Promise(f => p.route(glob, async r => { f(); await wait; await r.continue().catch(() => {}); })); return {seen, free: async () => { free(); await p.waitForTimeout(400); await p.unroute(glob); }}; };
+  await p.goto(B + 'identify'); await p.waitForSelector('#fd'); let h = await hold('**/fp.bin/*.bin'); await p.fill('#fd', FP); await p.click('#id'); await h.seen; await p.fill('#fd', '1'); await h.free(); assert.equal(await p.innerText('#im'), '');
+  await p.goto(B + 'identify'); await p.waitForSelector('#fd'); h = await hold('**/members.bin/*.bin'); await p.click('#ex'); await h.seen; await p.fill('#fd', '1'); await h.free(); assert.equal(await p.inputValue('#fd'), '1');
+  await p.goto(B + 'identify'); await p.waitForSelector('#fd'); await p.route('**/members.bin/*.bin', r => r.abort()); await p.click('#ex'); await p.waitForSelector('#im.error:not(:empty)'); assert.equal(await p.inputValue('#fd'), ''); await p.unroute('**/members.bin/*.bin'); await p.click('#ex'); await p.waitForFunction(() => document.getElementById('fd').value); assert.equal(await p.innerText('#im'), '');
+  // a name of several lattices gives a choice, a name of one opens it
+  const QUE = 'Que92: extremal lattice with a Z[zeta_68]-structure', three = ['32.19584.10.7344.1', '32.58752.10.7344.1', BW];
+  await p.goto(B); await p.fill('#go-q', QUE); await p.press('#go-q', 'Enter'); await p.waitForSelector('#go-r li'); assert.deepEqual(await p.locator('#go-r a').allInnerTexts(), three); if (DIR) await p.screenshot({path: `${DIR}/several-${at ? 'ja' : 'en'}.png`});
+  await p.fill('#go-q', 'BW3'); assert.equal(await p.innerText('#go-r'), ''); await p.fill('#go-q', 'BW32'); await p.press('#go-q', 'Enter'); await p.waitForSelector(`h1:text-is("${BW}")`);
+  // the section of an address stays when the address becomes that of the label
+  for (const [t, label] of [['L/1', ONE], ['L/11044268', BW], ['F/' + FP, ONE], ['L/32.4.1', null]]) { await p.goto(B + t + '#gram'); await p.waitForSelector('h1.lab'); if (label) assert.equal(p.url(), `${B}L/${label}#gram`); else assert.match(p.url(), /#gram$/); assert.ok(await p.evaluate(() => Math.abs(document.getElementById('gram').getBoundingClientRect().top) < 200), t); }
+  // every name of a group that a page shows finds the lattice
+  await p.goto(B + 'L/' + BW); await p.waitForSelector('h1.lab'); assert.match(await p.innerText('#group + dl'), /2\^\(1\+10\)_\+ \. Ω\^\+\(10,2\)/); await p.click('#group + dl a[href*="group="]'); await p.waitForSelector(`#tb a:text-is("${BW}")`); assert.equal(await p.locator('#tb tbody tr').count(), 1);
+  await p.goto(B + '?aut=196608'); await p.click('#tb a'); await p.waitForSelector('h1.lab'); await p.click('#group + dl a[href*="group="]'); await p.waitForSelector('#tb a'); assert.ok(!(await p.innerText('.chip')).includes('≅')); // [2^15] . S3 is a name, not a number
+  // the CSV has the names and the groups of the table
+  await p.goto(B + '?literature=1'); await p.waitForSelector('#tb a'); const [d] = await Promise.all([p.waitForEvent('download'), p.click('#csv')]), csv = fs.readFileSync(await d.path(), 'utf8').trim().split('\n');
+  assert.equal(csv.length, 106); assert.equal(csv[0], 'label,number,aut_order,group,k_max,a_kmax,names,literature');
+  assert.ok(csv.at(-1).startsWith(`${BW},11044268,48126558103142400,"2^(1+10)_+ . Ω^+(10,2)",32,2295,BW32; Lambda''32,"KV89: `)); assert.ok(csv.every(l => (l.replace(/"([^"]|"")*"/g, '').match(/,/g) || []).length === 7));
+  for (const t of ['/releases/tag/v2026-12-29', '/tree/main/paper']) { await p.goto(B + 'about'); await p.waitForSelector('#citation'); assert.equal(await p.locator(`#citation ~ dl a[href$="${t}"]`).count(), 1); }
+  assert.deepEqual(errors, []); console.log(`inputs ${at || 'en'}: ok`); await context.close();
 }
 async function theme(browser) { // the choice is applied, kept on other pages and in the other language, and "system" follows the system
   const context = await browser.newContext({colorScheme: 'light'}), p = await context.newPage();
@@ -141,5 +172,5 @@ async function japanese(browser, name, options) {
 }
 (async () => {
   const browser = await chromium.launch(), {defaultBrowserType, ...phone} = devices['iPhone 13'];
-  try { await Promise.all([run(browser, 'desktop', {viewport: {width: 1200, height: 850}}), run(browser, 'phone', phone), japanese(browser, 'desktop', {viewport: {width: 1200, height: 850}}), japanese(browser, 'phone', phone), theme(browser)]); } finally { await browser.close(); }
+  try { await Promise.all([run(browser, 'desktop', {viewport: {width: 1200, height: 850}}), run(browser, 'phone', phone), japanese(browser, 'desktop', {viewport: {width: 1200, height: 850}}), japanese(browser, 'phone', phone), theme(browser), inputs(browser, ''), inputs(browser, 'ja/')]); } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

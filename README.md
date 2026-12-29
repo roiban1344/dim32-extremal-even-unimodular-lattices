@@ -11,17 +11,18 @@ record and the source of the database site.
 | | |
 |---|---|
 | Database (search and one page per lattice) | <https://math.roiban1344.com/extremal32/> |
+| The paper, PDF in English and Japanese | [Release v2026-12-29](https://github.com/roiban1344/dim32-extremal-even-unimodular-lattices/releases/tag/v2026-12-29) |
 | The list and the verification kit (Zenodo) | <https://doi.org/10.5281/zenodo.25716020> |
 | Computation record and the programs of the search (Zenodo) | <https://doi.org/10.5281/zenodo.25716515> |
 
-The list itself (14 files, 3.1 GB) is on Zenodo, not in this repository.
+The list itself (14 files, 3.2 GB) is on Zenodo, not in this repository.
 
 ## Contents
 
 | Path | Content |
 |---|---|
 | [`paper/`](paper/) | The paper, pdfLaTeX source, with a Japanese translation in `paper/ja/`. `make public` builds it ([paper/README.md](paper/README.md)) |
-| [`verify/`](verify/) | The verification kit: extremality, distinctness of the fingerprints, the orders of the automorphism groups, and King's mass ([verify/README.md](verify/README.md)) |
+| [`verify/`](verify/) | The verification kit: extremality, distinctness of the fingerprints, the generators of the automorphism groups with a lower bound for the orders from orbits, and the sum of 1/\|Aut L\| against King's mass ([verify/README.md](verify/README.md)) |
 | [`data/`](data/) | The format of a row, a JSON Schema, a sample of 34 rows and readers ([data/README.md](data/README.md)) |
 | [`literature/`](literature/) | Lattices of dimension 32 named in the literature and where they are in the list |
 | [`lean/`](lean/) | Lean 4 formalization of parts of the proof and a checker for rows |
@@ -44,18 +45,31 @@ diff out.txt verify/expected/sample.txt
 python3 verify/kit.py --fast ./extremal --frames ./frames --recompute 100 --threads 4 lattices*.jsonl.gz
 ```
 
+The kit does not prove the exact orders \|Aut L\|, on which the sum of check 4 depends. For the 143,316 lattices with
+2 < \|Aut L\| ≤ 10⁶ it shows that the group is at least as large as stated. That all orders are exact comes from Theorem 1.2 of the
+paper and from a comparison of the rows with that classification, which was made outside the kit. King's mass is taken from his
+paper and not computed again. [verify/README.md](verify/README.md#the-four-checks) explains this under “Why they suffice”.
+
 To find a lattice of your own in the list, give any Gram matrix of it to `verify/identify.py`
-([verify/README.md](verify/README.md#looking-up-a-lattice)).
+([verify/README.md](verify/README.md#looking-up-a-lattice)) and paste the line that it prints at
+<https://math.roiban1344.com/extremal32/identify>.
 
 ## Licenses
 
 Programs are under the Apache License 2.0 ([LICENSE](LICENSE)); data, results and text, including the paper, are under
 CC BY 4.0 ([LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt)). [LICENSES.md](LICENSES.md) says which applies to which file.
+The icons of the site, except its own mark, are by other projects (Lucide, Feather, Octicons); their licenses are at the top of [`site/icons.svg`](site/icons.svg).
 
 ## Citing
 
-Please cite the paper and the Zenodo record of the list: <https://doi.org/10.5281/zenodo.25716020>.
-[CITATION.cff](CITATION.cff) has the details.
+If you use the list or a lattice in it, please cite the Zenodo record of the list. If you use a theorem or a method, cite the paper.
+
+- The list: *The extremal even unimodular lattices of dimension 32*, version 1, Zenodo, 2026,
+  <https://doi.org/10.5281/zenodo.25716020>. The record names the author.
+- The paper: *Classification of the extremal even unimodular lattices of dimension 32*, 2026,
+  <https://github.com/roiban1344/dim32-extremal-even-unimodular-lattices/releases/tag/v2026-12-29>
+
+[CITATION.cff](CITATION.cff) has the same two entries: the list as the main one, the paper under `references`.
 
 ## Japanese version
 

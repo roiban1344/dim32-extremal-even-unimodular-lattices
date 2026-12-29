@@ -9,17 +9,18 @@
 | | |
 |---|---|
 | データベース（検索と格子ごとのページ） | <https://math.roiban1344.com/extremal32/ja/> |
+| 論文の PDF（英語版と日本語訳） | [リリース v2026-12-29](https://github.com/roiban1344/dim32-extremal-even-unimodular-lattices/releases/tag/v2026-12-29) |
 | 一覧と検証キット（Zenodo） | <https://doi.org/10.5281/zenodo.25716020> |
 | 計算記録と探索のプログラム（Zenodo） | <https://doi.org/10.5281/zenodo.25716515> |
 
-一覧そのもの（14ファイル、3.1 GB）は Zenodo にあり、このリポジトリには入っていない。
+一覧そのもの（14ファイル、3.2 GB）は Zenodo にあり、このリポジトリには入っていない。
 
 ## 内容
 
 | パス | 内容 |
 |---|---|
 | [`paper/`](paper/) | 論文の pdfLaTeX ソース。日本語訳は `paper/ja/`。`make public` でビルドする（[paper/README.md](paper/README.md)） |
-| [`verify/`](verify/) | 検証キット：極値性、指紋の相異、自己同型群の位数、King の質量（[verify/README.md](verify/README.md)） |
+| [`verify/`](verify/) | 検証キット：極値性、指紋の相異、自己同型群の生成元と軌道による位数の下界、1/\|Aut L\| の和と King の質量の一致（[verify/README.md](verify/README.md)） |
 | [`data/`](data/) | 1行の形式、JSON Schema、34行の標本、読み込みの例（[data/README.md](data/README.md)） |
 | [`literature/`](literature/) | 文献に名前の出てくる32次元の格子と、一覧での位置 |
 | [`lean/`](lean/) | 証明の一部の Lean 4 による形式化と、行の検査器 |
@@ -44,17 +45,30 @@ diff out.txt verify/expected/sample.txt
 python3 verify/kit.py --fast ./extremal --frames ./frames --recompute 100 --threads 4 lattices*.jsonl.gz
 ```
 
-手元の格子が一覧のどれかを調べるには、その格子の任意の Gram 行列を `verify/identify.py` に渡す
-（[verify/README.md](verify/README.md#looking-up-a-lattice)）。
+検査4の和は位数 \|Aut L\| の正確な値に依存するが、このキットは正確な位数までは証明しない。2 < \|Aut L\| ≤ 10⁶ の 143,316 個の格子に
+ついて、群の位数が記載の値以上であることを示す。すべての位数が正確であることの根拠は、論文の定理1.2と、キットの外で行った、各行と
+分類結果との照合である。King の質量は King の論文の値を使い、再計算はしない。詳細は
+[verify/README.md](verify/README.md#the-four-checks) の “Why they suffice” にある。
+
+手元の格子が一覧のどれかを調べるには、その格子の任意の Gram 行列を `verify/identify.py` に渡し
+（[verify/README.md](verify/README.md#looking-up-a-lattice)）、出力の行を <https://math.roiban1344.com/extremal32/ja/identify> に貼り付ける。
 
 ## ライセンス
 
 プログラムは Apache License 2.0（[LICENSE](LICENSE)）、データ・結果・論文を含む文章は CC BY 4.0
 （[LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt)）。どのファイルにどちらが付くかは [LICENSES.md](LICENSES.md) にある。
+サイトのアイコンは、サイト自体のマークを除き、他のプロジェクト（Lucide、Feather、Octicons）のもので、ライセンスは [`site/icons.svg`](site/icons.svg) の冒頭にある。
 
 ## 引用
 
-論文と、一覧の Zenodo の記録 <https://doi.org/10.5281/zenodo.25716020> を引用してほしい。詳細は [CITATION.cff](CITATION.cff) にある。
+一覧や個々の格子を利用した場合は一覧の Zenodo の記録を、定理や手法を利用した場合は論文を引用してほしい。
+
+- 一覧：*The extremal even unimodular lattices of dimension 32*, version 1, Zenodo, 2026,
+  <https://doi.org/10.5281/zenodo.25716020>。著者名は Zenodo の記録にある。
+- 論文：*Classification of the extremal even unimodular lattices of dimension 32*, 2026,
+  <https://github.com/roiban1344/dim32-extremal-even-unimodular-lattices/releases/tag/v2026-12-29>
+
+[CITATION.cff](CITATION.cff) にも同じ2件がある（一覧が本体、論文は `references`）。
 
 ## 日本語版について
 

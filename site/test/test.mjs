@@ -6,14 +6,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {open} from 'node:fs/promises';
 import path from 'node:path';
-import {DB, fingerprint, frameDistribution} from '../search.js';
+import {DB, fingerprint, frameDistribution, identifyInput} from '../search.js';
 
 const [search, rows, counts, sample = '300'] = process.argv.slice(2);
 const get = async (name, {from = 0, length} = {}) => {
   const f = [search, rows].map(d => path.join(d, name)).find(p => fs.existsSync(p)), h = await open(f);
   try { const b = Buffer.alloc(length ?? (await h.stat()).size); await h.read(b, 0, b.length, from); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); } finally { await h.close(); }
 };
-const db = new DB(JSON.parse(fs.readFileSync(path.join(search, 'meta.json'))), get);
+const facts = JSON.parse(fs.readFileSync(new URL('../groups.json', import.meta.url)));
+const db = new DB(JSON.parse(fs.readFileSync(path.join(search, 'meta.json'))), get, async () => facts);
 const queries = JSON.parse(fs.readFileSync(new URL('queries.json', import.meta.url))), want = JSON.parse(fs.readFileSync(counts));
 for (const [i, q0] of queries.entries()) {
   const q = {...q0}; for (const k of ['autMin', 'autMax']) if (k in q) q[k] = BigInt(q[k]);
@@ -41,4 +42,13 @@ for (const x of ['1, 2,3', '[1,2,3]', ' [ 1 2 3 ] ', '1\n2\t3']) assert.deepEqua
 for (const x of ['', '[]', '1, -2, 3', '-1 2 3', '1.5, 2', '1, 2,', '1,,2', '[1, 2', 'a1 2', '1e3', Array(33).fill(1).join(' ')]) assert.equal(frameDistribution(x), null, x);
 for (const [name, x] of [['C2 x C2', 'C2 × C2'], ['C2 x C2', 'c2xc2'], ['C2^4 : A5', 'C2⁴ : A5'], ['C2^4 : A5', 'C2^(4):A5']]) assert.ok(db.testName([null, name], x), x);
 assert.ok(!db.testName([null, 'C24'], 'C2⁴')); assert.ok(db.testName([[4, 2], 'C2 x C2'], '[4, 2]'));
+const line = 'cf099a0bc0f1c1d126beef7ed8a879bd'; assert.deepEqual(identifyInput(` ${line.toUpperCase()}  [1, 2]\n`), {fp: line, a: [1, 2]}); assert.deepEqual(identifyInput(line), {fp: line, a: null}); assert.deepEqual(identifyInput('1 2'), {fp: null, a: [1, 2]});
+for (const x of ['', line + ' ', line + ' 1, 2', line + ' [1, x]', line + ' [1] [2]', line.slice(1) + ' [1]']) assert.equal(identifyInput(x)?.a ?? null, null, x);
+// the lattices whose group has neither a name nor a number in the rows: the name of the page finds them, and only lattices with that name
+await db.attributes(); let named = 0;
+for (let r = db.T; r < db.total; r++) if (!db.meta.groupNames[db.at.group[r - db.T]].some(Boolean)) {
+  const [, name] = db.groupName(r, facts), q = await db.search({group: name}), all = DB.page(q, 0, q.count); named++;
+  assert.ok(name && all.includes(r), db.label(r)); for (const x of all) assert.equal(db.groupName(x, facts)[1], name);
+}
+assert.equal(named, 19);
 console.log(`${pick.size} rows by label and fingerprint, ${old} by earlier label: ok`);

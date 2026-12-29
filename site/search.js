@@ -30,6 +30,13 @@ export function frameDistribution(text) {
   return a.length <= 32 && a.every(x => /^\d{1,10}$/.test(x)) ? a.map(Number) : null;
 }
 
+// What a user enters to find a lattice: 32 hexadecimal digits, a frame distribution, or a line of identify.py, which has both
+// -> {fp, a}, each null if it is not there; null if the text is none of these
+export function identifyInput(text) {
+  const t = text.trim(), [, fp, rest] = /^([0-9a-f]{32})(?:\s+(\[[^\[\]]*\]))?$/i.exec(t) || [null, null, t], a = rest === undefined ? null : frameDistribution(rest);
+  return rest !== undefined && !a ? null : {fp: fp && fp.toLowerCase(), a};
+}
+
 // Files that are read in parts are also stored cut into pieces of PIECE bytes, <name>/0.bin, <name>/1.bin, ...: a server of
 // static files need not support range requests. piecesOf: the pieces that hold the bytes from, ..., from + length - 1.
 export const PIECE = 1 << 18;
@@ -37,8 +44,9 @@ export const piecesOf = (from, length) => Array.from({length: Math.floor((from +
 
 export class DB {
   // get(name, {from, length, progress}) -> ArrayBuffer: a file of build.py or of the published rows, or a part of it
-  constructor(meta, get) {
-    Object.assign(this, {meta, get, total: meta.total, T: meta.trivial, N: meta.total - meta.trivial, cols: {}, wait: {}});
+  // facts() -> the content of groups.json, which names the groups that have neither a name nor a number in the rows
+  constructor(meta, get, facts) {
+    Object.assign(this, {meta, get, facts, total: meta.total, T: meta.trivial, N: meta.total - meta.trivial, cols: {}, wait: {}});
     const g = meta.groups;
     this.groups = g.map(([aut, k, a, start], i) => {
       let r = BigInt(aut); const primes = [];
@@ -108,6 +116,11 @@ export class DB {
     return -1;
   }
 
+  groupName(row, facts) { // [number or null, name or null] of Aut L for a row with |Aut L| > 2, as the pages show it; needs attributes()
+    const n = this.meta.groupNames[this.at.group[row - this.T]];
+    return n[0] || n[1] ? n : [null, facts?.[`32.${this.groupOf(row).aut}.${this.at.old[row - this.T]}`]?.name || null];
+  }
+
   // ---- search
   // q: {autMin, autMax: BigInt; trivial, two: boolean (Aut L = {+-1}; 2-group); primes: [p]; kinds: sum of KINDS;
   //     rankMin, rankMax (rows whose 2-rank is not computed never match); group: 'Q8' or '[8,4]'; kMin, kMax;
@@ -134,11 +147,11 @@ export class DB {
   testName([id, name], text) { // 'C2 x C2' = 'C2 × C2' = 'c2xc2' and 'C2^4' = 'C2⁴' = 'C2^(4)'
     const digits = s => s.replace(/[⁰¹²³⁴-⁹]+|[₀-₉]+/g, m => (m[0] >= '₀' ? '_' : '^') + m.normalize('NFKC'));
     const t = s => digits(s || '').replace(/\s+/g, '').toLowerCase().replace(/×/g, 'x').replace(/([_^])\((\d+)\)/g, '$1$2');
-    return t(text)[0] === '[' ? !!id && `[${id}]` === t(text) : t(name) === t(text);
+    return /^\[\d+,\d+\]$/.test(t(text)) ? !!id && `[${id}]` === t(text) : t(name) === t(text); // [2^15] . S3 is a name
   }
   async search(q, progress) { // -> {count, seg: [[start, end] | Uint32Array of rows]}, in label order
     await Promise.all(this.uses(q).map(n => n === 'n-frames' ? this.frames() : n === 'n-attr' ? this.attributes() : this.column(n.slice(1), progress)));
-    const okGroup = q.group ? this.meta.groupNames.map(g => this.testName(g, q.group)) : null;
+    const facts = q.group && this.facts ? await this.facts() : null, okGroup = q.group ? this.meta.groupNames.map(g => this.testName(g, q.group)) : null;
     const rank = q.rankMin !== undefined || q.rankMax !== undefined, seg = []; let count = 0, buf = null;
     for (const g of this.groups) {
       if (!this.testGroup(g, q)) continue;
@@ -158,7 +171,7 @@ export class DB {
           const r = buf[i], j = r - this.T;
           if (q.literature && !this.literature.get(r)?.length) continue;
           if (!g.trivial) {
-            if (q.kinds && (this.at.kinds[j] & q.kinds) !== q.kinds || okGroup && !okGroup[this.at.group[j]]) continue;
+            if (q.kinds && (this.at.kinds[j] & q.kinds) !== q.kinds || okGroup && !okGroup[this.at.group[j]] && !(facts && this.testName(this.groupName(r, facts), q.group))) continue;
             if (rank && !(this.at.rank[j] && this.at.rank[j] >= (q.rankMin ?? 1) && this.at.rank[j] <= (q.rankMax ?? 255))) continue;
           }
           buf[m++] = r;

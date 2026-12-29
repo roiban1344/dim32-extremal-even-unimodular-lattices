@@ -1,5 +1,5 @@
 // The pages of the site. The data and the search are in search.js.
-import {DB, KINDS, NORM8_PAIRS, PIECE, PRIMES, fingerprint, frameDistribution, piecesOf} from './search.js';
+import {DB, KINDS, NORM8_PAIRS, PIECE, PRIMES, fingerprint, identifyInput, piecesOf} from './search.js';
 import {MATH, TEXT} from './text.js';
 
 const V = document.getElementById('v'), $ = id => document.getElementById(id);
@@ -44,11 +44,11 @@ const span = (a, b) => a === b ? a : `${a}-${b}`;
 const unspan = s => { const m = /^(\d*)(-?)(\d*)$/.exec(s); return m && (m[2] ? [m[1], m[3]] : [m[1], m[1]]); };
 const between = (a, b) => a === b ? `= ${num(a)}` : !b ? `≥ ${num(a)}` : !a ? `≤ ${num(b)}` : `${num(a)}–${num(b)}`;
 const YES = new Set(['0', '1']);
-const REPO = 'https://github.com/roiban1344/dim32-extremal-even-unimodular-lattices', KIT = REPO + '/tree/main/verify';
+const REPO = 'https://github.com/roiban1344/dim32-extremal-even-unimodular-lattices', KIT = REPO + '/tree/main/verify', RELEASE = REPO + '/releases/tag/v2026-12-29'; // RELEASE has the PDF files of the paper
 const doi = d => `<a href="https://doi.org/${d}">doi:${d}</a>`, DATASET = '10.5281/zenodo.25716020', RECORD = '10.5281/zenodo.25716515';
 const F = { // many: the type can occur more than once
   aut: {q: (q, v) => { if (v[0]) q.autMin = BigInt(v[0]); if (v[1]) q.autMax = BigInt(v[1]); }, out: v => ['aut', span(...v)], read: (k, s) => k === 'aut' && unspan(s), chip: v => `${MATH.order} ${between(...v)}`},
-  group: {q: (q, v) => { if (v[0]) q.group = v[0]; }, out: v => ['group', v[0]], read: (k, s) => k === 'group' && [s], chip: v => /^\s*\[/.test(v[0]) ? `${MATH.aut} ≅ ${esc(v[0])}` : T.chip.group(esc(v[0]))},
+  group: {q: (q, v) => { if (v[0]) q.group = v[0]; }, out: v => ['group', v[0]], read: (k, s) => k === 'group' && [s], chip: v => /^\s*\[\s*\d+\s*,\s*\d+\s*\]\s*$/.test(v[0]) ? `${MATH.aut} ≅ ${esc(v[0])}` : T.chip.group(esc(v[0]))},
   prime: {many: true, q: (q, v) => { (q.primes ||= []).push(Number(v[0])); }, out: v => ['prime', v[0]], read: (k, s) => k === 'prime' && /^\d+$/.test(s) && PRIMES.includes(Number(s)) && [String(Number(s))], chip: v => T.chip.prime(v[0])},
   rank: {q: (q, v) => { if (v[0]) q.rankMin = Number(v[0]); if (v[1]) q.rankMax = Number(v[1]); }, out: v => ['two_rank', span(...v)], read: (k, s) => k === 'two_rank' && unspan(s), chip: v => T.chip.rank(between(...v))},
   trivial: {q: (q, v) => { q.trivial = v[0] === '1'; }, out: v => ['trivial', v[0]], read: (k, s) => k === 'trivial' && YES.has(s) && [s], chip: v => v[0] === '1' ? MATH.trivial : MATH.nontrivial},
@@ -84,16 +84,19 @@ function searchPage() {
   const way = (href, i, [name, text]) => `<li><a href="${href}">${icon(i)}<span><b>${name}</b><small>${text}</small></span>${icon('arrow-right')}</a></li>`, narrow = matchMedia('(max-width:940px)').matches;
   V.innerHTML = `<div class="intro${fs.length ? ' short' : ''}"><div><h1 tabindex="-1">${T.home}</h1><p>${T.searchIntro(num(db.total), (html, k = 'lattice') => term(k, html))}</p>
   <form class="open" id="go"><label for="go-q">${T.openLabel}</label><div><input id="go-q" placeholder="${T.goHint}" aria-describedby="go-e go-m" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="pri">${T.go}</button></div>
-  <dl class="examples" id="go-e"><dt>${T.example(T.label)}</dt><dd>${link(db.label(0))}</dd><dt>${T.example(term('number', DEF.number[0]))}</dt><dd><a class="mono" href="L/${NUMBER}">${NUMBER}</a></dd><dt>${T.example(T.name)}</dt><dd><a href="L/${db.label([...db.names].find(([, n]) => n.includes('BW32'))[0])}">BW32</a></dd><dt>${T.example(term('fp', DEF.fp[0]))}</dt><dd><a class="mono" href="F/${FP}">${FP}</a></dd></dl><p class="error" id="go-m" role="alert"></p></form></div>
+  <dl class="examples" id="go-e"><dt>${T.example(T.label)}</dt><dd>${link(db.label(0))}</dd><dt>${T.example(term('number', DEF.number[0]))}</dt><dd><a class="mono" href="L/${NUMBER}">${NUMBER}</a></dd><dt>${T.example(T.name)}</dt><dd><a href="L/${db.label([...db.names].find(([, n]) => n.includes('BW32'))[0])}">BW32</a></dd><dt>${T.example(term('fp', DEF.fp[0]))}</dt><dd><a class="mono" href="F/${FP}">${FP}</a></dd></dl><p class="error" id="go-m" role="alert"></p><section id="go-r" role="status"></section></form></div>
   <ul class="ways" aria-label="${T.ways}">${way('identify', 'scan-search', T.way.identify)}${way('tables', 'table-2', T.way.tables)}${way('data', 'download', T.way.data)}</ul></div>
   <div class="finder"><details id="fp" ${narrow ? '' : 'open'}><summary>${icon('sliders-horizontal')}<span>${T.conditions}</span></summary><form id="ff" autocomplete="off"></form></details>
   <section aria-label="${T.search}"><div class="head"><div id="cnt" role="status"></div><div><button id="ord" title="${T.reverse}"></button><button id="cols" popovertarget="cd">${icon('columns-3')}${T.columns}</button><button id="csv" title="${T.csvTitle}">${icon('download')}<span>${T.csv}</span></button></div></div>
   <fieldset id="cd" class="menu" popover data-align="end"><legend>${T.form.number}</legend>${EXTRA.map(k => `<label><input type="checkbox" value="${k}" ${extra.includes(k) ? 'checked' : ''}><span>${MATH.ak(k)}</span></label>`).join('')}</fieldset>
   <div class="chips" id="fl"></div><div id="tb"></div><div class="head"><div id="pr" class="note"></div><div id="pg"></div></div><p class="note" style="margin-top:var(--s4)">${T.csvNote(`<a href="data">${T.page.data}</a>`)}</p></section></div>`;
   $('go').addEventListener('submit', async e => {
-    e.preventDefault(); $('go-m').textContent = '';
-    try { const r = await find($('go-q').value.trim()); if (r >= 0) go('L/' + db.label(r)); else $('go-m').textContent = T.goNone; } catch (x) { $('go-m').textContent = T.error + x.message; }
+    e.preventDefault(); clearGo();
+    const i = $('go-q'), t = i.value, now = () => i.isConnected && i.value === t; // not if another page or another input came meanwhile
+    try { const r = await find(t.trim()); if (!now()) return; if (r.length === 1) go('L/' + db.label(r[0])); else if (r.length) $('go-r').innerHTML = candidates(r); else $('go-m').textContent = T.goNone; } catch (x) { if (now()) $('go-m').textContent = T.error + x.message; }
   });
+  const clearGo = () => { $('go-m').textContent = $('go-r').textContent = ''; };
+  $('go-q').addEventListener('input', clearGo);
   $('ord').addEventListener('click', () => { desc = !desc; page = 0; remember(); show().catch(failed); });
   $('csv').addEventListener('click', csv);
   $('cd').addEventListener('change', () => { extra = [...$('cd').querySelectorAll(':checked')].map(x => Number(x.value)); show().catch(failed); });
@@ -205,8 +208,8 @@ const stack = (head, rows, right, name = i => head[i][2] ?? (i ? head[i][1] || h
 const groupLink = (id, name, html) => `<a href="./?group=${encodeURIComponent(id ? `[${id}]` : name)}" title="${id ? T.sameGroup : T.sameName}">${html}</a>`;
 function autName(r, g, info) {
   if (g.trivial) return '<span class="m">{±1}</span>';
-  const [id, s] = db.meta.groupNames[db.at.group[r - db.T]];
-  return s ? struct(s) : id ? `[${id}]` : struct(info[`32.${g.aut}.${db.at.old[r - db.T]}`].name);
+  const [id, s] = db.groupName(r, info);
+  return s ? struct(s) : `[${id}]`;
 }
 function abelian(v) { // an abelian group from the orders of cyclic factors, prime powers: [2,2,3] -> C2 × C6
   const by = {}; for (const n of [...v].sort((a, b) => b - a)) (by[[2, 3, 5, 7].find(p => n % p === 0)] ||= []).push(n);
@@ -229,18 +232,22 @@ function copyButton(b, text) { // text: a function
     announce(s.textContent); setTimeout(() => { s.textContent = name; use.setAttribute('href', i); announce(''); }, 2000);
   });
 }
+const cell = s => /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s; // of a CSV file
 async function csv() { // in parts, so that the whole text is never one string
   const r = res, down = desc, ks = [...extra], b = $('csv'), s0 = b.querySelector('span'), parts = [], STEP = 200000;
   b.disabled = true;
   try {
-    let s = ['label', 'number', 'aut_order', 'k_max', 'a_kmax', ...ks.map(k => 'a' + k)].join(',') + '\n';
+    let s = ['label', 'number', 'aut_order', 'group', 'k_max', 'a_kmax', ...ks.map(k => 'a' + k), 'names', 'literature'].join(',') + '\n';
     for (let i = 0; i < r.count; i += STEP) {
       const len = Math.min(STEP, r.count - i), rows = down ? DB.page(r, r.count - i - len, len).reverse() : DB.page(r, i, len);
-      await columns(ks, rows);
+      const info = (await columns(ks, rows))[1];
       let g;
       for (const x of rows) {
         if (!g || x < g.start || x >= g.end) g = db.groupOf(x);
-        s += `32.${g.aut}.${g.k}.${g.a}.${x - g.start + 1},${x + 1},${g.aut},${g.k},${g.a}`; for (const k of ks) s += ',' + db.ak(x, k); s += '\n';
+        s += `32.${g.aut}.${g.k}.${g.a}.${x - g.start + 1},${x + 1},${g.aut},`;
+        if (g.trivial) s += 'C2'; else { const [id, name] = db.groupName(x, info); s += cell(name || `[${id}]`); }
+        s += `,${g.k},${g.a}`; for (const k of ks) s += ',' + db.ak(x, k);
+        s += `,${cell((db.names.get(x) || []).join('; '))},${cell((db.literature.get(x) || []).join('; '))}\n`;
       }
       parts.push(new Blob([s])); s = '';
       s0.textContent = `${Math.round(100 * (i + len) / r.count)}%`; await new Promise(f => setTimeout(f));
@@ -251,26 +258,26 @@ async function csv() { // in parts, so that the whole text is never one string
 }
 function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
 
-async function find(t) { // label, number (also as 1,000,000), earlier label, fingerprint or name -> row or -1
+async function find(t) { // label, number (also as 1,000,000), earlier label, fingerprint or name -> rows; several only for a name
   t = t.replace(/\s+/g, ' ');
-  const r = db.row(/^\d{1,3}(,\d{3})+$/.test(t) ? t.replaceAll(',', '') : t); if (r >= 0) return r;
-  if (/^32\.\d+\.\d+$/.test(t)) return db.oldLabel(t);
-  if (/^[0-9a-f]{32}$/i.test(t)) return db.byFingerprint(t.toLowerCase());
-  if (t) for (const [k, n] of db.names) if ([...n, ...db.literature.get(k)].some(x => x.toLowerCase() === t.toLowerCase())) return k;
-  return -1;
+  const r = db.row(/^\d{1,3}(,\d{3})+$/.test(t) ? t.replaceAll(',', '') : t), one = r => r < 0 ? [] : [r]; if (r >= 0) return [r];
+  if (/^32\.\d+\.\d+$/.test(t)) return one(await db.oldLabel(t));
+  if (/^[0-9a-f]{32}$/i.test(t)) return one(await db.byFingerprint(t.toLowerCase()));
+  return t ? [...db.names].filter(([k, n]) => [...n, ...db.literature.get(k)].some(x => x.toLowerCase() === t.toLowerCase())).map(([k]) => k) : [];
 }
+const candidates = rows => `<p>${T.several(rows.length)}</p><ul>${rows.map(r => `<li>${link(db.label(r))}${db.names.get(r)?.length ? ` ${esc(db.names.get(r)[0])}` : ''}<br><small>${MATH.order} = ${num(db.groupOf(r).aut)}</small></li>`).join('')}</ul>`;
 
 async function latticePage(text) {
   const here = location.pathname, r = db.row(text);
   if (r < 0) {
     const s = await find(text); if (here !== location.pathname) return;
-    if (s >= 0) return go('L/' + db.label(s), true);
+    if (s.length === 1) return go('L/' + db.label(s[0]) + location.hash, true);
     document.title = T.notFound;
     V.innerHTML = `<h1 tabindex="-1">${T.notFound}</h1><p>${T.notFoundText(`<span class="mono">${esc(text)}</span>`)}</p><p><a class="button" href="./">${icon('search')}${T.search}</a></p>`; return;
   }
-  if (text !== db.label(r)) return go('L/' + db.label(r), true); // opened by its number
+  if (text !== db.label(r)) return go('L/' + db.label(r) + location.hash, true); // opened by its number
   const g = db.groupOf(r), [raw, info] = await Promise.all([db.rowText(r), g.trivial || groups()]); if (here !== location.pathname) return;
-  const d = JSON.parse(raw), e = !g.trivial && info[d.small_group_id?.join() || d.label_v2], label = db.label(r); // |Aut L| from g: JSON.parse rounds it for BW32
+  const d = JSON.parse(raw), e = !g.trivial && info[d.small_group_id?.join() || d.label_v2], label = db.label(r), name = d.group_name || e?.name; // |Aut L| from g: JSON.parse rounds it for BW32
   if (d.label !== label) throw new Error(`the data file has ${d.label} in the place of ${label}`);
   if (d.number !== r + 1) throw new Error(`the data file has number ${d.number} in the place of ${r + 1}`);
   const row = (a, b) => `<dt>${a}</dt><dd>${b}</dd>`;
@@ -283,7 +290,7 @@ async function latticePage(text) {
   ${row(`${term('kmax', DEF.kmax[0])} ${MATH.k}`, g.k)}${row(`${term('akmax', DEF.akmax[0])} ${MATH.a}`, num(g.a))}${row(term('fp', DEF.fp[0]), `<span class="mono">${esc(d.fingerprint)}</span>`)}
   ${row(T.common, T.commonText)}</dl>
   ${h2('group', term('aut', DEF.aut[0]))}<dl>
-  ${row(`${T.autOrder} ${MATH.order}`, num(g.aut) + (g.trivial ? '' : ' = ' + factor(g)))}${row(term('group', T.structure), g.trivial ? '<span class="m">{±1}</span>' : d.group_name ? groupLink(d.small_group_id, d.group_name, struct(d.group_name)) + (/[_^]/.test(d.group_name) ? ` <span class="mono note">${esc(d.group_name)}</span>` : '') : struct(e.name))}
+  ${row(`${T.autOrder} ${MATH.order}`, num(g.aut) + (g.trivial ? '' : ' = ' + factor(g)))}${row(term('group', T.structure), g.trivial ? '<span class="m">{±1}</span>' : groupLink(d.small_group_id, name, struct(name)) + (/[_^]/.test(name) ? ` <span class="mono note">${esc(name)}</span>` : ''))}
   ${d.small_group_id || g.trivial ? row(term('sgl', DEF.sgl[0]), `<span class="mono">[${(d.small_group_id || [2, 1]).join(', ')}]</span>`) : ''}
   ${row(term('rank', DEF.rank[0]), d.two_rank ?? T.notComputed)}${d.element_types.length ? row(T.elements, d.element_types.map(t => T.has[t]).join('<br>')) : ''}${e ? groupRows(e, row) : ''}</dl>
   ${h2('frames', term('dist', DEF.dist[0]))}<p class="note">${T.frameNote}</p><dl class="ak">${d.a.map((n, i) => `<div${n ? '' : ' class="zero"'}><dt>${MATH.ak(i + 1)}</dt><dd>${num(n)}</dd></div>`).join('')}</dl><div class="row">${copy('fc', T.copyAll)}</div>
@@ -295,7 +302,7 @@ async function latticePage(text) {
   const lines = m => { const w = Math.max(...m.flat().map(n => String(n).length)) + 1; return m.map(x => x.map(n => String(n).padStart(w)).join('')).join('\n'); };
   const fm = {text: () => lines(M), sage: () => `matrix(ZZ, 32, 32, [${M.flat().join(', ')}])`, magma: () => `SymmetricMatrix(Integers(), [${d.gram_lower.join(', ')}])`, gp: () => `[${M.map(x => x.join(', ')).join('; ')}]`, json: () => raw};
   const put = () => { const t = $('fmt').value; $('gm').textContent = fm[t](); $('gm').className = t === 'text' ? '' : 'wrapped'; };
-  $('fmt').addEventListener('change', put); put();
+  $('fmt').addEventListener('change', put); put(); toSection(); // again: the page is longer now
   copyButton($('cl'), () => label); copyButton($('cp'), () => fm[$('fmt').value]()); copyButton($('fc'), () => `[${d.a.join(', ')}]`);
   if (d.generators) {
     const n = d.generators.length;
@@ -318,24 +325,32 @@ function identify() {
   withSections(`<h1 tabindex="-1">${T.identifyTitle}</h1><p>${T.identifyIntro((html, k) => term(k, html))}</p>`, `<div class="steps">
   ${h2('compute', T.step1)}<p>${T.step1Text(`<a href="${KIT}">${T.kit}</a>`, doi(DATASET))}</p>
   <pre class="wrapped">python3 verify/identify.py &lt; gram.txt</pre>
+  <p>${T.outputLine}</p><pre class="wrapped">${FP} [749125496, 419660751, …, 224]</pre>
   <p class="note">${T.gramFile(`<a href="L/${db.label(0)}#gram">${T.anyLattice}</a>`)}</p>
   ${h2('look-up', T.step2)}<p><label for="fd"><b>${T.identifyHint}</b></label></p><textarea id="fd" aria-describedby="fh" autocomplete="off" spellcheck="false"></textarea><p class="note" id="fh" style="margin-top:var(--s2)">${T.identifyHelp}</p>
   <div class="row"><button class="pri" id="id">${icon('scan-search')}${T.page.identify}</button><button class="quiet" id="ex">${T.fill}</button></div><p id="im" class="result" role="status"></p></div>`);
-  $('ex').addEventListener('click', async () => { $('fd').value = JSON.parse(await db.rowText(0)).a.join(', '); $('fd').focus(); });
+  // An answer belongs to the input it was computed from: a new input clears it, and an answer or an example that comes later is dropped.
+  const fd = $('fd'), im = $('im'); let turn = 0;
+  const say = (h, ok) => { im.innerHTML = h; im.classList.toggle('error', !ok); }, fresh = () => { say('', true); return ++turn; };
+  fd.addEventListener('input', fresh);
+  $('ex').addEventListener('click', async () => {
+    const me = fresh(), current = () => me === turn && fd.isConnected;
+    try { const a = JSON.parse(await db.rowText(0)).a.join(', '); if (current()) { fd.value = a; fd.focus(); } } catch { if (current()) say(T.exampleFailed); }
+  });
   $('id').addEventListener('click', async () => {
-    const t = $('fd').value.trim(), say = (h, ok) => { const p = $('im'); if (p) { p.innerHTML = h; p.classList.toggle('error', !ok); } };
+    const me = fresh(), tell = (h, ok) => { if (me === turn) say(h, ok); }, x = identifyInput(fd.value);
     try {
-      let fp = t.toLowerCase();
-      if (!/^[0-9a-f]{32}$/.test(fp)) {
-        const a = frameDistribution(t);
-        if (!a) return say(T.badInput);
-        const s = a.reduce((x, n, i) => x + n * (i + 1), 0);
-        if (s !== NORM8_PAIRS) return say(T.notFrame(num(s), num(NORM8_PAIRS)));
-        fp = await fingerprint(a);
+      if (!x) return tell(T.badInput);
+      let fp = x.fp;
+      if (x.a) {
+        const s = x.a.reduce((x, n, i) => x + n * (i + 1), 0);
+        if (s !== NORM8_PAIRS) return tell(T.notFrame(num(s), num(NORM8_PAIRS)));
+        fp = await fingerprint(x.a);
+        if (x.fp && x.fp !== fp) return tell(T.mismatch);
       }
       const r = await db.byFingerprint(fp);
-      if (r >= 0) say(`${T.found} ${link(db.label(r))}`, true); else say(T.noFingerprint(`<span class="mono">${esc(fp)}</span>`));
-    } catch (e) { say(esc(T.error + e.message)); }
+      if (r >= 0) tell(`${T.found} ${link(db.label(r))}`, true); else tell(T.noFingerprint(`<span class="mono">${esc(fp)}</span>`));
+    } catch (e) { tell(esc(T.error + e.message)); }
   });
 }
 function data() {
@@ -369,7 +384,7 @@ function about() {
   const cited = (title, d) => `<i>${title}</i>, ${T.version}, Zenodo, 2026, ${doi(d)}`;
   withSections(`<h1 tabindex="-1">${T.page.about}</h1>`, `${h2('content', T.content)}<p>${T.contentText(num(db.total))}</p>
   ${h2('completeness', T.completeness)}<p>${T.completenessText}</p>
-  ${h2('definitions', T.definitions)}<dl>${Object.values(DEF).map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>${h2('citation', T.citation)}<p>${T.citationText(db.label(0))}</p><dl><dt>${T.paper}</dt><dd><i>Classification of the extremal even unimodular lattices of dimension 32</i>, 2026, <a href="${REPO}/tree/main/paper">${T.paperText}</a></dd><dt>${T.dataSet}</dt><dd>${cited('The extremal even unimodular lattices of dimension 32', DATASET)}</dd><dt>${T.computations}</dt><dd>${cited('Computation record: the classification of the extremal even unimodular lattices of dimension 32', RECORD)}</dd></dl>${h2('code', T.code)}<p>${T.codeText(`<a href="${REPO}">${REPO.slice(8)}</a>`)}</p>`);
+  ${h2('definitions', T.definitions)}<dl>${Object.values(DEF).map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>${h2('citation', T.citation)}<p>${T.citationText(db.label(0))}</p><dl><dt>${T.paper}</dt><dd><i>Classification of the extremal even unimodular lattices of dimension 32</i>, 2026: <a href="${RELEASE}">${T.paperPdf}</a>, <a href="${REPO}/tree/main/paper">${T.paperSource}</a></dd><dt>${T.dataSet}</dt><dd>${cited('The extremal even unimodular lattices of dimension 32', DATASET)}</dd><dt>${T.computations}</dt><dd>${cited('Computation record: the classification of the extremal even unimodular lattices of dimension 32', RECORD)}</dd></dl>${h2('code', T.code)}<p>${T.codeText(`<a href="${REPO}">${REPO.slice(8)}</a>`)}</p>`);
 }
 
 // ---- pages by address
@@ -419,4 +434,4 @@ addEventListener('click', e => {
   if (a.hash && a.pathname === location.pathname) { history.replaceState(history.state, '', a.href); otherLanguage(); toSection(); } else go(a.href);
 });
 addEventListener('popstate', () => route(false));
-get('meta.json').then(b => { db = new DB(JSON.parse(new TextDecoder().decode(b)), get); if (db.meta.noRank) DEF.rank[1] += T.noRank; takeSearch(); route(true); }).catch(e => { V.textContent = T.error + e.message; });
+get('meta.json').then(b => { db = new DB(JSON.parse(new TextDecoder().decode(b)), get, groups); if (db.meta.noRank) DEF.rank[1] += T.noRank; takeSearch(); route(true); }).catch(e => { V.textContent = T.error + e.message; });

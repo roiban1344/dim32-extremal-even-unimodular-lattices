@@ -11,7 +11,7 @@ small files, and one lattice is read from the published files `lattices-NN.jsonl
 | `search.js` | The data and the search, for the browser, `worker.js` and the tests. No dependencies |
 | `app.js`, `style.css` | The pages; the design is described in [`DESIGN.md`](DESIGN.md) |
 | `groups.json` | Facts on the automorphism groups, computed with GAP 4.16.1: center, abelianization, composition factors, O_2 and its quotient, conjugacy classes, exponent. Keys: `order,number` of the Small Groups Library, or the label in the earlier database for the groups without a number |
-| `icons.svg`, `favicon.svg` | The icons: Lucide (ISC License) and the mark of the site |
+| `icons.svg`, `favicon.svg` | The mark of the site, and in `icons.svg` icons of Lucide (ISC License, some of them from Feather, MIT License) and the mark of GitHub from Octicons (MIT License); the license texts are at the top of `icons.svg` |
 | `text.js` | The text of the pages in English and Japanese; a change of a text is made in both |
 | `theme.js` | The choice of light, dark or system, and the place of the popovers; also used by the top page of math.roiban1344.com |
 | `index.html`, `index-ja.html` | The header, the footer and the title in English and in Japanese |
@@ -23,7 +23,7 @@ small files, and one lattice is read from the published files `lattices-NN.jsonl
 ## Running it on your computer
 
 ROWS is a directory with 16 files of the data record,
-[doi:10.5281/zenodo.25716020](https://doi.org/10.5281/zenodo.25716020) (3.3 GB):
+[doi:10.5281/zenodo.25716020](https://doi.org/10.5281/zenodo.25716020) (3.2 GB):
 
 ```
 ROWS/lattices-00.jsonl.gz … ROWS/lattices-13.jsonl.gz    the rows
@@ -50,9 +50,15 @@ node test/browser.cjs                     # with serve.mjs running; needs playwr
 | Action | Loaded |
 |---|---|
 | Opening the search page; search by \|Aut L\| or k_max | about 0.1 MB, without fonts |
-| Opening a lattice | about 20 KB: the 64 rows of one gzip member |
+| Opening a lattice | 0.5 MB: one piece of 256 KiB of `members.bin` and one of `lattices-NN.jsonl.gz` (see below) |
 | Search by the group, its elements or the 2-rank | 0.36 MB |
 | Search by a_k | the values of a_k for each k_max that the other conditions allow: a_9 14.2 MB for all, 2.3 MB for k_max = 12; a_10 7.5 MB; a_11 to a_16 0.9 MB together |
+
+To open a lattice, the browser first reads in `members.bin` where the gzip member with its 64 rows begins and ends, then reads
+that member, which has about 20 KB. Both are cut out of whole pieces of 256 KiB, the unit in which the static files are stored.
+For the first lattice these are `members.bin/0.bin` and `lattices-00.jsonl.gz/0.bin`, 524,288 bytes for a member of 18,466
+bytes. A member that crosses the border of two pieces needs both. A piece in the cache of the browser is not loaded again, and
+compression by the server can make the transfer smaller. The first lattice with Aut L ≠ {±1} also needs `groups.json`.
 
 `lattices.csv.gz` (112 MB) is for download only: the invariants of every lattice without Gram matrices.
 
