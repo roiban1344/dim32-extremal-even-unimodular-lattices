@@ -250,7 +250,7 @@
    "rows": 5,
    "identified": 5,
    "lattices": 5,
-   "status": "lattices identified, invariant not recomputed"
+   "status": "all identified (degree 4 coefficient checked)"
   },
   {
    "source": "Oze86",
@@ -1900,50 +1900,50 @@
   },
   {
    "source": "OO",
-   "locus": "",
+   "locus": "Table 6",
    "object": "code lattice of QR",
    "method": "invariants",
-   "evidence": "the five lattices are those of KV89; the degree-4 theta coefficients were not recomputed",
+   "evidence": "the five lattices are those of KV89; F_4/3 = 83,607,000 from the a of the row (F_4 = sum C(k,4) a_k, 2^4 4! F_4 = a(T_D4, L)) equals the coefficient of D_4 in Table 6 divided by |O(D_4)| = 1152; the other coefficients were not recomputed: this one already separates the five lattices, and the classification does not use the comparison",
    "fingerprint": "d9806536d3d109e5d09ba4e828a15783",
    "label_v2": "32.975175680.1",
    "status": "identified"
   },
   {
    "source": "OO",
-   "locus": "",
+   "locus": "Table 6",
    "object": "code lattice of RM",
    "method": "invariants",
-   "evidence": "the five lattices are those of KV89; the degree-4 theta coefficients were not recomputed",
+   "evidence": "the five lattices are those of KV89; F_4/3 = 293,117,400 from the a of the row (F_4 = sum C(k,4) a_k, 2^4 4! F_4 = a(T_D4, L)) equals the coefficient of D_4 in Table 6 divided by |O(D_4)| = 1152; the other coefficients were not recomputed: this one already separates the five lattices, and the classification does not use the comparison",
    "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
    "label_v2": "32.48126558103142400.1",
    "status": "identified"
   },
   {
    "source": "OO",
-   "locus": "",
+   "locus": "Table 6",
    "object": "code lattice of G",
    "method": "invariants",
-   "evidence": "the five lattices are those of KV89; the degree-4 theta coefficients were not recomputed",
+   "evidence": "the five lattices are those of KV89; F_4/3 = 90,365,400 from the a of the row (F_4 = sum C(k,4) a_k, 2^4 4! F_4 = a(T_D4, L)) equals the coefficient of D_4 in Table 6 divided by |O(D_4)| = 1152; the other coefficients were not recomputed: this one already separates the five lattices, and the classification does not use the comparison",
    "fingerprint": "22ec504dde5d9fbd6a4855240094f3a8",
    "label_v2": "32.1509949440.1",
    "status": "identified"
   },
   {
    "source": "OO",
-   "locus": "",
+   "locus": "Table 6",
    "object": "code lattice of U",
    "method": "invariants",
-   "evidence": "the five lattices are those of KV89; the degree-4 theta coefficients were not recomputed",
+   "evidence": "the five lattices are those of KV89; F_4/3 = 88,399,320 from the a of the row (F_4 = sum C(k,4) a_k, 2^4 4! F_4 = a(T_D4, L)) equals the coefficient of D_4 in Table 6 divided by |O(D_4)| = 1152; the other coefficients were not recomputed: this one already separates the five lattices, and the classification does not use the comparison",
    "fingerprint": "aa4efc4d3091465a4fc58729412b6d00",
    "label_v2": "32.16911433728.1",
    "status": "identified"
   },
   {
    "source": "OO",
-   "locus": "",
+   "locus": "Table 6",
    "object": "code lattice of F",
    "method": "invariants",
-   "evidence": "the five lattices are those of KV89; the degree-4 theta coefficients were not recomputed",
+   "evidence": "the five lattices are those of KV89; F_4/3 = 138,288,600 from the a of the row (F_4 = sum C(k,4) a_k, 2^4 4! F_4 = a(T_D4, L)) equals the coefficient of D_4 in Table 6 divided by |O(D_4)| = 1152; the other coefficients were not recomputed: this one already separates the five lattices, and the classification does not use the comparison",
    "fingerprint": "69507436221826c6276e725a0a706b60",
    "label_v2": "32.91321742131200.1",
    "status": "identified"

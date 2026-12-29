@@ -76,8 +76,8 @@ hashlib.sha256(json.dumps(pairs, separators=(",", ":")).encode()).hexdigest()[:3
 Lattices with different `a` are not isometric. In the full list all `a` are different. So two extremal lattices of
 dimension 32 are isometric exactly when their `a` agree, and a lattice can be found in the list by its `a`.
 
-The Fourier coefficients F_j of the Siegel theta series of degree j counted in the paper (Section 4) are not a field,
-because they are computed from `a`: F_j = Σ_k C(k, j) a_k (sum over k = j, …, k_max), and conversely
+The numbers F_j of the paper (Section 4; for j ≥ 1, 2^j j! F_j is a Fourier coefficient of the Siegel theta series of
+degree j) are not a field, because they are computed from `a`: F_j = Σ_k C(k, j) a_k (sum over k = j, …, k_max), and conversely
 a_k = Σ_{j ≥ k} (−1)^(j−k) C(j, k) F_j. F_1, F_2, F_3 are the same for every row; F_4, …, F_9 already separate all rows.
 
 ## Labels
@@ -201,7 +201,16 @@ G := SymmetricMatrix(Integers(), eval t[1 .. Position(t, "]")]);
 ```
 
 The Python, Sage and PARI/GP programs were run on the sample and give the same output. **The Magma code has not been
-run.**
+run**, because we have no Magma licence. Nothing depends on it: the classification, the verification kit
+(`verify/kit.py`) and the other readers do not use Magma. What is untested is only the Magma syntax and the way
+`read.m` cuts the fields out of a line; the checks that it makes (det G = 1, G positive definite, gᵀGg = G for the
+generators) are made for all rows by `check_rows.py` and the verification kit. To test it, run
+
+```
+magma file:=sample/lattices.jsonl examples/read.m
+```
+
+which should pass every `assert` and print the same 34 lines as `python3 examples/read.py sample/lattices.jsonl`.
 
 ## Checking
 

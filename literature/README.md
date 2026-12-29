@@ -1,9 +1,14 @@
 # Lattices of the literature in the list
 
-For every extremal even unimodular lattice of dimension 32 that one of the sources names, these tables give the row of the
-list that it is, and the evidence. `sources.csv` lists 22 sources: 16 were read at the
-cited place, 2 are known through another source, and 4 could not be obtained. Together they name 105 pairwise non-isometric
-lattices, all in the list: 40 with |Aut L| > 2 and 65 with Aut L = {±1}.
+For every extremal even unimodular lattice of dimension 32 that is named individually in one of the sources that we could
+read, these tables give the row of the list that it is, and the evidence. `sources.csv` lists 22 sources: 16 were read at
+the cited place, 2 are known through another source, and 4 could not be obtained. Of the 18 that were read or are known, 15
+name individual lattices: together 105 pairwise non-isometric lattices, all in the list, 40 with |Aut L| > 2 and 65 with
+Aut L = {±1}. The other three (BCDYY25, Oze86, Kin03) state aggregate facts that agree with the list. The four that could
+not be obtained (BR96, GH99, PSQ97, KV91) are not compared, and the lattices that they name are not identified here
+(rows with status `not identified`). By the classification each of them is a row of the list; for example, the seven
+lattices of neighbour defect 12 of BR96 are among the 62 rows with k_max = 20, but which seven cannot be decided without
+the source. The comparison is not used in the proof of the classification.
 
 | File | One row per | Columns |
 |---|---|---|

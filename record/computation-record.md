@@ -409,7 +409,7 @@ from `code/fanosib/`, `code/eleven/` and `code/two32/`); those of the first thre
 | Aut L₁₁ = {±1} | the check of 3.3 for the lattices of the cleanup: profiles of the 2,464 lines of the frames of size 11, connectedness of the graph of non-orthogonal lines, rank 32 modulo 3 | Aut L₁₁ = {±1} |
 | √2J in each frame of L₁₁ | for each of the 224 frames of size 11: the complement H (rank 21, determinant 2¹¹) of the 2-neighbour, its 75,735 lattices T with 2H ⊂ T ⊂ H and T/√2 integral unimodular, the lines of norm 4 in each T | in every frame, the T with the fewest lines have 42 lines and root system A₃⁷ (10,074 to 23,450 of them), so H contains √2J |
 | The other gluings of C₀ | the complement C₀ of the frame with six vectors of norm 2 in 2H^#; all gluings with √2D₁₁ that give an extremal lattice, up to a subgroup of the stabiliser (lexicographically least representatives) | 21,609 orbits; L₁₁ is one, each of the other 21,608 has a coset with exactly 12 or 13 lines |
-| Frames of size 11 in other lattices, run `fano-all` | 154 frames: two frames of size 11 from each of the 71 NTALs with k_max = 11 (\|Aut L\| from 4 to 324) and from 6 TALs drawn at random (k_max = 12 for two, 13 for four); for each, the same count as in the second row | √2J in H for all 154 (8,324 to 23,390 lattices T with 42 lines); in every H the fewest lines is 42, always with root system A₃⁷; about 1 hour on 4 local cores |
+| Frames of size 11 in other lattices, run `fano-all` | 154 frames: two frames of size 11 from each of the 71 NTALs with k_max = 11 (\|Aut L\| from 4 to 324) and from 6 TALs drawn at random (k_max = 12 for two, 13 for four), namely the two cosets of L/2L with k(c) = 11 that have the smallest numbers in the basis of the row; for each, the same count as in the second row | √2J in H for all 154 (8,324 to 23,390 lattices T with 42 lines); in every H the fewest lines is 42, always with root system A₃⁷; about 40 minutes on 4 local cores |
 
 J is the odd unimodular lattice of dimension 21 obtained by gluing A₃⁷ with the quaternary code of the Fano plane.
 The root system A₃⁷ forces this code: the binary image of the glue code is the simplex code of dimension 3, and the
@@ -433,9 +433,11 @@ python3 fano-all/fanocheck.py ROWS.jsonl 2 > results.jsonl     # needs SciPy
 ```
 
 ROWS.jsonl holds the 77 rows in the format of record A (`label`, `gram_lower`, …); `results.jsonl` has, for each
-lattice and frame, the number of T with root system A₃⁷, the fewest lines, and the number of T with that many.
-`code/fano-all/results.jsonl` is the output of this run; the snapshot's output for 32.12.11.198.1 was checked against it
-on 28 December 2026 (about 70 s).
+lattice and frame, the number of the coset, the number of T with root system A₃⁷, the fewest lines, and the number of T
+with that many. The program `f11` keeps the eight cosets with k(c) = 11 that have the smallest numbers, whatever the
+number of threads, and `fanocheck.py` takes the first two of them. The number of a coset is Σ (x_i mod 2) 2^(i−1) for its
+coordinates x_1, …, x_32 in the basis of the row. `code/fano-all/results.jsonl` is the output of this run (29 December
+2026); three runs of `f11 4` on L₁₁ gave the same eight cosets.
 
 ## 4. Use of AI
 

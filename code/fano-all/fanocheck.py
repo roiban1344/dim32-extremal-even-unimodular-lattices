@@ -53,5 +53,5 @@ for line in open(sys.argv[1]):
         E=frame(G,c)
         assert E.shape==(11,32), E.shape
         h,_,_=h_basis(G.astype(object),E)
-        res.append(a37(np.array(h,dtype=np.int64)))
+        res.append([int(c)]+list(a37(np.array(h,dtype=np.int64))))
     print(json.dumps(dict(label=r['label'],aut=r['aut_order'],kmax=r['k_max'],a11=r['a'][10] if len(r['a'])>10 else 0,res=res)),flush=True)

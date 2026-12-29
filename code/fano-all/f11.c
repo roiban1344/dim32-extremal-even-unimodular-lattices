@@ -191,7 +191,15 @@ static int run(int threads) {
         h[KIND[T[c]]]++;
         if (KIND[T[c]] == 11) {
 #pragma omp critical
-          { if (nfound < 8) { found[nfound++] = ((uint32_t)p << LOW) | c; } }
+          { /* keep the 8 smallest class numbers, so that the output does not depend on the threads */
+            uint32_t v = ((uint32_t)p << LOW) | c;
+            if (nfound < 8) found[nfound++] = v;
+            else {
+              int im = 0;
+              for (int i = 1; i < 8; i++) if (found[i] > found[im]) im = i;
+              if (v < found[im]) found[im] = v;
+            }
+          }
         }
         T[c] = 0;
       }
@@ -214,6 +222,8 @@ static int run(int threads) {
   if (rest < 0) { printf("{\"error\":\"more frame vectors than vectors of norm 8\"}\n"); return 1; }
   printf("{\"n4\":%ld,\"a\":[", n);
   for (int k = 1; k <= kmax; k++) printf("%s%lld", k > 1 ? "," : "", a[k]);
+  for (int i = 1; i < nfound; i++)            /* in increasing order */
+    for (int j = i; j > 0 && found[j - 1] > found[j]; j--) { uint32_t t = found[j]; found[j] = found[j - 1]; found[j - 1] = t; }
   printf("],\"c11\":[");
   for (int i = 0; i < nfound; i++) printf("%s%u", i ? "," : "", found[i]);
   printf("]}\n");

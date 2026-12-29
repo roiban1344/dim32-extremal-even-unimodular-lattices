@@ -151,8 +151,12 @@ for i in range(1, 81):
         "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here")
 occ("BCDYY25", "§3.3", "seven orders |Aut L| of the Magma database", None, "invariants",
     f"{A1}: the orders are those of the five code lattices, Lambda'_32 and G_2 of KN93; the source does not say which order belongs to which code")
+OO_F4 = {"QR": 83607000, "RM": 293117400, "G": 90365400, "U": 88399320, "F": 138288600}  # F_4/3 from the rows
 for name, lat in (("QR", QR), ("RM", BW), ("G", S2), ("U", S1), ("F", KVF)):
-    occ("OO", "", f"code lattice of {name}", lat, "invariants", "the five lattices are those of KV89; the degree-4 theta coefficients were not recomputed")
+    occ("OO", "Table 6", f"code lattice of {name}", lat, "invariants",
+        f"the five lattices are those of KV89; F_4/3 = {OO_F4[name]:,} from the a of the row (F_4 = sum C(k,4) a_k, 2^4 4! F_4 = a(T_D4, L)) "
+        "equals the coefficient of D_4 in Table 6 divided by |O(D_4)| = 1152; the other coefficients were not recomputed: "
+        "this one already separates the five lattices, and the classification does not use the comparison")
 occ("BR96", "", "seven extremal lattices of neighbour defect 12", None, "none", "source not obtained (no copy online). By Proposition 7.2(v) of the paper the neighbour defect is 32 - k_max, so the list has 62 lattices of neighbour defect 12 (k_max = 20); which seven the source means cannot be decided without it")
 occ("GH99", "", "extremal Type II Z4-codes of length 32", None, "none", "source not obtained (Springer, no open copy found)")
 occ("PSQ97", "", "C~31,2 and C~31,3", None, "none", "source not obtained")
@@ -223,7 +227,7 @@ def main():
         elif key == "BCDYY25":
             st = "agrees (orders only)"
         elif key == "OO":
-            st = "lattices identified, invariant not recomputed"
+            st = "all identified (degree 4 coefficient checked)"
         elif all(r['status'] == 'identified' for r in o):
             st = "all identified"
         else:
