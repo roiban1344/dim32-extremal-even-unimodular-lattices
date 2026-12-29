@@ -9,12 +9,12 @@ Hexagon accepts pdfLaTeX sources only, so nothing here may need LuaLaTeX, XeLaTe
 
 ```sh
 cd paper
-make            # = pdflatex main.tex twice (draft: notes and open places shown)
+make            # = pdflatex main.tex twice; the final text, author roiban1344 (set \drafttrue in preamble.tex to show notes)
 make public     # final version, author roiban1344 -> main-public.pdf
 make submission # final version with the author's name and ORCID -> main-submission.pdf
 ```
 
-The three versions differ only in the author block and in the draft notes. `make submission` reads the
+`make` and `make public` give the same text; `make submission` differs only in the author block. `make submission` reads the
 author block from `author-submission.tex`, which is not kept in the repository: copy
 `author-submission.example.tex` and fill it in. The final versions stop with an error while a `\todo` is open.
 
@@ -46,7 +46,7 @@ moved to `sections/` under names that say what it contains (the old names are li
 `\todo{...}` marks an open place, the `draftnote` environment a note on what is to be done, and
 `\migrationtodo{...}` a place the converter could not translate (none are left in the text that is
 input). The boxes headed "What this section does" of the earlier papers are kept as `sectionnote`. All of
-these are shown while `\drafttrue` is set in `preamble.tex`; `\draftfalse` hides the notes and the
+these are shown while `\drafttrue` is set in `preamble.tex`; `\draftfalse`, the default, hides the notes and the
 section notes.
 
 ## Where the text came from

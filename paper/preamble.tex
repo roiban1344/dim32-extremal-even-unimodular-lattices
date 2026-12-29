@@ -62,7 +62,7 @@
 % ---------------------------------------------------------------------------
 % Drafting aids.  In the final version the notes are set in a box that is thrown away; \everypar{} keeps a pending
 % run-in heading (amsart \subsection) out of that box, so that the heading is set with the next paragraph.  \drafttrue shows notes and open places; \draftfalse hides the notes.
-\newif\ifdraft \drafttrue
+\newif\ifdraft \draftfalse
 % In the final version (\draftfalse) an open place stops the build, so that the text around it cannot pass as finished.
 \newcommand{\todo}[1]{\ifdraft{\color{red!70!black}\textbf{[To do:} #1\textbf{]}}\else\PackageError{paper}{an open \string\todo\space is left in the final version}{Resolve it, or set \string\drafttrue.}\fi}
 \newcommand{\migrationtodo}[1]{{\color{red!70!black}\textbf{[migration:} \texttt{#1}\textbf{]}}}

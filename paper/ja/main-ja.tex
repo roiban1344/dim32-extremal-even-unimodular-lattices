@@ -65,7 +65,7 @@
 % ---------------------------------------------------------------------------
 % Drafting aids.  In the final version the notes are set in a box that is thrown away; \everypar{} keeps a pending
 % run-in heading (amsart \subsection) out of that box, so that the heading is set with the next paragraph.  \drafttrue shows notes and open places; \draftfalse hides the notes.
-\newif\ifdraft \drafttrue
+\newif\ifdraft \draftfalse
 % In the final version (\draftfalse) an open place stops the build, so that the text around it cannot pass as finished.
 \newcommand{\todo}[1]{\ifdraft{\color{red!70!black}\textbf{[要作業:} #1\textbf{]}}\else\PackageError{paper}{an open \string\todo\space is left in the final version}{Resolve it, or set \string\drafttrue.}\fi}
 \newcommand{\migrationtodo}[1]{{\color{red!70!black}\textbf{[migration:} \texttt{#1}\textbf{]}}}
@@ -97,13 +97,13 @@
 
 \title[Extremal even unimodular lattices of dimension 32]{Classification of the extremal even unimodular lattices of dimension 32}
 % Three versions, which differ only here (see README.md):
-%   make             draft, author roiban1344, notes and open places shown;
+%   make             as make public, unless \drafttrue is set in preamble.tex (notes and open places shown);
 %   make public      final, author roiban1344 (the version in the public repository);
 %   make submission  final, author's name and ORCID from author-submission.tex, which is not in the
 %                    repository (copy author-submission.example.tex).  The submitted version (Hexagon) and
 %                    Zenodo carry the name and ORCID; the repository does not.
 \author{roiban1344}
-\date{Draft, \today}
+\date{\today}
 \subjclass[2020]{11H06 (primary); 11H55, 11E12, 11F27, 11H56}
 \keywords{even unimodular lattices, extremal lattices, mass formula, automorphism groups, classification}
 
@@ -114,10 +114,6 @@
 \end{abstract}
 
 \maketitle
-
-\begin{draftnote}
-この下書きは以前の2本の論文を統合したものである（決定 K23）。第1論文（個数と、$|\Aut L|>2$ の格子の分類）と第2論文（その自己同型群）である。それらから移した文章は \texttt{legacy/} にあり、日本語版では \texttt{ja/legacy/} の訳を使う。新しい文章は \texttt{sections/} にある。赤い「要作業」は未完の箇所、赤い「migration」は変換器が訳せなかった箇所を示す。すべてのメモを隠すには \texttt{preamble.tex} で \verb|\draftfalse| とする。
-\end{draftnote}
 
 \setcounter{tocdepth}{1}
 \tableofcontents

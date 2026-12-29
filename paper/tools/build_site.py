@@ -188,7 +188,7 @@ def html_prep(text, ja=False):
     # recurses without end; the pages always show the public version.
     text = re.sub(r"\\ifdefined\\finalversion.*?\n", "", text)
     text = re.sub(r"\\ifdefined\\submissionversion.*?\n", r"\\author{roiban1344}\n", text)
-    text = text.replace(r"\date{\ifdraft Draft, \fi\today}", r"\date{Draft, \today}")
+    text = text.replace(r"\date{\ifdraft Draft, \fi\today}", r"\date{\today}")
     lab = bib_labels()
     text = re.sub(r"\\input\{references\}", lambda m: open("references.tex", encoding="utf-8").read(), text)
     text = text.replace(r"\recordauthor", "roiban1344")  # the pages show the public version
@@ -219,8 +219,6 @@ def ja_main(main):
     s = main.replace(r"\input{preamble}", r"\input{ja/preamble-ja}")
     absj = open("ja/abstract.tex", encoding="utf-8").read()
     s = re.sub(r"\\begin\{abstract\}.*?\\end\{abstract\}", lambda m: absj.strip(), s, flags=re.S)
-    front = open("ja/front-note.tex", encoding="utf-8").read().strip()
-    s = re.sub(r"(\\maketitle\s*)\\begin\{draftnote\}.*?\\end\{draftnote\}", lambda m: m.group(1) + front, s, count=1, flags=re.S)
     return flatten_ja(s)
 
 
