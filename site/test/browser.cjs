@@ -167,6 +167,14 @@ async function japanese(browser, name, options) {
   await p.goto(J + 'L/32.2.13.1.99999999'); await p.waitForSelector('h1:text("該当する格子なし")'); await shot('missing');
   await p.click('header nav a:has-text("同定")'); await p.fill('#fd', '1, 2, 3'); await p.click('#id'); await p.waitForSelector('#im:has-text("フレームの分布ではない入力")'); await shot('identify');
   for (const t of ['集計表', 'データ', '概要']) { await p.click(`header nav a:has-text("${t}")`); await p.waitForSelector(`h1:text("${t}")`); await shot({集計表: 'tables', データ: 'data', 概要: 'about'}[t]); }
+  // the video: nothing from YouTube before the button is pressed, then the one in the language of the page
+  const outside = []; await context.route(/youtube/, r => { outside.push(r.request().url()); return r.fulfill({contentType: 'text/html', body: 'player'}); });
+  for (const [at, id] of [[J, '0HsS9OmGbMU'], [U, 'LCGTOqqLnXg']]) {
+    outside.length = 0; await p.goto(at); await p.waitForSelector('.ways'); await p.click('.ways a[href="about#video"]'); await p.waitForSelector('#play img'); assert.equal(p.url(), at + 'about#video');
+    assert.ok(await p.$eval('#play img', i => i.decode().then(() => i.naturalWidth === 1280))); assert.deepEqual(outside, []);
+    await p.click('#play'); await p.waitForSelector('.video iframe'); await p.waitForTimeout(200); assert.equal(outside.length, 1); assert.ok(outside[0].startsWith(`https://www.youtube-nocookie.com/embed/${id}?`));
+  }
+  await p.goto(J + 'about'); await p.waitForSelector('h1:text("概要")');
   assert.equal(p.url(), J + 'about'); await p.click('#lang'); await p.waitForSelector('h1:text("About")'); assert.equal(p.url(), U + 'about');
   assert.deepEqual(errors, []); console.log(`ja ${name}: ok`); await context.close();
 }

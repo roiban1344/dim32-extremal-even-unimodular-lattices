@@ -24,7 +24,9 @@ Every visitor knows what an extremal lattice is; nobody knows our own terms (fra
    The mark of the site shows the minimum norm: the origin, and around it the shells of norm 4 and 8 with their true ratio of
    radii √4 : √8. The space around the origin is
    empty, as there is no vector of norm 2; the shell of norm 6 is left out so that the dots stay apart at small sizes. The dots are 32 in all, for the dimension.
-5. **No decoration that looks like data**: no large counters, no charts without axes.
+5. **Nothing from others before it is asked for.** The video on *About* is a picture of our own until its button is pressed;
+   then the player comes from youtube-nocookie.com. (The typefaces are the only other files from outside.)
+6. **No decoration that looks like data**: no large counters, no charts without axes.
 
 ## Parts
 

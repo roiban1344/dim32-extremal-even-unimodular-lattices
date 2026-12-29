@@ -85,7 +85,7 @@ function searchPage() {
   V.innerHTML = `<div class="intro${fs.length ? ' short' : ''}"><div><h1 tabindex="-1">${T.home}</h1><p>${T.searchIntro(num(db.total), (html, k = 'lattice') => term(k, html))}</p>
   <form class="open" id="go"><label for="go-q">${T.openLabel}</label><div><input id="go-q" placeholder="${T.goHint}" aria-describedby="go-e go-m" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="pri">${T.go}</button></div>
   <dl class="examples" id="go-e"><dt>${T.example(T.label)}</dt><dd>${link(db.label(0))}</dd><dt>${T.example(term('number', DEF.number[0]))}</dt><dd><a class="mono" href="L/${NUMBER}">${NUMBER}</a></dd><dt>${T.example(T.name)}</dt><dd><a href="L/${db.label([...db.names].find(([, n]) => n.includes('BW32'))[0])}">BW32</a></dd><dt>${T.example(term('fp', DEF.fp[0]))}</dt><dd><a class="mono" href="F/${FP}">${FP}</a></dd></dl><p class="error" id="go-m" role="alert"></p><section id="go-r" role="status"></section></form></div>
-  <ul class="ways" aria-label="${T.ways}">${way('identify', 'scan-search', T.way.identify)}${way('tables', 'table-2', T.way.tables)}${way('data', 'download', T.way.data)}</ul></div>
+  <ul class="ways" aria-label="${T.ways}">${way('identify', 'scan-search', T.way.identify)}${way('tables', 'table-2', T.way.tables)}${way('data', 'download', T.way.data)}${way('about#video', 'play', T.way.video)}</ul></div>
   <div class="finder"><details id="fp" ${narrow ? '' : 'open'}><summary>${icon('sliders-horizontal')}<span>${T.conditions}</span></summary><form id="ff" autocomplete="off"></form></details>
   <section aria-label="${T.search}"><div class="head"><div id="cnt" role="status"></div><div><button id="ord" title="${T.reverse}"></button><button id="cols" popovertarget="cd">${icon('columns-3')}${T.columns}</button><button id="csv" title="${T.csvTitle}">${icon('download')}<span>${T.csv}</span></button></div></div>
   <fieldset id="cd" class="menu" popover data-align="end"><legend>${T.form.number}</legend>${EXTRA.map(k => `<label><input type="checkbox" value="${k}" ${extra.includes(k) ? 'checked' : ''}><span>${MATH.ak(k)}</span></label>`).join('')}</fieldset>
@@ -382,9 +382,18 @@ G = [[g[max(i,j)*(max(i,j)+1)//2 + min(i,j)] for j in range(32)] for i in range(
 }
 function about() {
   const cited = (title, d) => `<i>${title}</i>, ${T.version}, Zenodo, 2026, ${doi(d)}`;
-  withSections(`<h1 tabindex="-1">${T.page.about}</h1>`, `${h2('content', T.content)}<p>${T.contentText(num(db.total))}</p>
+  const v = T.video, watch = id => `https://www.youtube.com/watch?v=${id}`;
+  withSections(`<h1 tabindex="-1">${T.page.about}</h1>`, `${h2('video', v.name)}<p>${v.text}</p>
+  <div class="video"><button type="button" id="play" aria-label="${v.play}: ${v.title}"><img src="${ROOT.pathname}video-${document.documentElement.lang}.webp" width="1280" height="720" alt=""><span>${icon('play')}${v.play}</span></button></div>
+  <p class="note"><a href="${watch(v.id)}">${v.watch}</a> · <a href="${watch(v.other[1])}" hreflang="${v.other[2]}">${v.other[0]}</a><br>${v.note}</p>
+  ${h2('content', T.content)}<p>${T.contentText(num(db.total))}</p>
   ${h2('completeness', T.completeness)}<p>${T.completenessText}</p>
   ${h2('definitions', T.definitions)}<dl>${Object.values(DEF).map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>${h2('citation', T.citation)}<p>${T.citationText(db.label(0))}</p><dl><dt>${T.paper}</dt><dd><i>Classification of the extremal even unimodular lattices of dimension 32</i>, 2026: <a href="${RELEASE}">${T.paperPdf}</a>, <a href="${REPO}/tree/main/paper">${T.paperSource}</a></dd><dt>${T.dataSet}</dt><dd>${cited('The extremal even unimodular lattices of dimension 32', DATASET)}</dd><dt>${T.computations}</dt><dd>${cited('Computation record: the classification of the extremal even unimodular lattices of dimension 32', RECORD)}</dd></dl>${h2('code', T.code)}<p>${T.codeText(`<a href="${REPO}">${REPO.slice(8)}</a>`)}</p>`);
+  $('play').addEventListener('click', () => { // nothing is loaded from YouTube before this
+    const f = document.createElement('iframe');
+    Object.assign(f, {src: `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&hl=${document.documentElement.lang}`, title: v.title, allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', allowFullscreen: true, referrerPolicy: 'strict-origin-when-cross-origin'});
+    $('play').replaceWith(f); f.focus();
+  });
 }
 
 // ---- pages by address

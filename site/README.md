@@ -13,6 +13,7 @@ small files, and one lattice is read from the published files `lattices-NN.jsonl
 | `groups.json` | Facts on the automorphism groups, computed with GAP 4.16.1: center, abelianization, composition factors, O_2 and its quotient, conjugacy classes, exponent. Keys: `order,number` of the Small Groups Library, or the label in the earlier database for the groups without a number |
 | `icons.svg`, `favicon.svg` | The mark of the site, and in `icons.svg` icons of Lucide (ISC License, some of them from Feather, MIT License) and the mark of GitHub from Octicons (MIT License); the license texts are at the top of `icons.svg` |
 | `text.js` | The text of the pages in English and Japanese; a change of a text is made in both |
+| `video-en.webp`, `video-ja.webp` | The pictures that stand for the video on the page *About* until it is played |
 | `theme.js` | The choice of light, dark or system, and the place of the popovers; also used by the top page of math.roiban1344.com |
 | `index.html`, `index-ja.html` | The header, the footer and the title in English and in Japanese |
 | `worker.js` | The server: static files with range requests, addresses of pages, and `L/<label>.json`. A Cloudflare Worker with an R2 bucket |
@@ -81,7 +82,7 @@ Parameters of a search: `aut`, `trivial` (1: Aut L = {±1}, 0: other), `prime` (
 
 ## Putting it on Cloudflare
 
-Upload `index.html`, `index-ja.html`, `app.js`, `search.js`, `text.js`, `theme.js`, `style.css`, `icons.svg`, `favicon.svg` and `groups.json` under the prefix `PAGES`, and the search files and
+Upload `index.html`, `index-ja.html`, `app.js`, `search.js`, `text.js`, `theme.js`, `style.css`, `icons.svg`, `favicon.svg`, `groups.json`, `video-en.webp` and `video-ja.webp` under the prefix `PAGES`, and the search files and
 `lattices-NN.jsonl.gz` under `DATA` + `VERSION` + `/`. The version is also in `data-version` of `index.html` and `index-ja.html` (`local`
 in the source), so that a new version of the data gets new addresses. No file exceeds 250 MB.
 

@@ -54,7 +54,7 @@ const en = {
   search: 'Search', home: 'Database of the extremal even unimodular lattices of dimension 32',
   searchIntro: (n, term) => `The complete list of the ${term('extremal even unimodular lattices')} of dimension 32: ${n} isometry classes. Each lattice has its Gram matrix, its automorphism group and its ${term('frame distribution', 'dist')}, an invariant that distinguishes all lattices of the list.`,
   openLabel: 'Open a lattice', goHint: 'Label, number, name or fingerprint', go: 'Open', goNone: 'No lattice has this label, number, name or fingerprint.', several: n => `${n} lattices have this name in the literature:`, name: 'Name', example: kind => `${kind}, e.g.`,
-  ways: 'Other ways into the list', way: {identify: ['Identify a lattice', 'Find your own Gram matrix in the list'], tables: ['Tables', `Numbers of lattices by ${ORD} and ${K}`], data: ['Download the data', 'All Gram matrices, or a table of the invariants']},
+  ways: 'Other ways into the list', way: {identify: ['Identify a lattice', 'Find your own Gram matrix in the list'], tables: ['Tables', `Numbers of lattices by ${ORD} and ${K}`], data: ['Download the data', 'All Gram matrices, or a table of the invariants'], video: ['Video', 'The classification and its proof, and how to use this site']},
   results: n => `${n} lattices`, csv: 'CSV', csvTitle: 'Download the table of all results as CSV', csvNote: data => `The CSV has the columns of the table for all results, with all names and references of each lattice. The Gram matrices of the whole list are under ${data}.`, columns: 'Columns',
   removeFilter: 'Remove condition', clear: 'Clear all',
   loading: (all, got) => got ? `Loading ${got} of ${all}…` : `Loading ${all}…`,
@@ -104,6 +104,7 @@ const en = {
     nontrivial: `Only if ${MATH.nontrivial}: label in the earlier database, Small Groups number and name of the group, where available, generators as 32 × 32 matrices.`,
   },
 
+  video: {name: 'Video', id: 'LCGTOqqLnXg', title: 'Classifying the 11,044,268 extremal even unimodular lattices in dimension 32', play: 'Play the video', text: 'The Niemeier lattices and extremal lattices, earlier work, the proof of the classification, and the use of this site. 28 minutes, in English.', watch: 'Watch on YouTube', other: ['Japanese version', '0HsS9OmGbMU', 'ja'], note: 'The video is loaded from YouTube only when it is played.'},
   content: 'Content', contentText: n => `The database has one entry for each isometry class of even unimodular lattices of dimension 32 without vectors of norm 2: ${n} entries.`,
   completeness: 'Completeness', completenessText: `The entries are pairwise not isometric, because their frame distributions differ. The sum of ${m`1/|Aut L|`} over the entries equals the mass of these lattices, ${MASS}, computed by ${KING}. The orders ${ORD} rest on the classification of the lattices with ${MATH.nontrivial}.`,
   definitions: 'Definitions', citation: 'Citation', citationText: label => `If you use the list or a lattice in it, please cite the data set, and give the label of the lattice, for example ${label}. If you use a theorem or a method, cite the paper. The Zenodo records name the author.`,
@@ -154,7 +155,7 @@ const ja = {
   search: '検索', home: '32次元極値<wbr>偶ユニモジュラー格子<wbr>データベース',
   searchIntro: (n, term) => `32次元の${term('極値偶ユニモジュラー格子')}の完全な一覧。全 ${n} 個の同型類の Gram 行列、自己同型群、${term('フレームの分布', 'dist')}（一覧の格子をすべて区別する不変量）を収録。`,
   openLabel: '格子のページを開く', goHint: 'ラベル、通し番号、名前、指紋', go: '開く', goNone: 'このラベル、通し番号、名前、指紋の格子はなし', several: n => `文献でこの名前を持つ格子は ${n} 個：`, name: '名前', example: kind => `${kind}の例`,
-  ways: '検索以外の使い方', way: {identify: ['格子の同定', '手元の Gram 行列と同型な格子の検索'], tables: ['集計表', `${ORD} と ${K} ごとの格子の個数`], data: ['データのダウンロード', '全格子の Gram 行列、または不変量の表']},
+  ways: '検索以外の使い方', way: {identify: ['格子の同定', '手元の Gram 行列と同型な格子の検索'], tables: ['集計表', `${ORD} と ${K} ごとの格子の個数`], data: ['データのダウンロード', '全格子の Gram 行列、または不変量の表'], video: ['解説動画', '分類とその証明、このサイトの使い方']},
   results: n => `${n} 件`, csv: 'CSV', csvTitle: '検索結果の表をすべて CSV でダウンロード', csvNote: data => `CSV の内容は、検索結果の全件と表示中の列。名前と文献は、各格子のすべてを収録。全格子の Gram 行列は「${data}」からダウンロード可能。`, columns: '列',
   removeFilter: '条件を削除', clear: 'すべて解除',
   loading: (all, got) => got ? `読み込み中… ${got} / ${all}` : `読み込み中… ${all}`,
@@ -204,6 +205,7 @@ const ja = {
     nontrivial: `${MATH.nontrivial} の場合のみ：以前のデータベースでのラベル、群の Small Groups Library の番号と名前（あるもののみ）、生成元（32 × 32 行列）。`,
   },
 
+  video: {name: '解説動画', id: '0HsS9OmGbMU', title: '32次元の極値偶ユニモジュラー格子の分類', play: '動画を再生', text: 'Niemeier 格子と極値格子、これまでの研究、分類の証明、このサイトの使い方。約28分、日本語。', watch: 'YouTube で見る', other: ['英語版', 'LCGTOqqLnXg', 'en'], note: 'YouTube からの読み込みは、再生したときだけ。'},
   content: '内容', contentText: n => `ノルム 2 のベクトルを持たない32次元偶ユニモジュラー格子の同型類、全 ${n} 件。1つの同型類につき1件を収録。`,
   completeness: '完全性', completenessText: `収録した格子は、フレームの分布が互いに異なるため、どの2つも同型でない。全件にわたる ${m`1/|Aut L|`} の和は、${KING} が計算した、これらの格子の質量 ${MASS} に等しい。位数 ${ORD} の根拠は、${MATH.nontrivial} の格子の分類。`,
   definitions: '定義', citation: '引用', citationText: label => `一覧や個々の格子を利用した場合は、データセットを引用し、格子をラベル（例：${label}）で表記。定理や手法を利用した場合は、論文を引用。著者名は Zenodo の記録に記載。`,

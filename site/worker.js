@@ -12,9 +12,9 @@
 // bucket: PAGES + <file> and DATA + <version>/<file>.
 import {DB, PIECE} from './search.js';
 
-const TYPES = {html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json; charset=utf-8', tsv: 'text/tab-separated-values; charset=utf-8', gz: 'application/gzip', svg: 'image/svg+xml'};
+const TYPES = {html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json; charset=utf-8', tsv: 'text/tab-separated-values; charset=utf-8', gz: 'application/gzip', svg: 'image/svg+xml', webp: 'image/webp'};
 const VIEWS = /^\/(ja\/)?(?:|tables|identify|data|about|L\/[0-9.]+|F\/[0-9a-f]{32})$/;
-const FILES = ['app.js', 'search.js', 'text.js', 'theme.js', 'style.css', 'icons.svg', 'favicon.svg', 'groups.json'];
+const FILES = ['app.js', 'search.js', 'text.js', 'theme.js', 'style.css', 'icons.svg', 'favicon.svg', 'groups.json', 'video-en.webp', 'video-ja.webp'];
 const text = (body, status) => new Response(body + '\n', {status, headers: {'content-type': 'text/plain; charset=utf-8'}});
 
 let db; // {version, promise}: the groups of rows, kept while the Worker is alive
