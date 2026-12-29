@@ -12,6 +12,7 @@
 | 論文の PDF（英語版と日本語訳） | [リリース v2026-12-29](https://github.com/roiban1344/dim32-extremal-even-unimodular-lattices/releases/tag/v2026-12-29) |
 | 一覧と検証キット（Zenodo） | <https://doi.org/10.5281/zenodo.25716020> |
 | 計算記録と探索のプログラム（Zenodo） | <https://doi.org/10.5281/zenodo.25716515> |
+| 論文の解説動画（YouTube、28分。英語版は <https://youtu.be/LCGTOqqLnXg>） | <https://youtu.be/0HsS9OmGbMU> |
 
 一覧そのもの（14ファイル、3.2 GB）は Zenodo にあり、このリポジトリには入っていない。
 

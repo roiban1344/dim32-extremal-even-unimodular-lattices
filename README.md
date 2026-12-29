@@ -14,6 +14,7 @@ record and the source of the database site.
 | The paper, PDF in English and Japanese | [Release v2026-12-29](https://github.com/roiban1344/dim32-extremal-even-unimodular-lattices/releases/tag/v2026-12-29) |
 | The list and the verification kit (Zenodo) | <https://doi.org/10.5281/zenodo.25716020> |
 | Computation record and the programs of the search (Zenodo) | <https://doi.org/10.5281/zenodo.25716515> |
+| Explainer video of the paper (YouTube, 28 minutes; Japanese version: <https://youtu.be/0HsS9OmGbMU>) | <https://youtu.be/LCGTOqqLnXg> |
 
 The list itself (14 files, 3.2 GB) is on Zenodo, not in this repository.
 
