@@ -121,7 +121,7 @@ async function inputs(browser, at) { // at: '' or 'ja/'. What is entered, pasted
   await p.goto(B + '?literature=1'); await p.waitForSelector('#tb a'); const [d] = await Promise.all([p.waitForEvent('download'), p.click('#csv')]), csv = fs.readFileSync(await d.path(), 'utf8').trim().split('\n');
   assert.equal(csv.length, 106); assert.equal(csv[0], 'label,number,aut_order,group,k_max,a_kmax,names,literature');
   assert.ok(csv.at(-1).startsWith(`${BW},11044268,48126558103142400,"2^(1+10)_+ . Ω^+(10,2)",32,2295,BW32; Lambda''32,"KV89: `)); assert.ok(csv.every(l => (l.replace(/"([^"]|"")*"/g, '').match(/,/g) || []).length === 7));
-  for (const t of ['/releases/tag/v2026-12-29', '/tree/main/paper']) { await p.goto(B + 'about'); await p.waitForSelector('#citation'); assert.equal(await p.locator(`#citation ~ dl a[href$="${t}"]`).count(), 1); }
+  for (const t of ['hexagonmath.org/2612.11235', '/releases/tag/v2026-12-29', '/tree/main/paper']) { await p.goto(B + 'about'); await p.waitForSelector('#citation'); assert.equal(await p.locator(`#citation ~ dl a[href$="${t}"]`).count(), 1); }
   assert.deepEqual(errors, []); console.log(`inputs ${at || 'en'}: ok`); await context.close();
 }
 async function theme(browser) { // the choice is applied, kept on other pages and in the other language, and "system" follows the system

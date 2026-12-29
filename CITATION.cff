@@ -30,5 +30,12 @@ references:
     authors:
       - alias: roiban1344
     year: 2026
-    url: "https://github.com/roiban1344/dim32-extremal-even-unimodular-lattices/releases/tag/v2026-12-29"
+    url: "https://hexagonmath.org/2612.11235"
+    identifiers:
+      - type: other
+        value: "hexagon:2612.11235"
+        description: "The paper on Hexagon"
+      - type: url
+        value: "https://github.com/roiban1344/dim32-extremal-even-unimodular-lattices/releases/tag/v2026-12-29"
+        description: "PDF in English and Japanese"
     notes: "The paper that proves that the list is complete"

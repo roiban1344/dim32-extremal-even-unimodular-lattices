@@ -11,6 +11,7 @@ record and the source of the database site.
 | | |
 |---|---|
 | Database (search and one page per lattice) | <https://math.roiban1344.com/extremal32/> |
+| The paper (Hexagon) | [hexagon:2612.11235](https://hexagonmath.org/2612.11235) |
 | The paper, PDF in English and Japanese | [Release v2026-12-29](https://github.com/roiban1344/dim32-extremal-even-unimodular-lattices/releases/tag/v2026-12-29) |
 | The list and the verification kit (Zenodo) | <https://doi.org/10.5281/zenodo.25716020> |
 | Computation record and the programs of the search (Zenodo) | <https://doi.org/10.5281/zenodo.25716515> |
@@ -68,7 +69,7 @@ If you use the list or a lattice in it, please cite the Zenodo record of the lis
 - The list: *The extremal even unimodular lattices of dimension 32*, version 1, Zenodo, 2026,
   <https://doi.org/10.5281/zenodo.25716020>. The record names the author.
 - The paper: *Classification of the extremal even unimodular lattices of dimension 32*, 2026,
-  <https://github.com/roiban1344/dim32-extremal-even-unimodular-lattices/releases/tag/v2026-12-29>
+  [hexagon:2612.11235](https://hexagonmath.org/2612.11235)
 
 [CITATION.cff](CITATION.cff) has the same two entries: the list as the main one, the paper under `references`.
 

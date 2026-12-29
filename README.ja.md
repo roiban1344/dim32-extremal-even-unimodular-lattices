@@ -9,6 +9,7 @@
 | | |
 |---|---|
 | データベース（検索と格子ごとのページ） | <https://math.roiban1344.com/extremal32/ja/> |
+| 論文（Hexagon） | [hexagon:2612.11235](https://hexagonmath.org/2612.11235) |
 | 論文の PDF（英語版と日本語訳） | [リリース v2026-12-29](https://github.com/roiban1344/dim32-extremal-even-unimodular-lattices/releases/tag/v2026-12-29) |
 | 一覧と検証キット（Zenodo） | <https://doi.org/10.5281/zenodo.25716020> |
 | 計算記録と探索のプログラム（Zenodo） | <https://doi.org/10.5281/zenodo.25716515> |
@@ -67,7 +68,7 @@ python3 verify/kit.py --fast ./extremal --frames ./frames --recompute 100 --thre
 - 一覧：*The extremal even unimodular lattices of dimension 32*, version 1, Zenodo, 2026,
   <https://doi.org/10.5281/zenodo.25716020>。著者名は Zenodo の記録にある。
 - 論文：*Classification of the extremal even unimodular lattices of dimension 32*, 2026,
-  <https://github.com/roiban1344/dim32-extremal-even-unimodular-lattices/releases/tag/v2026-12-29>
+  [hexagon:2612.11235](https://hexagonmath.org/2612.11235)
 
 [CITATION.cff](CITATION.cff) にも同じ2件がある（一覧が本体、論文は `references`）。
 
