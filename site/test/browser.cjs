@@ -173,6 +173,8 @@ async function japanese(browser, name, options) {
     outside.length = 0; await p.goto(at); await p.waitForSelector('.ways'); await p.click('.ways a[href="about#video"]'); await p.waitForSelector('#play img'); assert.equal(p.url(), at + 'about#video');
     assert.ok(await p.$eval('#play img', i => i.decode().then(() => i.naturalWidth === 1280))); assert.deepEqual(outside, []);
     await p.click('#play'); await p.waitForSelector('.video iframe'); await p.waitForTimeout(200); assert.equal(outside.length, 1); assert.ok(outside[0].startsWith(`https://www.youtube-nocookie.com/embed/${id}?`));
+    const lines = await p.$$eval('.chapters a', l => l.map(x => x.getClientRects()[0].height)); assert.ok(name === 'phone' || Math.max(...lines) < 1.3 * Math.min(...lines), `chapters: ${lines}`); // one line each
+    assert.ok((await p.$$eval('.chapters a', l => l.map(x => x.children.length === 2 && x.childNodes.length === 2))).every(Boolean));
     const chapter = p.locator('.chapters a').nth(6), s = await chapter.getAttribute('data-s'); assert.ok(Number(s) > 1000); await chapter.click(); await p.waitForFunction(s => new URL(document.querySelector('.video iframe').src).searchParams.get('start') === s, s); assert.equal(p.url(), at + 'about#video');
   }
   await p.goto(J + 'about'); await p.waitForSelector('h1:text("概要")');
