@@ -1,7 +1,7 @@
 # The list of extremal even unimodular lattices of dimension 32: format of the data
 
 The full list is the files `lattices-00.jsonl.gz` … `lattices-13.jsonl.gz` of the data record
-([doi:10.5281/zenodo.25716020](https://doi.org/10.5281/zenodo.25716020), 3.3 GB); this
+([doi:10.5281/zenodo.25716020](https://doi.org/10.5281/zenodo.25716020), 3.2 GB); this
 directory has 34 of its rows in `sample/lattices.jsonl`.
 
 There are 11,044,268 isometry classes of extremal even unimodular lattices L of dimension 32. The list has one row
