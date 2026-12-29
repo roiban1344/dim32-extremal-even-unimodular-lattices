@@ -1,5 +1,7 @@
 # Classification of the extremal even unimodular lattices of dimension 32
 
+[日本語](README.ja.md)
+
 There are exactly **11,044,268** isometry classes of extremal even unimodular lattices of dimension 32, that is,
 of even unimodular lattices of dimension 32 without vectors of norm 2. This repository holds the paper that proves
 it, a verification kit that checks the list without any of the programs that produced it, the format of the data,
@@ -54,6 +56,11 @@ CC BY 4.0 ([LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt)). [LICENSES.md](LICENS
 
 Please cite the paper and the Zenodo record of the list: <https://doi.org/10.5281/zenodo.25716020>.
 [CITATION.cff](CITATION.cff) has the details.
+
+## Japanese version
+
+[README.ja.md](README.ja.md) is a direct translation of this file. When one of the two is changed, the other is changed
+in the same commit.
 
 ## Earlier version
 
