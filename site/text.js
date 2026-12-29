@@ -104,7 +104,9 @@ const en = {
     nontrivial: `Only if ${MATH.nontrivial}: label in the earlier database, Small Groups number and name of the group, where available, generators as 32 × 32 matrices.`,
   },
 
-  video: {name: 'Video', id: 'LCGTOqqLnXg', title: 'Classifying the 11,044,268 extremal even unimodular lattices in dimension 32', play: 'Play the video', text: 'The Niemeier lattices and extremal lattices, earlier work, the proof of the classification, and the use of this site. 28 minutes, in English.', watch: 'Watch on YouTube', other: ['Japanese version', '0HsS9OmGbMU', 'ja'], note: 'The video is loaded from YouTube only when it is played.'},
+  video: {name: 'Video', id: 'LCGTOqqLnXg', title: 'Classifying the 11,044,268 extremal even unimodular lattices in dimension 32', play: 'Play the video',
+    text: 'The video explains the paper that proves the classification: why the list of 11,044,268 isometry classes is complete, how they were found, and what the finished list shows. It starts from the definition of a lattice and the Niemeier lattices in dimension 24, and ends with a tour of this site. Linear algebra and the basics of groups are enough to follow the main line. 28 minutes, in English.',
+    watch: 'Watch on YouTube', other: ['Japanese version', '0HsS9OmGbMU', 'ja'], chapters: 'Chapters', list: [[0, 'Introduction'], [31, 'Lattices and the main theorem'], [384, 'Completeness by mass'], [512, 'Frames and fingerprints'], [620, `Classification of the lattices with ${m`Aut L ≠ {±1}`}`], [839, `Enumeration of the lattices with ${m`Aut L = {±1}`}`], [1055, 'Completing the proof'], [1104, 'Results'], [1268, 'Data and checks'], [1387, 'How to use this site']]},
   content: 'Content', contentText: n => `The database has one entry for each isometry class of even unimodular lattices of dimension 32 without vectors of norm 2: ${n} entries.`,
   completeness: 'Completeness', completenessText: `The entries are pairwise not isometric, because their frame distributions differ. The sum of ${m`1/|Aut L|`} over the entries equals the mass of these lattices, ${MASS}, computed by ${KING}. The orders ${ORD} rest on the classification of the lattices with ${MATH.nontrivial}.`,
   definitions: 'Definitions', citation: 'Citation', citationText: label => `If you use the list or a lattice in it, please cite the data set, and give the label of the lattice, for example ${label}. If you use a theorem or a method, cite the paper. The Zenodo records name the author.`,
@@ -205,7 +207,9 @@ const ja = {
     nontrivial: `${MATH.nontrivial} の場合のみ：以前のデータベースでのラベル、群の Small Groups Library の番号と名前（あるもののみ）、生成元（32 × 32 行列）。`,
   },
 
-  video: {name: '解説動画', id: '0HsS9OmGbMU', title: '32次元の極値偶ユニモジュラー格子の分類', play: '動画を再生', text: 'Niemeier 格子と極値格子、これまでの研究、分類の証明、このサイトの使い方。約28分、日本語。', watch: 'YouTube で見る', other: ['英語版', 'LCGTOqqLnXg', 'en'], note: 'YouTube からの読み込みは、再生したときだけ。'},
+  video: {name: '解説動画', id: '0HsS9OmGbMU', title: '32次元の極値偶ユニモジュラー格子の分類', play: '動画を再生',
+    text: '分類を証明した論文の解説。11,044,268 個の同型類で全部だといえる理由、格子を見つけた方法、完成したリストからわかることが主な内容。格子の定義と24次元の Niemeier 格子から始まり、最後はこのサイトの使い方。前提知識の目安は、線形代数と群の基礎。約28分、日本語。',
+    watch: 'YouTube で見る', other: ['英語版', 'LCGTOqqLnXg', 'en'], chapters: '目次', list: [[0, 'はじめに'], [31, '格子と主定理'], [383, '質量による完全性'], [516, 'フレームと指紋'], [626, `${m`Aut L ≠ {±1}`} の格子の分類`], [853, `${m`Aut L = {±1}`} の格子の列挙`], [1080, '証明の完結'], [1129, '結果'], [1293, 'データと検算'], [1414, 'このサイトの使い方']]},
   content: '内容', contentText: n => `ノルム 2 のベクトルを持たない32次元偶ユニモジュラー格子の同型類、全 ${n} 件。1つの同型類につき1件を収録。`,
   completeness: '完全性', completenessText: `収録した格子は、フレームの分布が互いに異なるため、どの2つも同型でない。全件にわたる ${m`1/|Aut L|`} の和は、${KING} が計算した、これらの格子の質量 ${MASS} に等しい。位数 ${ORD} の根拠は、${MATH.nontrivial} の格子の分類。`,
   definitions: '定義', citation: '引用', citationText: label => `一覧や個々の格子を利用した場合は、データセットを引用し、格子をラベル（例：${label}）で表記。定理や手法を利用した場合は、論文を引用。著者名は Zenodo の記録に記載。`,

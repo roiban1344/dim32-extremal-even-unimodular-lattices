@@ -382,17 +382,23 @@ G = [[g[max(i,j)*(max(i,j)+1)//2 + min(i,j)] for j in range(32)] for i in range(
 }
 function about() {
   const cited = (title, d) => `<i>${title}</i>, ${T.version}, Zenodo, 2026, ${doi(d)}`;
-  const v = T.video, watch = id => `https://www.youtube.com/watch?v=${id}`;
+  const v = T.video, watch = (id, s) => `https://www.youtube.com/watch?v=${id}${s ? `&t=${s}s` : ''}`, clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   withSections(`<h1 tabindex="-1">${T.page.about}</h1>`, `${h2('video', v.name)}<p>${v.text}</p>
   <div class="video"><button type="button" id="play" aria-label="${v.play}: ${v.title}"><img src="${ROOT.pathname}video-${document.documentElement.lang}.webp" width="1280" height="720" alt=""><span>${icon('play')}${v.play}</span></button></div>
-  <p class="note"><a href="${watch(v.id)}">${v.watch}</a> · <a href="${watch(v.other[1])}" hreflang="${v.other[2]}">${v.other[0]}</a><br>${v.note}</p>
+  <p class="note"><a href="${watch(v.id)}">${v.watch}</a> · <a href="${watch(v.other[1])}" hreflang="${v.other[2]}">${v.other[0]}</a></p>
+  <h3 id="chapters">${v.chapters}</h3><ol class="chapters" aria-labelledby="chapters">${v.list.map(([s, name]) => `<li><a href="${watch(v.id, s)}" data-s="${s}"><span>${clock(s)}</span>${name}</a></li>`).join('')}</ol>
   ${h2('content', T.content)}<p>${T.contentText(num(db.total))}</p>
   ${h2('completeness', T.completeness)}<p>${T.completenessText}</p>
   ${h2('definitions', T.definitions)}<dl>${Object.values(DEF).map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>${h2('citation', T.citation)}<p>${T.citationText(db.label(0))}</p><dl><dt>${T.paper}</dt><dd><i>Classification of the extremal even unimodular lattices of dimension 32</i>, 2026: <a href="${RELEASE}">${T.paperPdf}</a>, <a href="${REPO}/tree/main/paper">${T.paperSource}</a></dd><dt>${T.dataSet}</dt><dd>${cited('The extremal even unimodular lattices of dimension 32', DATASET)}</dd><dt>${T.computations}</dt><dd>${cited('Computation record: the classification of the extremal even unimodular lattices of dimension 32', RECORD)}</dd></dl>${h2('code', T.code)}<p>${T.codeText(`<a href="${REPO}">${REPO.slice(8)}</a>`)}</p>`);
-  $('play').addEventListener('click', () => { // nothing is loaded from YouTube before this
+  const start = s => { // nothing is loaded from YouTube before this
     const f = document.createElement('iframe');
-    Object.assign(f, {src: `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&hl=${document.documentElement.lang}`, title: v.title, allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', allowFullscreen: true, referrerPolicy: 'strict-origin-when-cross-origin'});
-    $('play').replaceWith(f); f.focus();
+    Object.assign(f, {src: `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&hl=${document.documentElement.lang}&start=${s}`, title: v.title, allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', allowFullscreen: true, referrerPolicy: 'strict-origin-when-cross-origin'});
+    V.querySelector('.video').replaceChildren(f); f.focus({preventScroll: true}); f.scrollIntoView({block: 'nearest'});
+  };
+  $('play').addEventListener('click', () => start(0));
+  V.querySelector('.chapters').addEventListener('click', e => { // with a key held down: the link, in a new tab
+    const l = e.target.closest('a'); if (!l || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); start(l.dataset.s);
   });
 }
 
