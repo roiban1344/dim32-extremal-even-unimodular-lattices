@@ -1,0 +1,314 @@
+% source-sha256: 39c12e1390aadb181588fc050e539eac6f5f7ee6a004b0bfd1bee809be278051
+% Appendix C (from the first preprint, rewritten).
+\section{Component lists}\label{p1:sec:B}\label{p1:appB}
+
+\S\ref{p1:sec:B.1} lists the quadruples excluded in Proposition~\ref{p1:Proposition:3.3}. \S\ref{p1:sec:B.2} proves that the components of the involution types of ranks 8 to 20 are reached by chains of index-2 overlattices, which makes their enumeration complete. \S\ref{p1:sec:B.3} reduces the type $(8,24)$ to three Niemeier lattices and proves the list of $14\,482$ lattices complete. \S\ref{p1:sec:B.4} treats the components of the types of odd prime order.
+
+\subsection{Excluded types of odd prime order}\label{p1:sec:B.1}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.732\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.188\linewidth}}
+\caption{The 74 quadruples $p - (z,f) - s$ excluded in the proof of Proposition~\ref{p1:Proposition:3.3}, with the reason. The density exclusions are grouped by $p$ \calcref{C2}.}\label{p1:tab:B1}\\
+\toprule
+\textrm{type} & \textrm{reason} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{type} & \textrm{reason} \\
+\midrule
+\endhead
+$3 - (2,28) - 0$ & no genus \\
+$3 - (6,20) - 0$ & no genus \\
+$3 - (7,18) - 5$ & no rootless $U$ \\
+$3 - (7,18) - 7$ & no rootless $U$ \\
+$3 - (8,16) - 6$ & linear programming \\
+$3 - (9,14) - 5$ & linear programming \\
+$3 - (10,12) - 0$ & no genus \\
+$3 - (11,10) - 7$ & linear programming \\
+$3 - (11,10) - 9$ & linear programming \\
+$3 - (12,8) - 6$ & linear programming \\
+$3 - (14,4) - 0$ & no genus \\
+$3 - (14,4) - 4$ & no genus \\
+$7 - (2,20) - 0$ & no genus \\
+$7 - (3,14) - 3$ & linear programming \\
+$11 - (2,12) - 0$ & no genus \\
+$p = 3$: $(1,30) - 1$, $(2,28) - 2$, $(3,26) - 1$, $(3,26) - 3$, $(4,24) - 0$, $(4,24) - 2$, $(4,24) - 4$, $(5,22) - 1$, $(5,22) - 3$, $(5,22) - 5$, $(6,20) - 2$, $(6,20) - 4$, $(7,18) - 1$, $(7,18) - 3$, $(8,16) - 0$, $(8,16) - 2$, $(8,16) - 4$, $(9,14) - 1$, $(9,14) - 3$, $(10,12) - 2$, $(10,12) - 4$, $(11,10) - 1$, $(11,10) - 3$, $(11,10) - 5$, $(12,8) - 0$, $(12,8) - 2$, $(12,8) - 4$, $(13,6) - 1$, $(13,6) - 3$, $(14,4) - 2$, $(15,2) - 1$ & density \\
+$p = 5$: $(1,28) - 1$, $(2,24) - 0$, $(2,24) - 2$, $(3,20) - 1$, $(3,20) - 3$, $(4,16) - 0$, $(4,16) - 2$, $(5,12) - 1$, $(5,12) - 3$, $(6,8) - 0$, $(6,8) - 2$, $(7,4) - 1$ & density \\
+$p = 7$: $(1,26) - 1$, $(2,20) - 2$, $(3,14) - 1$, $(4,8) - 0$, $(4,8) - 2$, $(5,2) - 1$ & density \\
+$p = 11$: $(1,22) - 1$, $(2,12) - 2$, $(3,2) - 1$ & density \\
+$p = 13$: $(1,20) - 1$, $(2,8) - 0$, $(2,8) - 2$ & density \\
+$p = 17$: $(1,16) - 1$ & density \\
+$p = 19$: $(1,14) - 1$ & density \\
+$p = 23$: $(1,10) - 1$ & density \\
+$p = 29$: $(1,4) - 1$ & density \\
+\bottomrule
+\end{longtable}
+}
+
+% --- from finite-type-exclusions.typ
+
+\subsubsection{Exact exclusion of the six remaining types}\label{p1:sec:B.1.1}
+
+The six types excluded by linear programming in Table~\ref{p1:tab:B1} can be checked by finite rational certificates. Here we specify the lattice-to-linear-system step and the bases used in that calculation \calcref{C3}.
+
+\textbf{One coset.} Let $X$ have minimum at least 4. Distinct vectors $v_{1},\ldots,v_{r}$ of norm $\alpha$, $0 < \alpha < 2$, in the same coset of $X^{\#}/X$ satisfy $( v_{i},v_{j} ) \leq \alpha - 2$. Hence
+
+\[
+0 \leq \left\| {\sum_{i}v_{i}} \right\|^{2} \leq r\alpha + r(r - 1)(\alpha - 2) = r( 2 - r(2 - \alpha) ).
+\]
+
+There are therefore at most $m(\alpha) = \left\lfloor {2/(2 - \alpha)} \right\rfloor = 1 + \left\lfloor {\alpha/(2 - \alpha)} \right\rfloor$ such vectors. For $\alpha < 1$ the bound is 1. Vectors are counted with both signs.
+
+\textbf{Gluing inequality.} Write $N(j)$ for the number of discriminant classes of $F$ of value $2j/p$ modulo $2{\mathbb{Z}}$, and $c_{F}(j),c_{Z}(j)$ for the coefficients of $q^{j}$ in the theta series of $\sqrt{p}F^{\#}$ and $\sqrt{p}Z^{\#}$. For $1 \leq j < p$,
+
+\begin{equation}\label{p1:eq:B.LP1}
+c_{F}(j)/m(2j/p) + c_{Z}(p - j)/m(2 - 2j/p) \leq N(j).
+\end{equation}
+
+Indeed the classes containing the first kind of vector and the inverse images of the classes containing the second kind are disjoint: otherwise their gluing would give a root. The coset bound applied to each set proves the inequality.
+
+\textbf{The spaces and Fricke action.} For an even $p$-elementary lattice $X$ of rank $n = 2k$ and determinant $p^{s}$, put $\theta_{X}(\tau) = \sum_{x}e^{\pi i\tau(x,x)}$. The lattice $\sqrt{p}X^{\#}$ is even: $p(x,x)$ is integral and $p^{2}(x,x)$ is even. The theta series lies in $M_{k}( \Gamma_{0}(p),\chi )$ with $\chi(a) = ( ( - 1)^{k}p^{s}/a )$ \cite[Thm 2.1]{BV01}. Our Fricke convention is
+
+\[
+( f|W_{p} )(\tau) = p^{k/2}(p\tau)^{- k}f( - 1/(p\tau) ).
+\]
+
+Poisson summation gives $\theta_{X}|W_{p} = i^{- k}p^{(k - s)/2}\theta_{\sqrt{p}X^{\#}}$. The matrix in \cite[Prop. 3.1]{BV01} is the negative of this convention, accounting for its phase $i^{k}$. Thus a basis element coming from determinant $p^{s_{i}}$ has normalized dual component $p^{( s - s_{i} )/2}\theta_{\sqrt{p}X_{i}^{\#}}$. The exponent is integral since $s_{i} \equiv s$ modulo 2.
+
+The following bases have the stated dimension. Their 64-coefficient matrices have full rank over $\mathbb{Q}$. Since every listed theta belongs to the specified space and the rank equals its dimension, they span that space; no converse inference from a truncated identity is used. Dimensions are computed with SageMath; the theta coefficients use PARI enumeration and the specified code. These are explicit computation assumptions.
+
+{\small
+\begin{longtable}{llll>{\raggedright\arraybackslash\hspace{0pt}}p{0.460\linewidth}}
+\toprule
+\textrm{$p$} & \textrm{rank} & \textrm{$s$} & \textrm{dimension} & \textrm{basis of component theta series; determinant exponent} \\
+\midrule
+\endhead
+3 & 8 & 6 & 2 & $A_{2} \perp \sqrt{3}E_{6}^{\#}$ ($s_{i} = 6$); $A_{2} \perp E_{6}$ ($s_{i} = 2$) \\
+3 & 10 & 7 & 2 & $( A_{2} )^{2} \perp \sqrt{3}E_{6}^{\#}$ ($s_{i} = 7$); $( A_{2} )^{2} \perp E_{6}$ ($s_{i} = 3$) \\
+3 & 10 & 9 & 2 & $( A_{2} )^{2} \perp \sqrt{3}E_{6}^{\#}$ ($s_{i} = 7$); $( A_{2} )^{2} \perp E_{6}$ ($s_{i} = 3$) \\
+3 & 14 & 5 & 3 & $A_{2} \perp ( \sqrt{3}E_{6}^{\#} )^{2}$ ($s_{i} = 11$); $A_{2} \perp E_{6} \perp \sqrt{3}E_{6}^{\#}$ ($s_{i} = 7$); $A_{2} \perp ( E_{6} )^{2}$ ($s_{i} = 3$) \\
+3 & 16 & 6 & 3 & $( A_{2} )^{2} \perp ( \sqrt{3}E_{6}^{\#} )^{2}$ ($s_{i} = 12$); $( A_{2} )^{2} \perp E_{6} \perp \sqrt{3}E_{6}^{\#}$ ($s_{i} = 8$); $( A_{2} )^{2} \perp ( E_{6} )^{2}$ ($s_{i} = 4$) \\
+3 & 18 & 5 & 4 & $( \sqrt{3}E_{6}^{\#} )^{3}$ ($s_{i} = 15$); $E_{6} \perp ( \sqrt{3}E_{6}^{\#} )^{2}$ ($s_{i} = 11$); $( E_{6} )^{2} \perp \sqrt{3}E_{6}^{\#}$ ($s_{i} = 7$); $( E_{6} )^{3}$ ($s_{i} = 3$) \\
+3 & 22 & 7 & 4 & $( A_{2} )^{2} \perp ( \sqrt{3}E_{6}^{\#} )^{3}$ ($s_{i} = 17$); $( A_{2} )^{2} \perp E_{6} \perp ( \sqrt{3}E_{6}^{\#} )^{2}$ ($s_{i} = 13$); $( A_{2} )^{2} \perp ( E_{6} )^{2} \perp \sqrt{3}E_{6}^{\#}$ ($s_{i} = 9$); $( A_{2} )^{2} \perp ( E_{6} )^{3}$ ($s_{i} = 5$) \\
+3 & 22 & 9 & 4 & $( A_{2} )^{2} \perp ( \sqrt{3}E_{6}^{\#} )^{3}$ ($s_{i} = 17$); $( A_{2} )^{2} \perp E_{6} \perp ( \sqrt{3}E_{6}^{\#} )^{2}$ ($s_{i} = 13$); $( A_{2} )^{2} \perp ( E_{6} )^{2} \perp \sqrt{3}E_{6}^{\#}$ ($s_{i} = 9$); $( A_{2} )^{2} \perp ( E_{6} )^{3}$ ($s_{i} = 5$) \\
+3 & 24 & 6 & 5 & $( \sqrt{3}E_{6}^{\#} )^{4}$ ($s_{i} = 20$); $E_{6} \perp ( \sqrt{3}E_{6}^{\#} )^{3}$ ($s_{i} = 16$); $( E_{6} )^{2} \perp ( \sqrt{3}E_{6}^{\#} )^{2}$ ($s_{i} = 12$); $( E_{6} )^{3} \perp \sqrt{3}E_{6}^{\#}$ ($s_{i} = 8$); $( E_{6} )^{4}$ ($s_{i} = 4$) \\
+7 & 14 & 3 & 5 & $( Q_{7} )^{7}$ ($s_{i} = 7$); $\sqrt{7}A_{6}^{\#} \perp ( Q_{7} )^{4}$ ($s_{i} = 9$); $( \sqrt{7}A_{6}^{\#} )^{2} \perp Q_{7}$ ($s_{i} = 11$); $A_{6} \perp ( Q_{7} )^{4}$ ($s_{i} = 5$); $A_{6} \perp \sqrt{7}A_{6}^{\#} \perp Q_{7}$ ($s_{i} = 7$) \\
+7 & 18 & 3 & 7 & $( Q_{7} )^{9}$ ($s_{i} = 9$); $\sqrt{7}A_{6}^{\#} \perp ( Q_{7} )^{6}$ ($s_{i} = 11$); $( \sqrt{7}A_{6}^{\#} )^{2} \perp ( Q_{7} )^{3}$ ($s_{i} = 13$); $( \sqrt{7}A_{6}^{\#} )^{3}$ ($s_{i} = 15$); $A_{6} \perp ( Q_{7} )^{6}$ ($s_{i} = 7$); $A_{6} \perp \sqrt{7}A_{6}^{\#} \perp ( Q_{7} )^{3}$ ($s_{i} = 9$); $A_{6} \perp ( \sqrt{7}A_{6}^{\#} )^{2}$ ($s_{i} = 11$) \\
+\bottomrule
+\end{longtable}
+}
+
+Here $\sqrt{3}E_{6}^{\#}$ has Gram $3{G( E_{6} )}^{- 1}$, $\sqrt{7}A_{6}^{\#}$ has Gram $7{G( A_{6} )}^{- 1}$, and $Q_{7}$ has Gram $\begin{pmatrix}
+2 & 1 \\
+1 & 4
+\end{pmatrix}$. Powers denote orthogonal sums of identical factors. Positive definiteness, evenness, determinants, evenness of the $p$-scaled duals, and equality of the characters are checked in integers and rationals. The machine names of the two scaled duals and of $Q_{7}$ are \texttt{rt3E6d}, \texttt{rt7A6d}, and \texttt{Q7}, respectively.
+
+\textbf{The discriminant sign.} At the odd prime $p$, write $F_{p} = U_{0} \perp pU_{1}$, $\operatorname{rank} U_{1} = s$, and $\varepsilon = ( \det U_{1}/p )$. The other odd places have excess zero and the even unimodular 2-adic part has oddity zero. The oddity formula \cite[Ch. 15, §7.7, (30), (35)]{SPLAG} gives
+
+\[
+d + s(p - 1) + 4\lbrack\varepsilon = - 1\rbrack \equiv 0\:( \operatorname{mod}8 ),\quad\varepsilon = ( - 1)^{( d + s(p - 1) )/4}.
+\]
+
+On $F^{\#}/F$ define $Q(a) = j$ when $q(a) = 2j/p$ modulo $2{\mathbb{Z}}$. Its matrix is $2^{- 1}U_{1}^{- 1}$ over ${\mathbb{F}}_{p}$, so its determinant character is $(2/p)^{s}\varepsilon$. For $p = 3,7$ this equals $( - 1)^{(d - 2s)/4}$. Counting values in a diagonal form with this determinant gives $N(j)$; only the zero vector is removed from $N(0)$.
+
+\textbf{Finite system and certificates.} The variables are the rational coefficients in the displayed bases for $F$ and $Z$. Their theta and normalized dual series have constant term 1; the original series have zero $q^{1}$ coefficient and non-negative coefficients. The dual series are non-negative, and Lemma~\ref{p1:Lemma:4.2} makes the dual $Z$ coefficients at $q^{1},\ldots,q^{p - 2}$ zero. Add \eqref{p1:eq:B.LP1}. The implementation initially imposes these conditions through degree 39. Each certificate below uses only the indicated equations and inequalities, of degree at most 6.
+
+Each equation is represented by its two inequalities; “reverse” denotes the negative of that equation. \texttt{F:0:j} and \texttt{F:1:j} mean the equations for the coefficients of $q^{j}$ of the original and of the normalized dual series of $F$, respectively, and \texttt{F:dual:j>=0} the non-negativity of the coefficient of $q^{j}$ of the normalized dual series; similarly for $Z$. \texttt{gluing:j} means \eqref{p1:eq:B.LP1}. Multiplying the indicated rows by the non-negative rational multipliers gives zero for every variable and right side $- 1$.
+
+{\small
+\begin{longtable}{lll}
+\toprule
+\textrm{type $p - z - f - s$} & \textrm{multiplier} & \textrm{row} \\
+\midrule
+\endhead
+3-8-16-6 & 1/2 & F:0:0=1 \\
+3-8-16-6 & 1/12 & F:0:1=0 \\
+3-8-16-6 & 3/2 & F:1:0=1 (reverse) \\
+3-8-16-6 & 1/4 & F:dual:1>=0 \\
+3-9-14-5 & 1/24 & F:0:1=0 \\
+3-9-14-5 & 14/9 & F:1:0=1 (reverse) \\
+3-9-14-5 & 1/8 & F:dual:1>=0 \\
+3-9-14-5 & 1/162 & Z:dual:1>=0 \\
+3-9-14-5 & 1/162 & gluing:2 \\
+3-11-10-7 & 1/4 & F:0:0=1 (reverse) \\
+3-11-10-7 & 1/12 & F:0:1=0 \\
+3-11-10-7 & 3/4 & F:1:0=1 (reverse) \\
+3-11-10-9 & 1/2 & F:0:0=1 (reverse) \\
+3-11-10-9 & 1/6 & F:0:1=0 \\
+3-11-10-9 & 1/2 & F:1:0=1 (reverse) \\
+3-12-8-6 & 1/6 & F:0:1=0 \\
+3-12-8-6 & 40/27 & F:1:0=1 (reverse) \\
+3-12-8-6 & 1/486 & Z:dual:1>=0 \\
+3-12-8-6 & 1/486 & gluing:2 \\
+7-3-14-3 & 541/464 & F:0:0=1 (reverse) \\
+7-3-14-3 & 1/58 & F:0:1=0 \\
+7-3-14-3 & 315/464 & F:1:0=1 (reverse) \\
+7-3-14-3 & 13/58 & F:dual:1>=0 \\
+7-3-14-3 & 2/29 & F:dual:2>=0 \\
+7-3-14-3 & 7/464 & Z:dual:1>=0 \\
+7-3-14-3 & 7/464 & gluing:6 \\
+\bottomrule
+\end{longtable}
+}
+
+Thus a necessary system for each of the six types implies $0 \leq - 1$, excluding that type. The rational verification needs no linear-programming solver. The full matrices, coefficients, basis Grams and code hashes are fixed with the certificates \calcref{C3}. This finite contradiction does not independently revalidate the software computations of the theta coefficients or space dimensions.
+
+\subsection{Components of involutions}\label{p1:sec:B.2}
+
+Let $\mathcal{M}(d)$ be the set of isometry classes of even 2-elementary lattices $M$ of rank $d$ with $\min M \geq 4$.
+
+\begin{lemma}\label{p1:Lemma:B.1}
+Let $M \in \mathcal{M}(d)$ with $M^{\#}/M \cong {\mathbb{F}}_{2}^{s}$. There are a unimodular lattice $U$ of rank $d$ without vectors of norm 1 and a chain $\sqrt{2}U = Y_{0} \subset Y_{1} \subset \ldots \subset Y_{m} = M$, $m = (d - s)/2$, with $\left\lbrack Y_{j + 1}:Y_{j} \right\rbrack = 2$, such that every $Y_{j}$ lies in $\mathcal{M}(d)$ and $Y_{j + 1} = Y_{j} + {\mathbb{Z}}v_{j}$ for some $v_{j} \in Y_{j}^{\#}$ with $( v_{j},v_{j} ) \in 2{\mathbb{Z}}$.
+\end{lemma}
+
+\begin{proof}
+The proof of Proposition~\ref{p1:Proposition:3.2} gives $T = \sqrt{2}U \subset M$ with $U$ unimodular and $\min U \geq 2$, and $M/T$ is elementary abelian of order $2^{m}$, since $2M \subset 2M^{\#} \subset T$. Take any chain of subgroups of $M/T$ with successive quotients of order 2, and let $Y_{j}$ be their preimages. Each $Y_{j}$ is a sublattice of $M$, so it is even with minimum at least 4. Since $Y_{j} \supset T$, $Y_{j}^{\#} \subset T^{\#} = U/\sqrt{2}$ and $2Y_{j}^{\#} \subset \sqrt{2}U = T \subset Y_{j}$, so $Y_{j}$ is 2-elementary. Finally $Y_{j + 1} \subset M \subset M^{\#} \subset Y_{j}^{\#}$, so $Y_{j + 1} = Y_{j} + {\mathbb{Z}}v_{j}$ with $v_{j} \in Y_{j}^{\#}$, and $( v_{j},v_{j} ) \in 2{\mathbb{Z}}$ because $M$ is even.
+\end{proof}
+
+So $\mathcal{M}(d)$, or its part with $s \geq s_{0}$, is obtained as follows: start from the lattices $\sqrt{2}U$, where $U$ runs over the unimodular lattices of rank $d$ without vectors of norm 1 \cite[Table 16.7]{SPLAG}, and at each step replace every $Y$ by the lattices $Y + {\mathbb{Z}}v$, where $v + Y$ runs over representatives of the $\operatorname{Aut} Y$-orbits of elements of order 2 of $Y^{\#}/Y$ with $(v,v) \in 2{\mathbb{Z}}$, keeping those with minimum at least 4 and merging isometric ones. Since $s$ drops by 2 at each step, the part with $s \geq s_{0}$ is reached by chains staying in $s \geq s_{0}$. The generators of $\operatorname{Aut} Y$ used for the orbits are checked to be automorphisms in integers, and merging uses explicit isometries checked in integers; two lattices are kept apart only if \texttt{qfisom} finds no isometry between them; in rank 20 this answer was also confirmed by different isometry invariants (\S\ref{p1:sec:7.2}). Hence no class is lost, and the list has no repetition \calcref{C5,C7}.
+
+{\small
+\begin{longtable}{llr>{\raggedright\arraybackslash\hspace{0pt}}p{0.32\linewidth}l}
+\caption{The components of involution types. ``Classes'' is the number of classes in $\mathcal{M}(d)$ with the given $(s,\delta)$ \calcref{C5,C6,C7}.}\label{p1:tab:B2}\\
+\toprule
+\textrm{rank $d$} & \textrm{$(s,\delta)$} & \textrm{classes} & \textrm{$|\operatorname{Aut} M|$} & \textrm{used in type} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{rank $d$} & \textrm{$(s,\delta)$} & \textrm{classes} & \textrm{$|\operatorname{Aut} M|$} & \textrm{used in type} \\
+\midrule
+\endhead
+8 & $(8,0)$ & 1 & $696\,729\,600$ ($\sqrt{2}E_{8}$) & $(8,24)$ \\
+12 & $(12,1)$ & 1 & $980\,995\,276\,800$ ($\sqrt{2}D_{12}^{+}$) & $(12,20)$ \\
+14 & $(14,1)$ & 1 & $16\,855\,282\,483\,200$ ($\sqrt{2}( E_{7}^{2} )^{+}$) & $(14,18)$ \\
+15 & $(15,1)$ & 1 & $41\,845\,579\,776\,000$ ($\sqrt{2}A_{15}^{+}$) & $(15,17)$ \\
+16 & all & 10 & Table~\ref{p1:tab:6} & $(16,16)$ \\
+17 & $(15,1)$ & 1 & $8\,957\,952\,000$ & $(15,17)$ \\
+18 & $(14,1)$ & 5 & $7\,077\,888$, $11\,197\,440$, $477\,757\,440$, $566\,231\,040$, $2\,717\,908\,992$ & $(14,18)$ \\
+20 & $(12,1)$ & 66 & from $64$ to $79\,272\,345\,600$ & $(12,20)$ \\
+24 & $(8,0)$, $\min M^{\#} \geq 2$ & $14\,482$ & from $2$ to $253\,671\,505\,920$ & $(8,24)$ \\
+\bottomrule
+\end{longtable}
+}
+
+For ranks 8, 12, 14, 15 and 16 the enumeration was run for all $s$; it shows that $\sqrt{2}E_{8}$, $\sqrt{2}D_{12}^{+}$, $\sqrt{2}( E_{7}^{2} )^{+}$ and $\sqrt{2}A_{15}^{+}$ are the only lattices in $\mathcal{M}(d)$ for $d = 8,12,14,15$, and gives the ten classes of rank 16. Since $F$ and $K$ have the same $(s,\delta)$, this determines which $(s,\delta)$ are needed in ranks 17, 18, 20 and 24; in ranks 17, 18 and 20 the enumeration was stopped at $s_{0} = 15,14,12$ respectively. In rank 20 it gives $297$ classes with $s \geq 12$, of which 66 have $s = 12$, $\delta = 1$. Rank 24 is treated in \S\ref{p1:sec:B.3}.
+
+Two checks, not used in the proofs, compare these lists with computations that do not use chains. In rank 16, a classification of all seventeen genera of even 2-elementary lattices by Kneser 3-neighbours, completed when $\sum 1/|\operatorname{Aut}|$ reached the mass of the genus, contains exactly the ten classes of minimum at least 4 \calcref{C7}. For the 57 genera of rank at most 18 and for $(20,12,1)$, $\sum 1/|\operatorname{Aut} M|$ over the list equals, as a fraction, the rootless mass of the genus computed by King's inclusion–exclusion over root systems \cite{Kin03} with the local densities at 2 for 2-elementary lattices \calcref{C5}. For $(20,12,1)$ this second computation found the same 66 classes, matched one-to-one with the chain enumeration by explicit isometries.
+
+\subsection{The type $(8,24)$}\label{p1:sec:B.3}
+
+Let $\sigma$ be an involution of type $(8,24)$ of an even unimodular lattice $L$ of dimension 32, with $F = L^{\sigma} \cong \sqrt{2}E_{8}$ (\S\ref{p1:sec:B.2}) and $K = L^{- \sigma}$. Then $K$ is even, of rank 24, 2-elementary with $s = 8$ and $\delta = 0$, so $(y,y) \in {\mathbb{Z}}$ for $y \in K^{\#}$.
+
+\begin{proposition}\label{p1:Proposition:B.2}
+$L$ is extremal if and only if $\min K \geq 4$ and $\min K^{\#} \geq 2$.
+\end{proposition}
+
+\begin{proof}
+If $L$ is extremal, $\min K \geq 4$. By the criterion of \S\ref{p1:sec:4.1.3}, $L$ has a root if and only if some class $a \in F^{\#}/F$ and its image $\varphi(a)$ both contain a vector of norm 1. Since $F^{\#} = E_{8}/\sqrt{2}$, a class of $F^{\#}/F = E_{8}/2E_{8}$ contains a vector of norm 1 if and only if it is the class of a root of $E_{8}$, that is, if and only if $q_{F}(a) \equiv 1$. A vector $y \in K^{\#}$ of norm 1 lies in a class $b$ with $q_{K}(b) \equiv 1$, so $\varphi^{- 1}(b)$ has $q_{F} \equiv - 1 \equiv 1$ and contains a vector of norm 1. Hence $L$ has a root if and only if $\min K < 4$ or $K^{\#}$ has a vector of norm 1; and $K^{\#}$ has no non-zero vector of norm less than 1 (\S\ref{p1:sec:4.1.3}).
+\end{proof}
+
+Let $\mathcal{K}$ be the set of isometry classes of such $K$. Let $T' \subset K^{\#}/K \cong {\mathbb{F}}_{2}^{8}$ be a maximal totally singular subspace for $q_{K}$; it has dimension 4, and $P = K + T'$ is an even unimodular lattice of rank 24, a Niemeier lattice. There are $270$ such $T'$, and each of the $135$ non-zero singular elements lies in $270 \cdot 15/135 = 30$ of them, since $O( q_{K} )$ is transitive on these elements.
+
+\begin{theorem}\label{p1:Theorem:B.3}
+For every $K \in \mathcal{K}$, $K^{\#}$ has exactly $720$ vectors of norm 2, the $270$ Niemeier lattices $K + T'$ have on average exactly $80$ roots, and hence at least one of them is the Leech lattice, $A_{1}^{24}$ or $A_{2}^{12}$.
+\end{theorem}
+
+\emph{Strategy of the proof.} The lattices $K$ of rank 24 cannot be listed by a direct search, so we look at the 270 Niemeier lattices $K + T'$ that contain them. The vectors of norm 4 of $L$ form a spherical 7-design, and this fixes the number of vectors of norm 2 of $K^{\#}$. That number fixes the average number of roots of the Niemeier lattices $K + T'$. A Niemeier lattice with at most this many roots is the Leech lattice, $A_{1}^{24}$ or $A_{2}^{12}$, so every $K$ lies in one of these three lattices, where the search is finite.
+
+\begin{proof}
+By Proposition~\ref{p1:Proposition:B.2}, $L$ is extremal. Let $X$ be the set of its vectors of norm 4; there are $146\,880$ of them, the coefficient of $q^{2}$ in the theta series of an extremal lattice of dimension 32, which is the unique modular form of weight 16 for $\operatorname{SL}_{2}({\mathbb{Z}})$ of the form $1 + O( q^{2} )$. By \cite[Cor. 4.1]{BV01}, $X$ is a spherical 7-design. For $x \in X$ write $x = x_{+} + x_{-}$ with $x_{+} \in F^{\#}$, $x_{-} \in K^{\#}$. For a 7-design on the sphere of radius 2 in ${\mathbb{R}}^{32}$ and the 8-dimensional space $F \otimes {\mathbb{R}}$, the averages of the polynomials $|x_{+}|^{2j}$, $j \leq 3$, are those of the uniform measure:
+
+\[
+\sum_{x \in X}( x_{+},x_{+} )^{j} = |X| \cdot 4^{j}\prod_{i = 0}^{j - 1}\frac{8 + 2i}{32 + 2i}.
+\]
+
+Since $( x_{+},x_{+} ) \in \{ 0,1,2,3,4 \}$ and the 240 vectors with $( x_{+},x_{+} ) = 4$ are those of $F$, the four equations $j = 0,\ldots,3$ determine the numbers $N_{a}$ of $x$ with $( x_{+},x_{+} ) = a$: $N_{0} = 12240$, $N_{1} = 122880$, $N_{2} = 11520$, $N_{3} = 0$. A vector $y \in K^{\#}$ of norm 2 is not in $K$ and lies in a class $b$ with $q_{K}(b) = 0$, so $\varphi^{- 1}(b)$ is a class of $E_{8}/2E_{8}$ of vectors of norm 4, which contains exactly 16 vectors of norm 2 of $F^{\#}$ (in $E_{8}$, two vectors of norm 4 that are congruent modulo $2E_{8}$ are equal up to sign or orthogonal, since their difference lies in $2E_{8}$ and so has norm 0 or at least 8; hence a class contains at most 16 of them. The same comparison of norms shows that two congruent roots are equal up to sign and that no vector of norm 4 is congruent to 0 or to a root. The zero class and the $120$ classes $\pm r$ of roots leave $135$ of the $256$ classes, and $2160 = 135 \cdot 16$ forces exactly 16 vectors of norm 4 in each); each gives a vector $x_{+} + y \in X$. So $N_{2} = 16n$, where $n$ is the number of vectors of norm 2 in $K^{\#}$, and $n = 720$.
+
+The roots of $P = K + T'$ are the vectors of norm 2 of $K^{\#}$ lying in the classes of $T'$, since $K$ has none. Each of the 720 vectors lies in a non-zero singular class and is counted in 30 of the $T'$, so the average number of roots is $720 \cdot 30/270 = 80$. The number of roots of a Niemeier lattice is $24h$, where $h$ is the Coxeter number of its root system, and the only values at most 80 are $0$, $48$ and $72$, attained only by the Leech lattice, $A_{1}^{24}$ and $A_{2}^{12}$ \cite[Table 16.1]{SPLAG}.
+\end{proof}
+
+Conversely, for a Niemeier lattice $P$ and a 4-dimensional subspace $W \subset P/2P$, totally singular for $x \mapsto (x,x)/2\operatorname{mod}2$, with preimage $\widetilde{W} \subset P$, put $K_{W} = \{ x \in P:( x,\widetilde{W} ) \subset 2{\mathbb{Z}} \}$. Then $K_{W}^{\#} = P + \widetilde{W}/2$, so $K_{W}$ is even, 2-elementary with $s = 8$ and $\delta = 0$, and every $K \in \mathcal{K}$ is $K_{W}$ for $P = K + T'$ and $W = 2K^{\#}/2P$. Moreover $\min K_{W} \geq 4$ if and only if no root of $P$ is orthogonal modulo 2 to $\widetilde{W}$, and $\min K_{W}^{\#} \geq 2$ if and only if every non-zero class of $W$ has minimum at least 8 in $P$. We call such $W$ \emph{good}.
+
+\textbf{Enumeration.} For $P$ the Leech lattice and $A_{1}^{24}$, all $\operatorname{Aut} P$-orbits of good $W$ were enumerated, subspace by subspace of dimension $1,\ldots,4$, with an orbit-canonical choice at each step; there are $1244$ and $376\,306$ orbits, and they give $1216$ and $13\,231$ classes of $K$ with a $T'$ of $0$ or $48$ roots \calcref{C6}. By Theorem~\ref{p1:Theorem:B.3} every other $K \in \mathcal{K}$ has a $T'$ with $K + T' \cong A_{2}^{12}$. For $P = A_{2}^{12}$ we use the identity
+
+\begin{equation}\label{p1:eq:B.1}
+\sum_{\lbrack W\rbrack}\frac{1}{|\operatorname{Stab}_{\operatorname{Aut} P}(W)|} = \sum_{K \in \mathcal{K}}\frac{a(K,P)}{|\operatorname{Aut} K|},
+\end{equation}
+
+where the left side runs over the $\operatorname{Aut} P$-orbits of good $W$ and $a(K,P)$ is the number of $T'$ with $K + T' \cong P$. It holds because $(P,W) \mapsto ( K_{W},P/K_{W} )$ is a bijection between the isometry classes of the two kinds of pairs which preserves automorphism groups, and both sides are the orbit sums of this set of pairs. Call a 3-dimensional subspace $W_{3} \subset P/2P$ good if it is totally singular and every non-zero class of $W_{3}$ has minimum at least 8 in $P$; the condition on roots is not imposed, since it does not pass to subspaces. The left side was computed from the $106\,624$ orbits of good $W_{3}$, enumerated as for the Leech lattice: for each, $g( W_{3} )$ is the number of non-zero singular $x \in W_{3}^{\perp}/W_{3}$ such that every class of $x + W_{3}$ has minimum at least 8 and every root of $P$ orthogonal modulo 2 to ${\widetilde{W}}_{3}$ has odd inner product with $x$, that is, the number of good $W \supset W_{3}$. Since every hyperplane of a good $W$ is a good $W_{3}$, counting the pairs $W_{3} \subset W$ gives $\sum_{\lbrack W\rbrack}1/|\operatorname{Stab}(W)| = \frac{1}{15}\sum_{\left\lbrack W_{3} \right\rbrack}g( W_{3} )/|\operatorname{Stab}( W_{3} )| = 57341069029/69120$. The right side over the $14\,447$ lattices already found, with $a( K,A_{2}^{12} )$ counted over all 270 subspaces $T'$, falls short by $429583/768$. Every lattice not yet found has $a( K,A_{2}^{12} ) \geq 1$, so it contributes a positive term to the difference. A search adapted to $A_{2}^{12}$ (a good $W$ maps onto each of the twelve summands $A_{2}/2A_{2}$ of $A_{2}^{12}/2A_{2}^{12}$, so it is described by twelve lines in $W$) found 35 further lattices, and their terms fill the difference exactly. Hence no lattice is missing, and $\mathcal{K}$ has $14\,482$ elements. How the 35 lattices were found plays no role in this argument. Identity \eqref{p1:eq:B.1} holds exactly also for the Leech lattice and $A_{1}^{24}$, where both sides were computed independently \calcref{C6}.
+
+{\small
+\begin{longtable}{lrrl}
+\caption{The $14\,482$ lattices $K$ of type $(8,24)$, by the smallest number of roots of a Niemeier lattice $K + T'$ \calcref{C6}.}\label{p1:tab:B3}\\
+\toprule
+\textrm{$P$} & \textrm{good $W$ (orbits)} & \textrm{classes $K$} & \textrm{completeness} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{$P$} & \textrm{good $W$ (orbits)} & \textrm{classes $K$} & \textrm{completeness} \\
+\midrule
+\endhead
+Leech & $1244$ & $1216$ & all orbits \\
+$A_{1}^{24}$ & $376\,306$ & $13\,231$ & all orbits \\
+$A_{2}^{12}$ & — & $35$ & identity \eqref{p1:eq:B.1} \\
+total &  & $14\,482$ &  \\
+\bottomrule
+\end{longtable}
+}
+
+The classes of $K$ are separated by the canonical form (\S\ref{p1:sec:7.2}) of the graph on the 720 vectors of norm 2 of $K^{\#}$, with inner products as colours. For $14\,462$ of the lattices these vectors generate $K^{\#}$, so $\operatorname{Aut} K$ is the automorphism group of the graph and the canonical form is a complete invariant. For the remaining 20, let $J' \subset J = \sqrt{2}K^{\#}$ be the sublattice spanned by the 720 vectors (of norm 4 in $J$); the automorphism group $A$ of the graph acts on $J^{'\#}/J'$, $\operatorname{Aut} K$ is the stabilizer in $A$ of the subgroup $J/J'$, so $|\operatorname{Aut} K| = |A|/|A \cdot ( J/J' )|$, and the orbit, written in the canonical coordinates, completes the invariant (16 lattices); for 4 lattices the orbit was too large and $\operatorname{Aut} K$ was computed with \texttt{qfauto}; each of these four has an order $|\operatorname{Aut} K|$ that no other of the $14\,482$ lattices has, which separates them from each other and from the rest \calcref{C6}.
+
+\subsection{Components of elements of odd prime order}\label{p1:sec:B.4}
+
+Let $h$ have type $p - (z,f) - s$ with $p$ odd. We need all $F$ of minimum at least 4 in the genus of even $p$-elementary lattices of rank $f$ and determinant $p^{s}$, and all $Z$ of minimum at least 4 in the genus of Hermitian $\mathcal{O}$-lattices of rank $z$ with $Z^{\#}/Z \cong {\mathbb{F}}_{p}^{s}$ (Proposition~\ref{p1:Proposition:D.1}). Table~\ref{p1:tab:B4} gives the result.
+
+\textbf{The lattices $F$.} Except in two genera, the whole genus was classified by Kneser $q$-neighbours for a prime $q \neq p$, which stay in the genus; classes were identified by explicit isometries checked in integers and separated by invariants, and the classification is complete when $\sum 1/|\operatorname{Aut} F|$ over the classes found equals the mass of the genus given by the Smith–Minkowski–Siegel mass formula \cite[Ch. 16]{SPLAG} \calcref{C2}. The lattices of minimum at least 4 were then selected. For the genera $(20,6)$ ($p = 3$) and $(16,4)$ ($p = 5$) only rootless lattices were searched for, and the list is complete when its total weight equals the rootless mass of the genus (Appendix~\ref{p1:sec:D}).
+
+\textbf{The lattices $Z$.} If $s = z$, $Z$ is unimodular for $\widetilde{H}$ (Lemma~\ref{p1:Lemma:4.4}), and the list of rootless $Z$ is complete when its total weight equals the rootless Hermitian mass of rank $z$, obtained from the mass of the genus and \eqref{p1:eq:4.2} (Appendix~\ref{p1:sec:D}). If $s < z$, let $\ell$ be a line of the symplectic space $Z/Z^{\ast}$ of Lemma~\ref{p1:Lemma:4.4} and $Z_{+} \subset Z$ the preimage of its orthogonal $\ell^{\perp}$. Then $\left\lbrack Z:Z_{+} \right\rbrack = p$, $Z_{+}/Z_{+}^{\ast} \cong \ell^{\perp}/\ell$, so $Z_{+}$ lies in the genus $(z,s + 2)$, and $Z = Z_{+} + \mathcal{O}y$ for an isotropic element $y + Z_{+}$ of the discriminant group of $Z_{+}$; if $Z$ has minimum at least 4, so has $Z_{+}$. Each $Z$ contains exactly $n = ( p^{z - s} - 1 )/(p - 1)$ such $Z_{+}$. Let $g( Z_{+} )$ be the number of isotropic lines of the discriminant group of $Z_{+}$ that give a lattice of minimum at least 4. Counting pairs $Z_{+} \subset Z$ in two ways gives
+
+\begin{equation}\label{p1:eq:B.2}
+\sum_{Z}\frac{n}{|U(Z)|} = \sum_{Z_{+}}\frac{g( Z_{+} )}{|U( Z_{+} )|},
+\end{equation}
+
+the sums over the lattices of minimum at least 4 in the two genera. Given the complete list for $(z,s + 2)$, the right side is computed from it, and the list for $(z,s)$ is complete when its left side reaches this value. For $3 - (13,6) - 5$ and for $p = 5,7$ the lists were completed instead against the rootless mass of the genus $(z,s)$ (Appendix~\ref{p1:sec:D}). For $p = 5$, \eqref{p1:eq:B.2} was also checked at every step of the chains that lead to the genera of Table~\ref{p1:tab:B4}, from $(6,6)$ to $(6,4)$ and from $(7,7)$ through $(7,5)$ to $(7,3)$ (for $p = 7$ the genus $(4,4)$ is itself the start of a chain, and the list for $5 - (8,0) - 0$ was found directly, \S\ref{p1:sec:4.2}). For $z = 13$ ($p = 3$) it was checked only from $s = 13$ to $s = 11$ \calcref{C9,C2}. As a check not used in the proofs, for $p = 3$ each list of a genus $(z,s)$ with $s < z$ obtained by \eqref{p1:eq:B.2} also has $\sum 1/|U(Z)|$ equal to the rootless Hermitian mass of the genus computed by the method of Appendix~\ref{p1:sec:D.4} \calcref{C16}.
+
+{\small
+\begin{longtable}{l>{\raggedright\arraybackslash\hspace{0pt}}p{0.155\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.27\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.115\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.115\linewidth}}
+\caption{Components of the 19 types of odd prime order: the genus $(f,s)$ of $F$ and the number of its classes of minimum at least 4 (in brackets, the number of classes of the whole genus when it was classified); the genus $(z,s)$ of $Z$ and the number of its classes of minimum at least 4. ``Mass'' means the mass of the genus, ``rootless'' the rootless mass of Appendix~\ref{p1:sec:D}, ``\eqref{p1:eq:B.2}'' the identity above, starting from the rootless unimodular lattices \calcref{C8,C9,C2}.}\label{p1:tab:B4}\\
+\toprule
+\textrm{type} & \textrm{$F$} & \textrm{$Z$} & \textrm{$F$ complete by} & \textrm{$Z$ complete by} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{type} & \textrm{$F$} & \textrm{$Z$} & \textrm{$F$ complete by} & \textrm{$Z$ complete by} \\
+\midrule
+\endhead
+$3 - (10,12) - 6$ & $(12,6)$: 1 [10], $K_{12}$ & $(10,6)$: 1 & mass & \eqref{p1:eq:B.2} \\
+$3 - (9,14) - 7$ & $(14,7)$: 1 [29] & $(9,7)$: 1 & mass & \eqref{p1:eq:B.2} \\
+$3 - (10,12) - 8$ & $(12,8)$: 1 [6] & $(10,8)$: 1 & mass & \eqref{p1:eq:B.2} \\
+$3 - (8,16) - 8$ & $(16,8)$: 6 [163] & $(8,8)$: 1 & mass & rootless \\
+$3 - (12,8) - 8$ & $(8,8)$: 1, $\sqrt{3}E_{8}$ & $(12,8)$: 51 & $s = f$ & \eqref{p1:eq:B.2} \\
+$3 - (9,14) - 9$ & $(14,9)$: 2 [21] & $(9,9)$: 1 & mass & rootless \\
+$3 - (10,12) - 10$ & $(12,10)$: 1 [3] & $(10,10)$: 2 & mass & rootless \\
+$3 - (13,6) - 5$ & $(6,5)$: 1 [1], $\sqrt{3}E_{6}^{\#}$ & $(13,5)$: 105 & mass & rootless \\
+$3 - (6,20) - 6$ & $(20,6)$: 24 & $(6,6)$: 1, $K_{12}$ & rootless & rootless \\
+$3 - (16,0) - 0$ & — & $(16,0)$: 11 & — & \cite{Hen13}; rootless \\
+$5 - (4,16) - 4$ & $(16,4)$: 1 & $(4,4)$: 1 & rootless & rootless \\
+$5 - (5,12) - 5$ & $(12,5)$: 1 [41] & $(5,5)$: 1 & mass & rootless \\
+$5 - (6,8) - 4$ & $(8,4)$: 1 [5] & $(6,4)$: 5 & mass & rootless; \eqref{p1:eq:B.2} \\
+$5 - (6,8) - 6$ & $(8,6)$: 1 [2] & $(6,6)$: 4 & mass & rootless \\
+$5 - (7,4) - 3$ & $(4,3)$: 1 [1], $\sqrt{5}A_{4}^{\#}$ & $(7,3)$: 23 & mass & rootless; \eqref{p1:eq:B.2} \\
+$5 - (8,0) - 0$ & — & $(8,0)$: 9 & — & rootless \\
+$7 - (4,8) - 4$ & $(8,4)$: 1 [8] & $(4,4)$: 3 & mass & rootless \\
+$17 - (2,0) - 0$ & — & $(2,0)$: 6 Hermitian classes; 4 trace lattices & — & \cite{Jur15}; rootless \\
+$31 - (1,2) - 1$ & $(2,1)$: 1 & $(1,1)$: 8 & direct & class number \\
+\bottomrule
+\end{longtable}
+}
+
+For $s = f$ the lattice $F$ is $\sqrt{p}M$ with $M$ even unimodular, so $F = \sqrt{3}E_{8}$ for $3 - (12,8) - 8$.
+

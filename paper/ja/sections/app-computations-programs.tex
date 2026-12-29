@@ -1,0 +1,145 @@
+% source-sha256: 01389f8bb2d4b3d98ea266cf499002e9e00b525eae8622a8875dcee932e34ce2
+% 付録 G の前半（第1論文から、書き直し）の日本語直訳。
+\subsection{計算と仮定}\label{p1:sec:7}\label{p1:s7}
+
+\S\ref{p1:sec:7.1} ではプログラムを挙げる。\S\ref{p1:sec:7.2} では、我々の一覧がキーを使う際に通る2つの補題（補題~\ref{p1:Lemma:7.1} と \ref{p1:Lemma:7.2}）を述べ、各キーが等長不変量であることを証明する。\S\ref{p1:sec:7.3} では、証明が仮定するものをすべて挙げる（表~\ref{p1:tab:10}）。\S\ref{p1:sec:7.4} では、計算をその証明書および実行時間とともに挙げ（表~\ref{p1:tab:11}）。一覧の背後にあるプログラムと実行は、研究記録 \cite{Rec} に保存されている。
+
+\subsubsection{プログラム}\label{p1:sec:7.1}
+定理~\ref{thm:nontrivial} と個数の第二の証明のための計算は1つの環境を使った。\texttt{qfminim}, \texttt{qfauto}, \texttt{qfisom}（後の2つは Plesken と Souvignier のアルゴリズム \cite{PS97} の実装）には PARI/GP 2.17.3 \cite{PARI}（cypari2 2.2.4 経由）、置換群の位数・両側剰余類・共役類・中心化群には GAP 4.15.1 \cite{GAP}、グラフの標準ラベル付けと自己同型群には、C のインターフェースを通して呼び出した bliss 0.77 \cite{JK07,JK11}、種の記号と種の質量には SageMath 10.9 \cite{Sage}、そして Python 3.12 と C による我々自身のコードである。命題~\ref{p1:Proposition:3.3} の厳密な線形計画は、SageMath を通して Parma Polyhedra Library (PPL) で解いた。証明が使うのはその有限の有理数の証明書（\S\ref{p1:sec:B.1.1}）だけであり、それらは PPL なしで検査される。\texttt{qfauto} と \texttt{qfisom} の呼び出しは、基底をランダムに変えて再試行し、返されたすべての行列を整数で検査するラッパーを通る。
+
+\textbf{群全体としての自己同型群。} 奇素数位数の元または自明でない対合を持つ格子と、2個の例外的な既知の格子の位数 $|\operatorname{Aut} L|$ は、1つのアルゴリズムで計算する \calcref{C1,C22}。$X$ を $L$ のノルム4のベクトルの集合とする。プログラムは、それが32次元の極値格子の持つ $146\,880$ 個の元を持つことを検査する（\S\ref{p1:sec:B.3}）。$x \in X$ を固定する。$x$ の\emph{根付き局所 Gram グラフ}は、$x$ と、$(x,y) = 2$ であるベクトル $y \in X$ を頂点とし、頂点のすべての対は、その内積で彩色された弧で結ばれる（弧は1つも省かない）。$x$ には固有の頂点の色を与えるので、彩色グラフの自己同型は、ちょうど $x$ を固定するものである。これらのベクトルは $L \otimes {\mathbb{Q}}$ を張り、これは検査される。$x$ を固定する $L$ の自己同型は、これらの頂点を置換して色を保ち、その置換によって決まる。逆に、色を保ち $x$ を固定するグラフの自己同型はすべて、一意な有理等長写像に延長され、固定群 ${\operatorname{Aut}(L)}_{x}$ は、それらの延長のうち $L$ を保つものからなる。それらは厳密に求められる。頂点の張る部分格子を $M$ とすると、それらは $M$ の判別群の部分群 $L/M$ を固定する元である（GAP での集合の固定群。その群が2-初等的でないときは、有理群のもとでの $L$ の Schreier 軌道）。次に、直線 $\pm y \subset X$ はすべて、等長不変量（2を法とする剰余類のプロファイル）が除外しない限り、$\pm x$ の像の候補である。まだ軌道に入っていない各候補について、$x$ を $y$ に移す $L$ の等長写像が存在するのは、$x$ と $y$ の根付き局所 Gram グラフのある同型が、$L$ を保つ等長写像に延長されるとき、かつそのときに限る。これは厳密に判定される。$x$ のグラフから $y$ のグラフへの同型は、$x$ のグラフの自己同型群 $G_{x}$ の1つの剰余類 $\tau G_{x}$ をなす。ここで $\tau$ はそれらの1つを、$M_{x}$ を $M_{y}$ に移す有理等長写像に延長したものである。すると $\tau^{- 1}(L)$ は $M_{x}^{\#}$ の中の $M_{x}$ の上格子であり、$x$ を $y$ に移す $L$ の等長写像が存在するのは、$G_{x}$ のある元が、$M_{x}^{\#}/M_{x}$ の部分群 $L/M_{x}$ を $\tau^{- 1}(L)/M_{x}$ に写すとき、かつそのときに限る。この移送元の問題は、固定群を与えるのと同じ、$M_{x}^{\#}/M_{x}$ への $G_{x}$ の作用の中で、GAP によって判定される。すべての候補を検査するので、$\pm x$ の軌道は下から評価されるだけでなく決定され、$|\operatorname{Aut} L| = 2|\operatorname{Aut}(L) \cdot ( \pm x)| \cdot |{\operatorname{Aut}(L)}_{x}|$ となる。返されたすべての生成元は整数で検査される。この計算は、短いベクトルの列挙の完全性、bliss がグラフのすべての自己同型と標準ラベル付けを返すこと、GAP の固定群と軌道の計算の正しさ、そして我々のコードがこれらの手順を実装していることを仮定する（表~\ref{p1:tab:10}）。
+
+\subsubsection{同型のキー}\label{p1:sec:7.2}
+我々の一覧は、対象（格子、組 $(L,h)$、両側剰余類）を\emph{キー}、すなわち代表元から計算される関数 $\kappa$ によって識別する。等長な対象が等しいキーを持つとき、キーは\emph{不変}であるという。一覧は次の2つの補題を通して使われる。これらが必要とするのは不変性だけであり、その逆は決して必要としない。
+
+\begin{lemma}[補題~\ref{lem:mass} の一つの形]\label{p1:Lemma:7.1}
+$\mathcal{S}$ を、重み $w(X) > 0$ を持つ同型類の有限集合で $\sum_{X \in \mathcal{S}}w(X) = \mu$ であるものとし、$\kappa$ を不変なキーとする。$X_{1},\ldots,X_{n} \in \mathcal{S}$ が互いに異なるキーを持ち、$\sum_{i}w( X_{i} ) = \mu$ であるならば、$\mathcal{S} = \{ X_{1},\ldots,X_{n} \}$ である。
+\end{lemma}
+
+\begin{proof}
+異なるキーは異なる類を意味するので、$\sum_{i}w( X_{i} ) \leq \mu$ であり、等号は $\mathcal{S}$ のすべての類が現れるときにだけ成り立つ。
+\end{proof}
+
+\begin{lemma}\label{p1:Lemma:7.2}
+補題~\ref{p1:Lemma:7.1} の状況で、等しいキーを持つ $\mathcal{S}$ の2つの対象は同型である。
+\end{lemma}
+
+\begin{proof}
+$X \in \mathcal{S}$ とする。補題~\ref{p1:Lemma:7.1} により、$X$ はある $X_{i}$ と同型なので $\kappa(X) = \kappa(X_{i})$ であり、$\kappa(X_{i})$ は互いに異なる。よって $\kappa$ は $\mathcal{S}$ の類を分離する。
+\end{proof}
+
+補題~\ref{p1:Lemma:6.6} の除去を可能にするのは補題~\ref{p1:Lemma:7.2} である。奇素数位数の元または自明でない対合を持つ格子の位数4の Hermite の項目は、どこから来たものであっても、命題~\ref{p1:Proposition:4.6} の集合の類なので、それぞれはそのキーを持つその一覧の唯一の類であり、明示的な等長写像は必要ない。
+
+キーには次の種類がある。それぞれについて、どのように計算されるか、なぜ不変であるかを述べる。
+
+\begin{enumerate}[label=(\roman*)]
+\item \emph{生成する殻の標準形。} $t(L)$ を、ノルムが高々 $t$ のベクトルが $L$ を生成するような最小の偶数 $t \geq 2$ とし、$X_{t} = \{ x \in L:0 < (x,x) \leq t(L) \}$（両方の符号を含む）とおく。グラフ $\Gamma(L)$ は頂点集合 $X_{t}$ を持ち、$(x,y)$（構造 $\omega$ を持つ格子については $(x,\omega y)$ も）の固定された関数で彩色された弧 $x \rightarrow y$ を持つ。$|X_{t}|$ だけに依存する閾値より $|(x,y)|$ が小さい弧は省く。これを、現れる色ごとに1つの層を使って頂点彩色グラフに変え、bliss が標準ラベル付けを計算する。キーは $( t(L),|X_{t}| )$ と、ラベルを付け替えた弧の集合のハッシュである \calcref{C5}。\emph{不変性：} $t(L)$ と $X_{t}$ はノルムと生成だけで定義されるので、（$\omega$ と可換な）等長写像 $u:L_{1} \rightarrow L_{2}$ は $X_{t}( L_{1} )$ を $X_{t}( L_{2} )$ の上に写す。それは内積を保ち、したがって色と省かれた弧を保つので、彩色グラフの同型である。色の層は現れる色の中でのその順位であり、両側で同じなので、$u$ は層を持つグラフの同型に延長される。標準ラベル付けは同型なグラフを同じグラフに写し、ハッシュはそのグラフの関数である。基底の選び方、ベクトルの順序、$\pm x$ の代表元は、頂点の番号を付け替えるだけである。単射でない色の関数やハッシュは、キーを粗くするだけである。構造 $\omega$ があるとき、キーは $\omega$ と可換な等長写像を除いて Hermite 格子の不変量である。それは、そのような等長写像を除いた Hermite 格子の一覧（付録~\ref{p1:sec:B.4} の一覧）にだけ使われ、そこでは格子とその複素共役は同一視されない。
+\item \emph{ノルムが高々4のベクトルの配置}：同じ構成で $t(L)$ を4に置き換えたもの。同じ論法により不変である。これらのベクトルは $L$ を生成するとは限らないので、非等長を示すためにだけ使う。
+\item \emph{$(L, \pm g)$ の不変量 $D$}、$g^{2} = - 1$。$V = L/\varpi L \cong {\mathbb{F}}_{2}^{16}$ とし、類 $c \in V$ の中の、ノルム4およびノルム2の直線 $\langle \pm x, \pm xg\rangle$ の個数を $n(c)$ および $r(c)$ とする（命題~\ref{p1:Proposition:4.6} のルートを持たない格子では $r = 0$ である。同じ関数を、途中で現れるルートを持つ格子にも使う）。群 $V$ の上で畳み込み $n \ast n$, $n \ast n \ast n$, $r \ast n$ を作り、各 $c$ を、$c$ における5つの値の固定された関数で彩色し、$D$ を色の多重集合のハッシュとする。\emph{不変性：} $\varphi g = \pm g'\varphi$ である等長写像 $\varphi:L \rightarrow L'$ は、直線を直線に、$\varpi L$ を $\varpi L'$ に写すので、$n,r$ を $n',r'$ に移す群同型 $V \rightarrow V'$ を誘導する。畳み込みは群同型と可換であり、$x$, $- x$, $xg$, $- xg$ は $\varpi$ を法とする同じ類に属するので、個数は代表元によらない。$g$ を $- g$ に置き換えても、$\varpi L$ も直線も変わらない。
+\item \emph{組 $(L, \pm g)$ の標準 Gram 行列}、$g^{2} = - 1$（命題~\ref{p1:Proposition:4.6} に対して $D$ とともに使う）。$V$ の類のうち、その色が1回だけ現れ、かつノルム4の Gauss 直線をちょうど1つ含むものを選び、色の順に並べる。最初の $16,20,24,\ldots$ 本の直線を64本まで試し、$L$ を ${\mathbb{Z}}\lbrack i\rbrack$-加群として生成する最初のそのような先頭部分を選ぶ。生成するとは、ベクトル $x_{j},x_{j}g$ が整数格子を生成することをいい、階数と Hermite 標準形によって検査する。そのような先頭部分が存在するとき、組は\emph{離散的}であるという。組が離散的であるかどうかは、$V$ の類の色、その中の直線の個数、および生成だけに依存し、これらは $D$ の場合と同様に、等長写像や複素共役によって保たれる。よってそれは不変量であり、組のキー、すなわち離散的ならばその標準 Gram 行列、そうでなければ $D$、もまた不変量である。
+ 直線0から始めて、関係 $H( x_{j},x_{k} ) \neq 0$ のもとで処理済みの直線に隣接する未処理の直線のうち、番号の最も小さいものを繰り返し選ぶ。その親は、処理済みの直線に到達した順序で最初の、隣接する直線である。親との内積が正の実部と非負の虚部を持つような一意な単数によって、その代表元を回転する。共役な Hermite 形式にも同じ手順を適用する。キーは、得られる2つの Gram 行列のハッシュのうち小さい方である。
+ \emph{連結性：} 非直交性のグラフが連結でなければ、その連結成分は $L$ の非自明な直交分解を生成する。各直和因子は、ルートを持たない偶ユニモジュラーな整数格子になる。その階数は8の倍数であり、32の非自明な分割は8または16の階数の部分を持つが、そこでは偶ユニモジュラー格子はルートを持つ。よってグラフは連結である。
+ \emph{不変性と群の評価：} 代表元を変えても、走査の順序もその親も変わらない。帰納的に、象限の条件により、正規化された代表元はすべて最初の直線の上の同じ単数を除いて一致するので、Gram 行列は変わらない。線形な等長写像はこの構成を保ち、反線形なものは2つの構成を入れ替える。$U$ の各元は、選んだ直線をすべて保つ。隣接する2つの直線の上でのその単数は一致し、連結性と生成から $U = \{ \pm 1, \pm i \}$ を得る。2つの Gram 行列（形式のものとその共役のもの）のハッシュが異なるならば、組は反線形な自己同型を持たない。それがあれば2つの構成を入れ替えるからである。Gram 行列そのものが等しければ、生成するベクトルを写すことによって反線形な自己同型が得られる。ハッシュだけが等しいことは、その結論には使わない。最終的な一覧の $62\,726$ 個の離散的な類すべてについて、これら2つのハッシュは異なる。
+\item \emph{貼り合わせの標準形}：両側剰余類 ${\overline{G}}_{K}\varphi{\overline{G}}_{F}$ の中の $\varphi$ の辞書式に最小の表であり、${\overline{G}}_{K}$ と ${\overline{G}}_{F}$ の固定群の鎖に沿った探索によって計算する \calcref{C4}。それは定義により両側剰余類の関数である。プログラムがこの最小のものを返すことはプログラムの性質であり、我々はそれを仮定する（表~\ref{p1:tab:10}）。それは標本について検査し、すべての代表元の標準形を最初から再計算して同じ結果を得た。
+\item \emph{型 $(8,24)$ の標準形}：生成する殻の標準形の構成を、$K^{\#}$ のノルム2の720個のベクトルに適用したもので、bliss の別の呼び出しと切り詰めたハッシュを使う \calcref{C6}。720個のベクトルが $K^{\#}$ を生成するかどうかにかかわらず、$14\,482$ 個の格子すべてについて、同じ論法により不変である。
+
+\end{enumerate}
+
+すべてのキーは、同じ版の bliss を使った同じプログラムの作る値の間でだけ比較する。とくに、奇素数位数の元または自明でない対合を持つ格子の位数4の Hermite の項目のキー \calcref{C1} と、命題~\ref{p1:Proposition:4.6} の類のキー \calcref{C12} は、同じ関数で計算される。規則は、離散的な類には標準 Gram キー、そうでなければ不変量 $D$ である。両方に同じ版のプログラムを使った。命題~\ref{p1:Proposition:4.6} の $76\,742$ 個の類のそれぞれについて、そのキーに使った列挙（基礎にある32次元の格子の保存された Gram 行列に対する同じ関数）を再実行すると、ちょうど $73\,440$ 個のベクトルが返り、それぞれノルム4であり、どの2つも符号を除いて等しくない。その格子はルートを持たず（PARI \texttt{qfminim} による。表~\ref{p1:tab:10}）、したがって極値的であり、ノルム4のベクトルを $146880 = 2 \cdot 73440$ 個持つ（\S\ref{p1:sec:B.3}）。よってノルム4の対 $\pm v$ はすべて代表されており、これらの類について列挙は完全であり、そこから再計算した $D$ と標準 Gram キーは保存されたものである \calcref{C12}。奇素数位数の元または自明でない対合を持つ格子の記録された位数4の Hermite の項目 $16\,163$ 個すべてについて、同じキーを持つ命題~\ref{p1:Proposition:4.6} の類は、同じ $|U|$ と同じ $f$ の値を持つ \calcref{C29}。\S\ref{p1:sec:4}、付録~\ref{p1:sec:B}、命題~\ref{p1:Proposition:4.6} の一覧がキーを使うのは、補題~\ref{p1:Lemma:7.1} と \ref{p1:Lemma:7.2} を通してだけであり、一覧を作る間に行った「キーが等しい、ゆえに等長」という同定はすべて、補題~\ref{p1:Lemma:7.2} の適用される集合 $\mathcal{S}$ の対象に関するものである。
+
+\subsubsection{証明が仮定するもの}\label{p1:sec:7.3}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.392\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.392\linewidth}l}
+\caption{定理~\ref{thm:nontrivial} と個数の第二の証明（付録~\ref{app:count}）が仮定するもの。最後の列は、その行をどちらが使うかを示す。定理~\ref{thm:classification} の仮定は表~\ref{tab:dependencies} のとおりである。整数で検査される出力（ある元が自己同型であること、ある行列が等長写像であること、あるベクトルが述べたノルムを持つこと）は仮定ではない。仮定するのは、プログラムが何も見落とさないこと（ある群が $\operatorname{Aut}$ の全体であること、ベクトルや両側剰余類の一覧が完全であること、ほかに等長写像が存在しないこと）と、我々自身のコードが述べた公式を実装していることである。}\label{p1:tab:10}\\
+\toprule
+\textrm{仮定} & \textrm{使う場所} & \textrm{使うもの} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{仮定} & \textrm{使う場所} & \textrm{使うもの} \\
+\midrule
+\endhead
+King の質量 $m$ \cite{Kin03}。同じ包除の我々の実装で再計算した \calcref{C14} & 項 $2m$ & 個数 \\
+PARI \texttt{qfminim}：短いベクトルの列挙が完全である & 成分と貼り合わせた格子の最小値、ルート、ノルム4のベクトル；極値性；\S\ref{p1:sec:B.3} の数 $g( W_{3} )$ と \eqref{p1:eq:B.2} の数 $g( Z_{+} )$；命題~\ref{p1:Proposition:4.6} の $76\,742$ 個の類にルートがないこと（\S\ref{p1:sec:7.2} の数え上げが依拠する）；6個の線形計画の基底のテータ係数（\S\ref{p1:sec:B.1.1}） & \ref{thm:nontrivial}、個数 \\
+PARI \texttt{qfauto}：返された自己同型の生成する群が $\operatorname{Aut}$ の全体である & 成分の $|\operatorname{Aut}|$ と $|U|$；補題~\ref{p1:Lemma:B.1} での軌道による削減（群が小さすぎても作業が増えるだけである） & \ref{thm:nontrivial}、個数 \\
+PARI \texttt{qfisom}：「等長でない」という答えが正しい & 階数が高々18の場合の補題~\ref{p1:Lemma:B.1} の列挙と、近傍による種の分類における併合；階数20では、すべての「等長でない」を異なるキーで確認した（\S\ref{p1:sec:7.2}） & \ref{thm:nontrivial}、個数 \\
+bliss：標準ラベル付けが標準的であり、返された自己同型群が $\operatorname{Aut}$ の全体である & \S\ref{p1:sec:7.2} の、生成する殻、ノルムが高々4のベクトルの配置、型 $(8,24)$ の標準形；型 $(8,24)$ の $14\,462$ 個の格子の $|\operatorname{Aut} K|$；\S\ref{p1:sec:7.1} の根付き局所 Gram グラフの自己同型、したがって奇素数位数の元または自明でない対合を持つ $12\,546$ 個の格子と2個の例外的な既知の格子の $|\operatorname{Aut} L|$ & \ref{thm:nontrivial}、個数 \\
+我々のコード：\S\ref{p1:sec:7.1} の群全体のアルゴリズム（グラフの自己同型の延長、$L/M$ の固定群、すべての候補の直線の検査） & 奇素数位数の元または自明でない対合を持つ格子の集合と例外的な既知の格子の $|\operatorname{Aut} L|$ & \ref{thm:nontrivial}、個数 \\
+GAP：置換群の位数、両側剰余類、共役類、中心化群、集合の固定群 & $|O(q)|$, $|\operatorname{Stab}(\varphi)|$, 両側剰余類、共役類、不変な群のシグネチャ；\S\ref{p1:sec:B.3} の良い $W$ と $W_{3}$ の $\operatorname{Aut} P$-軌道（完全）とその固定群、したがって \eqref{p1:eq:B.1} の左辺；$W( F_{4} )$ と $W( E_{8} )$ の中の $g^{2} = - 1$ である類とその中心化群（命題~\ref{p1:Proposition:C.1}）；\S\ref{p1:sec:7.1} の固定群 & \ref{thm:nontrivial}、個数 \\
+貼り合わせの我々の標準形が、両側剰余類の上での最小のものを返す & 対合の両側剰余類の一覧、および GAP が終わらなかった奇素数位数の場合（\S\ref{p1:sec:4.2}）（貼り合わせの標準形、\S\ref{p1:sec:7.2}） & \ref{thm:nontrivial}、個数 \\
+SageMath：$\mathbb{Z}$-格子の種の質量（Smith–Minkowski–Siegel）；モジュラー形式の空間の次元 & 成分 $F$ の種の分類の完全性（付録~\ref{p1:sec:B.4}）と階数16での検査（付録~\ref{p1:sec:B.2}）；6個の線形計画の基底（\S\ref{p1:sec:B.1.1}） & \ref{thm:nontrivial}、個数 \\
+公表された分類 \cite[Thm 1, Table 4, Rem. 3(a)]{Hen13}, \cite[Satz 3.6.9]{Jur15} & 型 $3 - (16,0) - 0$ と $17 - (2,0) - 0$；どちらもルートを持たない格子の質量によっても確認される（\S\ref{p1:sec:4.2}、付録~\ref{p1:sec:D}） & \ref{thm:nontrivial}、個数 \\
+付録~\ref{p1:sec:C} と \ref{p1:sec:D} の質量公式の、厳密な算術による我々の実装 & $M_{2}$；表~\ref{p1:tab:D1} と \S\ref{p1:sec:D.4} の成分のルートを持たない格子の質量；命題~\ref{p1:Proposition:3.3} の理由~(iii)の、消えるルートを持たない Hermite 質量 & \ref{thm:nontrivial}、個数 \\
+命題~\ref{p1:Proposition:4.6} の重み $f/|U|$：標準形、バックトラック探索、bliss & 列挙によって確認した $M_{2}$；位数4以上の巡回 $2$-群を持つ格子の $|\operatorname{Aut} L|$、および四元数の格子の $2547$ 個の類（補題~\ref{p1:Lemma:6.6}(iii)） & \ref{thm:nontrivial}、個数 \\
+$K^{\#}$ の720個の短いベクトルが $K^{\#}$ を生成しない、型 $(8,24)$ の20個の格子の $|\operatorname{Aut} K|$：720個のベクトルのグラフの自己同型群の中での $N/N'$ の固定群（16個、\S\ref{p1:sec:B.3}）、\texttt{qfauto}（4個） & 型 $(8,24)$ の項 & \ref{thm:nontrivial}、個数 \\
+Gauss のキーのための短いベクトルの列挙（浮動小数点の Fincke–Pohst）が完全である & 奇素数位数の元または自明でない対合を持つ格子の項目に対する、\S\ref{p1:sec:7.2} のキー $D$ と標準 Gram 行列（命題~\ref{p1:Proposition:4.6} の類については、\S\ref{p1:sec:7.2} の数え上げにより列挙は完全である） & \ref{thm:nontrivial}、個数 \\
+型 $(8,24)$ の標準キー（\S\ref{p1:sec:7.2}）が不変であり、その保存された先頭部分が $14\,482$ 個の格子 $K$ の中で一意である & 位数が $10^{7}$ を超える群の中の、型 $(8,24)$ の4個の識別子の補完（\S\ref{p1:sec:6.3}） & \ref{thm:nontrivial}、個数 \\
+我々のコード：項目の厳密な識別子と厳密な型（\S\ref{p1:sec:6.3}）、最小殻のプロファイル、向き、厳密な和 & 分類、Gauss の重み、\eqref{p1:eq:5.1} & \ref{thm:nontrivial}、個数 \\
+\bottomrule
+\end{longtable}
+}
+
+\subsubsection{計算と再現}\label{p1:sec:7.4}
+
+{\small
+\begin{longtable}{@{}lp{0.68\linewidth}l@{}}
+\caption{計算。表に名前のある証明書は、\cite{Rec} のファイル \texttt{certificates/}\emph{名前}\texttt{.json} である。名前のない計算には証明書がない。}\label{p1:tab:11}\\
+\toprule
+id & 計算 & 時間 \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+id & 計算 & 時間 \\
+\midrule
+\endhead
+\calcref{C1} & 奇素数位数の元または自明でない対合を持つ格子（定理~\ref{thm:nontrivial}）：\S\ref{p1:sec:4} の一覧の項目が到達する格子、その自己同型群（bliss）、共役類（GAP）、そのすべての項目、等しい格子の同定\newline{\footnotesize 証明書：\texttt{general-\allowbreak{}part-\allowbreak{}identification}} & 264 h \\
+\calcref{C2} & 奇素数位数の元の型：種の存在、ルートを持たない Hermite 質量、テータ級数についての厳密な線形計画（PPL）、および表~\ref{p1:tab:4} の19個の型以外をすべて除外するのに使う種の完全な一覧\newline{\footnotesize 証明書：\texttt{odd-\allowbreak{}prime-\allowbreak{}masses}} & — \\
+\calcref{C3} & 残る素数位数の型に対する6個の有限の有理数の実行不可能性の証明書。成分のテータ級数の基底を固定し、すべての行を厳密に検査し、基底と判別式の符号を検査した\newline{\footnotesize 証明書：\texttt{type-\allowbreak{}exclusion-\allowbreak{}lp}} & — \\
+\calcref{C4} & $d \in \{ 12,14,15,16 \}$ である対合の型 $(d,32 - d)$：貼り合わせの類 $\lbrack\varphi\rbrack$、その固定群、極値性のフラグ、および成分のすべての組に対する質量の等式 $\sum 1/|\operatorname{Stab}| = |O(q)|/( |\operatorname{Aut} F||\operatorname{Aut} K| )$\newline{\footnotesize 証明書：\texttt{involution-\allowbreak{}gluing-\allowbreak{}masses}} & — \\
+\calcref{C5} & 型 $(12,20)$ の成分：$s = 12$, $\delta = 1$、最小値 $\geq 4$ である階数20の2-初等的格子の66個の類。質量公式によるものと、独立に、指数2の上格子の鎖によるもの；等長の判定は bliss の標準形とノルム4の配置による\newline{\footnotesize 証明書：\texttt{involution-\allowbreak{}gluing-\allowbreak{}masses}} & ≥ 37 h \\
+\calcref{C6} & 対合の型 $(8,24)$：$\min K \geq 4$ かつ $\min K^{\#} \geq 2$ である階数24の14482個の格子 $K$。Niemeier 格子への帰着（定理~\ref{p1:Theorem:B.3}）、Leech 格子と $A_{1}^{24}$ に対する良い部分空間の軌道、および $A_{2}^{12}$ に対する等式 \eqref{p1:eq:B.1} による\newline{\footnotesize 証明書：\texttt{type-\allowbreak{}8-\allowbreak{}24-\allowbreak{}masses}} & — \\
+\calcref{C7} & 階数8から20の対合の型の成分：$\sqrt{2}U$ からの指数2の上格子の鎖（補題~\ref{p1:Lemma:B.1}）；階数16では、偶2-初等的格子の17個の種の Kneser 3-近傍による分類も行い、種の質量で完了した（検査であり、証明では使わない）\newline{\footnotesize 証明書：\texttt{involution-\allowbreak{}gluing-\allowbreak{}masses}} & — \\
+\calcref{C8} & 位数3の元：10個の型 $3 - (z,f) - s$、その成分、貼り合わせの類、数 $e(h)$\newline{\footnotesize 証明書：\texttt{odd-\allowbreak{}prime-\allowbreak{}masses}} & — \\
+\calcref{C9} & 位数 $p = 5,7,17,31$ の元：9個の型、その成分、数 $e(h)$；ルートを持たない格子の質量 \eqref{p1:eq:D.4}–\eqref{p1:eq:D.5} とその検査；命題~\ref{p1:Proposition:D.1} の存在条件とオディティ公式の比較；$p = 5$ に対する \eqref{p1:eq:B.2} の項 $g( Z_{+} )$。一覧のプログラムの関数を使ってすべての類について再計算した\newline{\footnotesize 証明書：\texttt{odd-\allowbreak{}prime-\allowbreak{}masses}} & — \\
+\calcref{C10} & $K_{12}^{\#}/K_{12}$ の類：ノルム $4/3$ の756個のベクトルは、$q = 4/3$ である252個の類のそれぞれに3個ずつある（\S\ref{p1:sec:4.2} の論法の検査） & — \\
+\calcref{C11} & トレース形式が偶ユニモジュラーである階数16の Hermite ${\mathbb{Z}}\lbrack i\rbrack$-格子の、ルートを持たない格子の質量 $M_{2}$（厳密な有理数の算術）\newline{\footnotesize 証明書：\texttt{gaussian-\allowbreak{}rootless-\allowbreak{}mass}} & 64 min \\
+\calcref{C12} & 階数16のルートを持たない Hermite ${\mathbb{Z}}\lbrack i\rbrack$-格子の76742個の類；その重みの和は [C11] の値に分数として等しい（2つのプログラムで計算した）；すべての類について、キーに使った列挙を再実行すると、ちょうど73440個のノルム4のベクトルが返り、どの2つも符号を除いて等しくなく、そこから再計算した $D$ と標準キーは保存されたものに等しい（示した時間はこの検査だけのものである。一覧の時間は記録しなかった）\newline{\footnotesize 証明書：\texttt{gaussian-\allowbreak{}list-\allowbreak{}weights}} & ≥ 15.9 h \\
+\calcref{C13} & King の質量と保存された格子の表からの、分類に基づく総数の直接の集計；奇素数位数の元または自明でない対合を持つ格子の群の位数の由来、および予定した入力が漏れていないことの検査。13項の値、割り当ての個数、より高い円分体の質量は読まない & — \\
+\calcref{C14} & ルートを持たない32次元の偶ユニモジュラー格子の質量 $m = m_{32}(\varnothing)$。ルート系にわたる King の包除を再実装したもの；\cite{Kin03} の表の値と分数として一致する\newline{\footnotesize 証明書：\texttt{king-\allowbreak{}rootless-\allowbreak{}mass}} & 23 min \\
+\calcref{C15} & 空のルート系に対する King の厳密な値と、論文で使う値；質量の主たる正規化は自己同型群全体の位数を使う\newline{\footnotesize 証明書：\texttt{king-\allowbreak{}rootless-\allowbreak{}mass}} & — \\
+\calcref{C16} & \eqref{p1:eq:D.6}, \eqref{p1:eq:D.8}, \eqref{p1:eq:D.9} による Eisenstein の種 $(N,s,b)$ のルートを持たない格子の質量（付録~\ref{p1:sec:D.4}）；型 $(13,5)$ の105個の類；表~\ref{p1:tab:D4} の検査\newline{\footnotesize 証明書：\texttt{odd-\allowbreak{}prime-\allowbreak{}masses}} & — \\
+\calcref{C17} & \eqref{p1:eq:D.10}–\eqref{p1:eq:D.12} による、$p$-初等的な $\mathbb{Z}$-格子の種 $(20,6)$, $p = 3$ と $(16,4)$, $p = 5$ のルートを持たない格子の質量；24個の格子 $F$；表~\ref{p1:tab:D5} の検査\newline{\footnotesize 証明書：\texttt{odd-\allowbreak{}prime-\allowbreak{}masses}} & — \\
+\calcref{C18} & 次元1から20の230個の対角形式すべてについての、サポートのパターンの上の実際の等長写像による、初等的な2次2-形式の元の軌道の有限の証明\newline{\footnotesize 証明書：\texttt{quadratic-\allowbreak{}2-\allowbreak{}form-\allowbreak{}orbits}} & — \\
+\calcref{C19} & 階数16のルートの型の全体の索引と包除の和。例外型の係数を生成し直し、[C11] の局所的な DP の統計を入力とする\newline{\footnotesize 証明書：\texttt{gaussian-\allowbreak{}rootless-\allowbreak{}mass}} & — \\
+\calcref{C20} & ルート部分格子の係数の閉じた公式を [C19] の12934項すべてと照合したもの、および CTblLib の指標表からの $W( F_{4} )$, $W( E_{8} )$, $2.\operatorname{Co}_{1}$ の中の $g^{2} = - 1$ である類（[C11] と異なる方法）\newline{\footnotesize 証明書：\texttt{root-\allowbreak{}coefficients}} & — \\
+\calcref{C21} & 補題~\ref{p1:Lemma:6.2} を、中心的な対合を持つ位数4から190のすべての群で検査したもの（補足。補題は \S\ref{p1:sec:6.2} で証明する） & 12 min \\
+\calcref{C22} & 2個の例外的な既知の格子の自己同型群の全体。短いベクトルの局所グラフと整数の固定群のアルゴリズムにより、Gram 行列だけから再計算したもの；構造による共役類の計算とは別である\newline{\footnotesize 証明書：\texttt{exceptional-\allowbreak{}full-\allowbreak{}groups}} & — \\
+\calcref{C23} & 明示的なユニモジュラー整数等長写像による、ラベルなしの記録の39個の肯定的な同定；非等長の判定やシグネチャの不変性とは別である\newline{\footnotesize 証明書：\texttt{general-\allowbreak{}part-\allowbreak{}identification}} & — \\
+\calcref{C24} & 一般の部分のすべての成功した記録と比較した、ラベルなしの記録の群全体のシグネチャ；27個のラベルなしの格子の最小殻のプロファイル；$|\operatorname{Aut} L| > 10^{7}$ である格子を同定する67個の整数等長写像（シグネチャの報告は比較プログラムの最初の版によるものである。現在の版は同じシグネチャを再現し、診断を加える）\newline{\footnotesize 証明書：\texttt{general-\allowbreak{}part-\allowbreak{}distinctness}, \texttt{general-\allowbreak{}part-\allowbreak{}identification}, \texttt{general-\allowbreak{}part-\allowbreak{}witnesses}} & — \\
+\calcref{C25} & 一般の部分のすべての成功した記録における、項目の厳密な識別子の型ごとの読み取り専用の数え上げ、および厳密な型の識別子を含む同定類（12546個のうち12519個）。各類の証拠となる1つの行は、別のプログラムで抽出し、保存された行から再実行した；群が全体であること、類の行が完全であること、参照が正しいことを条件とする\newline{\footnotesize 証明書：\texttt{general-\allowbreak{}part-\allowbreak{}distinctness}, \texttt{general-\allowbreak{}part-\allowbreak{}witnesses}} & — \\
+\calcref{C26} & $\Aut L\cong C_2\times C_2$ となる格子（定理~\ref{thm:nontrivial}）：[C1] で奇素数位数の元または自明でない対合を持つ格子に現れない自明な対合の項目\newline{\footnotesize 証明書：\texttt{c2xc2-\allowbreak{}part}} & 3 min \\
+\calcref{C27} & 巡回または一般四元数の $2$-群を持つ格子（定理~\ref{thm:nontrivial}）：巡回群と一般四元数群；反線形な類の849個の3つ組。それぞれが1つの格子であることを、整数で検査した2つの明示的な等長写像で示した\newline{\footnotesize 証明書：\texttt{quaternion-\allowbreak{}triples}} & ≥ 22.5 h \\
+\calcref{C28} & $\Aut L\cong C_2\times C_2$ となる格子の集合に対する逆向きの貼り合わせの分割。項目を識別子によって格子と対応させたもの、および849個の四元数の3つ組を結ぶ1698個の整数等長写像のすべて。Gauss 類の Gram 行列を使う\newline{\footnotesize 証明書：\texttt{c2xc2-\allowbreak{}part}, \texttt{quaternion-\allowbreak{}triples}} & — \\
+\calcref{C29} & 一般の部分の保存された群全体の記録と除去の補題との、読み取り専用の整合性：自明な対合の項目とその対の識別子、最終的な一覧の中の Gauss のキーでユニタリ群の位数と反線形のフラグが等しいもの、共通の Gauss のキー関数の由来；保存された行から、個々の項目とキーの集合の差として再計算した除去\newline{\footnotesize 証明書：\texttt{general-\allowbreak{}part-\allowbreak{}witnesses}, \texttt{subtraction-\allowbreak{}records}} & — \\
+\calcref{C30} & $|\operatorname{Aut} L| \leq 10^{7}$ である奇素数位数の元または自明でない対合を持つ $12\,536$ 個の格子に対する $\operatorname{Aut} L$ の同定（Small Groups Library、構造の記述、主組成列；表示と共役類。生成元と照合した；すべての表示の位数。9個の群については点の固定群の鎖に沿った剰余類の列挙による）；表~\ref{p1:tab:9} と、それを $|S|$、\eqref{p1:eq:5.1}、系~\ref{cor:trivial} と照合する検査（補足） & 約 112 h \\
+\calcref{C31} & 分類された格子からの等式 \eqref{p1:eq:5.1} とその部分ごとの内訳（2つの実装） & 1 s \\
+\calcref{C32} & カタログとの比較の前に見つかっていた、$|\operatorname{Aut} L| > 2$ である以前から知られていた32次元の極値格子と、\S\ref{p1:sec:4} の一覧の中でのその位置（補足） & 1.35 h \\
+\calcref{C33} & カタログ \cite{NS} の32次元の極値格子と、$m = 51$ に対する \cite{BB92} の格子：表~\ref{p1:tab:A1} の格子の上への等長写像を bliss で見つけ、$T^{\mathsf{T}}GT = G'$ と $\det T = \pm 1$ を整数で検査した（補足） & — \\
+\calcref{C34} & 対合の項目に対する数 $e(\sigma)$（$C(\sigma)$ への持ち上げと、$\sigma$ に割り当てられる元の数え上げ）、および項目の一部に対する $\operatorname{Aut} L$ の中での数え直し & 42 h \\
+\calcref{C35} & $a = 3,4,5$ に対する ${\mathbb{Z}}\left\lbrack \zeta_{2^{a}} \right\rbrack$ 上のルートを持たない格子の質量 $M_{a}$（補助的 \cite{Aux}）；$a = 4$ については514個の類の一覧とその公式との一致；$a = 5$ については階数2の型の直接の数え上げ；$2.\operatorname{Co}_{1}$ の中の $g^{4} = - 1$ の類 & 84 min \\
+\calcref{C36} & 出力ファイルから読んだ補助的な数え上げ \cite{Aux} の13項とその和（2つの実装；補助的） & 4 s \\
+\calcref{C37} & 既知の場合でのプログラムの検査（補助的な検査）：質量、King の表、階数が高々24のユニモジュラー格子、種の存在、ランダムな貼り合わせ、型 $(8,24)$、公表された分類、自己同型群 & 14 min \\
+\calcref{C38} & $\operatorname{Co}_{0}$ の共役類と照合した階数24でのプログラム（補助的な検査）。3個の対合の型と9個の奇素数位数の型に対する [C34], [C8], [C9] の $e$ のプログラム、および奇数の階数での \eqref{p1:eq:C.2} の実装の範囲を含む & — \\
+\bottomrule
+\end{longtable}
+}
+
+検査が読む証明書と、それを検査するプログラム \texttt{verify.py} は、研究記録 \cite{Rec} とともに保存してある。表~\ref{p1:tab:11} は、証明書を持つ各計算について、その名前を挙げる。証明書 \texttt{exponent-9-reduction} は \S\ref{p1:sec:D.4.6} の証明の中の有限の検査のもので、表のどの行にも属さない。このプログラムが必要とするのは、Python と保存されたファイルだけである。それは次のものを検査する。\S\ref{p1:sec:B.1.1} の6個の有理数の証明書；King の質量と分類された格子からの等式 \eqref{p1:eq:5.1} と、定理~\ref{thm:classification} と~\ref{thm:nontrivial} および表~\ref{p1:tab:8} の総数；\eqref{p1:eq:C.2} のすべての項を、その係数、ユニタリ群の位数、埋め込みの平均から求めたもの。ここですべての埋め込みの平均 $A_{16}(T)$ は \S\ref{p1:sec:C.6} の保存された局所的な統計から再計算し、$A_{n}$, $D_{n}$, $G_{m}$ の係数は \S\ref{p1:sec:C.3} の閉じた公式から求める（4つの例外型の係数は入力である）；整数で、2つの最大の群の生成元と \S\ref{p1:sec:6.3} の106個の等長写像；分類された格子と照合した \S\ref{p1:sec:6} の個数、および群全体の記録の保存された行から、補題~\ref{p1:Lemma:6.3}(i) の類とそれぞれの証拠となる行、すべての一覧に対する補題~\ref{p1:Lemma:6.3}(ii) の等式と識別子を持つ行が互いに異なること、項目の集合の差としての補題~\ref{p1:Lemma:6.6} の除去；完全性の等式をその項から求めたもの、すなわち \S\ref{p1:sec:4.1} と \S\ref{p1:sec:4.2} の成分の組に対する \eqref{p1:eq:4.1}。ここで $|O( q_{F} )|$ は補題~\ref{p1:Lemma:2.1} の閉じた公式から求める（対合の成分の83組と奇素数位数の258組については項ごとに、$5 - (6,8) - 6$ の4組については分解の個数から、極値的な貼り合わせを持たない $3 - (6,20) - 6$ の2組については記録された質量から。\S\ref{p1:sec:4.2}）。さらに、表~\ref{p1:tab:B4} の質量の等式、表~\ref{p1:tab:B4} に使った \eqref{p1:eq:B.2} の各段階と、ルートを持たない格子の質量に達する一覧 $(z,z)$ まで遡るその鎖、等式 \eqref{p1:eq:B.1}（$A_{2}^{12}$ については良い $W_{3}$ の $106\,624$ 個の軌道の項から）、命題~\ref{p1:Proposition:4.6} の和と各方法で得た重みの個数；そして、9-ねじれの簡約と初等的な2次2-形式の軌道の有限の検査（\S\ref{p1:sec:D.4.6}）。それは、これらの等式の項（自己同型群と固定群、分解の個数、種の質量）、群全体の記録の行、等長の判定は再計算しない。これらは表~\ref{p1:tab:7} の主張と表~\ref{p1:tab:10} の仮定に依拠する。
+
+一覧を作ったプログラム、その実行、我々の検証の記録は、研究記録 \cite{Rec} に変更せずに保存してあり、その記録はそれ自身の索引で説明される。それらは作業の記録であって、ライブラリではない。他の出典から取ったファイル（King の表 \cite{Kin03}、\cite{NS} のページ）は含めていない。
+
+表~\ref{p1:tab:11} の CPU 時間、すなわち定理~\ref{thm:nontrivial} と個数の第二の証明のための計算の時間を合計すると、少なくとも498時間になる。時間を記録しなかった23個の計算（C2, C3, C4, C6, C7, C8, C9, C10, C13, C15, C16, C17, C18, C19, C20, C22, C23, C24, C25, C28, C29, C33, C38）は含まれていない。
+

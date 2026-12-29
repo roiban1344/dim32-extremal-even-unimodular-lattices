@@ -1,0 +1,73 @@
+% source-sha256: 28e6364a25dc218ea17c6efe9def3d8de9e1f0f3028adb08c9e7f4553468dca1
+% 付録の本文の日本語直訳。
+\section{文献との比較}\label{p1:sec:A}\label{app:literature}\label{p1:appA}
+
+この付録では、文献に現れる格子を一覧の中で特定する。我々が読んだ $22$ の文献は、互いに等長でない $105$ 個の32次元の極値格子を挙げる。そのうち $40$ 個は NTAL、$65$ 個は TAL である。NTAL のうち表~\ref{p1:tab:A1} の $27$ 個はここで扱い、残る $13$ 個は、TAL とともに Harada の符号から来る（\S\ref{app:lit-tal}）。同定は比較であり、定理~\ref{thm:classification} と~\ref{thm:nontrivial} の証明では使わない。これらの格子のうち26個の公表された記述（符号、Hermite 構造、四元数構造。カタログ \cite{NS} は以下の比較にだけ使った）は、\S\ref{p1:sec:6.3} の記録の出発点に含まれており、証明は補題~\ref{p1:Lemma:6.3} を通してその記録を使う。各同定が何に依拠するかを、強さの順に4つの等級を使って述べる。
+
+等級は次のとおりである。
+(1) 出典が与える格子への明示的な等長写像で、整数で検査したもの（$T^{\mathsf{T}}G_{1}T = G_{2}$、$\det T = \pm 1$）。
+(2) 同じ構成：格子を作った符号が、標準形によって出典の符号と同値であることが示されており、同値な符号は等長な格子を与える。
+(3) 2つの完全な分類から強制されるもの：出典がある族を完全に分類し、\S\ref{p1:sec:4} の我々の一覧が同じ族を完全に含み、その族の中で異なる値をとる不変量が値ごとに一致する。
+(4) 不変量の一致だけ。
+
+表~\ref{p1:tab:A1} の $27$ 個の格子はすべて定理~\ref{thm:nontrivial} の奇素数位数の元または自明でない対合を持つ格子の集合に属する。2個を除くすべてで $|\operatorname{Aut} L|$ は奇素数で割り切れ、残る2個の群は位数 $2^{18}$ と $2^{14}$ の2群で、$\Aut L\cong C_2\times C_2$ となる格子の集合と 巡回または一般四元数の $2$-群を持つ格子の集合で許される位数より大きいからである。この $27$ 個の $|\operatorname{Aut} L|$ の値は互いに異なる \calcref{C32,C33}。$|\operatorname{Aut} L| > 10^{7}$ である10個の格子（\S\ref{p1:sec:6.3}）の10番目である、$|\operatorname{Aut} L| = 2^{17}3^{4}5$ を持つ $S$ の格子は、表の中にない。\cite{KN93} からの12行のうち、格子 $S_{1}$ と $S_{2}$ は近傍欠損0を持ち、\cite[Satz 10]{KV89} の5個の符号格子のうちの2個である。残る10個、$S_{3}$, $C_{1},\ldots,C_{5}$, $G_{1},\ldots,G_{4}$ は、ちょうど近傍欠損8の極値格子である \cite[Thm 1]{KN93}。
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.33\linewidth}r>{\raggedright\arraybackslash\hspace{0pt}}p{0.40\linewidth}}
+\caption{文献に現れる $S$ の格子のうち、\cite{Har11} の符号から来るもの（\S\ref{app:lit-tal}）を除く $27$ 個。$|\operatorname{Aut} L|$ の大きい順に、各同定の等級とともに挙げる。}\label{p1:tab:A1}\\
+\toprule
+\textrm{格子} & \textrm{$|\operatorname{Aut} L|$} & \textrm{同定（等級）} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{格子} & \textrm{$|\operatorname{Aut} L|$} & \textrm{同定（等級）} \\
+\midrule
+\endhead
+$\text{BW}_{32}$ & $2^{31}3^{5}5^{2}7 \cdot 17 \cdot 31$ & \cite{NS} BW32, dim32f1 (1); 定義により、\cite[Satz 10]{KV89} の5個の符号の1つである $\text{RM}(2,5)$ の符号格子 (2); \cite[§21]{Neb98q} （dim32f1 経由）; \cite[Table 4, no. 70]{Hen13} (3); \cite[Satz 3.6.9, $L_{4}$]{Jur15} (3); \cite[Thm 5.1, $\Lambda''_{32}$]{BN97} (4); \cite[§3.3]{BCDYY25} (4) \\
+長さ32・最小重み8の5個の二重偶自己双対符号 \cite[Satz 10]{KV89} の1つの符号格子 & $2^{31}3^{5}5^{2}7$ & \cite{NS} KV32F (1); \cite[§3.3]{BCDYY25} (4) \\
+\cite{KN93} $S_{1}$ & $2^{28}3^{2}7$ & \cite{NS} KV32U (1); \cite[Table 1]{KN93} (2); \cite[§3.3]{BCDYY25} (4) \\
+\cite{KN93} $S_{2}$ & $2^{25}3^{2}5$ & \cite{NS} KV32G (1); \cite[Table 1]{KN93} (2); \cite[§3.3]{BCDYY25} (4) \\
+$\Lambda'_{32}$ & $2^{13}3^{5}5^{4}$ & \cite{NS} BN32q, dim32f3 (1); \cite[§21]{Neb98q} （dim32f3 経由）; \cite[no. 71]{Hen13} (3); \cite[Thm 5.1]{BN97} (3); \cite[§3.3]{BCDYY25} (4) \\
+長さ32の拡大平方剰余符号の符号格子 & $2^{21}3 \cdot 5 \cdot 31$ & \cite{NS} KV32QR (1); 定義により (2); \cite[§3.3]{BCDYY25} (4) \\
+$\Lambda_{32}$ & $2^{17}3^{4}7$ & \cite{NS} BN32p (1); \cite[no. 72]{Hen13} (3); \cite[Thm 5.1]{BN97} (3) \\
+\cite{KN93} $C_{1}$ & $2^{21}3 \cdot 7$ & \cite{NS} KV32C1 (1); \cite[Table 1]{KN93} (2)\textsuperscript{†} \\
+\cite{KN93} $S_{3}$ & $2^{16}3^{4}5$ & \cite{NS} KV32S3 (1); \cite[Table 1]{KN93} (2); \cite[no. 73]{Hen13} (3) \\
+\cite{Hen13} no. 74 & $2^{13}3^{3}7$ & (3) \\
+\cite{KN93} $G_{4}$ & $2^{16}3^{2}$ & \cite{NS} KV32G4 (1); (2) \\
+\cite{KN93} $C_{2}$ & $2^{17}3$ & \cite{NS} KV32C2 (1); (2) \\
+\cite{Neb98q} $\left\lbrack 4.L_{3}(4).2^{2} \right\rbrack_{32,2}$ & $2^{10}3^{2}5 \cdot 7$ & \cite{NS} dim32f5 (1); \cite[§21, Thm 21.1]{Neb98q} （dim32f5 経由） \\
+\cite{KN93} $G_{3}$ & $2^{15}3^{2}$ & \cite{NS} KV32G3 (1); (2) \\
+\cite{KN93} $C_{3}$ & $2^{18}$ & \cite{NS} KV32C3 (1); (2) \\
+\cite{KN93} $G_{1}$ & $2^{14}3 \cdot 5$ & \cite{NS} KV32G1 (1); (2) \\
+\cite{KN93} $C_{4}$ & $2^{16}3$ & \cite{NS} KV32C4 (1); (2) \\
+\cite{Jur15} $L_{3}$ = \cite{Hen13} no. 75 & $2^{7}3^{3}17$ & \cite{NS} L\_32.2, dim32f6 (1); \cite[§2, $m = 51$]{BB92} (1); \cite[§21]{Neb98q} （dim32f6 経由）; 両方について (3) \\
+\cite{Hen13} no. 76 & $2^{8}3^{4}$ & (3) \\
+\cite{Jur15} $L_{2}$ & $2^{7}3^{2}17$ & (3) \\
+\cite{KN93} $C_{5}$ & $2^{14}$ & \cite{NS} KV32C5 (1); (2)\textsuperscript{†} \\
+\cite{Hen13} no. 77 & $2^{8}3^{2}7$ & (3) \\
+\cite{KN93} $G_{2}$ & $2^{12}3$ & \cite{NS} KV32G2 (1); (2); \cite[§3.3]{BCDYY25} (4) \\
+\cite{Hen13} no. 78 & $2^{8}3^{2}5$ & (3) \\
+\cite{Hen13} no. 79 & $2^{10}3^{2}$ & (3) \\
+\cite{Hen13} no. 80 & $2^{6}3^{4}$ & (3) \\
+\cite{Jur15} $L_{1}$ & $2^{5}3^{2}17$ & (3) \\
+\bottomrule
+\end{longtable}
+}
+
+{\small 
+注。\cite[Thm 1, Table 4, Rem. 3(a)]{Hen13} は、固定点のない位数3の自己同型を持つ極値格子がちょうど11個あることを示し、そのユニタリ群の位数 $|U|$ を与えている。型 $3 - (16,0) - 0$ の我々の一覧は11個の格子を持ち、その完全性はルートを持たない Hermite 格子の質量によって証明される（\S\ref{p1:sec:4.2}）。$|C(h)| = |U|$ は11個すべてについて、11個の異なる値で成り立つ。この型の我々の代表は、\cite{Hen13} の Gram 行列を使わずに、近傍法と符号から構成した。\cite[Table 4]{Hen13} は位数 $|U|$ の比較にだけ使った。\cite[Table 4]{Hen13} は、第70、71、72行を $\text{BW}_{32} = \Lambda''_{32}$, $\Lambda'_{32}$, $\Lambda_{32}$ とも名付けており、これは \cite{BN97} を通した同定と一致する。
+
+\cite[Satz 3.6.9]{Jur15} は、階数2の Hermite ${\mathbb{Z}}\left\lbrack \zeta_{17} \right\rbrack$-格子の1つの種を分類し、6個の Hermite 格子の類が極値的なトレース格子を持ち、それらが4個の整数格子の類を表すことを示し、互いに異なる位数 $|O( L_{i} )|$ を与えている。型 $17 - (2,0) - 0$ の我々の4個の格子は、その種の中で、最小値2の格子から出発し、各段階で ${\mathbb{Z}}\left\lbrack \zeta_{17} \right\rbrack$-構造を保ちながら、Kneser 近傍によって得た \calcref{C32}。したがってそれらはその種の格子である。それらの持つ6個の Hermite 格子の類は $\sum 1/|U(Z)| = 1/12$、すなわち種のルートを持たない格子の質量を持つので、我々の一覧は完全である（\S\ref{p1:sec:4.2}）。またそれらは $|\operatorname{Aut} L| = |O( L_{i} )|$ によって $L_{1},\ldots,L_{4}$ と同定される。
+
+\cite{KN93} については、12個の符号をそこの Table 1 から復元し、我々の格子を作った符号と標準形によって対応させた。格子は符号で決まる \cite[Thm 2(b)]{KN93}。\textsuperscript{†}$C_{1}$ と $C_{5}$ については、印刷された語 $c$ は、述べられた重み母関数を持つ符号を与えない。2つの座標を変えるとそうなり、対応付けには訂正した語を使っている。\cite[Table 1]{KN93} の $|\operatorname{Aut} C|$ の列は、6行で我々の再計算と異なる。
+
+\cite[Thm 5.1]{BN97} は、関係する種の中の、Hurwitz 整環上の階数8の格子の11個の類を分類しており、質量公式により完全である \cite[Rem. 5.5]{BN97}。$\Lambda_{32}$ と $\Lambda'_{32}$ の我々の代表はその種の中の近傍によって構成したので、構成により Hurwitz 整環上の構造を持ち、そのユニタリ群の位数は \cite[Table 4]{BN97} のものである。これが等級 (3) を与える。$\text{BW}_{32}$ については、それがそのような構造を持つ3個の極値格子の1つであること \cite[Rem. 5.2]{BN97} だけを使う。
+
+\cite[§3.3]{BCDYY25} は、Magma のデータベースにある32次元の19個の極値格子の7個の位数 $|\operatorname{Aut} L|$ を与えている。5個の符号格子の位数（どの位数がどの符号に属するかは述べていない）、$2^{21}3 \cdot 5 \cdot 31$ を超える他の唯一の位数である $2^{13}3^{5}5^{4}$、そして最小の位数 $2^{12} \cdot 3$ である。表~\ref{p1:tab:A1} では、それらは5個の符号格子、$\Lambda'_{32}$、\cite{KN93} の $G_{2}$ の位数である。\cite{BCDYY25} との比較が等級 (4) にとどまるのはこのためである。
+
+「\cite{NS} \emph{名前} (1)」という項目は、カタログ \cite{NS} のページ \emph{名前} にある Gram 行列を、bliss で見つけて整数で検査した等長写像によって我々の格子に移したことを意味する \calcref{C33}。カタログの32次元の極値格子の25ページは19個の異なる格子を与え、それらはすべて表~\ref{p1:tab:A1} にある。表はそのうち22ページの名前を挙げており、残る3ページは $\text{BW}_{32}$ の別のページである。表の8個の格子はカタログにページを持たない。カタログは、ページ dim32f1, dim32f3, dim32f5, dim32f6 を \cite[§21]{Neb98q} の群 $\left\lbrack 2_{+}^{1 + 10}.O_{10}^{+}(2) \right\rbrack_{32}$, $\left\lbrack ( ( \operatorname{SL}_{2}(5) \circ \operatorname{SL}_{2}(5) ) \boxtimes ( \operatorname{SL}_{2}(5) \circ \operatorname{SL}_{2}(5) ) ):S_{4} \right\rbrack_{32,2}$, $\left\lbrack 4.L_{3}(4).2^{2} \right\rbrack_{32,2}$, $\left\lbrack \operatorname{SL}_{2}(17)\square S_{3} \right\rbrack_{32,1}$ で名付けている。そこではこれらは、行列式1・最小値4の不変格子 $L$ を持つ、$\operatorname{GL}_{32}({\mathbb{Q}})$ の有理既約極大有限部分群の中に挙げられ、$G = \operatorname{Aut} L$ である \cite[Thm 21.1 and its proof]{Neb98q}。これらのうち $\left\lbrack 4.L_{3}(4).2^{2} \right\rbrack_{32,2}$ は、我々の知る他のどの出典にも現れない。
+
+\cite[§2]{BB92} は、$m = 51$ に対し、${\mathbb{Z}}\left\lbrack \zeta_{51} \right\rbrack$ 上のユニモジュラーなトレース形式の格子の Gram 行列を、その第1行によって与えている。それは \cite{Jur15} の我々の格子 $L_{3}$ に等長である \calcref{C33}。
+}
+

@@ -1,0 +1,17 @@
+INFO 0 input: 34 rows in 1 file(s)
+INFO 1 extremality: by check_rows.py
+PASS 0 format: fields and labels: 34 of 34 rows without problems, 34 different labels
+PASS 1 extremality: G even, positive definite (Sylvester), det 1, no vector of norm 2: 34 of 34 without problems
+PASS 2 distinctness: fingerprint = hash of a, sum k a_k = 2422418400: 34 of 34 without problems
+PASS 2 distinctness: 34 different fingerprints in 34 rows
+PASS 2 distinctness: a recomputed from G for 34 rows (all rows without problems): 34 agree
+PASS 3 |Aut L|: aut_order, group attributes, generators, label_v2; generators isometries; orbits: 34 of 34 without problems
+PASS 3 |Aut L|: 9 different label_v2 in 9 rows with aut_order > 2
+PASS 3 |Aut L|: orbit of size aut_order for 8 of 8 rows with 2 < aut_order <= 1000000
+INFO 3 |Aut L|: 1 rows with aut_order > 1000000 (generators checked as isometries only, one of them not +-1)
+PASS 3 |Aut L|: 25 rows with aut_order = 2, none with the fingerprint of one of the 9 rows with aut_order > 2
+INFO 4 mass: sum of 1/aut_order = 650735043320217601/48126558103142400
+INFO 4 mass: King's mass m = 1310037331282023326658917/238863431761920000; m - sum = 178164637808200931278732037/32485426719621120000
+INFO 4 mass: rows 34 (full list 11044268), with aut_order > 2 9 (full list 143329)
+INFO 4 mass: --partial: the input is part of the list, so the mass and the counts are only reported
+INFO verdict: all checks passed

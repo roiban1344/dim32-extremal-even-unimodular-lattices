@@ -1,0 +1,74 @@
+import Extremal32
+
+/-! 使った公理の一覧。`lake env lean CheckAxioms.lean` で表示する。
+`propext`・`Classical.choice`・`Quot.sound` だけで、`sorryAx` が現れないこと。 -/
+
+#print axioms Extremal32.list_complete_of_mass
+#print axioms Extremal32.norm8_same_coset_orth
+#print axioms Extremal32.norm8_same_coset_orth_gram
+#print axioms Extremal32.frameSize_le
+#print axioms Extremal32.frameDist_of_isometric
+#print axioms Extremal32.sum_orbits_inv_card_stabilizer
+#print axioms Extremal32.orbit_reps_complete
+#print axioms Extremal32.card_aut_of_isometric
+#print axioms Extremal32.card_aut_pos
+#print axioms Extremal32.complete_of_mass
+#print axioms Extremal32.complete_of_mass_of_frameDist
+
+-- 細部（ノルム4・6・8 のベクトルと剰余類の補題）
+#print axioms Extremal32.norm8_same_coset_halves
+#print axioms Extremal32.norm4_same_coset
+#print axioms Extremal32.norm6_same_coset
+#print axioms Extremal32.not_norm8_of_norm4_coset
+#print axioms Extremal32.not_norm8_of_zero_coset
+#print axioms Extremal32.ncard_norm8Pairs
+#print axioms Extremal32.ShellCounts.N_values
+#print axioms Extremal32.ShellCounts.M_values
+#print axioms Extremal32.ShellCounts.walsh_of_moments
+#print axioms Extremal32.ShellCounts.walsh_square_sum
+#print axioms Extremal32.ShellCounts.eq_zero_of_sum_eq_sum_subset
+#print axioms Extremal32.ShellCounts.design_norm8
+#print axioms Extremal32.goldenS_sq
+#print axioms Extremal32.goldenPsi_sq
+#print axioms Extremal32.inner_goldenS
+#print axioms Extremal32.inner_goldenS_add
+#print axioms Extremal32.Gluing.glued_min_gt_two_iff
+#print axioms Extremal32.Gluing.glued_extremal_iff
+#print axioms Extremal32.mem_two_div_of_odd
+#print axioms Extremal32.norms_of_sum_two
+#print axioms Extremal32.card_norm8In
+#print axioms Extremal32.ncard_norm8Pairs_eq_eight_F2
+#print axioms Extremal32.eight_F2_eq
+#print axioms Extremal32.Gluing.one_le_norm_of_two_mem
+#print axioms Extremal32.Gluing.glued_extremal_iff_no_norm_one
+#print axioms Extremal32.FrameExtends.frame_extends_iff
+#print axioms Extremal32.CharSum.two_mul_sum_E
+#print axioms Extremal32.CharSum.two_mul_sum_E_walsh
+#print axioms Extremal32.CharSum.two_mul_sum_E_walsh_sq
+#print axioms Extremal32.Polycyclic.card_H_le
+#print axioms Extremal32.Polycyclic.card_le_prod
+#print axioms Extremal32.FrameSizes.root_iff
+#print axioms Extremal32.FrameSizes.integral
+#print axioms Extremal32.FrameSizes.even
+#print axioms Extremal32.FrameSizes.L'_add
+#print axioms Extremal32.FrameMass.card_iso_eq
+#print axioms Extremal32.FrameMass.frame_mass
+#print axioms Extremal32.ChiefSeries.cyclic_stage
+#print axioms Extremal32.ChiefSeries.block_stage
+#print axioms Extremal32.ChiefSeries.card_le_prod
+#print axioms Extremal32.DkCosets.min_even_pos
+#print axioms Extremal32.DkCosets.min_even_zero
+#print axioms Extremal32.DkCosets.min_odd
+#print axioms Extremal32.DkCosets.min_odd'
+#print axioms Extremal32.KissingNumber.coeff_two_eq
+#print axioms Extremal32.extremal_iff_rootless
+#print axioms Extremal32.kissing_number
+#print axioms Extremal32.Checker.short_spec
+#print axioms Extremal32.Checker.check_correct
+#print axioms Extremal32.rank_sixteen
+#print axioms Extremal32.H_mem
+#print axioms Extremal32.GlueUnimodular.glued_selfDual
+#print axioms Extremal32.GlueUnimodular.glued_even
+#print axioms Extremal32.GlueUnimodular.glue_rel
+#print axioms Extremal32.GlueDual.exists_rep
+#print axioms Extremal32.GlueDual.proj_eq_dual

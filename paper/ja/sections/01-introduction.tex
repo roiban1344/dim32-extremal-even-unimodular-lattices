@@ -1,0 +1,55 @@
+% source-sha256: 35ec658c7e573f6e538ef0424ea69200aa82a08e41a318f9b9aea4d32a8823f0
+% 第1節の日本語直訳（英語版 sections/01-introduction.tex と同じ版から）。
+\section{序}\label{sec:intro}
+
+\subsection{32次元の極値偶ユニモジュラー格子}\label{sec:history}
+
+次元 $n$ の偶ユニモジュラー格子の最小値は $\min L \leq 2\left\lfloor {n/24} \right\rfloor + 2$ を満たし \cite[Ch. 7, Cor. 21]{SPLAG}、等号が成り立つとき $L$ は\emph{極値的}であるという。極値格子は $n$ が大きいと存在しない \cite[Cor. to Thm 1]{MOS75}。32次元では、極値格子とはノルム2のベクトルを持たない格子のことである。次元32は、偶ユニモジュラー格子の種が一覧にするにはあまりに大きくなる最初の次元である。King の質量に基づく見積もりは約 $1.2 \times 10^{9}$ 類を与える \cite{Kin03}, \cite[\S1.1]{ChT26}。また、極値格子が多数ある最初の次元でもある。
+
+いくつかの族が知られていた。極値格子 $L$ の\emph{近傍欠損}とは、$L$ の偶 $2$-近傍、すなわち $[L:L\cap L']=2$ となる偶ユニモジュラー格子 $L'$ のルート系の階数の最大値を $32$ から引いた数である \cite{KV89}。ルート系の階数が $32$ となる近傍があるとき、近傍欠損は $0$ である。Koch と Venkov は、近傍欠損0の極値格子がちょうど5個あり、それらが長さ32・最小重み8の5個の二重偶自己双対符号の符号格子であることを示し \cite[Satz 10]{KV89}（符号の分類はそこで Conway と Pless \cite{CP80} から引用されている）、32次元の研究を \cite{KV91} で続けた。Koch と Nebe は、近傍欠損8の極値格子がちょうど10個あることを見いだした \cite[Thm 1]{KN93}。その Table 1 の12個の符号は、この10個と、近傍欠損0の符号格子のうち2個を与える（同型でないことは、そこで \cite{KV91} への Nebe の付録を参照して述べられている）。付加構造を持つ格子は質量公式で分類された。固定ベクトルのない位数3の自己同型を持つ11個の極値格子 \cite[Thm 1, Table 4, Rem. 3(a)]{Hen13}（Eisenstein 格子の質量 \cite[Thm 1]{HKN09} を用いる）、Hurwitz 整環上の構造 \cite[Thm 5.1]{BN97}、${\mathbb{Z}}\left\lbrack \zeta_{17} \right\rbrack$ 上の階数2の Hermite 格子の種から得られる4個の極値格子 \cite[Satz 3.6.9]{Jur15} である。$g^{2} = - 1$ となる自己同型 $g$ を持つ32次元偶ユニモジュラー格子の質量は \cite[Thm 2]{HKN12} にある。Chenevier と Taïbi は、32次元の種全体の分類が今や手の届く範囲にあるかもしれないと述べ、今後の研究を予告している \cite[§1]{ChT26}。付録~\ref{app:literature} では、文献で構成された格子を我々の一覧の中で同定する。
+
+すべての格子は自己同型 $\pm 1$ を持つので、King の質量 $m$ \cite{Kin03} は下界 $N \geq 2m \approx 1.0969 \times 10^{7}$ を与える（\S\ref{p1:sec:2.2}）。個数 $N$ と、$|\Aut L|>2$ の格子の分類は、プレプリント \cite{P1} で最初に得られた。完全な一覧は新しい。第~\ref{sec:nontrivial} 節と付録は \cite{P1} の証明を改訂して含むので、この論文はそれに依存しない。\cite{P1} とデータベース \cite{D} は最初に見つかったものの記録として残り、比較と以前のデータベースのラベルのためにだけ引用する。
+
+\subsection{主結果}\label{sec:main}
+
+$\Lext$ を32次元の極値偶ユニモジュラー格子の同型類の集合とし、$N=|\Lext|$ とする。すべての $L\in\Lext$ は自己同型 $\pm1$ を持つので、$|\Aut L|\ge 2$ である。
+
+\begin{mainthm}[分類]\label{thm:classification}
+32次元の極値偶ユニモジュラー格子の同型類はちょうど $11\,044\,268$ 個ある。各類の代表を Gram 行列で与え、その自己同型群の位数を添えた完全な代表系が、\cite{Data} の一覧 $X$ である。
+\end{mainthm}
+
+$L\in\Lext$ を、$\Aut L=\{\pm1\}$ のとき \emph{TAL}（自明な自己同型群を持つ格子）、そうでないとき \emph{NTAL}（自明でない自己同型を持つ格子）と呼ぶ。
+
+\begin{mainthm}[自明でない自己同型を持つ格子]\label{thm:nontrivial}
+$S=\{L\in\Lext:|\Aut L|>2\}$ を NTAL の集合とする。このとき $|S|=143\,329$ である。すべての $L\in S$ は、奇素数位数の自己同型、$\pm1$ 以外の対合、または $g^2=-1$ となる自己同型 $g$ を持ち、これらの各構造を持つ格子は第~\ref{sec:nontrivial} 節で列挙される。
+\end{mainthm}
+
+\begin{proposition}\label{prop:small-groups}
+$S$ の格子のうち、ちょうど $67\,284$ 個は $\Aut L\cong C_2\times C_2$ であり、ちょうど $63\,499$ 個は、$-1$ を唯一の対合とする2群、すなわち位数 $4$, $8$, $16$ の巡回群または位数 $8$, $16$, $32$, $64$ の一般四元数群を自己同型群に持つ。$S$ のすべての格子の群の分布は第~\ref{sec:groups} 節で与える。
+\end{proposition}
+
+\begin{corollary}\label{cor:trivial}
+32次元の極値偶ユニモジュラー格子のうち、自己同型群が $\{\pm1\}$ であるものはちょうど $10\,900\,939$ 個である。
+\end{corollary}
+
+定理~\ref{thm:nontrivial} は、第~\ref{sec:nontrivial} 節と付録~\ref{app:nontrivial} で、格子と、3種類のいずれかの自己同型 $g$ との組 $(L,g)$ の分類によって証明する。$S$ の Gram 行列から直接計算した自己同型群（第~\ref{sec:groups} 節）はその独立な検算であり、それから計算した質量は貼り合わせの質量と一致する（\ref{K-m2}、\ref{K-types}）。
+
+第~\ref{sec:structure} 節では、一覧からさらに性質を読み取る。フレームの分布はすべての類を分ける（命題~\ref{prop:fp-complete}）。これは完全な一覧から初めて分かる事実である。フレームの最大の大きさは $10$ 以上であり、$10$ をとる類はちょうど5個、TAL では $11\le k_{\max}\le16$ であり、$k_{\max}$ は、補題~\ref{lem:frame-sizes} がフレームの大きさに許す $10$ 以上のすべての値をとる。また $L$ の近傍欠損は $32-k_{\max}$ である（命題~\ref{prop:kmax}）。ある $|\Aut L|$ を割る素数は $2,3,5,7,17,31$ である（命題~\ref{prop:primes}）。
+
+\subsection{何が証明され、何が計算されたか}\label{sec:claims}
+
+定理~\ref{thm:classification} の証明は計算機による証明であり、その論理の形は短い（第~\ref{sec:correctness} 節）。$X$ の各 Gram 行列が偶・ユニモジュラー・正定値で、ノルム2のベクトルを持たないことを確認する。$X$ の類は指紋が異なるので互いに等長でない。位数 $|\Aut L|$ は、$S$ の格子については定理~\ref{thm:nontrivial} のものであり、それ以外については2である（それらの指紋は $S$ のすべての格子の指紋と異なるため）。そして
+\[
+\sum_{L\in X}\frac{1}{|\Aut L|}=m
+\]
+が有理数の等式として成り立つ。ここで $m$ は32次元のルートを持たない偶ユニモジュラー格子の King の質量である \cite{Kin03}。各類は質量に正の項を寄与するので、欠けている類はない。
+
+類の個数 $N$ だけなら、定理~\ref{thm:nontrivial} と質量からすでに従う。$N=2m+\sum_{L\in S}(1-2/|\Aut L|)$ だからである（注意~\ref{rem:count}）。定理~\ref{thm:classification} が加えるのは一覧、すなわち各類の具体的な格子とその不変量である。
+
+一覧がどのように見つかったか（第~\ref{sec:method} 節の frame--glue enumeration と、近傍上のランダムウォークによる）は証明の一部ではない。探索が網羅的であることは示されておらず、完全性は質量だけから従う。
+
+証明は、プログラム自体の正しさは証明されていない計算に依拠する：極値性の検査、指紋を計算するプログラム、King の質量の再計算、定理~\ref{thm:nontrivial} の背後の計算である。表~\ref{tab:dependencies} は、そのそれぞれについて行った独立な検査を挙げる。
+
+\subsection{構成}
+
+第~\ref{sec:prelim}〜\ref{sec:correctness} 節で主定理を証明する。第~\ref{sec:prelim} 節では記法を定め、フレームとフレームの分布を定義する。第~\ref{sec:nontrivial} 節では、奇素数位数の自己同型、$\pm1$ 以外の対合、$g^2=-1$ となる自己同型 $g$ という3種の構造によって NTAL を分類する（定理~\ref{thm:nontrivial}）。第~\ref{sec:method} 節では、フレーム・補空間・貼り合わせによって TAL を列挙する。第~\ref{sec:correctness} 節では、質量公式によって定理~\ref{thm:classification} の証明を完結させる。第~\ref{sec:groups} 節と第~\ref{sec:structure} 節では、主定理には不要な結果、すなわち NTAL の自己同型群と一覧の構造を与える。第~\ref{sec:data} 節ではデータ、計算、その検証の仕方を説明し、第~\ref{sec:questions} 節では未解決の問題を挙げる。付録では、一覧を文献と比較し、第~\ref{sec:nontrivial} 節の詳しい証明を成分の一覧とルートのない格子の質量とともに与え、個数の第二の証明と NTAL のための計算を与え、注目すべき格子を説明し、Lean で形式化した命題を挙げ、AI の使用を申告する。

@@ -1,0 +1,55 @@
+% Section 1.  New text; the history paragraphs are taken from the first paper (legacy/p1-01.tex).
+\section{Introduction}\label{sec:intro}
+
+\subsection{Extremal even unimodular lattices of dimension 32}\label{sec:history}
+
+The minimum of an even unimodular lattice of dimension $n$ satisfies $\min L \leq 2\left\lfloor {n/24} \right\rfloor + 2$ \cite[Ch. 7, Cor. 21]{SPLAG}, and $L$ is \emph{extremal} if equality holds; extremal lattices do not exist for large $n$ \cite[Cor. to Thm 1]{MOS75}. In dimension 32 an extremal lattice is one without vectors of norm 2. Dimension 32 is the first dimension in which the genus of even unimodular lattices is far too large to be listed: King's mass-based estimate gives about $1.2 \times 10^{9}$ classes \cite{Kin03}, \cite[\S1.1]{ChT26}. It is also the first dimension in which extremal lattices are numerous.
+
+Several families were known. The \emph{neighbour defect} of an extremal lattice $L$ is $32$ minus the largest rank of the root system of an even $2$-neighbour of $L$, that is, of an even unimodular lattice $L'$ with $[L:L\cap L']=2$ \cite{KV89}; it is $0$ if some neighbour has a root system of full rank. Koch and Venkov showed that there are exactly five extremal lattices of neighbour defect 0, the code lattices of the five doubly even self-dual codes of length 32 and minimum weight 8 \cite[Satz 10]{KV89} (the classification of the codes is quoted there from Conway and Pless \cite{CP80}), and continued the study of dimension 32 in \cite{KV91}. Koch and Nebe found that there are exactly ten extremal lattices of neighbour defect 8 \cite[Thm 1]{KN93}; the twelve codes of their Table 1 give these ten and two of the code lattices of neighbour defect 0 (the non-isometry is stated there with reference to an appendix by Nebe to \cite{KV91}). Lattices with additional structure were classified by mass formulas: the eleven extremal lattices with an automorphism of order 3 without fixed vectors \cite[Thm 1, Table 4, Rem. 3(a)]{Hen13}, using the mass of Eisenstein lattices \cite[Thm 1]{HKN09}; the structures over the Hurwitz order \cite[Thm 5.1]{BN97}; and the four extremal lattices from a genus of Hermitian lattices of rank 2 over ${\mathbb{Z}}\left\lbrack \zeta_{17} \right\rbrack$ \cite[Satz 3.6.9]{Jur15}. The mass of the even unimodular lattices of dimension 32 with an automorphism $g$ with $g^{2} = - 1$ is given in \cite[Thm 2]{HKN12}. Chenevier and Taïbi indicate that a classification of the whole genus of dimension 32 may now be within reach and announce a forthcoming study \cite[§1]{ChT26}. Appendix~\ref{app:literature} identifies in our list the lattices constructed in the literature.
+
+Since every lattice has the automorphisms $\pm 1$, King's mass $m$ \cite{Kin03} gives the lower bound $N \geq 2m \approx 1.0969 \times 10^{7}$ (\S\ref{p1:sec:2.2}). The number $N$ and the classification of the lattices with $|\Aut L|>2$ were first obtained in the preprint \cite{P1}; the complete list is new. Section~\ref{sec:nontrivial} and the appendices contain the proofs of \cite{P1}, revised, so that this paper does not depend on it; \cite{P1} and the database \cite{D} remain as the record of what was found first, and are cited only for comparison and for the labels of the earlier database.
+
+
+\subsection{Main results}\label{sec:main}
+
+Let $\Lext$ be the set of isometry classes of extremal even unimodular lattices of dimension~32, and $N=|\Lext|$. Every $L\in\Lext$ has the automorphisms $\pm1$, so $|\Aut L|\ge 2$.
+
+\begin{mainthm}[classification]\label{thm:classification}
+There are exactly $11\,044\,268$ isometry classes of extremal even unimodular lattices of dimension~32. A complete set of representatives, each given by a Gram matrix, with the order of its automorphism group, is the list $X$ of \cite{Data}.
+\end{mainthm}
+
+We call a lattice $L\in\Lext$ a \emph{TAL} (lattice with trivial automorphism group) if $\Aut L=\{\pm1\}$, and an \emph{NTAL} (lattice with nontrivial automorphisms) otherwise.
+
+\begin{mainthm}[lattices with nontrivial automorphisms]\label{thm:nontrivial}
+Let $S=\{L\in\Lext:|\Aut L|>2\}$ be the set of NTALs. Then $|S|=143\,329$. Every $L\in S$ has an automorphism of odd prime order, an involution other than $\pm1$, or an automorphism $g$ with $g^2=-1$, and the lattices with each of these structures are listed in Section~\ref{sec:nontrivial}.
+\end{mainthm}
+
+\begin{proposition}\label{prop:small-groups}
+Of the lattices of $S$, exactly $67\,284$ have $\Aut L\cong C_2\times C_2$, and exactly $63\,499$ have a $2$-group with $-1$ as its only involution as automorphism group, that is, a cyclic group of order $4$, $8$ or $16$ or a generalized quaternion group of order $8$, $16$, $32$ or $64$. The distribution of the groups of all lattices of $S$ is given in Section~\ref{sec:groups}.
+\end{proposition}
+
+\begin{corollary}\label{cor:trivial}
+Exactly $10\,900\,939$ extremal even unimodular lattices of dimension~32 have automorphism group $\{\pm1\}$.
+\end{corollary}
+
+Theorem~\ref{thm:nontrivial} is proved in Section~\ref{sec:nontrivial} and Appendix~\ref{app:nontrivial} by the classification of the pairs $(L,g)$ of a lattice and an automorphism $g$ of one of the three kinds. The automorphism groups computed directly from the Gram matrices of $S$ (Section~\ref{sec:groups}) are an independent check of it: the masses computed from them agree with the masses of the gluings (\ref{K-m2}, \ref{K-types}).
+
+Section~\ref{sec:structure} reads further properties off the list. The frame distribution separates all classes (Proposition~\ref{prop:fp-complete}), a fact known only from the complete list. The largest size of a frame is at least $10$; exactly five classes attain $10$, the TALs have $11\le k_{\max}\le16$, and $k_{\max}$ takes every value from $10$ on that Lemma~\ref{lem:frame-sizes} allows for the size of a frame; the neighbour defect of $L$ is $32-k_{\max}$ (Proposition~\ref{prop:kmax}). The primes dividing some $|\Aut L|$ are $2,3,5,7,17,31$ (Proposition~\ref{prop:primes}).
+
+\subsection{What is proved and what is computed}\label{sec:claims}
+
+The proof of Theorem~\ref{thm:classification} is computer-assisted, and its logical form is short (Section~\ref{sec:correctness}). Each Gram matrix of $X$ is checked to be even, unimodular, positive definite and without vectors of norm~2; the classes of $X$ are pairwise non-isometric because their fingerprints differ; the orders $|\Aut L|$ are those of Theorem~\ref{thm:nontrivial} for the lattices of $S$, and $2$ for the others, since their fingerprints differ from those of all lattices of $S$; and
+\[
+\sum_{L\in X}\frac{1}{|\Aut L|}=m,
+\]
+King's mass of the rootless even unimodular lattices of dimension~32 \cite{Kin03}, as an identity of rational numbers. Since every class contributes a positive term to the mass, no class is missing.
+
+The number $N$ of classes alone already follows from Theorem~\ref{thm:nontrivial} and the mass, since $N=2m+\sum_{L\in S}(1-2/|\Aut L|)$ (Remark~\ref{rem:count}). What Theorem~\ref{thm:classification} adds is the list: an explicit lattice for each class, with its invariants.
+
+How the list was found, by the frame--glue enumeration of Section~\ref{sec:method} and by random walks on neighbours, is not part of the proof: the search is not shown to be exhaustive, and completeness follows from the mass alone.
+
+The proof rests on computations whose programs are not themselves proved correct: the extremality check, the programs that compute the fingerprints, the recomputation of King's mass, and the computations behind Theorem~\ref{thm:nontrivial}. Table~\ref{tab:dependencies} lists, for each of them, the independent check that was run.
+
+\subsection{Organisation}
+
+Sections~\ref{sec:prelim}--\ref{sec:correctness} prove the main theorems. Section~\ref{sec:prelim} fixes conventions and defines frames and the frame distribution. Section~\ref{sec:nontrivial} classifies the NTALs (Theorem~\ref{thm:nontrivial}), by the three structures of an automorphism of odd prime order, an involution other than $\pm1$, and an automorphism $g$ with $g^2=-1$. Section~\ref{sec:method} enumerates the TALs by frames, complements and gluings. Section~\ref{sec:correctness} closes the proof of Theorem~\ref{thm:classification} by the mass formula. Sections~\ref{sec:groups} and~\ref{sec:structure} give results that are not needed for the main theorems: the automorphism groups of the NTALs and the structure of the list. Section~\ref{sec:data} describes the data, the computations and how to verify them, and Section~\ref{sec:questions} lists open questions. The appendices compare the list with the literature, give the detailed proofs of Section~\ref{sec:nontrivial} with the lists of components and the rootless masses, the second proof of the count and the computations for the NTALs, describe notable lattices, list the statements formalized in Lean, and declare the use of AI.

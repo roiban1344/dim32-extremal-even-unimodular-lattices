@@ -1,0 +1,58 @@
+% Classification of the extremal even unimodular lattices of dimension 32.
+% Build: pdflatex main && pdflatex main   (or: make).  pdfLaTeX only; see README.md.
+\documentclass[11pt]{amsart}
+\input{preamble}
+
+\title[Extremal even unimodular lattices of dimension 32]{Classification of the extremal even unimodular lattices of dimension 32}
+% Three versions, which differ only here (see README.md):
+%   make             draft, author roiban1344, notes and open places shown;
+%   make public      final, author roiban1344 (the version in the public repository);
+%   make submission  final, author's name and ORCID from author-submission.tex, which is not in the
+%                    repository (copy author-submission.example.tex).  The submitted version (Hexagon) and
+%                    Zenodo carry the name and ORCID; the repository does not.
+\ifdefined\finalversion\draftfalse\fi
+\ifdefined\submissionversion\input{author-submission}\else\author{roiban1344}\fi
+\date{\ifdraft Draft, \fi\today}
+\subjclass[2020]{11H06 (primary); 11H55, 11E12, 11F27, 11H56}
+\keywords{even unimodular lattices, extremal lattices, mass formula, automorphism groups, classification}
+
+\begin{document}
+
+\begin{abstract}
+There are exactly $11\,044\,268$ isometry classes of extremal even unimodular lattices of dimension~$32$, that is, of even unimodular lattices of dimension~$32$ without vectors of norm~$2$. We give a representative of each class by a Gram matrix, together with the order of its automorphism group, and prove that the list is complete: its classes are pairwise distinguished by an isometry invariant computed from the cosets of $L/2L$, and the sum of the reciprocals of the orders of their automorphism groups equals King's mass. Exactly $143\,329$ of the lattices have automorphisms other than $\pm1$; we classify them, independently of the list, and describe their automorphism groups. Of the other $10\,900\,939$ lattices, $10\,900\,938$ were found by gluing the lattice spanned by a set of $13$ or $12$ pairwise orthogonal vectors of norm~$8$ in one coset of $L/2L$ to its orthogonal complement, and the last one by a random walk on $2$-neighbours. Every lattice in the list has such a set of at least $10$ vectors, and the primes dividing the orders of the automorphism groups are $2$, $3$, $5$, $7$, $17$ and $31$.
+\end{abstract}
+
+\maketitle
+
+\begin{draftnote}
+This draft merges the two earlier papers (decision K23): the first paper (the number, and the classification of the lattices with $|\Aut L|>2$) and the second (their automorphism groups). Text taken over from them is in \texttt{legacy/} and still uses their numbering of sections, tables and theorems; the new text is in \texttt{sections/}. Red ``To do'' marks open places; red ``migration'' marks places the converter could not translate. Set \verb|\draftfalse| in \texttt{preamble.tex} to hide all notes.
+\end{draftnote}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\input{sections/01-introduction}
+\input{sections/02-preliminaries}
+\input{sections/03-nontrivial}
+\input{sections/04-trivial}
+\input{sections/05-proof}
+\input{sections/06-groups}
+\input{sections/07-structure}
+\input{sections/08-data}
+\input{sections/09-questions}
+
+\appendix
+\input{sections/A-literature}
+\input{sections/app-nontrivial}
+\input{sections/B-components}
+\input{sections/app-count}
+\input{sections/app-computations}
+\input{sections/app-groups}
+\input{sections/E-notable}
+\input{sections/H-uses}
+\input{sections/G-lean}
+\input{sections/F-ai}
+
+\input{references}
+
+\end{document}

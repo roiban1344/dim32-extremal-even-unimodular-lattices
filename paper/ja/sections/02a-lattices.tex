@@ -1,0 +1,111 @@
+% source-sha256: aee0a1e4f6fc90dc8798c11a34ff06e4f4017c2fb0dfb47cacf5a6b491c6a215
+% 第2節の前半（第1論文から、書き直し）の日本語直訳。
+\section{準備}\label{p1:sec:2}\label{p1:s2}\label{sec:prelim}
+
+約束を定め（\S\ref{p1:sec:2.1}）、質量（\S\ref{p1:sec:2.2}）、判別形式・$2$-初等的格子・貼り合わせ（\S\ref{p1:sec:2.3}）、最小多項式が円分多項式である自己同型の与える Hermite 構造（\S\ref{p1:sec:2.4}）を復習する。\S\ref{sec:frames} ではフレームを定義する。\S\ref{sec:frames} 以外はすべて標準的であり、文献と、我々が用いる正確な形を与える。
+
+\subsection{格子と自己同型}\label{p1:sec:2.1}
+\emph{格子}とは、有限階数 $n$ の自由 $\mathbb{Z}$-加群 $L$ に正定値対称双線形形式 $(x,y)$ を備えたもので、基底に関する Gram 行列で与えられる。$(x,x)$ は $x$ の\emph{ノルム}、$\min L$ は零でないベクトルの最小のノルムである。双対は $L^{\#} = \{ y \in L \otimes {\mathbb{Q}}:(y,L) \subset {\mathbb{Z}} \}$ である。$L$ は、$L \subset L^{\#}$ のとき\emph{整}、すべてのノルムが偶数のとき\emph{偶}、$L = L^{\#}$ のとき\emph{ユニモジュラー}であるという。偶ユニモジュラー格子はちょうど8で割り切れる階数に存在する。第~\ref{sec:intro}~節と同じく、32次元の偶ユニモジュラー格子は $\min L = 4$ のとき、すなわち\emph{ルート}（ノルム2のベクトル）を持たないとき極値的であるという。ここでは「ルートを持たない」と「極値的」は同じ意味である。$\Lext$ の格子については\emph{次元}、その部分格子と整数環上の加群については\emph{階数}という。
+
+2つの格子は、形式を保つ $\mathbb{Z}$-線形な全単射があるとき等長であるという。$\Lext$ と $N=|\Lext|$ は第~\ref{sec:intro}~節のとおりとする。$\operatorname{Aut} L$ は $L$ から自身への等長写像のなす有限群である。それは $\pm 1$ を含み、$- 1$ は中心的である。$h \in \operatorname{Aut} L$ に対し、$C(h)$ をその中心化群、$\lbrack h\rbrack$ をその共役類、$L^{h} = \{ x \in L:xh = x \}$ をその固定格子とする（$\operatorname{Aut} L$ は $L$ に右から作用させる）。
+
+\subsection{質量}\label{p1:sec:2.2}
+格子の集合の\emph{質量}とは、その同型類にわたる $\sum 1/|\operatorname{Aut} L|$ のことである。階数 $n$ のすべての偶ユニモジュラー格子の質量は Smith–Minkowski–Siegel の質量公式で与えられる \cite[Ch. 16]{SPLAG}。King は、含みうるルート系にわたる包除によって、ルートを持たない格子の質量を計算した \cite{Kin03}。$n = 32$ のとき、それは $\Lext$ の質量 $m\approx5\,484\,461.65$ であり、その厳密な値は第~\ref{sec:correctness}~節の \eqref{p1:eq:2.1} である。すべての $L$ について $|\operatorname{Aut} L|\ge2$ なので、質量は格子の個数ではない：$2m\le N$ であり、等号はすべての群が $\{\pm1\}$ のときだけ成り立つ。
+
+\subsection{判別形式、2-初等的格子、貼り合わせ}\label{p1:sec:2.3}
+偶格子 $M$ に対し、\emph{判別群} $D(M) = M^{\#}/M$ は\emph{判別形式} $q_{M}(x + M) = (x,x)\operatorname{mod}2{\mathbb{Z}}$ と双線形形式 $b_{M}(x + M,y + M) = (x,y)\operatorname{mod}{\mathbb{Z}}$ を持つ。後者は、$M$ が明らかなときは $b$ と書く \cite{Nik79}。$O( q_{M} )$ をその直交群とし、$\operatorname{Aut} M \rightarrow O( q_{M} )$ の像を $\overline{\operatorname{Aut} M}$ とする。$M$ は $pM^{\#} \subset M$ のとき\emph{$p$-初等}であるといい、このとき $D(M) \cong {\mathbb{F}}_{p}^{s}$ である。$p = 2$ のとき、$q_{M}$ が ${\mathbb{Z}}/2{\mathbb{Z}}$ に値をとるなら $\delta = 0$、そうでなければ $\delta = 1$ とおく。与えられた階数、$s$、$\delta$ を持つ偶2-初等的格子は、存在すれば1つの種をなす \cite[Thm 3.6.2]{Nik79}。奇数の $p$ については、偶 $p$-初等的格子の種は階数と $s$ で決まる（\cite[Ch. 15, Thm 13]{SPLAG}。命題~\ref{p1:Proposition:3.3} の証明の理由~(i)を見よ）。
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.217\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.461\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.217\linewidth}}
+\caption{形式の正規化。$q$ は常に、偶 $\mathbb{Z}$-格子の ${\mathbb{Q}}/2{\mathbb{Z}}$ に値をとる判別形式を表す。}\label{p1:tab:3}\\
+\toprule
+\textrm{対象} & \textrm{形式} & \textrm{場所} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{対象} & \textrm{形式} & \textrm{場所} \\
+\midrule
+\endhead
+偶 $\mathbb{Z}$-格子 $M$ & $D(M)$ 上の $q_{M}(x + M) = (x,x)\operatorname{mod}2{\mathbb{Z}}$ & \S\ref{p1:sec:2.3} \\
+偶 $\mathbb{Z}$-格子 $M$ & $D(M)$ 上の $b_{M}(x + M,y + M) = (x,y)\operatorname{mod}{\mathbb{Z}}$ & \S\ref{p1:sec:2.3} \\
+$p$-初等な $D(M)$、$p$ は奇数 & $Q(a) = (p/2)q_{M}(a) \in {\mathbb{F}}_{p}$、すなわち $q_{M}(a) = 2j/p$ のとき $Q(a) = j$ & \S\ref{p1:sec:4.2}, \S\ref{p1:sec:B.1.1}, \S\ref{p1:sec:D.4} の $\beta_{3}$ \\
+同上、$3q$ の約束 & $3q_{M}(a)\operatorname{mod}3 = 2Q(a)$；行列式の指標は $(2/3)^{\dim} = ( - 1)^{\dim}$ だけ異なる & \S\ref{p1:sec:D.4.6} \\
+2-初等な $D(M)$ & $(\rho,\delta,\operatorname{Br})$：階数、上の $\delta$、Brown 不変量 & \S\ref{p1:sec:2.3}, \S\ref{p1:sec:D.4.6} \\
+${\mathbb{Z}}\left\lbrack \zeta_{k} \right\rbrack$-構造（\S\ref{p1:sec:2.4}） & $(x,y) = \operatorname{Tr}_{{\mathbb{K}}/{\mathbb{Q}}}H(x,y)$ & \S\ref{p1:sec:2.4} \\
+Gauss 格子（付録~\ref{p1:sec:C}） & 付録~\ref{p1:sec:C} で $h$ と書く形式は、\S\ref{p1:sec:2.4} の $H$ に対する $2H$ であり、したがって $(x,y) = \text{ Re }h(x,y)$；ルートは $h(x,x) = 2$；$q(x) = h(x,x)\operatorname{mod}2$；$L/\varpi L$ 上の $\omega(x,y) = h(x,y)\operatorname{mod}\varpi$、$\varpi = 1 + i$ & \S\ref{p1:sec:2.4}（$H' = dH$, $d = 2$）, \S\ref{p1:sec:4.3}, 付録 C \\
+${\mathbb{Z}}\left\lbrack \zeta_{p} \right\rbrack$、$p$ は奇数（\S\ref{p1:sec:4.2}、付録 D） & $\widetilde{H} = \nu^{(p - 3)/2}H$、ただし $(x,y) = \operatorname{Tr}_{{\mathbb{K}}/{\mathbb{Q}}}H(x,y)$ かつ $\nu = \varpi\overline{\varpi}$；$Z/Z^{\ast}$ 上の $a(x,y) = \varpi\widetilde{H}(x,y)\operatorname{mod}\varpi$；付録~\ref{p1:sec:D} では $\widetilde{H}$ を $h$ と書く & 補題~\ref{p1:Lemma:4.4}, \S\ref{p1:sec:D.1} \\
+Eisenstein 格子、$p = 3$（\S\ref{p1:sec:D.4}） & $h = \widetilde{H} = H$、ルートは $h(x,x) = 1$；$D_{3}$ 上の $\beta_{3}(x,y) = 3h(x,y)\operatorname{mod}\varpi$；$D_{2}$ 上の $\beta_{2}(x,y) = 2h(x,y)\operatorname{mod}2\mathcal{O}_{2}$ & \S\ref{p1:sec:D.4.1} \\
+\bottomrule
+\end{longtable}
+}
+
+$F$ と $Z$ が偶ユニモジュラー格子 $L$ の原始的部分格子で $Z = F^{\perp}$ ならば、射影は $D(F)$ と $D(Z)$ を $q_{Z} \circ \varphi = - q_{F}$ となる同型 $\varphi$ によって同一視し、$L = \{ x + y:x \in F^{\#},y \in Z^{\#},\varphi(x + F) = y + Z \}$ である。逆に、そのような $\varphi$ はどれも偶ユニモジュラー格子を定める \cite[§1.5, Prop. 1.6.1]{Nik79}。偶格子 $M$ の偶な上格子は、$D(M)$ の部分群で $q_{M}$ がその上で消えるものに対応する \cite[Prop. 1.4.1]{Nik79}。\S\ref{p1:sec:4.1.1} ではこれを、組 $(L,h)$ についての対応にする（命題~\ref{p1:Proposition:4.1}）。
+
+\begin{lemma}[$O(q)$ の位数]\label{p1:Lemma:2.1}
+$F$ を階数 $d$ の偶正定値格子とし、$V = D(F)$ 上の判別形式を $q$ とする。
+
+\begin{enumerate}[label=(\roman*)]
+\item $F$ が奇素数 $p$ について $p$-初等で $V \cong {\mathbb{F}}_{p}^{s}$ ならば、$O(q)$ は表~\ref{p1:tab:3} の非退化二次形式 $Q$ の直交群である。よって奇数の $s$ に対し $|O(q)| = |\text{GO}_{s}(p)|$、偶数の $s$ に対し $|O(q)| = |\text{GO}_{s}^{\varepsilon}(p)|$ である。ここで $\varepsilon = \chi(( - 1)^{s/2}\operatorname{disc} Q)$ かつ $\chi(\operatorname{disc} Q) = e^{2\pi id/8}\varepsilon_{p}^{- s}$ であり、$\chi$ は $p$ を法とする Legendre 記号、$\varepsilon_{p} = 1$ または $i$ は、それぞれ $p \equiv 1$ または $3$（4を法として）の場合である。
+\item $F$ が不変量 $s$ と $\delta$ を持つ2-初等的格子ならば、$|O(q)|$ は次のとおりである。$\delta = 0$ のとき $|\text{GO}_{s}^{\varepsilon}(2)|$ で、$\varepsilon = +$ となるのは $d \equiv 0$ (mod 8) のとき、かつそのときに限る。$\delta = 1$ かつ $s$ が奇数のとき $|\text{GO}_{s - 1}^{\varepsilon}(2)|$ で、$\varepsilon = +$ となるのは $d \equiv \pm 1$ (mod 8) のとき、かつそのときに限る。$\delta = 1$、$s$ が偶数、$d \equiv 2$ (mod 4) のとき $2|\operatorname{Sp}_{s - 2}(2)|$ である。$\delta = 1$、$s$ が偶数、$d \equiv 0$ (mod 4) のとき $2^{s - 2}|\text{GO}_{s - 2}^{\varepsilon}(2)|$ で、$\varepsilon = +$ となるのは $d \equiv 0$ (mod 8) のとき、かつそのときに限る。
+
+\end{enumerate}
+ここで $\text{GO}$ は非退化二次形式の直交群全体、$\operatorname{Sp}$ は斜交群である。すなわち $|\text{GO}_{2m}^{\varepsilon}(r)| = 2r^{m(m - 1)}( r^{m} - \varepsilon )\prod_{i = 1}^{m - 1}( r^{2i} - 1 )$、奇数の $r$ に対し $|\text{GO}_{2m + 1}(r)| = 2r^{m^{2}}\prod_{i = 1}^{m}( r^{2i} - 1 )$、そして $|\operatorname{Sp}_{2m}(r)| = r^{m^{2}}\prod_{i = 1}^{m}( r^{2i} - 1 )$ である。$m = 0$ のときは $|\text{GO}_{0}^{\varepsilon}(r)| = |\operatorname{Sp}_{0}(r)| = 1$（零空間）であり、$\text{GO}_{2m + 1}(r)$ の公式は $|\text{GO}_{1}(r)| = |\{ \pm 1 \}| = 2$ を与える。
+\end{lemma}
+
+\begin{proof}
+$\gamma(q) = \sum_{x \in V}e^{\pi iq(x)}$ と書く。Milgram の公式 \cite[Appendix~4]{MH73} により $\gamma(q) = |V|^{1/2}e^{2\pi id/8}$ である。${\mathbb{F}}_{2}$ 上の次元 $2m$、型 $\varepsilon$ の非退化二次形式 $P$ に対し $\sum_{x}( - 1)^{P(x)} = \varepsilon 2^{m}$ である。またベクトル $w$ に対し $P(x) + \beta(w,x) = P(x + w) + P(w)$ である。ここで $\beta$ は極形式である。よって $P + \beta(w, \cdot )$ の型は、$P$ の型に $( - 1)^{P(w)}$ を掛けたものである。
+
+\emph{(i).} $p$ は奇数なので、$q$ と $Q$ は互いを決め、$O(q) = O(Q)$ である。$Q = \sum_{j}c_{j}x_{j}^{2}$ と対角化し、二次 Gauss 和を使うと $\gamma(q) = \chi(\operatorname{disc} Q)\varepsilon_{p}^{s}p^{s/2}$ である。これを Milgram の公式と比較する。偶数次元 $s$ の形式が型 $+$ を持つのは、$( - 1)^{s/2}\operatorname{disc} Q$ が平方であるとき、かつそのときに限る。
+
+\emph{(ii).} ここでは $q$ は $(1/2){\mathbb{Z}}/2{\mathbb{Z}}$ に値をとり、$\beta = 2b$ は ${\mathbb{F}}_{2}$ 上の非退化対称双線形形式である。$x \mapsto \beta(x,x)$ は線形なので、すべての $x$ に対し $\beta(x,x) = \beta(x,u)$ となる $u$ がただ1つある。それは $O(q)$ で固定され、$\delta = 0$ であるのは $u = 0$ のとき、かつそのときに限る。$W = u^{\perp} = \{ x:q(x) \in {\mathbb{Z}}/2{\mathbb{Z}} \}$ とおく。$W$ 上では、$Q = q|_{W}$ は極形式 $\beta$ を持つ ${\mathbb{F}}_{2}$-値の二次形式であり、$\beta|_{W}$ の根基は $W \cap \langle u\rangle$ である。
+
+$\delta = 0$ ならば、$W = V$、$O(q) = O(Q)$、$\gamma(q) = \varepsilon 2^{s/2}$ である。
+
+$\delta = 1$ かつ $s$ が奇数ならば、$u \notin W$ である。そうでなければ $W/\langle u\rangle$ が奇数次元 $s - 2$ で非退化交代形式を持つことになるからである。よって $V = W \perp \langle u\rangle$ であり $q(u) = \pm 1/2$、$Q$ は $W$ 上で非退化、そして $O(q) = O(Q)$ である。等長写像は $u$ を固定し、$Q$ の等長写像を $u \mapsto u$ で拡張したものは $q$ を保つからである。さらに $\gamma(q) = \varepsilon 2^{(s - 1)/2}( 1 + e^{\pm \pi i/2} )$ であり、これは $\varepsilon = +$ に対して $d \equiv \pm 1$ (mod 8)、$\varepsilon = -$ に対して $d \equiv 4 \pm 1$ (mod 8) を与える。
+
+$\delta = 1$ かつ $s$ が偶数ならば、$u \in W$ である。$\beta|_{W}$ は奇数次元の空間上の交代形式だからである。よって $q(u) \in \{ 0,1 \}$ であり、すべての $x \notin W$ は $q(x) \in \{ 1/2,3/2 \}$ を満たす。制限は $\operatorname{res}:O(q) \rightarrow O(Q)$ を与える。$x \notin W$ に対し、$W$ 上で $P_{x}(w) = q(x + w) - q(x) = Q(w) + \beta(x,w)$ とおく。$e \notin W$ と $g \in O(Q)$ を固定する。すべての $w \in W$ に対し $\beta(v,gw) = \beta(e,w)$ となるベクトル $v$ は $v_{0}$ と $v_{0} + u$ であり、どちらも $W$ の外にある。$W$ 上で $g$ に等しく $e \mapsto v$ となる写像が $O(q)$ に属するのは、$q(v) = q(e)$ のとき、かつそのときに限る。また $q( v_{0} + u ) = q( v_{0} ) + q(u) + 1$ である。
+
+\emph{$q(u) = 0$ の場合。} $v_{0}$, $v_{0} + u$ のうちちょうど一方が値 $q(e)$ を持つので、$\operatorname{res}$ は全単射である。$Q$ は $W/\langle u\rangle$ 上に非退化形式 $\overline{Q}$ を誘導する。$O(Q) \rightarrow O( \overline{Q} )$ は全射で、その核は $\{ w \mapsto w + \lambda(w)u \}$、$\lambda \in ( W/\langle u\rangle )^{\ast}$ であり、位数は $2^{s - 2}$ である。よって $|O(q)| = 2^{s - 2}|\text{GO}_{s - 2}^{\varepsilon}(2)|$ であり、$\varepsilon$ は $\overline{Q}$ の型である。$P_{e}(u) = 1$ なので、$\gamma(q)$ のうち $e + W$ にわたる和は消え、$\gamma(q) = 2\sum_{W/\langle u\rangle}( - 1)^{\overline{Q}} = \varepsilon 2^{s/2}$ である。よって $d \equiv 0$ (mod 4) であり、$\varepsilon = +$ となるのは $d \equiv 0$ (mod 8) のとき、かつそのときに限る。
+
+\emph{$q(u) = 1$ の場合。} $v_{0}$ と $v_{0} + u$ は同じ値を持つので、$\ker\operatorname{res} = \{ 1,t \}$、ただし $t(x) = x + \beta(x,u)u$ である。$x \notin W$ に対し $P_{x}(u) = 0$ なので、$P_{x}$ は $W/\langle u\rangle$ 上の非退化形式であり、$P_{x + w} = P_{x} + \beta(w, \cdot )$ である。上の注意により、$P_{e + w}$ の型は $P_{e}$ の型に $( - 1)^{q(e + w) - q(e)}$ を掛けたものである。よって、すべての $x \notin W$ について、$q(x)$ は $P_{x}$ の型で決まる。いま $P_{v_{0}} \circ g = P_{e}$ なので、$P_{v_{0}}$ と $P_{e}$ は同じ型を持ち、$q( v_{0} ) = q(e)$ であって、$\operatorname{res}$ は全射である。$Q(u) = 1$ なので、$W/\langle u\rangle$ への制限は同型 $O(Q) \rightarrow \operatorname{Sp}( W/\langle u\rangle ) \cong \operatorname{Sp}_{s - 2}(2)$ である。斜交変換 $h$ は、$w$ を、$h( \overline{w} )$ の持ち上げのうち値 $Q(w)$ を持つものへ送ることによって、一意に持ち上がるからである。よって $|O(q)| = 2|\operatorname{Sp}_{s - 2}(2)|$ である。ここでは $\gamma(q)$ のうち $W$ にわたる和は消え（$w$ と $w + u$ を組にする）、$e + W$ にわたる和は $\pm 2^{s/2}e^{\pi iq(e)}$ なので、$d \equiv 2$ (mod 4) である。
+\end{proof}
+
+\begin{example}[小さい場合の補題~\ref{p1:Lemma:2.1}(ii)]
+$F = A_{1}^{2}$（$d = 2$）に対しては $D(F) \cong {\mathbb{F}}_{2}^{2}$ であり、零でない3つの類は $q = 1/2,1/2,1$ を持つ。よって $\delta = 1$、$s = 2$、$d \equiv 2$ (mod 4) であり、補題は $|O(q)| = 2|\operatorname{Sp}_{0}(2)| = 2$ を与える。自明でない唯一の等長写像は $q = 1/2$ の2つの類を入れ替える。$F = D_{4}$（$d = 4$）に対しては、零でない3つの類はすべて $q = 1$ を持つ。よって $\delta = 0$、$s = 2$ であり、$d ≢ 0$ (mod 8) なので型は $\varepsilon = -$ である。補題は $|\text{GO}_{2}^{-}(2)| = 6$、すなわち3つの類のすべての置換を与える。型 $(8,24)$ の成分である $F = \sqrt{2}E_{8}$（\S\ref{p1:sec:4.1.3}）に対しては、$E_{8}/2E_{8}$ 上で $q(x) = (x,x)/2\operatorname{mod}2$ なので、$s = 8$、$\delta = 0$、$d = 8$ であり、\S\ref{p1:sec:4.1.3} と一致して $|O(q)| = |\text{GO}_{8}^{+}(2)| = 348364800 = |W( E_{8} )|/2$ である。（最初の2つの値は、零でない3つの類の6個の全単射を列挙して確認できる。）
+\end{example}
+
+\subsection{Hermite 構造}\label{p1:sec:2.4}
+$g \in \operatorname{Aut} L$ の最小多項式が円分多項式 $\Phi_{k}$ ならば、$L$ は $\zeta_{k}x = xg$ によって ${\mathbb{Z}}\left\lbrack \zeta_{k} \right\rbrack$ 上のねじれのない加群になり、その階数は $32/\varphi(k)$ で、ただ1つの Hermite 形式 $H$ に対して $(x,y) = \operatorname{Tr} H(x,y)$ である。$g$ を $g'$ に共役で移す等長写像 $L \rightarrow L'$ は、Hermite 格子の等長写像と同じことである。よって、共役を除いた組 $(L,g)$ は Hermite 格子の同型類に対応し、$C(g)$ はユニタリ群 $U(L,H)$ である。組 $( L,g^{- 1} )$ は複素共役格子 $( L,\overline{H} )$ に対応する。それが $(L,H)$ に等長であるのは、ちょうど $g$ が $\operatorname{Aut} L$ において $g^{- 1}$ と共役であるときである。$k = 2^{a}$ のとき $g^{- 1} = - g^{2^{a - 1} - 1}$ であり、$a = 2$ ではこれは $- g$ である。$k = 4$ のとき、ルートを持たない格子の質量 $M_{2}$ は、トレース形式が極値的である Gauss 格子の類にわたる $\sum 1/|U(L,H)|$ である（\S\ref{p1:sec:4.3}）。
+
+$a \geq 2$ とし、$\zeta$ を1の原始 $2^{a}$ 乗根として ${\mathbb{K}} = {\mathbb{Q}}(\zeta)$、その整数環を $\mathcal{O} = {\mathbb{Z}}\lbrack\zeta\rbrack$、また ${\mathbb{K}}^{+} = {\mathbb{Q}}(\zeta + \zeta^{- 1})$、$\mathcal{O}^{+} = \mathcal{O} \cap {\mathbb{K}}^{+}$ とする。元 $\varpi = 1 - \zeta$ は、2の上にある $\mathcal{O}$ のただ1つの素イデアルを生成し、$\mathcal{O}/\varpi\mathcal{O} = {\mathbb{F}}_{2}$ である。$g \in \operatorname{Aut} L$ が $g^{2^{a - 1}} = - 1$ を満たすとする。このとき $L$ は $\zeta x = xg$ によって $\mathcal{O}$-加群であり、ねじれがなく、階数は $r = 32/2^{a - 1}$ である。$g$ は等長写像なので、第1変数について $\mathcal{O}$-線形で Hermite な形式 $H:L \times L \rightarrow {\mathbb{K}}$ で $(x,y) = \operatorname{Tr}_{{\mathbb{K}}/{\mathbb{Q}}}H(x,y)$ となるものがただ1つある。$r$ を $\mathcal{O}$ 上の $L$ の階数と呼ぶ。
+
+\begin{lemma}\label{p1:Lemma:2.2}
+$L$ が偶ユニモジュラーならば、$r$ は偶数である。
+\end{lemma}
+
+\begin{proof}
+$\mathfrak{D}$, $\mathfrak{D}^{+}$, $\mathfrak{D}_{{\mathbb{K}}/{\mathbb{K}}^{+}}$ をそれぞれ ${\mathbb{K}}/{\mathbb{Q}}$, ${\mathbb{K}}^{+}/{\mathbb{Q}}$, ${\mathbb{K}}/{\mathbb{K}}^{+}$ の共役差積とする。したがって $\mathfrak{D} = \mathfrak{D}_{{\mathbb{K}}/{\mathbb{K}}^{+}}\mathfrak{D}^{+}$ である。$\mathcal{O} = \mathcal{O}^{+}\lbrack\zeta\rbrack$ であり、$\zeta$ は $X^{2} - ( \zeta + \zeta^{- 1} )X + 1$ の根なので、$\mathfrak{D}_{{\mathbb{K}}/{\mathbb{K}}^{+}} = ( \zeta - \zeta^{- 1} ) = ( 1 - \zeta^{2} ) = (1 - \zeta)(1 + \zeta)\mathcal{O} = \varpi^{2}\mathcal{O}$ である。$- \zeta$ も1の原始 $2^{a}$ 乗根だからである。$\mathfrak{p}^{+} = \varpi^{2}\mathcal{O} \cap \mathcal{O}^{+}$ とおく。これは2の上にある $\mathcal{O}^{+}$ の素イデアルである。
+
+$H(x,L)$ は $\mathcal{O}$-加群なので、$(x,L) \subset {\mathbb{Z}}$ であるのは $H(x,L) \subset \mathfrak{D}^{- 1}$ のとき、かつそのときに限る。$\mathfrak{D}$ の生成元 $d$ を選び、$H' = dH$ とおく。ユニモジュラー性は $H'(L,L) \subset \mathcal{O}$ を与え、また $H'(x,L) \subset \varpi\mathcal{O}$ ならば $H( \varpi^{- 1}x,L ) \subset \mathfrak{D}^{- 1}$ なので $\varpi^{- 1}x \in L$ である。よって $\omega(x,y) = H'(x,y)\operatorname{mod}\varpi$ は $L/\varpi L \cong {\mathbb{F}}_{2}^{r}$ 上の非退化形式である。複素共役とすべての単数は $\mathcal{O}/\varpi = {\mathbb{F}}_{2}$ に自明に作用するので、それは双線形かつ対称である。
+
+$\omega$ が交代的であることを示せばよい。$x \in L$ を固定し、$\eta = H(x,x) \in {\mathbb{K}}^{+}$ とおく。$\alpha \in \mathcal{O}$ に対し、$L$ が偶であることを $\alpha x$ と $(1 + \alpha)x$ に適用すると、$2\operatorname{Tr}_{{\mathbb{K}}^{+}/{\mathbb{Q}}}( \alpha\overline{\alpha}\eta ) \in 2{\mathbb{Z}}$ と $2\operatorname{Tr}_{{\mathbb{K}}^{+}/{\mathbb{Q}}}( ( \alpha + \overline{\alpha} )\eta ) \in 2{\mathbb{Z}}$ を得る。元 $\alpha\overline{\alpha}$ と $\alpha + \overline{\alpha}$（$\alpha \in \mathcal{O}$）は $\mathbb{Z}$ 上 $\mathcal{O}^{+}$ を張る。実際、トレース $\alpha + \overline{\alpha}$ は $2$ と $\zeta + \zeta^{- 1}$ を含むイデアルをなし、それは $\mathfrak{p}^{+}$ である（$a = 2$ ではそれは $2{\mathbb{Z}}$ であり、$a \geq 3$ では元 $\zeta + \zeta^{- 1} \equiv - \varpi\overline{\varpi}\:( \operatorname{mod}2 )$ の $\mathfrak{p}^{+}$ での付値が1である）。また $1 = 1 \cdot \overline{1}$ は $\mathcal{O}^{+}/\mathfrak{p}^{+} = {\mathbb{F}}_{2}$ を生成する。よって、すべての $t \in \mathcal{O}^{+}$ に対し $\operatorname{Tr}_{{\mathbb{K}}^{+}/{\mathbb{Q}}}(tc) \in {\mathbb{Z}}$、すなわち $\eta \in ( \mathfrak{D}^{+} )^{- 1}$ であり、$H'(x,x) = dc \in \mathfrak{D}( \mathfrak{D}^{+} )^{- 1} = \varpi^{2}\mathcal{O}$ である。したがって $\omega(x,x) = 0$ である。非退化交代形式は偶数次元にしか存在しない。
+\end{proof}
+
+$a = 6$ のとき階数は $r = 1$ なので、補題~\ref{p1:Lemma:2.2} により、32次元の偶ユニモジュラー格子で $g^{32} = - 1$ となる自己同型 $g$ を持つものはない。$a \geq 7$ のとき、最小多項式の次数 $2^{a - 1}$ は32を超える。
+
+\begin{remark}[Hermite 形式の正規化]\label{rem:hermitian-norms}
+表~\ref{p1:tab:3} に3つの正規化を挙げた。ここではそれぞれの理由を、最も小さい例とともに述べる。
+
+\begin{itemize}
+\item \S\ref{p1:sec:2.4} では、$(x,y) = \operatorname{Tr} H(x,y)$（$\mathbb{Q}$ へのトレース）となる形式 $H$ を使う。これは整数格子と直接比較できる。
+\item ${\mathbb{Z}}\lbrack i\rbrack$ に対しては（\S\ref{p1:sec:4.3}、付録~\ref{p1:sec:C}）形式 $h = 2H$ を使う。すると $(x,y) = \text{ Re }h(x,y)$ であり、整数格子と同じくルートは $h(x,x) = 2$ を持つ。例えば $A_{1}\lbrack i\rbrack = A_{1} \otimes {\mathbb{Z}}\lbrack i\rbrack$（命題~\ref{p1:Proposition:C.1}、$\mathbb{Z}$ 上では $A_{1}^{2}$）では、ルート $x$ は $(x,x) = 2$、$H(x,x) = 1$、$h(x,x) = 2$ を持つ。
+\item 奇素数位数 $p$ の元に対しては（補題~\ref{p1:Lemma:4.4}、付録~\ref{p1:sec:D}）スケール変換した形式 $\widetilde{H} = \nu^{(p - 3)/2}H$ を使う。補題~\ref{p1:Lemma:4.4} の格子 $U$ がそれについてユニモジュラーであり、ユニモジュラー Hermite 格子の理論が適用できるからである。$p = 3$ のとき $\widetilde{H} = H$ である。例えば $(x,y) = \operatorname{Tr}( x\overline{y} )$ を持つ $A_{2} = {\mathbb{Z}}\lbrack\omega\rbrack$ では $H(1,1) = 1$ である。
+
+\end{itemize}
+\end{remark}
+
+\begin{remark}[重み]\label{rem:weights}
+本論文の群の位数はすべて、$-1$ を含む群全体 $\operatorname{Aut} L$ の位数である。よって可能な最小の群は位数2の $\{\pm1\}$ である。第~\ref{sec:nontrivial}~節の一覧は、等長を除いた組 $(L,h)$ の、重み $1/|C(h)|$ つきの一覧である。1つの格子はその構造の共役類ごとに1回現れるので、組の一覧は同じ格子を何度も含みうる。付録~\ref{p1:sec:6} で、組を格子ごとにまとめる。対合 $\sigma$ と $-\sigma$ は、$F$ と $K$ を入れ替えた同じ格子を与え（\S\ref{p1:sec:4.1.2}）、Gauss 構造 $g$ と $-g$ は、互いに複素共役な Hermite 格子を与える（\S\ref{p1:sec:2.4}）。\S\ref{p1:sec:4.3} の重み $f/|\mathrm{U}|$ で $f=2$ または $1$ となるのはこのためである。
+\end{remark}
+

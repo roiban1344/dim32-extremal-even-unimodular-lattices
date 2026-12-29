@@ -1,0 +1,40 @@
+% source-sha256: 1a203c897115ce861b309b9261a1c8e5f503dbe8f856bd9c30ebdb2a40565578
+% 付録 G の後半（第2論文から、書き直し）の日本語直訳。
+\subsection{計算}\label{p2:sec:9}\label{p2:s9}
+
+第~\ref{sec:groups} 節の裏付けとなる計算を、そのコードとともに挙げる。計算 C$n$ は表~\ref{p1:tab:11} のものである。
+
+{\small
+\begin{longtable}{@{}lp{0.68\linewidth}l@{}}
+\caption{計算。}\label{p2:tab:11}\\
+\toprule
+id & 計算 & 時間 \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+id & 計算 & 時間 \\
+\midrule
+\endhead
+\calcref{A1} & \S\ref{p1:sec:6.1}(a) の格子のうち、位数が \texttt{IdGroup} の範囲外のもの（\texttt{list} モード）：その不変量（位数、\S\ref{p1:sec:6.1} の項目、共役類の個数）と、互いに異なることの確認\newline{\footnotesize \texttt{research record: A1/}} & — \\
+\calcref{A2} & 各格子のプロファイル：$F^{\ast}(G)$、各因子への作用と分裂を含む主組成列、共役類とその中心化群・フレームシェイプ・固定格子、146880個の最小ベクトルの上の軌道\newline{\footnotesize \texttt{research record: A2/}} & 約 1 時間 \\
+\calcref{A3} & 補題~\ref{p2:Lemma:2.1}--\ref{p2:Lemma:2.4} により位数を検証した表示（\texttt{pc\_presentation\_check}, \texttt{radical\_presentation\_check}, \texttt{chain\_presentation\_check}）；すべての関係式と、$G$ を生成することを整数行列で検査；商と単純切片の位数は、保存された関係子から再構築した表示の上の剰余類の列挙による（\texttt{fpsize1}, \texttt{fpsizes}, \texttt{fpsimp}）；関係式の右辺と生成元を表す語は、\cite{D} のデータのために保存された行列から再計算し、検査プログラムがそれを整数で評価する\newline{\footnotesize \texttt{research record: A3/}} & — \\
+\calcref{A4} & 部分表示の列（補題~\ref{p2:Lemma:2.4}）による切片 $\Omega_{8}^{+}(2)$ と $\Omega_{10}^{+}(2)$：次数の小さい置換表現の上の表示の書き出し、指数の列、$G$ の表示の組み立て（\texttt{export}, \texttt{count}, \texttt{chain}）；最小ベクトルの上の置換表現の上での、最大の2つの群の共役類（\texttt{classes}）\newline{\footnotesize \texttt{research record: A4/}} & 約 15 分 \\
+\calcref{A5} & 最も小さい類の対合 $\sigma$（および選んだ位数3の元）について：固定格子と反固定格子、その自己同型群（bliss）、$C(\sigma)$ の像（\texttt{glue}, \texttt{glues}）；\S\ref{p2:sec:5} の階数16の成分に対する $\operatorname{Aut} F$ の構造（\texttt{autF}）\newline{\footnotesize \texttt{research record: A5/}} & — \\
+\calcref{A6} & 明示的な同型写像による群の名前の確認（\texttt{names} モード；\texttt{IsomorphismGroups} の返した全単射な準同型を検査）\newline{\footnotesize \texttt{research record: A6/}} & — \\
+\calcref{A7} & 型 $3 - (9,14) - 7$ の元を持つ2個の格子が3-近傍であること：判別群の鏡映と、両側剰余類を同定する固定群の位数\newline{\footnotesize \texttt{research record: A7/}} & — \\
+\calcref{A8} & $|\operatorname{Aut} L| = 839808$ に対する $Z( O_{3}(G) )$ の上の不変二次形式と、その26個の零でない元のそれぞれの型（\texttt{zform} モード）\newline{\footnotesize \texttt{research record: A8/}} & — \\
+\calcref{A9} & 層 $\operatorname{SL}(2,9) \circ \operatorname{SL}(2,9)$ を持つ格子：指標の分解（\texttt{tensor}）、可換子代数と階数16の2つの部分格子（\texttt{split16}）、および種 $\text{II}_{16}( 3^{+ 8} )$ におけるその同定\newline{\footnotesize \texttt{research record: A9/}} & — \\
+\calcref{A10} & 固定点のない位数5の元（命題~\ref{p2:Proposition:7.2}）：$|\Aut L|\le2\,000$ かつ $5\mid|\Aut L|$ である $74$ 個の NTAL については、保存された生成元から群全体を整数行列として生成し、その位数を $|\Aut L|$ と照合し、トレース $-8$ の位数 $5$ の元がないことを確認した（\texttt{tools/check\_fpf5.py}）。その他の NTAL についてはプロファイルの共役類のフレームシェイプ。整数で検査した補題~\ref{p2:Lemma:7.1} の行列 $\sqrt{5}$ と $\varphi$、$\sqrt{5}$ への生成元の作用、および1個の格子の icosian 部分（\texttt{parts}）\newline{\footnotesize \texttt{research record: A10/}} & — \\
+\calcref{A11} & 命題~\ref{p2:Theorem:8.2}(ii), (iii)：(ii) で挙げた分解と、(iii) の7個の格子の $\sigma\neq\pm1$ である対合および零でない固定ベクトルを持つ位数 $3$ の元のすべての共役類について、ノルム $2$ 以下の代表を持つ2つの成分の零でない判別類の最小ノルムを、双対格子の短いベクトルから求めたもの（\texttt{parts}, \texttt{allclasses}）。および、対合の型の成分の83個の組 \calcref{C4} との比較（第二の実装）\newline{\footnotesize \texttt{research record: A11/}} & — \\
+\calcref{A12} & \cite{NS} の32次元の79ページ：偶であること、行列式、ルート；極値的なページについては $|\operatorname{Aut} L|$（bliss）と、同じ位数の一覧の格子への等長写像（$T^{\top}GT = G'$ と $|\det T| = 1$ を整数で検査）\newline{\footnotesize \texttt{research record: A12/}} & 65 分 \\
+\calcref{A13} & \S\ref{p2:sec:3} の表~\ref{p2:tab:2}--\ref{p2:tab:4}：$|\operatorname{Aut} L|$、定理~\ref{thm:nontrivial} の部分集合、\texttt{IdGroup} ごとの $S$ の格子の個数を \calcref{C30} の同定の一覧から数えたもの（期待される値はスクリプトに書かれていない）と、Small Groups Library による各 \texttt{IdGroup} の種別（可解、2群、中心、$O_{3}$、\texttt{StructureDescription}）；表~\ref{p1:tab:9} と位数ごとに照合\newline{\footnotesize \texttt{research record: A13/}} & 40 秒 \\
+\calcref{A14} & $|\operatorname{Aut} L| > 10^{5}$ である 奇素数位数の元または自明でない対合を持つ格子のうち、同定の実行で位数を数えていなかった9個についての、その実行の表示の位数：生成元が Gram 行列を保ち、最小ベクトルの上に位数 $|\operatorname{Aut} L|$ の群を生成することを検査し、関係子を検査し、次に次数の小さい置換表現における点の固定群の列を使う（剰余類の列挙と Reidemeister–Schreier）\newline{\footnotesize \texttt{research record: A14/}} & 約 25 分 \\
+\calcref{A15} & \cite[§21]{Neb98q} の格子について、$H = \operatorname{Aut} L$、その交換子群、$F(G)$ の位数4の元の中心化群に対する可換子代数 $\operatorname{End}_{H}( {\mathbb{Q}}^{32} )$；可換子代数の元 $\sqrt{- 5}$ を整数で検査\newline{\footnotesize \texttt{research record: A15/}} & 2 分 \\
+\calcref{A16} & GAP の指標表ライブラリ（\texttt{Maxes}）による $\operatorname{Sp}(6,2)$ の極大部分群とその指数を \cite[$S_{6}(2)$]{ATLAS} と比較\newline{\footnotesize \texttt{research record: A16/}} & — \\
+\bottomrule
+\end{longtable}
+}
+
+プログラムとその版は \S\ref{p1:sec:7.1} のものである。GAP 4.15.1 \cite{GAP}、bliss 0.77 \cite{JK07}、PARI/GP 2.17.3 \cite{PARI}、SageMath 10.9 \cite{Sage}、および Python 3.12 による我々のコードである。これらのプログラムで群を調べた各格子について、\cite{D} のデータは、ラベル、Gram 行列、$\operatorname{Aut} L$ の生成元、表示（整数行列としての生成元、関係式、相対位数）、プロファイル（\S\ref{p2:sec:2.2}）を与える。標準の Python によるプログラムが、生成元が自己同型であること、各表示の関係式が成り立つこと、\cite{D} の $\operatorname{Aut} L$ の生成元が保存された語の積であること、およびその格子に使った補題~\ref{p2:Lemma:2.1}--\ref{p2:Lemma:2.4} の1つが与える上界が $|\operatorname{Aut} L|$ に等しいことを整数で検査する。剰余類の列挙で得た位数は入力である（\S\ref{p2:sec:2.5}）。表~\ref{p2:tab:11} のプログラムと実行は 研究記録 \cite{Rec} にある。
+

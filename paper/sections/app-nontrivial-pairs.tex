@@ -1,0 +1,224 @@
+% source-sha256: 2a8829083a3c0fbec4ae3652ee48373bcf71befccf993690555730daaffeea5a
+% Appendix B, first part (from the first preprint, rewritten).
+\subsection{Complete lists of pairs of a lattice and an automorphism}\label{p1:sec:4}\label{p1:s4}
+
+We list the components and gluings for involutions and odd prime order (\S\S\ref{p1:sec:4.1}--\ref{p1:sec:4.2}), and Gaussian pairs (\S\ref{p1:sec:4.3}). Completeness follows from exhaustive reductions or exact positive mass identities, provided each candidate is valid, listed classes are distinct and their weights are correct. \S\ref{p1:sec:6} then identifies the underlying integer lattices.
+
+\subsubsection{Pairs of prime order and involutions}\label{p1:sec:4.1}
+\paragraph{Gluings of prime order}\label{p1:sec:4.1.1}
+
+Let $h$, $F$, $Z$, $G_Z$, $\overline{G}_F$ and $\overline{G}_Z$ be as in \S\ref{sec:gluing}, and put $G_{F} = \operatorname{Aut} F$; for $p = 2$ we write $K = Z = L^{- h}$. The lattice $L$ is the gluing
+
+\[
+L = L_{\varphi} = \{ x + y:x \in F^{\#},y \in Z^{\#},\varphi(x + F) = y + Z \}
+\]
+
+along the isomorphism $\varphi:F^{\#}/F \rightarrow Z^{\#}/Z$ induced by the projections, which satisfies $q_{Z} \circ \varphi = - q_{F}$.
+
+\begin{proposition}\label{p1:Proposition:4.1}
+Fix $F$ and $( Z,h|_{Z} )$ up to isometry. Let $\operatorname{Iso}( q_{F}, - q_{Z} )$ be the set of isomorphisms $\varphi$ with $q_{Z} \circ \varphi = - q_{F}$.
+
+\begin{enumerate}[label=(\roman*)]
+\item For every $\varphi \in \operatorname{Iso}( q_{F}, - q_{Z} )$, $L_{\varphi}$ is an even unimodular lattice and $\operatorname{id}_{F} \perp h|_{Z}$ extends to an automorphism $h_{\varphi}$ of $L_{\varphi}$ of order $p$ with fixed lattice $F$.
+\item $\varphi \mapsto ( L_{\varphi},h_{\varphi} )$ induces a bijection between the double cosets
+\[
+{\overline{G}}_{Z}\backslash\operatorname{Iso}( q_{F}, - q_{Z} )/{\overline{G}}_{F}
+\]
+and the isometry classes of pairs $(L,h)$ with these $F$ and $( Z,h|_{Z} )$, where $L$ runs over all even unimodular lattices of dimension 32.
+\item The stabilizer $\operatorname{Stab}(\varphi) = \{ (u,v) \in G_{F} \times G_{Z}:\overline{v}\varphi{\overline{u}}^{- 1} = \varphi \}$ is isomorphic to $C( h_{\varphi} )$.
+\item Consequently
+
+\end{enumerate}
+
+\begin{equation}\label{p1:eq:4.1}
+\sum_{\lbrack\varphi\rbrack}\frac{1}{|\operatorname{Stab}(\varphi)|} = \frac{|\operatorname{Iso}( q_{F}, - q_{Z} )|}{|G_{F}||G_{Z}|}.
+\end{equation}
+
+\end{proposition}
+
+\begin{proof}
+(i) $L_{\varphi}$ is even unimodular since $\varphi$ is an anti-isometry of discriminant forms \cite[Prop. 1.4.1, 1.6.1]{Nik79}. The element $h|_{Z}$ acts trivially on $Z^{\#}/Z$: for $p = 2$ because $Z^{\#}/Z$ is 2-elementary, and for odd $p$ because $(1 - h)Z^{\#} \subset Z$ \cite[proof of Lemma 4.2]{Neb13b}. Hence $\operatorname{id}_{F} \perp h|_{Z}$ preserves $L_{\varphi}$. (ii) and (iii): an isometry $L_{\varphi} \rightarrow L_{\varphi'}$ commuting with $h_{\varphi}$, $h_{\varphi'}$ maps $F$ to $F$ and $Z$ to $Z$, so it is a pair $(u,v) \in G_{F} \times G_{Z}$ with $\overline{v}\varphi{\overline{u}}^{- 1} = \varphi'$, and conversely. Taking $\varphi = \varphi'$ gives (iii). (iv) is the orbit–stabilizer formula for the action of $G_{F} \times G_{Z}$ on $\operatorname{Iso}( q_{F}, - q_{Z} )$.
+\end{proof}
+
+When $\operatorname{Iso}( q_{F}, - q_{Z} )$ is non-empty, $|\operatorname{Iso}( q_{F}, - q_{Z} )| = |O( q_{F} )|$. Identity \eqref{p1:eq:4.1} is what makes the lists complete: the right side is computed from $|O( q_{F} )|$, $|G_{F}|$ and $|G_{Z}|$ alone, every term of the left side is positive, so a list of double cosets whose left side equals the right side contains every double coset. Every pair $(L,h)$ with $L \in \mathcal{L}$ arises from components $F$ and $Z$ of minimum at least 4, so we list all components of minimum at least 4 in the relevant genera, list all double cosets for each pair of components, prove the lists complete by \eqref{p1:eq:4.1}, and then keep the double cosets for which $L_{\varphi}$ has no vector of norm 2. Each component list is in turn proved complete in Appendix~\ref{p1:sec:B}: for involutions by an enumeration that provably reaches every lattice in question (for type $(8,24)$ together with identity \eqref{p1:eq:B.1}, Theorem~\ref{p1:Theorem:B.3}), for elements of odd prime order by an exact equality with the mass of the genus or of its rootless part.
+
+\begin{example}[a gluing in rank 16]
+This example shows Proposition~\ref{p1:Proposition:4.1} and identity \eqref{p1:eq:4.1} on the smallest familiar case. Let $L = E_{8} \perp E_{8}$ and let $\sigma$ exchange the two summands, $(x,y)\sigma = (y,x)$. Then $F = L^{\sigma} = \{ (x,x) \}$ and $K = L^{- \sigma} = \{ (x, - x) \}$ ($x \in E_{8}$) are both isometric to $\sqrt{2}E_{8}$. Their duals are $F^{\#} = \{ (x,x)/2 \}$ and $K^{\#} = \{ (x, - x)/2 \}$, so $D(F) \cong D(K) \cong E_{8}/2E_{8}$. The gluing $\varphi$ sends $(x,x)/2 + F$ to $(x, - x)/2 + K$, and $(x,x)/2 + (x, - x)/2 = (x,0)$, so $L_{\varphi}$ is $E_{8} \perp E_{8}$ again.
+
+No other gluing of these two components exists. The argument of Proposition~\ref{p1:Proposition:4.1} works in any rank, and the right side of \eqref{p1:eq:4.1} is $|O( q_{F} )|/|\operatorname{Aut} F|^{2}$, where $|\operatorname{Aut} F| = |W( E_{8} )| = 696729600$ and $|O( q_{F} )| = |\text{GO}_{8}^{+}(2)| = |W( E_{8} )|/2$ (the example after Lemma~\ref{p1:Lemma:2.1}). So the right side is $1/( 2|W( E_{8} )| )$. On the left, $C(\sigma)$ consists of the pairs $(w,w)$ with $w \in W( E_{8} )$ and their products with $\sigma$, so $|C(\sigma)| = 2|W( E_{8} )|$. This single term already equals the right side, and every term is positive. Hence an even unimodular lattice of rank 16 with an involution whose fixed lattice and its complement are both $\sqrt{2}E_{8}$ is $E_{8} \perp E_{8}$; for instance $D_{16}^{+}$ has no such involution. The same mechanism, that $W( E_{8} ) \rightarrow O( q_{F} )$ is onto, gives exactly one double coset for each lattice $K$ of type $(8,24)$ (\S\ref{p1:sec:4.1.3}).
+\end{example}
+
+\paragraph{Orientation}\label{p1:sec:4.1.2}
+
+The involutions $\sigma$ and $- \sigma$ give the same integer lattice. If $F \nsim K$, the inverse gluing belongs to the list with the components interchanged, so one of the two orientations suffices. If $F \cong K$, inversion sends $\lbrack\varphi\rbrack$ to $\left\lbrack \varphi^{- 1} \right\rbrack$ within the same list. These classes coincide exactly when $\sigma$ is conjugate to $- \sigma$. \S\ref{p1:sec:6.1} uses this relation to define involution entries. No element-assignment count is needed for this identification.
+
+\paragraph{The five types}\label{p1:sec:4.1.3}
+
+Let $\sigma \neq \pm 1$ be an involution of $L \in \mathcal{L}$ of type $(d,32 - d)$, $d \leq 16$ (\S\ref{p1:sec:4.1.2}). The components $F = L^{\sigma}$ and $K = L^{- \sigma}$ are even, 2-elementary ($2F^{\#} \subset F$), of minimum at least 4, and their discriminant forms are anti-isometric. Hence they have the same invariants $s$ ($F^{\#}/F \cong {\mathbb{F}}_{2}^{s}$) and $\delta$ ($\delta = 0$ if $q_{F}(x) = (x,x)\operatorname{mod}2{\mathbb{Z}}$ takes integral values, $\delta = 1$ otherwise). Appendix~\ref{p1:sec:B.2} lists all such lattices in the ranks that occur (Table~\ref{p1:tab:B2}); for $d \leq 15$ there is exactly one $F$, of the form $\sqrt{2}U$ with $U$ unimodular. Table~\ref{p1:tab:5} shows the components of each type.
+
+\textbf{Extremality.} By the proof of Proposition~\ref{p1:Proposition:3.2}, $F$ contains $\sqrt{2}U$ with $U$ unimodular and $\min U \geq 2$, so $F^{\#} \subset U/\sqrt{2}$ and every non-zero vector of $F^{\#}$ has norm at least 1; the same holds for $K$. A vector of $L_{\varphi}$ outside $F \perp K$ is $x + y$ with $x \in F^{\#} \smallsetminus F$, $y \in K^{\#} \smallsetminus K$, and if it has norm 2 then $(x,x) = (y,y) = 1$. Vectors of $F \perp K$ have norm 0 or at least 4. Hence \emph{$L_{\varphi}$ is extremal if and only if there is no class $a \in F^{\#}/F$ such that both $a$ and $\varphi(a)$ contain a vector of norm 1.} This depends only on the double coset of $\varphi$ and is decided from the lists of the classes of norm 1 in $F^{\#}/F$ and $K^{\#}/K$.
+
+\textbf{Gluings.} For each pair $(F,K)$ of components, the double cosets of Proposition~\ref{p1:Proposition:4.1}(ii) were listed by computing a canonical form of $\varphi$ under ${\overline{G}}_{K} \times {\overline{G}}_{F}$ (\S\ref{p1:sec:7.2}) and generating new classes by composing $\varphi$ with reflections $x \mapsto x + 2b(x,v)v$ of $F^{\#}/F$ in elements with $q_{F}(v) \equiv 1$, and by random walks, among them walks that keep a given element of a known stabilizer \calcref{C4}.
+
+How the classes were found plays no role: for each of the 83 pairs of components of types $(15,17)$, $(14,18)$, $(12,20)$ and $(16,16)$, the sum of $1/|\operatorname{Stab}(\varphi)|$ over the listed classes equals, as a fraction, the value of the right side of \eqref{p1:eq:4.1} computed below, where $|\operatorname{Iso}( q_{F}, - q_{K} )| = |O( q_{F} )|$ since the list is not empty. The value of $|O( q_{F} )|$ was computed as $R( q_{F} )$, where $R(q) = n(q)R( q|_{H^{\perp}} )$, $n(q)$ is the number of ordered pairs $(x,y)$ with $q(x) = q(y) = 0$ and $b(x,y) = 1/2$, and $H = \langle x,y\rangle$ for one such pair; for forms on a group of rank at most 3 and for forms without such pairs, $R(q) = |O(q)|$ is counted exhaustively. The stabilizer of $(x,y)$ in $O(q)$ is isomorphic, by restriction to $H^{\perp}$, to $O( q|_{H^{\perp}} )$, and its orbit has at most $n(q)$ elements, so $|O(q)| \leq n(q)|O( q|_{H^{\perp}} )|$ and, by induction on the rank of the group, $R(q) \geq |O(q)|$, whether or not $O(q)$ is transitive on these pairs. It was computed once for each genus, since the lattices of a genus have isometric discriminant forms \cite[Cor. 1.9.4]{Nik79}. The listed classes are distinct, so their sum is at most the true right side of \eqref{p1:eq:4.1}, which is at most the one computed with $R( q_{F} )$; since the two ends are equal, the list is complete and $R( q_{F} ) = |O( q_{F} )|$. Independently of the program for $R$, every recorded value equals the closed formula of Lemma~\ref{p1:Lemma:2.1}(ii), which the checks of \S\ref{p1:sec:7.4} recompute from the rank of $F$ and the invariants $s$, $\delta$ of its Gram matrix; so the right side of \eqref{p1:eq:4.1} is the true one. \emph{In short}, $R(q)$ counts pairs $(x,y)$ with $q(x) = q(y) = 0$ and $b(x,y) = 1/2$ and recurses on their orthogonal complement; this gives an upper bound for $|O(q)|$ and hence for the right side of \eqref{p1:eq:4.1}, while the sum over the listed classes is a lower bound for the true right side; when the two agree, both the list and the value are certified. The closed formula of Lemma~\ref{p1:Lemma:2.1}(ii) confirms the value independently. The numbers of classes and of extremal classes are in Tables~\ref{p1:tab:5} and \ref{p1:tab:6}.
+
+\textbf{Type $(15,17)$.} $F = \sqrt{2}A_{15}^{+}$, where $A_{15}^{+}$ is the unimodular lattice of rank 15 without vectors of norm 1 \cite[Table 16.7]{SPLAG}, and $K$ is the unique lattice of rank 17 with $s = 15$, $\delta = 1$ and minimum at least 4. There are $82\,086$ classes, $20\,502$ of them extremal. The type $(17,15)$ needs no list of its own: by \S\ref{p1:sec:4.1.2} its pairs $(L, - \sigma)$ are the inverse gluings $\left\lbrack \varphi^{- 1} \right\rbrack$ of the classes of this list, and Table~\ref{p1:tab:5} counts $M$ for both orientations.
+
+\textbf{Type $(14,18)$.} $F = \sqrt{2}( E_{7}^{2} )^{+}$, and $K$ is one of five lattices of rank 18 with $s = 14$, $\delta = 1$. There are $54\,649$ classes, $16\,590$ of them extremal.
+
+\textbf{Type $(12,20)$.} $F = \sqrt{2}D_{12}^{+}$, and $K$ is one of the 66 lattices of rank 20 with $s = 12$, $\delta = 1$ and minimum at least 4 \calcref{C5}. There are $27\,434$ classes, $13\,798$ of them extremal.
+
+\textbf{Type $(16,16)$.} There are ten components of rank 16, one for each $(s,\delta)$ with $s \in \{ 8,10,12,14 \}$ except $(8,1)$, and three with $s = 16$: $\sqrt{2}E_{8}^{2}$ and $\sqrt{2}D_{16}^{+}$ ($\delta = 0$) and $\sqrt{2}( D_{8}^{2} )^{+}$ ($\delta = 1$). Components with equal $(s,\delta)$ give the eleven pairs of Table~\ref{p1:tab:6}. In ten of them $F \cong K$, and $(L,\sigma)$, $(L, - \sigma)$ are both in the list (\S\ref{p1:sec:4.1.2}); for the pair $( \sqrt{2}E_{8}^{2},\sqrt{2}D_{16}^{+} )$ the mass with both orientations counts this list twice. The pair $s = 16$, $\delta = 1$ alone has $222\,208$ classes before retaining only the extremal pairs.
+
+\textbf{Type $(8,24)$.} Here the gluing is trivial and the work is in the list of $K$. The only possible $F$ is $\sqrt{2}E_{8}$ (Appendix~\ref{p1:sec:B.2}), with $\operatorname{Aut} F = W( E_{8} )$, and $q_{F}$ is the quadratic form $x \mapsto (x,x)/2\operatorname{mod}2$ on $E_{8}/2E_{8}$. It is well known that $W( E_{8} ) \rightarrow O( q_{F} ) = \text{ GO}_{8}^{+}(2)$ is onto with kernel $\{ \pm 1 \}$. By Proposition~\ref{p1:Proposition:4.1}, ${\overline{G}}_{F} = O( q_{F} )$ acts simply transitively on $\operatorname{Iso}( q_{F}, - q_{K} )$, so for each $K$ there is exactly one double coset; and for every $v \in \operatorname{Aut} K$ there are exactly two $u \in W( E_{8} )$ with $(u,v) \in \operatorname{Stab}(\varphi)$, so $|C(\sigma)| = 2|\operatorname{Aut} K|$. Thus the pairs $(L,\sigma)$ of type $(8,24)$ correspond to the lattices $K$, and their contribution to $M$, counted for $\sigma$ and $- \sigma$, is $\sum_{K}1/|\operatorname{Aut} K|$. By Proposition~\ref{p1:Proposition:B.2}, $L$ is extremal if and only if $\min K \geq 4$ and $\min K^{\#} \geq 2$. There are exactly $14\,482$ such $K$ (Theorem~\ref{p1:Theorem:B.3} and \S\ref{p1:sec:B.3}), with
+
+\[
+\sum_{K}\frac{1}{|\operatorname{Aut} K|} = \frac{4770461726538527}{792723456000} \approx 6017.813
+\]
+
+\calcref{C6}.
+
+{\small
+\begin{longtable}{l>{\raggedright\arraybackslash\hspace{0pt}}p{0.180\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.197\linewidth}rr>{\raggedright\arraybackslash\hspace{0pt}}p{0.123\linewidth}}
+\caption{Involution pairs: components, gluing classes, extremal classes and mass $M = \sum 1/|\operatorname{Stab}(\varphi)|$ over the extremal classes, with both orientations. For type $(8,24)$ only the lattices $K$ that give extremal lattices are listed, so its classes are all extremal. Components of type $(16,16)$ are detailed in Table~\ref{p1:tab:6} \calcref{C4,C5,C6,C7}.}\label{p1:tab:5}\\
+\toprule
+\textrm{type} & \textrm{$F$} & \textrm{$K$} & \textrm{classes} & \textrm{extremal} & \textrm{$M$ (approx.)} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{type} & \textrm{$F$} & \textrm{$K$} & \textrm{classes} & \textrm{extremal} & \textrm{$M$ (approx.)} \\
+\midrule
+\endhead
+$(15,17)$ & $\sqrt{2}A_{15}^{+}$; 1, $s = 15$, $\delta = 1$ & 1 class, $s = 15$, $\delta = 1$ & $82\,086$ & $20\,502$ & $9664.170$ \\
+$(14,18)$ & $\sqrt{2}( E_{7}^{2} )^{+}$; 1, $s = 14$, $\delta = 1$ & 5 classes, $s = 14$, $\delta = 1$ & $54\,649$ & $16\,590$ & $6876.012$ \\
+$(12,20)$ & $\sqrt{2}D_{12}^{+}$; 1, $s = 12$, $\delta = 1$ & 66 classes, $s = 12$, $\delta = 1$ & $27\,434$ & $13\,798$ & $5507.962$ \\
+$(8,24)$ & $\sqrt{2}E_{8}$; 1, $s = 8$, $\delta = 0$ & $14\,482$ lattices, $s = 8$ & $14\,482$ & $14\,482$ & $6017.813$ \\
+$(16,16)$ & 10 classes, $8 \leq s \leq 16$ & same & $233\,544$ & $46\,805$ & $9883.635$ \\
+\bottomrule
+\end{longtable}
+}
+
+{\small
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{longtable}{l>{\raggedright\arraybackslash\hspace{0pt}}p{0.11\linewidth}rrrrr}
+\caption{The eleven pairs of components of type $(16,16)$. In each pair $F \cong K$ except the one marked $F \nsim K$, whose $M$ is counted for both orientations. $M$ is the exact mass of the extremal classes. For the pair with $F\nsim K$ the orders $|\operatorname{Aut} F|$ are those of the adjacent rows. ``$\#4$'' is the number of extremal classes with $|\operatorname{Stab}(\varphi)| = 4$. A dash in the column of components: the genus of $F$ contains exactly one lattice of minimum at least 4, and $F \cong K$ is that lattice.}\label{p1:tab:6}\\
+\toprule
+\textrm{$s$, $\delta$} & \textrm{compo\-nents} & \textrm{$|\operatorname{Aut} F|$} & \textrm{classes} & \textrm{extremal} & \textrm{$\#4$} & \textrm{$M$} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{$s$, $\delta$} & \textrm{compo\-nents} & \textrm{$|\operatorname{Aut} F|$} & \textrm{classes} & \textrm{extremal} & \textrm{$\#4$} & \textrm{$M$} \\
+\midrule
+\endhead
+8, 0 & — & $89\,181\,388\,800$ & 2 & 2 & 0 & $\tfrac{1}{22830435532800}$ \\
+10, 0 & — & $21\,139\,292\,160$ & 9 & 4 & 0 & $\tfrac{255}{3758096384}$ \\
+10, 1 & — & $743\,178\,240$ & 4 & 4 & 0 & $\tfrac{1}{6193152}$ \\
+12, 0 & — & $195\,689\,447\,424$ & 122 & 33 & 0 & $\tfrac{7139633}{7247757312}$ \\
+12, 1 & — & $754\,974\,720$ & 72 & 33 & 0 & $\tfrac{16750411}{251658240}$ \\
+14, 0 & — & $53\,271\,016\,243\,200$ & 1461 & 135 & 0 & $\tfrac{151662361}{469762048}$ \\
+14, 1 & — & $32\,614\,907\,904$ & 6108 & 1702 & 667 & $\tfrac{11480973667}{50331648}$ \\
+16, 0 & $\sqrt{2}E_{8}^{2}$, $\sqrt{2}E_{8}^{2}$ & $970\,864\,271\,032\,320\,000$ & 1337 & 81 & 0 & $\tfrac{5800534177}{13212057600}$ \\
+16, 0 & $\sqrt{2}E_{8}^{2}$, $\sqrt{2}D_{16}^{+}$ ($F \nsim K$) & --- & 1080 & 51 & 0 & $2 \cdot \tfrac{3198263}{5160960}$ \\
+16, 0 & $\sqrt{2}D_{16}^{+}$, $\sqrt{2}D_{16}^{+}$ & $685\,597\,979\,049\,984\,000$ & 1141 & 74 & 0 & $\tfrac{925264055}{1056964608}$ \\
+16, 1 & $\sqrt{2}( D_{8}^{2} )^{+}$, $\sqrt{2}( D_{8}^{2} )^{+}$ & $53\,271\,016\,243\,200$ & $222\,208$ & $44\,686$ & $34\,940$ & $\tfrac{8502033728743}{880803840}$ \\
+\bottomrule
+\end{longtable}
+}
+
+\subsubsection{Elements of odd prime order}\label{p1:sec:4.2}
+We use the notation of \S\ref{p1:sec:3.3} and \S\ref{p1:sec:4.1.1} with $h$ of odd prime order $p$ and type $p - (z,f) - s$.
+
+\begin{lemma}\label{p1:Lemma:4.2}
+If $\min Z \geq 4$, then $\min Z^{\#} \geq 2(p - 1)/p$.
+\end{lemma}
+
+\begin{proof}
+Let $0 \neq y \in Z^{\#}$ and $\beta = (y,y)$. Since $( 1 - h^{i} )y \in Z$ is non-zero for $1 \leq i < p$ \cite[proof of Lemma 4.2]{Neb13b}, its norm is at least 4. As $\sum_{i = 0}^{p - 1}yh^{i} = 0$, we have $\sum_{i = 1}^{p - 1}( y,yh^{i} ) = - \beta$, and $4(p - 1) \leq \sum_{i = 1}^{p - 1}( y - yh^{i},y - yh^{i} ) = 2(p - 1)\beta + 2\beta = 2p\beta$.
+\end{proof}
+
+\begin{lemma}\label{p1:Lemma:4.3}
+Let $\min F \geq 4$ and $\min Z \geq 4$. Then $L_{\varphi}$ has a vector of norm 2 if and only if there are $a \in F^{\#}/F$ containing a vector of norm $2/p$ and $b \in Z^{\#}/Z$ containing a vector of norm $2 - 2/p$ with $\varphi(a) = b$.
+\end{lemma}
+
+\begin{proof}
+A vector of norm 2 is $x + y$ with $x \in F^{\#}$, $y \in Z^{\#}$ and $(x,x) + (y,y) = 2$; neither is 0 by the assumption on the minima. Since $F^{\#}/F$ has exponent $p$, $px \in F$, so $p(x,x) = (px,x) \in {\mathbb{Z}}$ and $p^{2}(x,x) = (px,px) \in 2{\mathbb{Z}}$; as $p$ is odd, $p(x,x)$ is even and $(x,x) \in (2/p){\mathbb{Z}}$, and $(y,y) \geq 2 - 2/p$ by Lemma~\ref{p1:Lemma:4.2}. Hence $(x,x) = 2/p$ and $(y,y) = 2 - 2/p$. Conversely, if $x \in a$ has norm $2/p$ and $y \in b$ has norm $2 - 2/p$, then $x + y \in L_{\varphi}$ has norm 2.
+\end{proof}
+
+In particular, if $F^{\#}$ has no vector of norm $2/p$ or $Z^{\#}$ has none of norm $2 - 2/p$, every gluing is extremal.
+
+\begin{lemma}\label{p1:Lemma:4.4}
+Let $\varpi = 1 - \zeta_{p}$. There is a Hermitian form $\widetilde{H}$ on $Z$ over ${\mathbb{Z}}\left\lbrack \zeta_{p} \right\rbrack$, a rescaling of the one with trace $( \cdot , \cdot )$, such that $Z^{\ast} ≔ \{ x:\widetilde{H}(x,Z) \subset {\mathbb{Z}}\left\lbrack \zeta_{p} \right\rbrack \}$ equals $\varpi Z^{\#}$, $Z^{\ast} \subset Z \subset \varpi^{- 1}Z^{\ast}$, and $Z/Z^{\ast}$ carries a non-degenerate alternating form over ${\mathbb{F}}_{p}$. Hence $z - s$ is even, and the lattices $U$ with $Z^{\ast} \subset U \subset Z$ corresponding to maximal isotropic subspaces are unimodular for $\widetilde{H}$, of rank $z$ and index $p^{(z - s)/2}$ in $Z$.
+\end{lemma}
+
+\begin{proof}
+Let ${\mathbb{K}} = {\mathbb{Q}}(\zeta_{p})$, $\mathcal{O} = {\mathbb{Z}}\left\lbrack \zeta_{p} \right\rbrack$, on which $h$ acts as $\zeta_{p}$, and ${\mathbb{K}}^{+}$ its real subfield. The different of ${\mathbb{K}}/{\mathbb{Q}}$ is $\mathfrak{D} = \varpi^{p - 2}\mathcal{O}$, and, since $\zeta_{p} \equiv 1\:( \operatorname{mod}\varpi )$, complex conjugation acts trivially on $\mathcal{O}/\varpi = {\mathbb{F}}_{p}$. Let $H$ be the Hermitian form with $(x,y) = \operatorname{Tr}_{{\mathbb{K}}/{\mathbb{Q}}}H(x,y)$, so that $Z^{\#} = \{ x:H(x,Z) \subset \mathfrak{D}^{- 1} \}$. Put $\nu = \varpi\overline{\varpi}$, a totally positive element of ${\mathbb{K}}^{+}$ with $\nu\mathcal{O} = \varpi^{2}\mathcal{O}$, let $\beta = \nu^{(p - 3)/2}$, so that $\beta\mathcal{O} = \varpi^{p - 3}\mathcal{O}$, and $\widetilde{H} = \beta H$, again Hermitian since $\beta$ is real. Then $\widetilde{H}(x,Z) \subset \mathcal{O}$ if and only if $H(x,Z) \subset \varpi\mathfrak{D}^{- 1}$, so $Z^{\ast} = \varpi Z^{\#}$. Since $\varpi$ acts as $1 - h$ and $(1 - h)Z^{\#} \subset Z$ \cite[proof of Lemma 4.2]{Neb13b}, $Z^{\ast} \subset Z$; and $H(Z,Z) \subset \mathfrak{D}^{- 1}$ gives $\widetilde{H}(Z,Z) \subset \varpi^{- 1}\mathcal{O}$, so $\varpi Z \subset Z^{\ast}$. The index is $\left\lbrack Z:Z^{\ast} \right\rbrack = \left\lbrack Z^{\#}:\varpi Z^{\#} \right\rbrack/\left\lbrack Z^{\#}:Z \right\rbrack = p^{z - s}$.
+
+On $Z/Z^{\ast}$ put $a(x,y) = \varpi\widetilde{H}(x,y)\operatorname{mod}\varpi \in {\mathbb{F}}_{p}$. It is well defined since $\widetilde{H}(Z^{\ast},Z) \subset \mathcal{O}$ and $\widetilde{H}(Z,Z^{\ast}) = \overline{\widetilde{H}(Z^{\ast},Z)} \subset \mathcal{O}$, and non-degenerate since $\varpi\widetilde{H}(x,Z) \subset \varpi\mathcal{O}$ means $x \in Z^{\ast}$. As $\overline{\varpi} = - \zeta_{p}^{- 1}\varpi \equiv - \varpi\:( \operatorname{mod}\varpi^{2} )$, $a(y,x) = - a(x,y)$. Finally $\widetilde{H}(x,x) \in {\mathbb{K}}^{+} \cap \varpi^{- 1}\mathcal{O}$, and elements of ${\mathbb{K}}^{+}$ have even $\varpi$-adic valuation because $\varpi$ is ramified in ${\mathbb{K}}/{\mathbb{K}}^{+}$; so $\widetilde{H}(x,x) \in \mathcal{O}$ and $a(x,x) = 0$. Thus $a$ is a non-degenerate alternating form, and $z - s$ is even.
+
+The dual of $Z^{\ast}$ with respect to $\widetilde{H}$ is $Z$ (because $\widetilde{H}(x,\varpi Z^{\#}) \subset \mathcal{O}$ if and only if $H( x,Z^{\#} ) \subset \mathfrak{D}^{- 1}$). Hence for $Z^{\ast} \subset U \subset Z$ the $\widetilde{H}$-dual $U^{\ast}$ satisfies $U^{\ast} \subset Z$, and $U^{\ast}/Z^{\ast}$ is the orthogonal of $U/Z^{\ast}$ for $a$. If $U/Z^{\ast}$ is maximal isotropic, it equals its orthogonal, so $U^{\ast} = U$.
+\end{proof}
+
+\textbf{Roots of unimodular sublattices.} Let $U$ be as in Lemma~\ref{p1:Lemma:4.4}, with the form $\widetilde{H}$ of Lemma~\ref{p1:Lemma:4.4}. If $x \in U$ is a root, then $\mathcal{O}x$ is an orthogonal summand of $U$ isometric to the root lattice $A_{p - 1}$ with $h$ acting as a Coxeter element. Indeed, the roots $xh^{i}$ span $\mathcal{O}x$, a root lattice of rank $p - 1$ with an automorphism $h$ of order $p$ without fixed vectors; $h$ cannot permute $p$ components, so it preserves the component containing $x$, which therefore is all of $\mathcal{O}x$; and the only irreducible root lattice of rank $p - 1$ with an automorphism of order $p$ is $A_{p - 1}$, on which all such automorphisms are conjugate (they are $p$-cycles in $W( A_{p - 1} ) \times \{ \pm 1 \}$). For $A_{p - 1} = \varpi\mathcal{O}$ with $(a,b) = \operatorname{Tr}_{{\mathbb{K}}/{\mathbb{Q}}}( a\overline{b} )/p$, the form of Lemma~\ref{p1:Lemma:4.4} is $\widetilde{H}(a,b) = ( \varpi\overline{\varpi} )^{(p - 3)/2}a\overline{b}/p$, so $\widetilde{H}(\varpi,\varpi) = ( \varpi\overline{\varpi} )^{(p - 1)/2}/p$ is a unit. So $\widetilde{H}(x,x)$ is a unit, and since $U$ is unimodular, $\mathcal{O}x$ splits off. A root $y$ of $U$ is $y = a + b$ with $a \in \mathcal{O}x$, $b \perp \mathcal{O}x$, and $(a,a) + (b,b) = 2$ with both terms in $2{\mathbb{Z}}$, so $y \in \mathcal{O}x$ or $y \perp x$. Hence
+
+\begin{equation}\label{p1:eq:4.2}
+U = A_{p - 1}^{k} \perp U',\quad|U(U)| = (2p)^{k}k!|U(U')|,
+\end{equation}
+
+with $U'$ rootless and determined by $U$. Summing \eqref{p1:eq:4.2} over a genus expresses its mass through the rootless masses of smaller rank; this is how the rootless masses used in Proposition~\ref{p1:Proposition:3.3} (reason~(iii)) and below are obtained (Appendix~\ref{p1:sec:D}).
+
+\textbf{Components.} For $h$ of type $p - (z,f) - s$, $F$ is an even $p$-elementary lattice of rank $f$ and determinant $p^{s}$, and $Z$ is a Hermitian $\mathcal{O}$-lattice of rank $z$ on which $h$ acts as $\zeta_{p}$; both have minimum at least 4. For odd $p$ the genus of $F$ is determined by $(f,s)$: a genus is determined by its rank, signature and discriminant form \cite[Cor. 1.9.4]{Nik79}, and the discriminant form on ${\mathbb{F}}_{p}^{s}$ is fixed by the existence condition of \cite[Ch. 15, Thm 13(a)]{SPLAG}; and the genus of $Z$ is determined by $(z,s)$ (Proposition~\ref{p1:Proposition:D.1}). Appendix~\ref{p1:sec:B.4} lists the components and proves the lists complete (Table~\ref{p1:tab:B4}): the lattices $F$ by a classification of their genus by Kneser neighbours, completed when $\sum 1/|\operatorname{Aut} F|$ reaches the mass of the genus, or, for two genera, by the rootless mass of the genus; the lattices $Z$ through their unimodular sublattices $U$, whose lists are complete by the rootless Hermitian mass, and then $Z \supset U$ by Lemma~\ref{p1:Lemma:4.4}, step by step in $s$, with a mass identity at each step.
+
+\textbf{Gluings.} For each pair $(F,Z)$, the double cosets of Proposition~\ref{p1:Proposition:4.1}(ii) were computed with GAP as double cosets in $O( q_{F} )$, a group whose order $|O( q_{F} )|$ is given by Lemma~\ref{p1:Lemma:2.1}(i) (the recorded orders agree with it, \S\ref{p1:sec:7.4}), realized as a permutation group on ${\mathbb{F}}_{p}^{s}$, or by a canonical form when GAP did not finish \calcref{C8,C9}; in every case identity \eqref{p1:eq:4.1} holds as an equality of fractions. Extremality is decided by Lemma~\ref{p1:Lemma:4.3}. If $F^{\#}$ has no vector of norm $2/p$ or $Z^{\#}$ has none of norm $2 - 2/p$, every gluing is extremal; this holds for 8 of the 16 types with $F \neq 0$.
+
+\textbf{Order 3.} The ten types have $6617$ extremal pairs; $5383$ of them have $|C(h)| = 6$. For $3 - (12,8) - 8$, the largest type, $F = \sqrt{3}E_{8}$ with ${\overline{G}}_{F} = W( E_{8} )$, $Z$ runs over 51 classes, and the double cosets are the orbits of $U(Z)$ on the $56\,862$ cosets of $W( E_{8} )$ in $\text{GO}_{8}^{+}(3)$; there are $15\,423$ pairs, of which $5872$ are extremal. For $3 - (6,20) - 6$, $Z$ is the Coxeter–Todd lattice $K_{12}$ with its Eisenstein structure and ${\overline{G}}_{Z}$ has index 2 in $O( q_{Z} ) \cong \text{ GO}_{6}^{-}(3)$, so each $F$ gives one or two double cosets; GAP shows that two occur for exactly one of the 22 lattices $F$ with $F^{\#}$ free of vectors of norm $2/3$, which gives 23 extremal pairs. For the other two lattices $F$, whose duals contain vectors of norm $2/3$, no gluing is extremal: a class $a \in F^{\#}/F$ containing such a vector has $q_{F}(a) = 2/3$, so $q_{Z}( \varphi(a) ) = 4/3$ for every $\varphi$, and every class of $K_{12}^{\#}/K_{12}$ with $q = 4/3$ contains a vector of norm $4/3$, so Lemma~\ref{p1:Lemma:4.3} applies. Indeed, two distinct vectors of norm $4/3$ in one class differ by a non-zero vector of $K_{12}$, of norm at least 4, so their inner product is at most $- 2/3$; the sum of $k$ of them has norm at most $4k/3 - 2k(k - 1)/3$, so a class contains at most three of them. Hence the $756$ vectors of norm $4/3$ of $K_{12}^{\#}$ meet at least $252$ classes, all with $q = 4/3$, while by Milgram's formula ($|K_{12}^{\#}/K_{12}| = 3^{6}$, signature 12) exactly $252$ classes have $q = 4/3$ \calcref{C10}. For $3 - (16,0) - 0$, $F = 0$ and $L = Z$ is a rootless Hermitian lattice of rank 16 over ${\mathbb{Z}}\left\lbrack \zeta_{3} \right\rbrack$; there are exactly eleven such lattices \cite[Thm 1, Table 4, Rem. 3(a)]{Hen13}. We constructed eleven such lattices without the Gram matrices of \cite{Hen13}, by neighbour methods and from codes, computed $C(h) = U(Z)$ ourselves, and checked that the orders $|U(Z)|$ agree with \cite[Table 4]{Hen13} and that $\sum 1/|U(Z)|$ equals the rootless mass of the genus (Appendix~\ref{p1:sec:D}).
+
+\textbf{Orders 5, 7, 17, 31.} The nine types have $218$ extremal pairs. For $5 - (7,4) - 3$, $F = \sqrt{5}A_{4}^{\#}$ and the classes of $F^{\#}/F$ containing a vector of norm $2/5$ are exactly those with $q_{F} = 2/5$, so $L_{\varphi}$ is extremal if and only if $Z^{\#}$ has no vector of norm $8/5$, independently of $\varphi$; 13 of the 23 lattices $Z$ qualify, and since $\operatorname{Aut} F \rightarrow O( q_{F} )$ is onto, each gives one pair with $C(h) \cong \operatorname{U}(Z)$. For $5 - (6,8) - 6$, $F = F_{1} \perp F_{1}$ with $F_{1} = \sqrt{5}A_{4}^{\#}$, the classes of $\varphi$ correspond to unordered pairs $\{ V_{1},V_{2} \}$ of subspaces with $D(Z) = V_{1} \perp V_{2}$, and counting the $U(Z)$-orbits of the good pairs over the four lattices $Z$ gives 155 pairs. For $5 - (8,0) - 0$, $F = 0$ and $L = Z$; the nine classes were found by $\varpi$-neighbours, which preserve the ${\mathbb{Z}}\left\lbrack \zeta_{5} \right\rbrack$-structure, and the list is complete because the sum of $1/|U(Z)|$ equals the rootless mass of the genus (Appendix~\ref{p1:sec:D}). For $17 - (2,0) - 0$, $L = Z$ is a Hermitian ${\mathbb{Z}}\left\lbrack \zeta_{17} \right\rbrack$-lattice of rank 2; its genus consists of seven Hermitian lattices, six of which have extremal trace form, and these six give exactly four lattices up to isometry \cite[Satz 3.6.9 and its proof]{Jur15}; independently, the sum over these four lattices of the number of elements of order 17 divided by $|\operatorname{Aut} L|$ equals the rootless mass $1/12$ of the genus \calcref{C9}; there are six pairs. For $31 - (1,2) - 1$, $F$ is the binary form $\begin{pmatrix}
+4 & 1 \\
+1 & 8
+\end{pmatrix}$ with $\operatorname{Aut} F = \{ \pm 1 \} = O( q_{F} )$, $Z$ runs over the rank-1 lattices of its genus other than $A_{30}$; every lattice of rank 1 has unitary group $\langle - \zeta_{31}\rangle$ of order 62 and the genus has mass $9/62$ (\S\ref{p1:sec:D.1}), so it has 9 classes (the relative class number $h^{- ( {\mathbb{Q}}(\zeta_{31}) )} = 9$ \cite[p. 1226]{Sch98}); so the eight rootless ones have total weight $4/31$ (Appendix~\ref{p1:sec:D}). The gluing is unique; this gives eight pairs with $|C(h)| = 62$.
+
+\begin{example}[identity \eqref{p1:eq:4.1} for the type $3 - (9,14) - 7$]
+This is a case in which identity \eqref{p1:eq:4.1} can be followed by hand. By Table~\ref{p1:tab:B4}, the genus $(14,7)$ of $F$ and the genus $(9,7)$ of $Z$ each contain exactly one lattice of minimum at least 4, so there is one pair of components. For it, $|\operatorname{Aut} F| = 8491392 = 2^{7}3^{6} \cdot 7 \cdot 13$ and $|U(Z)| = 22674816 = 2^{7}3^{11}$. The form $Q$ of Table~\ref{p1:tab:3} on $F^{\#}/F \cong {\mathbb{F}}_{3}^{7}$ is non-degenerate of odd dimension 7. Hence, by Lemma~\ref{p1:Lemma:2.1}(i), $|O( q_{F} )| = |\text{GO}_{7}(3)| = 2 \cdot 3^{9}( 3^{2} - 1 )( 3^{4} - 1 )( 3^{6} - 1 ) = 18341406720$. The right side of \eqref{p1:eq:4.1} is therefore
+
+\[
+\frac{18341406720}{8491392 \cdot 22674816} = \frac{5}{52488}.
+\]
+
+The computed list has two double cosets, with $|\operatorname{Stab}(\varphi)| = 11664$ and $104\,976$, and
+
+\[
+\frac{1}{11664} + \frac{1}{104976} = \frac{10}{104976} = \frac{5}{52488}.
+\]
+
+So the left side already equals the right side. As every term is positive, there is no third double coset, whatever method found the two. Both gluings are extremal \calcref{C8}. The two lattices are \lbl{32.23328.12.9.1} and \lbl{32.839808.12.81.1}, with $|\operatorname{Aut} L| = 2^{5}3^{6}$ and $2^{7}3^{8}$; Theorem~\ref{p2:Theorem:6.1} describes them.
+\end{example}
+
+\subsubsection{Gaussian pairs and their rootless mass}\label{p1:sec:4.3}
+Let $\mathcal{O} = {\mathbb{Z}}\lbrack i\rbrack$. By \S\ref{p1:sec:2.4}, a pair $(L,g)$ with $g^{2} = - 1$ is the same as an $\mathcal{O}$-lattice $L$ of rank $r = 16$ with a Hermitian form $H$ whose trace form $\operatorname{Tr} H$ is even unimodular; isometries of pairs are the $\mathcal{O}$-linear isometries of Hermitian lattices, so $C(g) = \operatorname{U}(L,H)$, the unitary group. $L$ is extremal exactly when $(L,H)$ has no \emph{root}, a vector with $\operatorname{Tr} H(x,x) = 2$. Hence
+
+\[
+M_{2} = \sum_{(L,H)}\frac{1}{|U(L,H)|},
+\]
+
+the sum over isometry classes of rootless Hermitian $\mathcal{O}$-lattices of rank $r$ with even unimodular trace form: the \emph{rootless mass}.
+
+\begin{theorem}\label{p1:Theorem:4.5}
+$M_{2} = 4128748922231417/120324096000$.
+\end{theorem}
+
+The proof is in Appendix~\ref{p1:sec:C}. It follows King's method for $\mathbb{Z}$-lattices \cite{Kin03}: the rootless mass is a finite alternating combination \eqref{p1:eq:C.2} of the masses $A_{r}(T)$ of embeddings of root lattices $T$, with coefficients from the classification of root lattices over ${\mathbb{Z}}\lbrack i\rbrack$ and their root sublattices; each $A_{r}(T)$ is given by a Siegel-type formula \eqref{p1:eq:C.3} as a product of local densities; and the local densities at the ramified prime 2 reduce to counting on $L/2L$ (Proposition~\ref{p1:Proposition:C.7}, Theorem~\ref{p1:Theorem:C.8}). The computation is in exact rational arithmetic \calcref{C11}; the implementation is among the assumptions of Table~\ref{p1:tab:10}.
+
+\begin{proposition}\label{p1:Proposition:4.6}
+The list \calcref{C12} consists of $76\,742$ rootless Hermitian ${\mathbb{Z}}\lbrack i\rbrack$-lattices of rank 16, no two of which are isometric or complex conjugate to each other. With $f = 2$ for a lattice not isometric to its complex conjugate and $f = 1$ otherwise, the sum of $f/|U|$ over the list equals the value of Theorem~\ref{p1:Theorem:4.5}. Hence the list contains every rootless Hermitian ${\mathbb{Z}}\lbrack i\rbrack$-lattice of rank 16 up to isometry and complex conjugation.
+\end{proposition}
+
+A pair $(L,g)$ with $g^{2} = - 1$ and its pair $(L, - g)$ are the Hermitian lattice $(L,H)$ and its complex conjugate, so (\S\ref{p1:sec:2.4}) $M_{2} = \sum f/|U|$ over the lattices up to isometry and complex conjugation; these are the Hermitian entries of order 4 of \S\ref{p1:sec:6.1}.
+
+\emph{Strategy of the proof.} The search that produced the list does not prove it complete. Completeness follows from Lemma~\ref{p1:Lemma:7.1}, which needs three facts: the classes of the list are pairwise distinct, each weight $f/|U|$ is correct, and the weights add up to $M_{2}$, which Theorem~\ref{p1:Theorem:4.5} computes independently of the list. A missing class would add a positive weight, so none is missing. The proof checks the three facts in this order.
+
+\textbf{Proof.} The lattices were collected from the Hermitian entries of order 4 of the lattices met in the lists of \S\ref{p1:sec:4.1} and \S\ref{p1:sec:4.2} and in the lattices with an element of odd prime order or a non-trivial involution, and from random walks by neighbours in the genus \calcref{C12}. Two lattices were kept apart only if they differ in a canonical form or in the invariant $D$ of the pair $(L, \pm g)$, both invariant under isometry and complex conjugation (\S\ref{p1:sec:7.2}). This proves the first statement. The weights $f/|U|$ were obtained by three methods: from the automorphism group of a canonical form, by a backtrack search for the isometries commuting with $g$ up to sign (it returns their group $N_{\pm}$, and $f/|U| = 2/|N_{\pm}|$), and from $\operatorname{Aut} L$ computed with bliss. Every lattice has a weight from at least one method. For $11\,421$ lattices two methods were applied (bliss and the search for $11\,144$, bliss and the canonical form for $277$), and they agree. Of the others, $62\,449$ have their weight from the canonical form alone: there a canonically selected set of Gaussian lines with distinct colours generates $L$. Each line is preserved by $U$; connectedness and the phase-normalization argument of \S\ref{p1:sec:7.2} force $\operatorname{U}  = \{ \pm 1, \pm i \}$. For the discrete classes in the final list, the two normalized Gram hashes differ, which excludes an isometry to the complex conjugate; $2547$ have their weight from the backtrack search alone and $325$ from bliss alone \calcref{C12}. The sum of the weights equals the value of Theorem~\ref{p1:Theorem:4.5} as a fraction \calcref{C12}. Since Theorem~\ref{p1:Theorem:4.5} is proved in Appendix~\ref{p1:sec:C}, Lemma~\ref{p1:Lemma:7.1} shows that the list is complete. 
+
+The list supplies a lower bound for the Gaussian rootless mass independently of the mass formula. Equality establishes completeness under the validity, distinctness and group-weight conditions just proved.
+

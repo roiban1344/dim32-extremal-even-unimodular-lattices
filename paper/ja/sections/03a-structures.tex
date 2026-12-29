@@ -1,0 +1,81 @@
+% source-sha256: 742691a9b79be315829dc5d07c369ed7958fa9c50d29e9556e935d28a4073db0
+% 第3節の前半（第1論文から、書き直し）の日本語直訳。
+\subsection{追加の自己同型の検出}\label{p1:sec:3}\label{p1:s3}
+
+\subsubsection{3種の構造}\label{p1:sec:3.1}
+
+\emph{組} $(L,h)$ は $L \in \mathcal{L}$ と $h \in \operatorname{Aut} L$ からなる。組の等長写像 $(L,h) \rightarrow (L',h')$ とは、$h$ を $h'$ に共役で移す等長写像 $L \rightarrow L'$ のことである。固定した $L$ に対し、これらの類はちょうど $\operatorname{Aut} L$ の共役類である。
+
+\begin{proposition}\label{p1:Proposition:3.1}
+$\operatorname{Aut} L \neq \{ \pm 1 \}$ ならば、$L$ は奇素数位数の自己同型、$\pm 1$ 以外の対合、または $g^{2} = - 1$ となる自己同型 $g$ を持つ。
+\end{proposition}
+
+\begin{proof}
+$x \in \operatorname{Aut} L \smallsetminus \{ \pm 1 \}$ を選ぶ。その位数が奇素数の約数 $p$ を持てば、$x$ のある冪が位数 $p$ を持つ。そうでなければ位数は $2^{a}$ である。$a = 1$ なら、$x$ が求める対合である。$a \geq 2$ なら $x^{2^{a - 1}}$ は対合である。それが $- 1$ でなければ求めるものであり、$- 1$ ならば $g = x^{2^{a - 2}}$ とおく。
+\end{proof}
+
+\subsubsection{格子と自己同型の組から分類へ}\label{p1:sec:3.2}
+
+命題~\ref{p1:Proposition:3.1} の組の完全な一覧をとり、その基礎となる整数格子を同定し、同型類ごとに1つの代表を残す。$S$ のすべての格子が現れ、有効な代表はどれも $S$ に属する。したがって、これらの代表が互いに異なることを証明し、その自己同型群全体の位数を決定すれば、定理~\ref{thm:nontrivial} が証明される。\S\ref{sec:pairs-to-lattices} と付録~\ref{p1:sec:6} では、この同定を実行可能にする群論的な還元を与える。
+
+\subsubsection{型}\label{p1:sec:3.3}
+
+\begin{proposition}\label{p1:Proposition:3.2}
+$\sigma \neq \pm 1$ を $L \in \mathcal{L}$ の対合とし、$F = L^{\sigma} = \{ x \in L:x\sigma = x \}$、$K = L^{- \sigma}$、$d = \operatorname{rank} F$ とする。このとき $F$ と $K$ は最小値が4以上の偶2-初等的格子で、同型な判別群 $({\mathbb{Z}}/2)^{s}$ を持ち、
+
+\[
+d \in \{ 8,12,14,15,16,17,18,20,24 \}.
+\]
+
+が成り立つ。
+\end{proposition}
+
+\begin{proof}
+$F$ と $K$ は $L$ の原始的部分格子で、互いの直交補空間である。よってユニモジュラー格子 $L$ の $F \otimes {\mathbb{Q}}$ と $K \otimes {\mathbb{Q}}$ への射影は $F^{\#}$ と $K^{\#}$ であり、$L/(F \perp K) \cong F^{\#}/F \cong K^{\#}/K$ である \cite[§1.5, Prop. 1.6.1]{Nik79}。$x \in L$ に対し $2x = (x + x\sigma) + (x - x\sigma) \in F \perp K$ なので、これらの群は2-初等である。$L$ の部分格子として、$F$ と $K$ は最小値が4以上の偶格子である。
+
+$F/2F^{\#}$ 上の形式 $\psi(x,y) = (x,y)\operatorname{mod}2$ は、$F$ が偶なので矛盾なく定義され交代的であり、$\{ x \in F:(x,F) \subset 2{\mathbb{Z}} \} = F \cap 2F^{\#} = 2F^{\#}$ なので非退化である。$2F^{\#} \subset T \subset F$ となる $T$ を極大等方部分空間の逆像とする。このとき $\left\lbrack T:2F^{\#} \right\rbrack = 2^{(d - s)/2}$ かつ $\det T = 4^{d}2^{- s}2^{- (d - s)} = 2^{d}$ である。よって $U = 2^{- 1/2}T$ は階数 $d$ の整ユニモジュラー格子で $\min U \geq \min F/2 \geq 2$、すなわちノルム1のベクトルを持たない（これは \cite[Lemma 4.9]{Neb13b} である）。同じことが階数 $32 - d$ の $K$ に対しても成り立つ。ノルム1のベクトルを持たないユニモジュラー格子が階数 $n$ に存在するのは、$n = 0,8,12$ と $n \geq 14$ のときだけである \cite[Table 16.7]{SPLAG}。$\sigma \neq \pm 1$ なので $0 < d < 32$ であり、$d$ と $32 - d$ はともにこの集合に属さなければならない。
+\end{proof}
+
+奇素数位数 $p$ の元 $h$ に対し、$F = L^{h}$ とし、その階数を $f$、$Z = F^{\perp} \cap L$ とする。このとき $Z$ は $h$ によって ${\mathbb{Z}}\left\lbrack \zeta_{p} \right\rbrack$ 上の加群であり、その階数 $z$ は $f + (p - 1)z = 32$ を満たす。また $F^{\#}/F \cong Z^{\#}/Z \cong ({\mathbb{Z}}/p)^{s}$ である \cite[Lemma 4.2]{Neb13b}。$p - (z,f) - s$ を $h$ の\emph{型}と呼ぶ \cite[Def. 4.1]{Neb13b}。
+
+\begin{proposition}\label{p1:Proposition:3.3}
+$\mathcal{L}$ の格子の奇素数位数の元の型は、表~\ref{p1:tab:4} の19個の型のどれかである。
+\end{proposition}
+
+\begin{proof}
+$h$ の型を $p - (z,f) - s$ とする。このとき $p \leq 31$、$1 \leq z \leq 32/(p - 1)$、$f = 32 - (p - 1)z$、$0 \leq s \leq \min(z,f)$ である（$s \leq f$ は $F^{\#}/F \cong {\mathbb{F}}_{p}^{s}$ が $F^{\#}/pF^{\#} \cong {\mathbb{F}}_{p}^{f}$ の商であるから、$s \leq z$ は命題~\ref{p1:Proposition:D.1} による）。また補題~\ref{p1:Lemma:4.4} により $z - s$ は偶数である。$p \in \{ 3,5,7,\ldots,31 \}$ で、このような4つ組は93個ある。付録~\ref{p1:sec:B.1}（表~\ref{p1:tab:B1}）では、そのうち74個を、それぞれ次の理由のどれか1つによって除外する。残る19個が表~\ref{p1:tab:4} の型である。
+
+\begin{enumerate}[label=(\roman*)]
+\item \emph{種がない}（7個の4つ組）：階数 $f$（または $(p - 1)z$）、行列式 $p^{s}$ の偶 $p$-初等的格子の種がない。奇数の $p$ に対し、そのような種が存在するのは、階数 $n$ が偶数で $n + s(p - 1) \equiv 0\:( \operatorname{mod}4 )$ であり、$s \in \{ 0,n \}$ のとき $8~|~n$ であるとき、かつそのときに限る。これは、そこでの記法での種 $\text{II}_{n,0}( p^{\pm s} )$ に対する \cite[Ch. 15, Thm 13(a) and Table 15.4]{SPLAG} である。ここで符号数は $(n,0)$、$p^{\pm s}$ は判別群の $p$-部分である。
+\item \emph{密度}（59個）：$F$ または $Z$ は最小値が4以上で行列式が $p^{s}$ なので、その中心密度は $p^{- s/2}$ 以上であり、これがその次元における中心密度の Cohn–Elkies の上界 \cite[Table 3]{CE03} を超える。その表の上界は厳密な有理数計算で証明されている \cite[§7]{CE03}。59個の場合のそれぞれで、$p^{- s/2}$ は印刷された上界を少なくとも $3.7 \times 10^{- 3}$（少なくとも $1.034$ 倍）上回り、これは表の小数第5位への丸めよりはるかに大きい \calcref{C2}。
+\item \emph{ルートを持たないユニモジュラー部分格子がない}（2個）：$Z$ は同じ階数の Hermite ユニモジュラー格子 $U$ を含み（補題~\ref{p1:Lemma:4.4}）、$L$ が極値的なので $U$ はルートを持たない。しかし、その階数のルートを持たない Hermite ユニモジュラー格子の質量は0である \calcref{C2}。
+\item \emph{線形計画}（6個）：$F$ と $Z$ のテータ級数は $\Gamma_{0}(p)$ の指標つきモジュラー形式であり、Fricke 対合によって $\sqrt{p}F^{\#}$ と $\sqrt{p}Z^{\#}$ のテータ級数と入れ替わる。$\min F,\min Z \geq 4$、補題~\ref{p1:Lemma:4.2}、補題~\ref{p1:Lemma:4.3} から来る制約のもとで、それらの係数についての（$\mathbb{Q}$ 上の）厳密な線形計画は実行不能である。\S\ref{p1:sec:B.1.1} では、6個のそれぞれについて実行不能性の有理数の証明書を与える \calcref{C2,C3}。
+
+\end{enumerate}
+\end{proof}
+
+\begin{remark}\label{rem:lp-crosscheck}
+証明で線形計画を使うのは、理由~(iv)の6個の4つ組だけである。それらは（質量によって完全性が証明された）成分の完全な一覧によっても除外される。そのうち5個では、$F$ の種が最小値4以上の格子を含まない。$3 - (8,16) - 6$ では、\S\ref{p1:sec:B.1.1} の証明書は $F$ についての条件だけを使うので、この $F$ の種も最小値4以上の格子を持たず、さらに、階数8のユニモジュラー部分格子 $U$ のどれも適切な上格子 $Z$ を許さない \calcref{C2}。これは照合であり、証明では使わない。
+\end{remark}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.156\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.663\linewidth}l}
+\caption{可能な検出構造。対合では $d = \operatorname{rank} L^{\sigma}$ であり、$\sigma$ と $- \sigma$ の型は $(d,32 - d)$ と $(32 - d,d)$ である。奇素数位数の元では、型は $p - (z,f) - s$ である（表~\ref{p1:tab:2}）。}\label{p1:tab:4}\\
+\toprule
+\textrm{種類} & \textrm{型} & \textrm{参照} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{種類} & \textrm{型} & \textrm{参照} \\
+\midrule
+\endhead
+$\neq \pm 1$ の対合 & $(8,24)$, $(12,20)$, $(14,18)$, $(15,17)$, $(16,16)$ & \ref{p1:sec:4.1} \\
+位数 3 & $3 - (6,20) - 6$, $3 - (8,16) - 8$, $3 - (9,14) - 7$, $3 - (9,14) - 9$, $3 - (10,12) - 6$, $3 - (10,12) - 8$, $3 - (10,12) - 10$, $3 - (12,8) - 8$, $3 - (13,6) - 5$, $3 - (16,0) - 0$ & \ref{p1:sec:4.2} \\
+位数 5 & $5 - (4,16) - 4$, $5 - (5,12) - 5$, $5 - (6,8) - 4$, $5 - (6,8) - 6$, $5 - (7,4) - 3$, $5 - (8,0) - 0$ & \ref{p1:sec:4.2} \\
+位数 7, 17, 31 & $7 - (4,8) - 4$, $17 - (2,0) - 0$, $31 - (1,2) - 1$ & \ref{p1:sec:4.2} \\
+${\mathbb{Z}}\lbrack i\rbrack$ & 階数 16；$g^{2} = - 1$ & \ref{p1:sec:4.3} \\
+\bottomrule
+\end{longtable}
+}
+

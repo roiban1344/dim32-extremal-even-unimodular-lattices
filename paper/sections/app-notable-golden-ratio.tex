@@ -1,0 +1,58 @@
+% Appendix text (edit by hand).
+\subsection{The golden ratio}\label{p2:sec:7}\label{p2:s7}
+
+A fixed-point-free automorphism of order 5 makes a lattice a module over ${\mathbb{Z}}\lbrack\varphi\rbrack$. We show that exactly six extremal lattices have such an automorphism (Proposition~\ref{p2:Proposition:7.2}), say for which of them the whole group is ${\mathbb{Z}}\lbrack\varphi\rbrack$-linear, and describe the icosian part of one of them.
+
+\begin{lemma}\label{p2:Lemma:7.1}
+If $\tau \in \operatorname{Aut} L$ has order 5 and no non-zero fixed vector, then $s = \tau + \tau^{4} - \tau^{2} - \tau^{3}$ and $\Psi = - ( \tau^{2} + \tau^{3} )$ are integral, $s^{2} = 5$, $\Psi = (1 + s)/2$, $\Psi^{2} = \Psi + 1$, and $s$ is self-adjoint with $(sx,sx) = 5(x,x)$. Hence $L$ is a ${\mathbb{Z}}\lbrack\varphi\rbrack$-module of rank 16, and $H(x,y) = ( (x,y) + (x,sy)/\sqrt{5} )/2$ is a ${\mathbb{Z}}\lbrack\varphi\rbrack$-bilinear form with values in $\mathfrak{d}^{- 1}$ and trace $(x,y)$.
+\end{lemma}
+
+\begin{proof}
+Since $\tau$ has no non-zero fixed vector, $\tau - 1$ is invertible on $L \otimes {\mathbb{Q}}$, and $(\tau - 1)( \tau^{4} + \tau^{3} + \tau^{2} + \tau + 1 ) = \tau^{5} - 1 = 0$ gives $\Phi_{5}(\tau) = 0$, where $\Phi_{5}(x) = x^{4} + x^{3} + x^{2} + x + 1$. As $\Phi_{5}$ is irreducible, ${\mathbb{Z}}\lbrack\tau\rbrack \cong {\mathbb{Z}}\left\lbrack \zeta_{5} \right\rbrack$. The identities $( \zeta + \zeta^{4} - \zeta^{2} - \zeta^{3} )^{2} = 5$ and $- ( \zeta^{2} + \zeta^{3} ) = ( 1 + \sqrt{5} )/2$ in ${\mathbb{Z}}\left\lbrack \zeta_{5} \right\rbrack$ therefore hold for $\tau$, and $s$ and $\Psi$ are integral matrices because $\tau$ is. Since $\tau$ preserves the form, its adjoint is $\tau^{- 1} = \tau^{4}$. So the adjoint of $s$ is $\tau^{4} + \tau - \tau^{3} - \tau^{2} = s$, and $(sx,sx) = ( x,s^{2}x ) = 5(x,x)$. Put $a = (x,y)$ and $b = (x,sy)$; then $( x,s^{2}y ) = 5a$. With $\Psi = (1 + s)/2$ this gives $H(x,\Psi y) = ( (a + b)/2 + (b + 5a)/( 2\sqrt{5} ) )/2 = \varphi( a + b/\sqrt{5} )/2 = \varphi H(x,y)$. Since $\Psi$ is self-adjoint, also $H(\Psi x,y) = \varphi H(x,y)$, so $H$ is ${\mathbb{Z}}\lbrack\varphi\rbrack$-bilinear. Its trace over $\mathbb{Q}$, the sum of $H$ and its conjugate under $\sqrt{5} \mapsto - \sqrt{5}$, is $(x,y)$. Finally $(x,sy) = 2(x,\Psi y) - (x,y)$ is an integer congruent to $(x,y)$ modulo 2, so $2H(x,y) = (x,y) + (x,sy)/\sqrt{5}$ lies in ${\mathbb{Z}} + ( 1/\sqrt{5} ){\mathbb{Z}}$ with both coefficients of the same parity, and $H(x,y) \in ( 1/\sqrt{5} ){\mathbb{Z}}\lbrack\varphi\rbrack = \mathfrak{d}^{- 1}$.
+\end{proof}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.28\linewidth}rr>{\raggedright\arraybackslash\hspace{0pt}}p{0.24\linewidth}}
+\caption{The six lattices with a fixed-point-free automorphism of order 5 \calcref{A10}. The third column is the size of the class of the element $\tau$ chosen for Lemma~\ref{p2:Lemma:7.1}. Some lattices have several such classes: \lbl{32.1244160000.14.10800.1} has three, of sizes $13\,824$, $1\,728$ and $96$, and \lbl{32.11520.14.180.1} has two, both of size 2.}\label{p2:tab:9}\\
+\toprule
+\textrm{lattice} & \textrm{$|\operatorname{Aut} L|$} & \textrm{class of $\tau$} & \textrm{action of $G$ on $\sqrt{5}$} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{lattice} & \textrm{$|\operatorname{Aut} L|$} & \textrm{class of $\tau$} & \textrm{action of $G$ on $\sqrt{5}$} \\
+\midrule
+\endhead
+\lbl{32.51840.12.810.1} & $2^{7}3^{4}5$ & 24 & depends on $\tau$ \\
+\lbl{32.2073600.12.720.1} & $2^{10}3^{4}5^{2}$ & 288 & depends on $\tau$ \\
+\lbl{32.15360.12.480.1} & $2^{10}3 \cdot 5$ & 4 & index-2 subgroup linear, the rest $\sqrt{5} \mapsto - \sqrt{5}$ \\
+\lbl{32.11520.14.180.1} & $2^{8}3^{2}5$ & 2 & all of $G$ is ${\mathbb{Z}}\lbrack\varphi\rbrack$-linear \\
+\lbl{32.1244160000.14.10800.1} & $2^{13}3^{5}5^{4}$ & 13\,824 & depends on $\tau$ \\
+\lbl{32.48126558103142400.32.2295.1} & $2^{31}3^{5}5^{2}7 \cdot 17 \cdot 31$ & $2\,901\,147\,648$ & depends on $\tau$ \\
+\bottomrule
+\end{longtable}
+}
+
+\begin{proposition}\label{p2:Proposition:7.2}
+Exactly six extremal even unimodular lattices of dimension $32$ have an automorphism of order $5$ without non-zero fixed vectors, those of Table~\ref{p2:tab:9}.
+\end{proposition}
+
+\begin{proof}
+Such an automorphism $\tau$ has characteristic polynomial $\Phi_{5}(x)^{8}$, so $\operatorname{tr}\tau=-8$; conversely an element of order $5$ with trace $-8$ has no eigenvalue $1$, since $m$ eigenvalues $1$ give trace $m-(32-m)/4$. A lattice with such a $\tau$ has $5\mid|\Aut L|$, so it is an NTAL. For the NTALs with $|\Aut L|\le2000$ and $5\mid|\Aut L|$ we generated the whole group from the generators of the data, as integer matrices, checked that it has $|\Aut L|$ elements, and found no element of order $5$ with trace $-8$. For the other NTALs the conjugacy classes of the profiles (\S\ref{p2:sec:2.4}) give the frame shapes, and exactly the six lattices of the table have a class of frame shape $5^{8}1^{-8}$ \calcref{A10}.
+\end{proof}
+
+The classes come from the profiles. For $\text{BW}_{32}$ = \lbl{32.48126558103142400.32.2295.1} we used the classes of \calcref{A4}: the class of frame shape $5^{8}1^{- 8}$ has no fixed vectors, $2\,901\,147\,648$ elements and centralizer of order $16\,588\,800$. For each lattice we took one $\tau$ and checked in integers that $s$ and $\Psi$ are integral, $s^{2} = 5$, $s$ is self-adjoint and $\Psi^{2} = \Psi + 1$ \calcref{A10}. The last column of Table~\ref{p2:tab:9} compares $g^{- 1}sg$ with $\pm s$ for the generators $g$ of $G$ returned by bliss.
+
+\begin{itemize}
+\item For \lbl{32.11520.14.180.1} the class of $\tau$ has 2 elements. So the number of Sylow 5-subgroups is at most 2 and congruent to 1 modulo 5, hence 1, and $O_{5}(G) = \langle\tau\rangle$ is normal. Every generator commutes with $s$, so $G$ maps $\tau$ to $\tau^{\pm 1}$ only (an element mapping $\tau$ to $\tau^{\pm 2}$ would map $s$ to $- s$). Thus all of $G$ is ${\mathbb{Z}}\lbrack\varphi\rbrack$-linear, and $\operatorname{Aut} L$ is the group of ${\mathbb{Z}}\lbrack\varphi\rbrack$-linear isometries of a ${\mathbb{Z}}\lbrack\varphi\rbrack$-lattice of rank 16.
+\item For \lbl{32.15360.12.480.1} the class of $\tau$ has 4 elements, and $O_{5}(G) = \langle\tau\rangle$ is normal by the same argument. The signs $g \mapsto \pm 1$ in $g^{- 1}sg = \pm s$ define a non-trivial homomorphism $G \rightarrow \{ \pm 1\}$. Its kernel, of index 2, is ${\mathbb{Z}}\lbrack\varphi\rbrack$-linear, and the other elements act on ${\mathbb{Z}}\lbrack\varphi\rbrack$ by the Galois automorphism $\sqrt{5} \mapsto - \sqrt{5}$.
+\item For the other four lattices the class of $\tau$ is large, and $s$ depends on the choice of $\tau$; the group permutes the resulting ${\mathbb{Z}}\lbrack\varphi\rbrack$-structures.
+
+\end{itemize}
+
+For the three lattices of Table~\ref{p2:tab:9} that occur in the literature, the ${\mathbb{Z}}\lbrack\varphi\rbrack$-structure follows at once from the existence of $\tau$. We did not find it discussed in the sources of Table~\ref{p2:tab:5}. The section is restricted to fixed-point-free elements of order 5: if $\tau$ has fixed vectors, $s$ vanishes on them and is not a square root of 5.
+
+\textbf{The icosian part of \lbl{32.51840.12.810.1}.} Here $|\operatorname{Aut} L| = 2^{7}3^{4}5$, $F^{\ast}(G) = 2 \times 3^{1 + 2} \circ E$, and the layer is $E \cong \operatorname{SL}(2,5)$ (explicit isomorphism \calcref{A6}). The character of $E$ on ${\mathbb{Q}}^{32} \otimes {\mathbb{C}}$ is $2\chi_{2} + 2\chi'_{2} + 6\chi_{4}$, where $\chi_{2}$ and $\chi'_{2}$ are the two Galois-conjugate characters of degree 2 with values in ${\mathbb{Q}}(\sqrt{5})$ and $\chi_{4}$ is the rational character of degree 4 \calcref{A10}. So ${\mathbb{Q}}^{32} = V_{8} \oplus V_{24}$, with $V_{8}$ the sum of the isotypic components of $\chi_{2}$ and $\chi'_{2}$, and $V_{24}$ that of $\chi_{4}$. Since there are no non-zero $E$-homomorphisms between different $\mathbb{Q}$-irreducible constituents, $\operatorname{End}_{E}( {\mathbb{Q}}^{32} ) = \operatorname{End}_{E}( V_{8} ) \times \operatorname{End}_{E}( V_{24} )$. Each factor is a full matrix ring over the endomorphism division algebra of a $\mathbb{Q}$-irreducible representation, whose centre is the field of character values: ${\mathbb{Q}}(\sqrt{5})$ for $\chi_{2} + \chi'_{2}$ and $\mathbb{Q}$ for $\chi_{4}$. So the centre of $\operatorname{End}_{E}( {\mathbb{Q}}^{32} )$ is ${\mathbb{Q}}(\sqrt{5}) \times {\mathbb{Q}}$, and no element of the centre acts as $\sqrt{5}$ on all of ${\mathbb{Q}}^{32}$. We cut out $L \cap V_{8}$ with the central idempotent $e = ( \chi_{2}(1)/|E| )\sum_{g \in E}( \chi_{2} + \chi'_{2} )( g^{- 1} )g$, the sum of the central idempotents of $\chi_{2}$ and $\chi'_{2}$ (both of degree 2). Its Gram matrix $G_{8}$ satisfies: $G_{8}/3$ is integral, even, of determinant 1. Since $E_{8}$ is the only even unimodular lattice of rank 8, $L \cap V_{8} \cong \sqrt{3}E_{8}$, with minimum 6 \calcref{A10}. By determinants, $( L \cap V_{8} ) \oplus ( L \cap V_{24} )$ has index $3^{8}$ in $L$, and $L \cap V_{24}$ has determinant $3^{8}$ and minimum 4.
+
+The group $E \cong 2.A_{5}$ is the abstract group of the 120 icosians, whose finite sums form the icosian ring $\mathcal{I}$ \cite[Ch. 8, §2.1, p. 207]{SPLAG}. With the Euclidean norm $\text{EN}( a + b\sqrt{5} ) = a + b$ applied to the quaternion norm, $\mathcal{I}$ is isometric to $E_{8}$ scaled to minimum 1 \cite[Ch. 8, (2)–(3), p. 208]{SPLAG}. With $2\text{ EN}$ it is $E_{8}$ itself, and with $6\text{ EN}$ it is $\sqrt{3}E_{8}$. So $L \cap V_{8}$ is isometric to $( \mathcal{I},6\text{ EN} )$ as a lattice. We have not checked whether $E$ acts on it as the icosians act on $\mathcal{I}$ by multiplication.
+

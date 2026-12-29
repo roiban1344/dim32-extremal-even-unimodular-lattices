@@ -1,0 +1,471 @@
+% source-sha256: 0a5048c6408847f66b1c380b4a14bba76c7c180f658c4456772925a0dc51344a
+% Appendix E (from the first preprint, rewritten).
+\section{Rootless masses for elements of odd prime order}\label{p1:sec:D}\label{p1:appD}
+
+This appendix proves the values of the rootless masses used in \S\ref{p1:sec:4.2} and Appendix~\ref{p1:sec:B.4}. \S\ref{p1:sec:D.1} shows that the Hermitian lattices $Z$ of a given type form one genus and recalls its mass. \S\ref{p1:sec:D.2} derives the rootless masses of unimodular Hermitian lattices from \eqref{p1:eq:4.2}. \S\ref{p1:sec:D.3} computes the rootless masses of the genera $(z,s)$ over ${\mathbb{Z}}\left\lbrack \zeta_{p} \right\rbrack$, $p = 5,7,17$, by inclusion–exclusion over the root lattices $A_{p - 1}$ and $E_{8}$, with the method of Appendix~\ref{p1:sec:C}. \S\ref{p1:sec:D.4} treats the $\mathbb{Z}$-lattices of the genera $(20,6)$ for $p = 3$ and $(16,4)$ for $p = 5$, and the Eisenstein lattices of the genus $(13,5)$.
+
+Throughout, $p$ is an odd prime, ${\mathbb{K}} = {\mathbb{Q}}(\zeta_{p})$, ${\mathbb{K}}^{+}$ its real subfield, $\mathcal{O} = {\mathbb{Z}}\left\lbrack \zeta_{p} \right\rbrack$, $\mathcal{O}^{+} = \mathcal{O} \cap {\mathbb{K}}^{+}$, $\varpi = 1 - \zeta_{p}$ and $\nu = \varpi\overline{\varpi}$. An \emph{$\mathcal{O}$-lattice of type $(z,s)$} is a torsion-free $\mathcal{O}$-module $Z$ of rank $z$ with a positive definite Hermitian form whose trace form $(x,y) = \operatorname{Tr}_{{\mathbb{K}}/{\mathbb{Q}}}H(x,y)$ is integral, with $Z^{\#}/Z \cong {\mathbb{F}}_{p}^{s}$ and $\zeta_{p}$ acting trivially on $Z^{\#}/Z$; we use the rescaled form $\widetilde{H} = \nu^{(p - 3)/2}H$ of Lemma~\ref{p1:Lemma:4.4}, written $h$ in this appendix, so that $Z^{\ast} = \varpi Z^{\#}$ and $Z^{\ast} \subset Z \subset \varpi^{- 1}Z^{\ast}$.
+
+\subsection{The genus and its mass}\label{p1:sec:D.1}
+
+\begin{proposition}\label{p1:Proposition:D.1}
+The $\mathcal{O}$-lattices of type $(z,s)$ form at most one genus, and their trace forms are even. Here $0 \leq s \leq z$, since $Z^{\ast} = \varpi Z^{\#} \subset Z$ gives $\left\lbrack Z^{\#}:Z \right\rbrack \leq \left\lbrack Z^{\#}:\varpi Z^{\#} \right\rbrack = p^{z}$. The genus exists if and only if $z \equiv s\:( \operatorname{mod}2 )$, and $s > 0$ or $( - 1/p)^{z/2} = 1$. For $s = z$ the quadratic space $U/\varpi U$ with the form $h\operatorname{mod}\varpi$ has square discriminant, so for even $z$ it is hyperbolic if and only if $( - 1/p)^{z/2} = 1$.
+\end{proposition}
+
+\begin{proof}
+\emph{Evenness.} ${\mathbb{K}}/{\mathbb{K}}^{+}$ has different $\varpi\mathcal{O}$, so ${\mathbb{K}}^{+}/{\mathbb{Q}}$ has different $\varpi^{p - 3}\mathcal{O} \cap \mathcal{O}^{+}$. For $x \in Z$, $h(x,x) \in {\mathbb{K}}^{+} \cap \varpi^{- 1}\mathcal{O} = \mathcal{O}^{+}$ (elements of ${\mathbb{K}}^{+}$ have even $\varpi$-adic valuation), so $H(x,x) = \nu^{- (p - 3)/2}h(x,x)$ lies in the inverse different of ${\mathbb{K}}^{+}/{\mathbb{Q}}$, and $(x,x) = 2\operatorname{Tr}_{{\mathbb{K}}^{+}/{\mathbb{Q}}}H(x,x) \in 2{\mathbb{Z}}$.
+
+\emph{Places other than $\varpi$.} There $Z_{v} = Z_{v}^{\ast}$. If $v$ splits in ${\mathbb{K}}/{\mathbb{K}}^{+}$, a unimodular Hermitian lattice has a basis in which $h$ is the identity. If $v$ is inert with residue extension ${\mathbb{F}}_{q^{2}}/{\mathbb{F}}_{q}$, $h(x,x)$ is not identically 0 modulo $v$ (otherwise $h(x,y) + \overline{h(x,y)} \equiv 0$ for all $x,y$, and replacing $y$ by $cy$ gives $h \equiv 0$), so some $h(x,x)$ is a unit, $\langle h(x,x)\rangle$ splits off, and since the extension is unramified every unit of $\mathcal{O}_{v}^{+}$ is a norm. Hence $Z_{v} \cong \langle 1,\ldots,1\rangle$.
+
+\emph{The place $\varpi$.} Let $\Lambda = Z_{\varpi}$. The form $a(x,y) = \varpi h(x,y)\operatorname{mod}\varpi$ on $\Lambda/\Lambda^{\ast}$ is non-degenerate and alternating (Lemma~\ref{p1:Lemma:4.4}), so $z - s = 2m$. Take $x,y$ with $h(x,y) = \varpi^{- 1}$; then $\mathcal{O}x + \mathcal{O}y$ has Gram matrix $\varpi^{- 1}$ times a unimodular matrix and is an orthogonal summand. Replacing $x$ by $x + r\varpi y$ with $r \in \mathcal{O}_{\varpi}^{+}$ chosen by Hensel's lemma (the derivative of the norm in $r$ is $- 2$ modulo $\varpi$), we get $h(x,x) = 0$, and similarly $h(y,y) = 0$. So $\Lambda = R \perp P^{m}$ with $P$ the plane with Gram matrix $\begin{pmatrix}
+0 & \varpi^{- 1} \\
+{\overline{\varpi}}^{- 1} & 0
+\end{pmatrix}$ and $R$ unimodular of rank $s$. The form $h\operatorname{mod}\varpi$ on $R/\varpi R$ is a non-degenerate symmetric form over ${\mathbb{F}}_{p}$; it can be diagonalized, $\langle u\rangle$ depends only on the square class of $u\operatorname{mod}\varpi$ (units $\equiv 1\operatorname{mod}\varpi$ are norms), and $\langle u,v\rangle \cong \langle 1,uv\rangle$. So $R \cong \langle 1,\ldots,1,d\rangle$, and $\Lambda$ is determined by $z$, $s$ and $\chi_{\varpi}(d)$, where $\chi_{\varpi}$ is the norm residue symbol of ${\mathbb{K}}_{\varpi}/{\mathbb{K}}_{\varpi}^{+}$ on units, $\chi_{\varpi}(u) = ( u\operatorname{mod}\varpi/p )$.
+
+\emph{Product formula.} Let $\delta = \det h \in {\mathbb{K}}^{+}$. At the real places $\delta > 0$ is a norm, and at the finite places $v \neq \varpi$, $\chi_{v}(\delta) = 1$ by the above. By the product formula $\chi_{\varpi}(\delta) = 1$. Since $\det P = - \nu^{- 1}$ and $\nu$ is a norm, $\chi_{\varpi}( \det P ) = \chi_{\varpi}( - 1) = ( - 1/p)$, hence $\chi_{\varpi}(d) = ( - 1/p)^{m}$. If $s > 0$ this determines $\Lambda$; if $s = 0$ it requires $( - 1/p)^{z/2} = 1$. So all completions are determined by $(z,s)$, and two such lattices lie in one genus. (Their spaces are isometric: they are locally isometric everywhere, so their determinants agree modulo local norms at every place, hence modulo global norms by the Hasse norm theorem for the cyclic extension ${\mathbb{K}}/{\mathbb{K}}^{+}$, and \cite[Thm 2.2(i)]{Shi08} applies.) Conversely, if the conditions hold, the local norm classes of the determinants satisfy the product formula, so by global class field theory (the norm residue symbols of an element of ${\mathbb{K}}^{+}$ can be prescribed at all places, equal to 1 at almost all, subject only to the product formula) there is $\delta \in {\mathbb{K}}^{+}$, totally positive, with these local classes; \cite[Thm 2.2(ii)]{Shi08} gives a positive definite Hermitian space with determinant class $\delta$, and a lattice with the prescribed completions exists in it. For $s = z$, $m = 0$ and $\chi_{\varpi}(d) = 1$, so the discriminant of $U/\varpi U$ is a square.
+\end{proof}
+
+The standard mass of \cite[§3.3.2]{Jur15} is
+
+\begin{equation}\label{p1:eq:D.1}
+\text{std}_{z} = 2^{1 - zr}\prod_{j = 1}^{z}|L( 1 - j,\chi^{j} )| \cdot \begin{cases}
+1 & ( z\text{ even} ) \\
+2^{- 1} & ( z\text{ odd} )
+\end{cases},\quad r = \frac{p - 1}{2},
+\end{equation}
+
+where $\chi$ is the quadratic character of ${\mathbb{K}}/{\mathbb{K}}^{+}$, $\chi^{j}$ is the trivial character for even $j$, and $L( 1 - j,\chi^{j} )$ is the $L$-function of ${\mathbb{K}}^{+}$. By \cite[Satz 3.3.15]{Jur15} it is the mass of the genus $G_{z}^{\mathbb{K}}$ of \cite[§3.3.1]{Jur15}, whose local shape at the ramified place is hyperbolic for even $z$ and hyperbolic plus one rank-1 summand for odd $z$; in our notation this is the genus of type $( z,z\operatorname{mod}2 )$, whenever that genus exists.
+
+For other $s$ we count pairs. Let $U$ be of type $(z,z)$ and $Z$ of type $(z,s)$, $z - s = 2m$. Then $U \subset Z$ with $Z^{\ast} \subset U$ if and only if $W = \varpi Z/\varpi U$ is an $m$-dimensional totally isotropic subspace of the quadratic space $U/\varpi U$: indeed $h( \varpi^{- 1}u,\varpi^{- 1}u' ) = h(u,u')/\nu$ lies in $\varpi^{- 1}\mathcal{O}$ if and only if $h(u,u') \equiv 0\operatorname{mod}\varpi$, and then $Z^{\ast} = \{ x \in U:h(x,u) \in \varpi\mathcal{O}\text{ for all }u \in W \}$ has index $p^{m}$ in $U$, so $\left\lbrack Z:Z^{\ast} \right\rbrack = p^{2m}$ and $Z$ has type $(z,s)$. Conversely every $Z$ contains $\prod_{i = 1}^{m}( p^{i} + 1 )$ such $U$, one for each Lagrangian subspace of $Z/Z^{\ast}$ (Lemma~\ref{p1:Lemma:4.4}). By Proposition~\ref{p1:Proposition:D.1} all these $Z$ lie in one genus, so with $I(z,m)$ the number of $m$-dimensional totally isotropic subspaces of $U/\varpi U$, which depends only on $z$, $m$ and the type of $U/\varpi U$ given by Proposition~\ref{p1:Proposition:D.1},
+
+\begin{equation}\label{p1:eq:D.2}
+\operatorname{mass}(z,s) \cdot \prod_{i = 1}^{m}( p^{i} + 1 ) = \operatorname{mass}(z,z) \cdot I(z,m).
+\end{equation}
+
+For a non-degenerate quadratic space of dimension $n$ over ${\mathbb{F}}_{p}$, $I(n,m) = \prod_{i = 0}^{m - 1}( p^{2(k - i)} - 1 )/( p^{i + 1} - 1 )$ if $n = 2k + 1$, and $I(n,m) = \prod_{i = 0}^{m - 1}( p^{k - i} - \varepsilon )( p^{k - i - 1} + \varepsilon )/( p^{i + 1} - 1 )$ if $n = 2k$ and the space has type $\varepsilon = \pm 1$. Taking $s = z\operatorname{mod}2$ in \eqref{p1:eq:D.2} gives $\operatorname{mass}(z,z)$ from \eqref{p1:eq:D.1} whenever the genus $( z,z\operatorname{mod}2 )$ exists, that is, unless $z \equiv 2\:( \operatorname{mod}4 )$ and $p \equiv 3\:( \operatorname{mod}4 )$; and then \eqref{p1:eq:D.2} gives every $\operatorname{mass}(z,s)$. For $p = 5,17,31$ this covers all genera we need. For $p = 7$ the only genus we need is $(4,4)$ (Table~\ref{p1:tab:D1}), and \eqref{p1:eq:D.1}–\eqref{p1:eq:D.2} give $\operatorname{mass}(z,s)$ for $z = 1,3,4$. But the triangular system \eqref{p1:eq:D.3} for $z = 3,4$ needs $\operatorname{mass}^{\varnothing}(2)$, which \eqref{p1:eq:D.3} for $z = 2$ takes from $\operatorname{mass}(2,2)$, and \eqref{p1:eq:D.5} for $(4,4)$ uses $\operatorname{mass}(2,2)$ for the complement of $A_{6}^{2}$; the genus $(2,0)$ is empty. We determine the genus $(2,2)$ directly. Its trace lattices are even, of rank 12 and determinant $7^{2}$. A rootless one would have minimum at least 4 and so centre density at least $7^{- 1} \approx 0.143$, more than the bound $0.06279$ of \cite[Table 3]{CE03} in dimension 12. So every $U$ of type $(2,2)$ has a root, and by \eqref{p1:eq:4.2} $U = A_{6}^{k} \perp U'$ with $k \geq 1$ and $U'$ rootless of type $(2 - k,2 - k)$. If $k = 1$, the trace lattice of $U'$ is even, of rank 6 and determinant 7, with minimum at least 4, so its centre density is at least $7^{- 1/2} \approx 0.378$, more than the bound $0.08084$ of \cite[Table 3]{CE03} in dimension 6. Hence $k = 2$, the genus $(2,2)$ consists of $A_{6}^{2}$ alone, and by \eqref{p1:eq:4.2} $\operatorname{mass}(2,2) = 1/( (2 \cdot 7)^{2} \cdot 2! ) = 1/392$. The computation \calcref{C2,C9} takes $\operatorname{mass}(z,z)$ for even $z$ from the closed form $2^{- zr}\prod_{j = 1}^{z}|L( 1 - j,\chi^{j} )| \cdot ( p^{z/2} + ( \frac{- 1}{p} )^{z/2} )$; for $p \geq 5$ it agrees with \eqref{p1:eq:D.1}–\eqref{p1:eq:D.2} in every case we use in which the genus $(z,0)$ exists, and for $p = 7$, $z = 2$ it gives $1/392$, the value just proved. For $p = 3$ and $z \equiv 2\:( \operatorname{mod}4 )$ we use instead Theorem~\ref{p1:Theorem:D.5} of \S\ref{p1:sec:D.4}, which computes the masses of all genera over the Eisenstein integers from the masses of maximal lattices \cite{GHY01}; for $z = 6$ and $z = 10$ it gives $\operatorname{mass}(z,z) = 13/235146240$ and $8899/31345665638400$. As an independent check, these values agree with the mass formula for unimodular Hermitian lattices over ${\mathbb{Z}}\left\lbrack \zeta_{3} \right\rbrack$ of \cite[Thm 5.6]{HK89} (also quoted in \cite[§3.7.1]{Jur15}), and \cite[Table 4.8]{Jur15}, reproducing Feit's classification, has exactly one rootless class for $z = 6$, the Coxeter–Todd lattice, and exactly two for $z = 10$, as \eqref{p1:eq:D.3} predicts (the misprints in the mass column of that table, at $N = 2$ and $N = 11$, do not concern $z = 6,10$).
+
+\subsection{Rootless unimodular lattices}\label{p1:sec:D.2}
+
+By \eqref{p1:eq:4.2} every $U$ of type $(z,z)$ is uniquely $A_{p - 1}^{k} \perp U'$ with $U'$ rootless of type $(z - k,z - k)$, and conversely every such sum is of type $(z,z)$ and so lies in the genus. Since $|U(U)| = (2p)^{k}k!|U(U')|$, summing over the genus gives
+
+\begin{equation}\label{p1:eq:D.3}
+\operatorname{mass}(z,z) = \sum_{k = 0}^{z}\frac{\operatorname{mass}^{\varnothing}(z - k)}{(2p)^{k}k!},
+\end{equation}
+
+where $\operatorname{mass}^{\varnothing}(n)$ is the sum of $1/|U(U')|$ over the rootless $U'$ of type $(n,n)$ ($\operatorname{mass}^{\varnothing}(0) = 1$). This triangular system gives $\operatorname{mass}^{\varnothing}(z)$ from the masses of \S\ref{p1:sec:D.1} \calcref{C2}. In particular $\operatorname{mass}^{\varnothing}(z) = 0$ for the ranks used in reason~(iii) of Proposition~\ref{p1:Proposition:3.3}, and for $p = 31$, $z = 1$, $\operatorname{mass}(1,1) = 9/62$ and $\operatorname{mass}^{\varnothing}(1) = 9/62 - 1/62 = 4/31$.
+
+\subsection{Rootless masses for $p = 5,7,17$}\label{p1:sec:D.3}
+
+Let $Z$ be an $\mathcal{O}$-lattice of type $(z,s)$ with $z(p - 1) \leq 32$, and $p \geq 5$. The roots of $Z$ (vectors of trace norm 2) span a root lattice on which $\zeta_{p}$ acts without fixed vectors.
+
+\begin{lemma}\label{p1:Lemma:D.2}
+The irreducible components of this root lattice are $A_{p - 1}$ (of rank 1 over $\mathcal{O}$) and, for $p = 5$ only, $E_{8}$ (of rank 2).
+\end{lemma}
+
+\begin{proof}
+If $\zeta_{p}$ permuted $p$ components cyclically, the sum of the orbit of a root would be a non-zero fixed vector. So each component $C$ is preserved, and $\zeta_{p}|_{C}$ is an automorphism of order $p$ without fixed vector; its characteristic polynomial is a power of $\Phi_{p}$, so $p - 1$ divides the rank $n$ of $C$. For $C = A_{n}$, $\operatorname{Aut} C = S_{n + 1} \times \{ \pm 1 \}$, an element of order $p$ is a permutation, and its fixed space in $A_{n}$ has dimension one less than its number of cycles, so it is a single $p$-cycle and $n = p - 1$. For $C = D_{n}$ an element of order $p$ is a signed permutation ($|\operatorname{Aut} D_{4}| = 2^{7}3^{2}$ has no element of order $p \geq 5$) which, after conjugation, has all signs $+$ on its $p$-cycles, and it fixes the sum of the coordinates of a cycle. For $E_{6}$, $p - 1~|~6$ gives $p = 7$, but $7$ does not divide $|\operatorname{Aut} E_{6}|$; $p - 1~|~7$ is impossible for $E_{7}$; for $E_{8}$, $p - 1~|~8$ gives $p = 5$, and such elements exist (characteristic polynomial $\Phi_{5}^{2}$).
+\end{proof}
+
+On $A = A_{p - 1}$ every root generates $A$ as an $\mathcal{O}$-module, so its root sublattices are $0$ and $A$, and $c(A) = - 1$ in the notation of Proposition~\ref{p1:Proposition:C.2}; $|U(A)| = 2p$. In $E_{8}$ with an element of order 5 of characteristic polynomial $\Phi_{5}^{2}$, the $\mathcal{O}$-submodules generated by roots are $0$, twelve copies of $A_{4}$, six copies of $A_{4}^{2}$ (the orthogonal complement of $A_{4}$ in $E_{8}$ is again $A_{4}$), and $E_{8}$, so $c( E_{8} ) = - (1 - 12 + 6) = 5$, and $|U( E_{8} )| = 600$. The proof of Proposition~\ref{p1:Proposition:C.2} applies verbatim over $\mathcal{O}$ and gives
+
+\begin{equation}\label{p1:eq:D.4}
+\operatorname{mass}^{\varnothing}(z,s) = \sum_{a,b}( - 1)^{a}5^{b}\frac{A( A^{a}E_{8}^{b} )}{(2p)^{a}a! \cdot 600^{b}b!},
+\end{equation}
+
+where $A(T) = \sum_{Z}r(T,Z)/|U(Z)|$ over the genus $(z,s)$, $r(T,Z)$ is the number of $\mathcal{O}$-linear isometric embeddings $T \rightarrow Z$, and $b = 0$ unless $p = 5$.
+
+\textbf{Computing $A(T)$.} An embedding $\iota:T \rightarrow Z$ extends to $T \otimes {\mathbb{Q}}$, and $\iota^{- 1}(Z)$ is an overlattice $T_{C}$ of $T$ given by an isotropic subspace $C$ of $D(T) = {\mathbb{F}}_{p}^{a}$ \cite[Prop. 1.4.1]{Nik79} (all subspaces are $\mathcal{O}$-stable, since $\mathcal{O}$ acts on $D(T)$ through $\mathcal{O}/\varpi = {\mathbb{F}}_{p}$). So $A(T) = \sum_{C}A_{\text{prim }}( T_{C} )$ with $A_{\text{prim}}$ counting primitive embeddings. For a primitive $T' \subset Z$ of rank $n$ and $D(T') = {\mathbb{F}}_{p}^{s'}$, the complement $Y = T'^{\perp}$ is an $\mathcal{O}$-lattice of type $(z - n,s - s' + 2k)$ (by the argument given in \S\ref{p1:sec:D.4.4} for $p = 3$, which applies to every odd $p$) and $Z$ is the gluing of $T' \perp Y$ along an anti-isometry $\gamma$ from a $k$-dimensional subspace $\mathcal{H} \subset D(T')$ onto a subspace of $D(Y)$ \cite[§1.5, Prop. 1.5.1]{Nik79}; conversely every such gluing is of type $(z,s)$, hence in the genus (Proposition~\ref{p1:Proposition:D.1}). Counting the data $( \mathcal{H},\gamma,Y )$ with weights $1/|U(Y)|$ as in Proposition~\ref{p1:Proposition:4.1},
+
+\begin{multline}\label{p1:eq:D.5}
+A_{\text{prim }}(T') = \sum_{\mathcal{H}}\frac{\text{emb}( \mathcal{H},D(T') ) \cdot \text{ emb}( \mathcal{H}^{-},D( Y_{\mathcal{H}} ) )}{|O( \mathcal{H} )|}\\ \cdot \operatorname{mass}( z - n,s - s' + 2\dim\mathcal{H} ),
+\end{multline}
+
+where $\mathcal{H}$ runs over the isometry types of (possibly degenerate) quadratic spaces over ${\mathbb{F}}_{p}$, $\text{emb}( \mathcal{H},D )$ is the number of isometric embeddings of $\mathcal{H}$ into $D$, computed by Witt's theorem, $\mathcal{H}^{-}$ is $\mathcal{H}$ with the form negated, and $D( Y_{\mathcal{H}} )$ is the discriminant form of the genus of $Y$, determined by Proposition~\ref{p1:Proposition:D.1}. With the masses of \S\ref{p1:sec:D.1} this gives every $\operatorname{mass}^{\varnothing}(z,s)$ in exact arithmetic \calcref{C9}.
+
+{\small
+\begin{longtable}{lrrl}
+\caption{Rootless masses of the genera $(z,s)$ over ${\mathbb{Z}}\left\lbrack \zeta_{p} \right\rbrack$ used in \S\ref{p1:sec:4.2} and Appendix~\ref{p1:sec:B.4} \calcref{C9,C2}.}\label{p1:tab:D1}\\
+\toprule
+\textrm{$p$, $(z,s)$} & \textrm{$\operatorname{mass}^{\varnothing}(z,s)$} & \textrm{approx.} & \textrm{used for} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{$p$, $(z,s)$} & \textrm{$\operatorname{mass}^{\varnothing}(z,s)$} & \textrm{approx.} & \textrm{used for} \\
+\midrule
+\endhead
+5, $(4,4)$ & $1/72000$ & $1.39 \times 10^{- 5}$ & $5 - (4,16) - 4$ \\
+5, $(5,5)$ & $1/150000$ & $6.67 \times 10^{- 6}$ & $5 - (5,12) - 5$ \\
+5, $(6,6)$ & $191/7200000$ & $2.65 \times 10^{- 5}$ & $5 - (6,8) - 6$ \\
+5, $(6,4)$ & $4567/1440000$ & $3.17 \times 10^{- 3}$ & $5 - (6,8) - 4$ \\
+5, $(7,7)$ & $10358729/11340000000$ & $9.13 \times 10^{- 4}$ & $5 - (7,4) - 3$ (first step) \\
+5, $(7,5)$ & $16927/28800$ & $0.588$ & $5 - (7,4) - 3$ (second step) \\
+5, $(7,3)$ & $799867/1440000$ & $0.5555$ & $5 - (7,4) - 3$ \\
+5, $(8,0)$ & $168947/138240000$ & $1.22 \times 10^{- 3}$ & $5 - (8,0) - 0$ \\
+7, $(4,4)$ & $439/395136$ & $1.11 \times 10^{- 3}$ & $7 - (4,8) - 4$ \\
+17, $(2,0)$ & $1/12$ & $0.0833$ & $17 - (2,0) - 0$ \\
+31, $(1,1)$ & $4/31$ & $0.129$ & $31 - (1,2) - 1$ \\
+\bottomrule
+\end{longtable}
+}
+
+\textbf{Checks.} For $p = 5$, $(2,0)$ and $(4,0)$, \eqref{p1:eq:D.4} gives that $E_{8}$ and $E_{8}^{2}$ are the only lattices, with masses $1/600$ and $1/720000 = 1/( 600^{2} \cdot 2 )$. For $s = z$, \eqref{p1:eq:D.4} agrees with \eqref{p1:eq:D.3}. Three values are compared with the Leech lattice $\Lambda$: an element $g \in \operatorname{Co}_{0}$ with $g^{p} = 1$ and no fixed vector makes $\Lambda$ a rootless lattice of type $( 24/(p - 1),0 )$, and the genus contains no other rootless lattice since $\Lambda$ is the only rootless even unimodular lattice of rank 24; so the rootless mass is $\#\{ \text{such }g\text{ up to conjugacy, weighted} \} = \sum 1/|C_{\operatorname{Co}_{0}}(g)|$, read from the character table of $2.\operatorname{Co}_{1}$ in GAP. The values $1/6048000$ ($p = 5$, $(6,0)$), $1/35280$ ($p = 7$, $(4,0)$) and $1/312$ ($p = 13$, $(2,0)$) agree with \eqref{p1:eq:D.4} \calcref{C9}. Finally, for $17 - (2,0) - 0$ the value $1/12$ is the sum of $1/|U(Z)|$ over the six Hermitian classes whose trace lattices are the four lattices of \cite[Satz 3.6.9]{Jur15} (\S\ref{p1:sec:4.2}).
+
+\subsection{The case $p = 3$ and the genera of $F$}\label{p1:sec:D.4}
+
+For $p = 3$ the root lattices over $\mathcal{O} = {\mathbb{Z}}\lbrack\omega\rbrack$ include $D_{4}$, whose discriminant group has a 2-part, so the orthogonal complements of root sublattices of $Z$ leave the genera of \S\ref{p1:sec:D.1} and acquire a 2-adic level. \S\ref{p1:sec:D.4.1} describes these genera $(N,s,b)$ and \S\ref{p1:sec:D.4.2} proves a closed formula for their masses (Theorem~\ref{p1:Theorem:D.5}), anchored at the maximal lattices of \cite{GHY01}; in particular it gives the masses of the genera $(z,z)$ for $z = 6,10$, where the genus $(z,0)$ is empty. \S\ref{p1:sec:D.4.3} lists the root lattices over ${\mathbb{Z}}\lbrack\omega\rbrack$ and \S\ref{p1:sec:D.4.4} computes the rootless masses as in \S\ref{p1:sec:D.3}; \S\ref{p1:sec:D.4.5} gives the value for $(13,5)$ and the checks. \S\ref{p1:sec:D.4.6} treats the $\mathbb{Z}$-lattices $F$ of the genera $(20,6)$ for $p = 3$ and $(16,4)$ for $p = 5$ by the same inclusion–exclusion over root lattices, with the masses of the complements given by Siegel's mass formula; the new point there is a local formula (Theorem~\ref{p1:Theorem:D.10}) that expresses the local factor of a complement at a prime where $F$ is unimodular by counting on $F/pF$.
+
+Throughout \S\ref{p1:sec:D.4.1}–\S\ref{p1:sec:D.4.5}, $p = 3$, $\mathcal{O} = {\mathbb{Z}}\lbrack\omega\rbrack$ with $\omega = \zeta_{3}$, $\varpi = 1 - \omega$ and $\chi = \chi_{- 3}$; for $p = 3$ the form $\widetilde{H}$ of Lemma~\ref{p1:Lemma:4.4} is $H$, written $h$ below, and $Z^{\#} = \{ x:h(x,Z) \subset \varpi^{- 1}\mathcal{O} \}$. The prime 2 is inert in ${\mathbb{Q}}(\omega)$ and $\mathcal{O}/2 = {\mathbb{F}}_{4}$. A \emph{root} is a vector of trace norm 2, that is, with $h(x,x) = 1$.
+
+\subsubsection{Genera with a 2-adic level}\label{p1:sec:D.4.1}
+
+An \emph{$\mathcal{O}$-lattice of type $(N,s,b)$} is a free $\mathcal{O}$-module $\Lambda$ of rank $N$ with a positive definite Hermitian form $h$ such that $h(\Lambda,\Lambda) \subset \varpi^{- 1}\mathcal{O}$, and, with $\Lambda^{\#} = \{ y:h(y,\Lambda) \subset \varpi^{- 1}\mathcal{O} \}$:
+
+\begin{itemize}
+\item at 3: $\varpi\Lambda_{3}^{\#} \subset \Lambda_{3}$ and $\Lambda_{3}^{\#}/\Lambda_{3} \cong {\mathbb{F}}_{3}^{s}$;
+\item at 2: $2\Lambda_{2}^{\#} \subset \Lambda_{2}$ and $\Lambda_{2}^{\#}/\Lambda_{2} \cong {\mathbb{F}}_{4}^{b}$;
+\item $\Lambda_{v}^{\#} = \Lambda_{v}$ at all other finite places.
+
+\end{itemize}
+Type $(N,s,0)$ is type $(N,s)$ of \S\ref{p1:sec:D.1}. As there, the trace form is even. On $D_{2}(\Lambda) = \Lambda_{2}^{\#}/\Lambda_{2}$ the form $\beta_{2}(x,y) = 2h(x,y)\operatorname{mod}2\mathcal{O}_{2}$ is a non-degenerate Hermitian form over ${\mathbb{F}}_{4}$ ($\beta_{2}( x,\Lambda_{2}^{\#} ) = 0$ means $h( x,\Lambda_{2}^{\#} ) \subset \mathcal{O}_{2}$, that is $x \in \Lambda_{2}$); on $D_{3}(\Lambda) = \Lambda_{3}^{\#}/\Lambda_{3}$ the form $\beta_{3}(x,y) = 3h(x,y)\operatorname{mod}\varpi$ is a non-degenerate symmetric form over ${\mathbb{F}}_{3}$. Since the trace form is $(x,y) = 2\text{ Re }h(x,y)$, the discriminant form of the trace lattice is $q(x) = 2h(x,x)\operatorname{mod}2{\mathbb{Z}}$, and $\beta_{3}(x,x) = (3/2)q(x)\operatorname{mod}3$ is the value $Q(x)$ of the convention of \S\ref{p1:sec:B.1.1} (Table~\ref{p1:tab:3}).
+
+\begin{lemma}\label{p1:Lemma:D.3}
+Let $\Lambda$ be a lattice over $\mathcal{O}_{2} = {\mathbb{Z}}_{2}\lbrack\omega\rbrack$ with a Hermitian form, $2\Lambda^{\#} \subset \Lambda \subset \Lambda^{\#}$ and $\Lambda^{\#}/\Lambda \cong {\mathbb{F}}_{4}^{b}$. Then $\Lambda \cong \langle 1\rangle^{N - b} \perp \langle 2\rangle^{b}$.
+\end{lemma}
+
+\begin{proof}
+On $W_{2} = \Lambda/2\Lambda^{\#}$ the form $h\operatorname{mod}2$ is a non-degenerate Hermitian form over ${\mathbb{F}}_{4}$. If $W_{2} \neq 0$, some $h(x,x)$ is a unit: otherwise $h(x,y) + h(y,x) \equiv 0$ for all $x,y$, and replacing $y$ by $\omega y$ gives $h \equiv 0$. Since ${\mathbb{Q}}_{2}(\omega)/{\mathbb{Q}}_{2}$ is unramified, every unit of ${\mathbb{Z}}_{2}$ is a norm of a unit, so $\langle 1\rangle$ splits off. When $W_{2} = 0$, $\Lambda = 2\Lambda^{\#}$ and $h/2$ is unimodular on $\Lambda$; the same argument gives $\langle 2\rangle^{b}$.
+\end{proof}
+
+\begin{proposition}\label{p1:Proposition:D.4}
+The $\mathcal{O}$-lattices of type $(N,s,b)$ form at most one genus. The genus exists if and only if $0 \leq s \leq N$, $N \equiv s\:( \operatorname{mod}2 )$, $0 \leq b \leq N$, and $s > 0$ or $( - 1)^{N/2 + b} = 1$. Write $m = (N - s)/2$. The form $\beta_{3}$ on $D_{3}(\Lambda)$ has determinant $( - 1)^{m + b}$ modulo squares; for even $s$ its type (hyperbolic $+ 1$, anisotropic part of dimension 2 $- 1$) is $\tau = ( - 1)^{N/2 + b}$.
+\end{proposition}
+
+\begin{proof}
+At 3, the proof of Proposition~\ref{p1:Proposition:D.1} gives $\Lambda_{3} \cong R \perp P^{m}$ with $R \cong \langle 1,\ldots,1,d\rangle$ unimodular of rank $s$, determined by $N$, $s$ and $\chi_{\varpi}(d)$; the form $h\operatorname{mod}\varpi$ on $R/\varpi R$ is isometric to $\beta_{3}$ (send $x \in R$ to $x/\varpi \in R^{\#}$; then $3h(x/\varpi,y/\varpi) = h(x,y)$). At 2, Lemma~\ref{p1:Lemma:D.3} determines $\Lambda_{2}$ by $b$. At the other places $\Lambda_{v}$ is unimodular, hence unique (proof of Proposition~\ref{p1:Proposition:D.1}). For the product formula, let $\delta = \det h$. At 2, $\delta \in 2^{b}{\mathbb{Z}}_{2}^{\times}$, and since ${\mathbb{Q}}_{2}(\omega)$ is unramified the norms are the elements of even valuation, so $\chi_{2}(\delta) = ( - 1)^{b}$. The other places $v \neq 3$ contribute 1, and at 3, $\chi_{\varpi}(\delta) = \chi_{\varpi}(d) \cdot ( - 1/3)^{m}$ as in the proof of Proposition~\ref{p1:Proposition:D.1}. Hence $\chi_{\varpi}(d) = ( - 1)^{m + b}$, which is the determinant of $\beta_{3}$ modulo squares; for $s = 2l$, $\tau = ( - 1)^{l}\det\beta_{3} = ( - 1)^{l + m + b} = ( - 1)^{N/2 + b}$. For $s = 0$ this is the condition $( - 1)^{N/2 + b} = 1$. Uniqueness of the genus and existence follow as in Proposition~\ref{p1:Proposition:D.1}, with \cite[Thm 2.2]{Shi08}.
+\end{proof}
+
+\subsubsection{The masses of the genera $(N,s,b)$}\label{p1:sec:D.4.2}
+
+For $m \geq 0$ let $u_{m} = \prod_{i = 1}^{m}( 2^{i} - ( - 1)^{i} )$ and $g_{m} = \prod_{i = 1}^{m}( 9^{i} - 1 )$. Put
+
+\begin{gather*}
+\lambda_{2}(N,b) = \frac{u_{N}}{u_{N - b}u_{b}},\quad\lambda_{3}(N,s) = \frac{2g_{\left\lfloor {N/2} \right\rfloor}}{g_{m}o_{s}},\\ o_{0} = 1,\quad o_{2l + 1} = 2g_{l},\quad o_{2l} = 2( 3^{l} - \tau )g_{l - 1}\quad(l \geq 1),
+\end{gather*}
+
+with $m = (N - s)/2$ and $\tau$ as in Proposition~\ref{p1:Proposition:D.4}. Here $|U_{b}( {\mathbb{F}}_{4} )| = 2^{b(b - 1)/2}u_{b}$, and $o_{s}$ is the order of the orthogonal group of $( D_{3},\beta_{3} )$ divided by its power of 3.
+
+\begin{theorem}\label{p1:Theorem:D.5}
+Let $N \geq 1$. If the genus of type $(N,s,b)$ exists, its mass is
+
+\begin{equation}\label{p1:eq:D.6}
+\operatorname{mass}(N,s,b) = 2^{- N}\prod_{j = 1}^{N}|L( 1 - j,\chi^{j} )| \cdot \lambda_{3}(N,s) \cdot \lambda_{2}(N,b).
+\end{equation}
+
+\end{theorem}
+
+At rank zero we instead set $\operatorname{mass}(0,0,0) = 1$, the mass of the zero lattice, and give non-existing types mass zero. The empty-product expression \eqref{p1:eq:D.6} is not applied at rank zero. These conventions also apply to the zero-rank complements in \eqref{p1:eq:D.9}.
+
+For $b = 0$ and $s = N\operatorname{mod}2$ this is \eqref{p1:eq:D.1}: $\lambda_{3} = 2$ for $s = 0$ and $\lambda_{3} = 1$ for $s = 1$. Theorem~\ref{p1:Theorem:D.5} covers every existing type $(N,s,b)$ of positive rank, including the genera $(z,z)$ with $z \equiv 2\:( \operatorname{mod}4 )$, where it is anchored at the maximal lattices with $s = 2$, $\tau = - 1$; for instance $\operatorname{mass}(6,6,0) = 13/235146240$ and $\operatorname{mass}(10,10,0) = 8899/31345665638400$. Being the true masses, the values \eqref{p1:eq:D.6} with $b = 0$ satisfy \eqref{p1:eq:D.2}.
+
+The proof has two steps. The genera with $b \leq 1$ and $s \leq 2$ that contain maximal lattices are given by \cite{GHY01}; the others are reached from them by counting pairs of lattices of index 3 (Lemma~\ref{p1:Lemma:D.6}) and of index 4 (Lemma~\ref{p1:Lemma:D.7}).
+
+\textbf{The maximal lattices.} \cite{GHY01} computes the mass of a genus of lattices that are maximal among lattices with $h(x,x) \in {\mathbb{Z}}$ (for $k = {\mathbb{Q}}$, $d = 1$, absolute rank $N$):
+
+\begin{equation}\label{p1:eq:D.7}
+\text{Mass}(\Lambda) = 2^{- N}|L(M)| \cdot \tau(G) \cdot \prod_{v \in S}\lambda_{v},\quad L(M) = \prod_{j = 1}^{N}L( 1 - j,\chi^{j} ),\quad\tau(G) = 2,
+\end{equation}
+
+\cite[(2.12), Prop. 2.13, (4.2), (4.3), Prop. 4.4, 4.5]{GHY01}, with $\lambda_{v} = q^{- N( {\overline{H}}^{0} )}|{\overline{H}}^{0}( {\mathbb{F}}_{q} )|/q^{- N( \overline{G} )}|\overline{G}({\mathbb{F}}_{q})|$ and $S$ the set of places where the reduction $\overline{G}$ of the stabilizer differs from that of the quasi-split model. The mass is positive while $L(M) < 0$ for $N \equiv 2\:( \operatorname{mod}4 )$, so the product of $L$-values is read in absolute value. The local factors needed are \cite[Tables 1, 2]{GHY01}:
+
+{\small
+\begin{longtable}{llll}
+\caption{The maximal lattices and their local factors in \cite{GHY01}. The last column is the factor $\lambda_{3}(N,s)$, $\lambda_{2}(N,b)$ of \eqref{p1:eq:D.6}.}\label{p1:tab:D2}\\
+\toprule
+\textrm{local type} & \textrm{$\overline{G}$} & \textrm{$\lambda_{v}$ of \cite{GHY01}} & \textrm{factor in \eqref{p1:eq:D.6}} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{local type} & \textrm{$\overline{G}$} & \textrm{$\lambda_{v}$ of \cite{GHY01}} & \textrm{factor in \eqref{p1:eq:D.6}} \\
+\midrule
+\endhead
+$p = 2$, $b = 0$ & $U_{N}$ & $1$ ($2 \notin S$) & $\lambda_{2}(N,0) = 1$ \\
+$p = 2$, $b = 1$, $N$ odd & $U_{N - 1} \times \operatorname{U}_{1}$ & $( 2^{N} + 1 )/3$ & $\lambda_{2}(N,1)$ \\
+$p = 2$, $b = 1$, $N$ even & $U_{N - 1} \times \operatorname{U}_{1}$ & $( 2^{N} - 1 )/3$ & $\lambda_{2}(N,1)$ \\
+$p = 3$, $N$ odd, $s = 1$ & ${\mathbb{Z}}/2 \times \operatorname{Sp}_{N - 1}$ & $1/2$ & $\lambda_{3} = 2 \cdot 1/2 = 1$ \\
+$p = 3$, $N$ even, $s = 0$, $\tau = + 1$ & $\operatorname{Sp}_{N}$ & $1$ ($3 \notin S$) & $\lambda_{3} = 2$ \\
+$p = 3$, $N$ even, $s = 2$, $\tau = - 1$ & $\operatorname{Sp}_{N - 2} \times O_{2}^{-}$ & $( 3^{N} - 1 )/8$ & $\lambda_{3} = ( 3^{N} - 1 )/4$ \\
+\bottomrule
+\end{longtable}
+}
+
+The factor 2 in $\lambda_{3}$ is $\tau(G)$. To identify these lattices with our types it suffices, by Lemma~\ref{p1:Lemma:D.3} and Proposition~\ref{p1:Proposition:D.4}, to compare the numerical invariants. The lattice $\Delta = A_{E}e \oplus \mathfrak{D}^{- 1}f$ of \cite[(3.2)]{GHY01} is the plane $P$ at 3 (after replacing $f$ by $- f$) and is unimodular at 2. The lattice $A_{D}$ at 3 with $\alpha = - 1$ is $\mathcal{O} \oplus \mathcal{O}z$ with the form $\langle 1,1\rangle$: the unit parts of $N( x_{1} )$ and $N( x_{2} )$ are $1\operatorname{mod}3$, so their sum does not cancel the denominator; $R/\varpi R$ is anisotropic, so $s = 2$, $\tau = - 1$. At 2 with $\alpha = 2$ it is $\mathcal{O}_{2} \oplus \mathcal{O}_{2}z$ with the form $\langle 1, - 2\rangle \cong \langle 1,2\rangle$, so $b = 1$. Conversely the lattices with $b \geq 2$ ($\langle 2,2\rangle$ lies in a unimodular lattice), $s \geq 3$, or $s = 2$, $\tau = + 1$ (an isotropic vector of $D_{3}$ gives an overlattice) are not maximal; \cite{GHY01} treats only these extremal vertices (p. 102). In each row of Table~\ref{p1:tab:D2} the last column equals the corresponding factor of \eqref{p1:eq:D.6}, so \eqref{p1:eq:D.6} holds for the genera $( N,s_{0},b_{0} )$ with $b_{0} \in \{ 0,1 \}$ and $s_{0} = 1$ ($N$ odd), $s_{0} = 0$ ($N$ even, $\tau = + 1$), $s_{0} = 2$ ($N$ even, $\tau = - 1$).
+
+For a non-degenerate quadratic space over ${\mathbb{F}}_{3}$ of dimension $n$ (and type $\tau$ if $n = 2l$) let $I_{O}(n)$ be its number of isotropic lines, $( 3^{n - 1} - 1 )/2$ for odd $n$ and $( 3^{l} - \tau )( 3^{l - 1} + \tau )/2$ for $n = 2l$; for a non-degenerate Hermitian space over ${\mathbb{F}}_{4}$ of dimension $n$ let $I_{\operatorname{U} }(n) = ( 2^{n} - ( - 1)^{n} )( 2^{n - 1} - ( - 1)^{n - 1} )/3$ be its number of isotropic lines.
+
+\begin{lemma}\label{p1:Lemma:D.6}
+If $N - s \geq 2$, then $\operatorname{mass}(N,s + 2,b) \cdot I_{O}(s + 2) = \operatorname{mass}(N,s,b) \cdot ( 3^{N - s} - 1 )/2$, where $I_{O}(s + 2)$ is taken for the form of type $(N,s + 2,b)$.
+\end{lemma}
+
+\begin{proof}
+Count the pairs $\Lambda' \subset \Lambda$ of $\mathcal{O}$-lattices of index 3 with $\Lambda$ of type $(N,s,b)$ and $\Lambda'$ of type $(N,s + 2,b)$, weighted by $1/|U(\Lambda)|$ and $1/|U(\Lambda')|$; by the orbit–stabilizer relation both weighted counts are equal. Only the completions at 3 change.
+
+\emph{Sublattices.} A sublattice of index 3 is the kernel of a non-zero linear form $f$ on $\Lambda/\varpi\Lambda$. If $\Lambda'$ satisfies $\varpi\Lambda'^{\#} \subset \Lambda'$, then $\varpi\Lambda^{\#} \subset \varpi\Lambda'^{\#} \subset \Lambda'$, so $f$ vanishes on $\varpi\Lambda^{\#}/\varpi\Lambda$ and is a form on $W = \Lambda/\varpi\Lambda^{\#}$. Conversely, for such $f$, non-degeneracy of $a$ on $W$ (Lemma~\ref{p1:Lemma:4.4}) gives $f = a( \cdot ,v)$ with $v \in \Lambda \smallsetminus \varpi\Lambda^{\#}$, and $\Lambda' = \{ x \in \Lambda:h(x,v) \in \mathcal{O} \}$. Then $v/\varpi \in \Lambda'^{\#} \smallsetminus \Lambda^{\#}$, comparing indices $\Lambda'^{\#} = \Lambda^{\#} + {\mathbb{Z}}_{3}v/\varpi$, and $\varpi\Lambda'^{\#} = \varpi\Lambda^{\#} + {\mathbb{Z}}_{3}v \subset \Lambda'$ because $h(v,v) \in {\mathbb{Z}}_{3}$; so $D_{3}(\Lambda') \cong {\mathbb{F}}_{3}^{s + 2}$. The forms $f$ correspond to the hyperplanes of $W$, of which there are $( 3^{N - s} - 1 )/2$.
+
+\emph{Overlattices.} If $\Lambda' \subset \Lambda$, then $\Lambda \subset \Lambda^{\#} \subset \Lambda'^{\#}$ and $I = \Lambda/\Lambda'$ is a line in $D' = D_{3}(\Lambda')$. For $x \in \Lambda'^{\#}$, $\Lambda' + {\mathbb{Z}}_{3}x$ is an $\mathcal{O}$-module since $(\omega - 1)x \in \varpi\Lambda'^{\#} \subset \Lambda'$, and it is integral if and only if $h(x,x) \in {\mathbb{Z}}_{3}$, that is $\beta_{3}(x,x) = 0$. Then $\varpi\Lambda^{\#} \subset \Lambda$ holds automatically, and $D_{3}(\Lambda) = I^{\perp}/I$ has dimension $s$. So the overlattices correspond to the isotropic lines of $D'$.
+
+\emph{Types.} $D' \cong D_{3}(\Lambda) \perp$ (hyperbolic plane), so for even $s$ the type $\tau$ is unchanged; $b$ is unchanged. By Proposition~\ref{p1:Proposition:D.4} the lattices obtained lie in the genera $(N,s,b)$ and $(N,s + 2,b)$.
+\end{proof}
+
+\begin{lemma}\label{p1:Lemma:D.7}
+If $N - b \geq 2$, then $\operatorname{mass}(N,s,b + 2) \cdot I_{\operatorname{U} }(b + 2) = \operatorname{mass}(N,s,b) \cdot I_{\operatorname{U} }(N - b)$.
+\end{lemma}
+
+\begin{proof}
+Count pairs of index 4 at 2 as in Lemma~\ref{p1:Lemma:D.6}. A sublattice $\Lambda'$ of index 4 is the kernel of a form $f = h( \cdot ,v)\operatorname{mod}2$ on $W_{2} = \Lambda/2\Lambda^{\#}$ ($v \in \Lambda \smallsetminus 2\Lambda^{\#}$); the condition $2\Lambda'^{\#} = 2\Lambda^{\#} + \mathcal{O}_{2}v \subset \Lambda'$ holds if and only if $h(v,v) \in 2{\mathbb{Z}}_{2}$, that is the line of $v$ is isotropic in $W_{2}$, which has dimension $N - b$: there are $I_{\operatorname{U} }(N - b)$ of them. The overlattices of $\Lambda'$ of index 4 with $2\Lambda^{\#} \subset \Lambda$ correspond to the isotropic lines of $D_{2}(\Lambda')$, of dimension $b + 2$. By Lemma~\ref{p1:Lemma:D.3} and Proposition~\ref{p1:Proposition:D.4} the lattices lie in the stated genera; $s$ and $\tau$ are unchanged since the Hermitian space is the same.
+\end{proof}
+
+\begin{proof}
+(of Theorem~\ref{p1:Theorem:D.5}) The right side of \eqref{p1:eq:D.6} satisfies the relations of Lemmas~\ref{p1:Lemma:D.6} and \ref{p1:Lemma:D.7}: $\lambda_{3}(N,s + 2)/\lambda_{3}(N,s) = ( g_{m}o_{s} )/( g_{m - 1}o_{s + 2} )$, where $g_{m}/g_{m - 1} = 9^{m} - 1 = 3^{N - s} - 1$ and $o_{s + 2}/o_{s}$ equals $9^{l + 1} - 1$ for $s = 2l + 1$, $( 3^{l + 1} - \tau )( 3^{l} + \tau )$ for $s = 2l \geq 2$ and $4$ for $s = 0$ ($\tau = + 1$), in each case $2I_{O}(s + 2)$; and $\lambda_{2}(N,b + 2)/\lambda_{2}(N,b) = u_{N - b}u_{b}/( u_{N - b - 2}u_{b + 2} ) = I_{\operatorname{U} }(N - b)/I_{\operatorname{U} }(b + 2)$. It agrees with the maximal lattices (Table~\ref{p1:tab:D2}). Every existing genus is reached from one of these: from $( N,s_{0},b_{0} )$ with $b_{0} = b\operatorname{mod}2$, Lemma~\ref{p1:Lemma:D.6} reaches every $s \leq N$ with $N - s$ even (each step needs $N - s \geq 2$, and the case $s = 2$, $\tau = + 1$ is one step from $s = 0$ with $I_{O}(2) = 2$; the case $s = 0$, $\tau = - 1$ is empty, consistent with $I_{O}(2) = 0$ for $\tau = - 1$), and Lemma~\ref{p1:Lemma:D.7} then reaches every $b \leq N$ with $b \equiv b_{0}$ (each step needs $N - b \geq 2$). In every step the genus on the far side is non-empty, since $I_{O}(n) > 0$ for $n \geq 3$ and $I_{\operatorname{U} }(n) > 0$ for $n \geq 2$. The genus $( N,s_{0},b_{0} )$ itself is non-empty: take maximal lattices at every place in $V = \langle 1\rangle^{N - 1} \perp \langle c\rangle$ with $c = 1$ for $b_{0} = 0$ and $c = 2$ for $b_{0} = 1$.
+\end{proof}
+
+\subsubsection{Root lattices over ${\mathbb{Z}}\lbrack\omega\rbrack$}\label{p1:sec:D.4.3}
+
+\begin{lemma}\label{p1:Lemma:D.8}
+The irreducible components of the root lattice of an $\mathcal{O}$-lattice are $A_{2}$, $D_{4}$, $E_{6}$, $E_{8}$, each with a unique $\mathcal{O}$-structure, with the data of Table~\ref{p1:tab:D3}.
+\end{lemma}
+
+\begin{proof}
+For a root $r$, $(r,\omega r) = \operatorname{Tr} \overline{\omega} = - 1$, so $r$ and $\omega r$ lie in the same component and $\omega$ preserves each component $Y$, acting without fixed vectors ($1 + \omega + \omega^{2} = 0$). For $A_{n}$, $n \geq 2$, $\operatorname{Aut} Y = W \times \{ \pm 1 \}$ and an element of order 3 is a permutation in $S_{n + 1}$ whose fixed space has dimension one less than the number of cycles; so it is one 3-cycle and $n = 2$. $A_{1}$, $E_{7}$ and $D_{n}$ with $n$ odd have odd rank. For $D_{n}$, $n \geq 5$, $\operatorname{Aut} Y = W( B_{n} )$, and an element of order 3 is a signed permutation whose cycles have sign product $+ 1$, so it fixes a vector on each cycle. The four remaining lattices carry $\mathcal{O}$-structures (explicitly inside $E_{8} = \{ x \in \mathcal{O}^{4}:x\operatorname{mod}\varpi \in \text{ tetracode} \}$ with $h(x,y) = \frac{1}{3}\sum x_{i}\overline{y_{i}}$). Each such structure is an $\mathcal{O}$-lattice of the type in Table~\ref{p1:tab:D3}, and by Theorem~\ref{p1:Theorem:D.5} the masses of these genera are $1/6$, $1/72$, $1/1296$, $1/155520$, equal to $1/|U(Y)|$ for the given structures, whose unitary groups have orders $6$, $72$, $1296$, $155\,520$. For $A_{2}$ the unitary group is the centralizer of a rotation of order 3 in the dihedral group of order 12; for $D_{4}$ and $E_{6}$ the orders were checked by enumeration of $\operatorname{Aut} Y = W(F_{4})$ and $W(E_{6}) \times \{ \pm 1\}$, in each of which the fixed-point-free elements of order 3 form one conjugacy class; for $E_{8}$, the 240 roots are the vertices of the Witting polytope \cite[pp.~132--135]{Cox74}, whose symmetry group is the reflection group $G_{32} \cong C_{3} \times \operatorname{Sp}_{4}(3)$ of order $155\,520$ \cite{ST54}; the unitary group of $E_{8}$ preserves the roots, so it lies in $G_{32}$, and conversely $G_{32}$ is generated by reflections of order 3 in roots, which preserve the lattice spanned by the roots, so the two groups are equal; so each genus consists of one class and the structure is unique.
+\end{proof}
+
+{\small
+\begin{longtable}{lrrlr>{\raggedright\arraybackslash\hspace{0pt}}p{0.336\linewidth}}
+\caption{Irreducible root lattices over ${\mathbb{Z}}\lbrack\omega\rbrack$ and their root sublattices (as $\mathcal{O}$-modules), counted from explicit roots \calcref{C16}.}\label{p1:tab:D3}\\
+\toprule
+\textrm{$Y$} & \textrm{rank} & \textrm{$|U(Y)|$} & \textrm{type $(N,s,b)$} & \textrm{$c(Y)$} & \textrm{root sublattices} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{$Y$} & \textrm{rank} & \textrm{$|U(Y)|$} & \textrm{type $(N,s,b)$} & \textrm{$c(Y)$} & \textrm{root sublattices} \\
+\midrule
+\endhead
+$A_{2}$ & 1 & 6 & $(1,1,0)$ & $- 1$ & $\varnothing$: 1, $A_{2}$: 1 \\
+$D_{4}$ & 2 & 72 & $(2,0,1)$ & $3$ & $\varnothing$: 1, $A_{2}$: 4, $D_{4}$: 1 \\
+$E_{6}$ & 3 & 1296 & $(3,1,0)$ & $- 24$ & $\varnothing$: 1, $A_{2}$: 12, $A_{2}^{2}$: 12, $D_{4}$: 9, $A_{2}^{3}$: 4, $E_{6}$: 1 \\
+$E_{8}$ & 4 & $155\,520$ & $(4,0,0)$ & $324$ & $\varnothing$: 1, $A_{2}$: 40, $A_{2}^{2}$: 240, $D_{4}$: 90, $A_{2}^{3}$: 160, $D_{4}A_{2}$: 360, $E_{6}$: 40, $A_{2}^{4}$: 40, $E_{6}A_{2}$: 40, $D_{4}^{2}$: 45, $E_{8}$: 1 \\
+\bottomrule
+\end{longtable}
+}
+
+The discriminant modules are $D_{3}( A_{2} ) \cong {\mathbb{F}}_{3}$ with $\beta_{3} = \langle 1\rangle$, $D_{3}( E_{6} ) \cong {\mathbb{F}}_{3}$ with $\beta_{3} = \langle - 1\rangle$, and $D_{2}( D_{4} ) \cong {\mathbb{F}}_{4}$; so for $T = A_{2}^{a}D_{4}^{b}E_{6}^{c}E_{8}^{d}$, $D_{3}(T)$ has dimension $a + c$ and determinant $( - 1)^{c}$, and $D_{2}(T) \cong {\mathbb{F}}_{4}^{b}$. The proof of Proposition~\ref{p1:Proposition:C.2} applies verbatim over $\mathcal{O}$ and gives
+
+\begin{equation}\label{p1:eq:D.8}
+\operatorname{mass}^{\varnothing}(z,s) = \sum_{a,b,c,d}\frac{( - 1)^{a}3^{b}( - 24)^{c}324^{d}}{6^{a}a! \cdot 72^{b}b! \cdot 1296^{c}c! \cdot 155520^{d}d!}A( A_{2}^{a}D_{4}^{b}E_{6}^{c}E_{8}^{d} ),
+\end{equation}
+
+the sum over $a + 2b + 3c + 4d \leq z$ (194 terms for $z = 13$), with $A(T) = \sum_{Z}r(T,Z)/|U(Z)|$ over the genus $(z,s)$.
+
+\subsubsection{The terms $A(T)$}\label{p1:sec:D.4.4}
+
+As in \S\ref{p1:sec:D.3}, $A(T) = \sum_{C}A_{\text{prim }}( T_{C} )$, now with $C = C_{2} \oplus C_{3}$, $C_{3}$ a totally singular subspace of $( D_{3}(T),\beta_{3} )$ and $C_{2}$ a totally isotropic subspace of $( D_{2}(T),\beta_{2} )$; both are automatically $\mathcal{O}$-stable, and every such $C$ gives an integral overlattice. For a primitive $T' \subset Z$ of rank $n$ with $D_{3}(T') \cong {\mathbb{F}}_{3}^{s'}$ and $D_{2}(T') \cong {\mathbb{F}}_{4}^{b'}$ let $Y = T'^{\perp}$. Then:
+
+\begin{itemize}
+\item $D_{3}(Y)$ is killed by $\varpi$: for $y \in Y^{\#}$ choose $w = y + v \in Z^{\#}$ with $v \in T'^{\#}$; then $\varpi w \in Z$ and $\varpi v \in T' \subset Z$, so $\varpi y \in Z \cap {\mathbb{Q}}Y = Y$;
+\item at 2, $Z_{2}$ is unimodular, so $Z$ is glued along an anti-isometry of all of $D_{2}(T')$ onto all of $D_{2}(Y)$, and $Y$ has type $( z - n,s - s' + 2\dim\mathcal{H},b' )$ for the subspace $\mathcal{H} \subset D_{3}(T')$ glued at 3;
+\item conversely every such gluing is an $\mathcal{O}$-lattice of type $(z,s,0)$ (subspaces of ${\mathbb{F}}_{3}$- and ${\mathbb{F}}_{4}$-spaces are $\mathcal{O}$-stable since $\omega \equiv 1\operatorname{mod}\varpi$ and $\mathcal{O}/2 = {\mathbb{F}}_{4}$), hence lies in the genus.
+
+\end{itemize}
+The anti-isometries $D_{2}(T') \rightarrow D_{2}(Y)$ form a torsor under $U( D_{2}(T') ) \cong \operatorname{U}_{b'}( {\mathbb{F}}_{4} )$. Counting as in \eqref{p1:eq:D.5},
+
+\begin{multline}\label{p1:eq:D.9}
+A_{\text{prim }}(T') = |U_{b'}( {\mathbb{F}}_{4} )|\sum_{\mathcal{H}}\frac{\text{emb}( \mathcal{H},D_{3}(T') ) \cdot \text{ emb}( \mathcal{H}^{-},D_{3}( Y_{\mathcal{H}} ) )}{|O( \mathcal{H} )|}\\ \cdot \operatorname{mass}( z - n,s - s' + 2\dim\mathcal{H},b' ),
+\end{multline}
+
+with the masses of Theorem~\ref{p1:Theorem:D.5} and $D_{3}( Y_{\mathcal{H}} )$ the form of that genus (Proposition~\ref{p1:Proposition:D.4}). The numbers of totally singular subspaces of $D_{3}(T)$ and of totally isotropic subspaces of $D_{2}(T)$ and the embedding numbers in \eqref{p1:eq:D.9} are given by Witt's theorem and the orders of the finite orthogonal and unitary groups; all terms are exact rationals \calcref{C16}.
+
+\subsubsection{The genus $(13,5)$ and checks}\label{p1:sec:D.4.5}
+
+\begin{theorem}\label{p1:Theorem:D.9}
+$\operatorname{mass}^{\varnothing}(13,5) = 27547211/6635520 \approx 4.1515$.
+\end{theorem}
+
+The mass of the genus $(13,5)$ is $\operatorname{mass}(13,5,0) \approx 6.9221$, so the rootless part is $0.59974$ of it. Of the 194 root types, 51 have non-zero mass (the masses of the classes with a given root system are obtained from the $A(T)$ by the triangular inversion of \eqref{p1:eq:D.8} over all root systems), and none is negative \calcref{C16}. The 105 classes of type $(13,5)$ listed in Appendix~\ref{p1:sec:B.4} are pairwise non-isometric and the sum of $1/|U(Z)|$ over them equals Theorem~\ref{p1:Theorem:D.9} \calcref{C16}; as for Proposition~\ref{p1:Proposition:4.6}, this shows that the list is complete. For type $3 - (13,6) - 5$, this component mass also determines the gluing-pair mass: $F = \sqrt{3}E_{6}^{\#}$ and $\operatorname{Aut} F$ maps onto $O( q_{F} )$.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.460\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.460\linewidth}}
+\caption{Checks of \eqref{p1:eq:D.6}–\eqref{p1:eq:D.9}, in exact arithmetic \calcref{C16}. They are consistency checks; the values rest on the proofs above.}\label{p1:tab:D4}\\
+\toprule
+\textrm{check} & \textrm{result} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{check} & \textrm{result} \\
+\midrule
+\endhead
+\eqref{p1:eq:D.6} with $b = 0$ against \eqref{p1:eq:D.1}–\eqref{p1:eq:D.2}, $N \leq 20$ & equal \\
+$\operatorname{mass}^{\varnothing}(z,z)$ by \eqref{p1:eq:D.8} against \eqref{p1:eq:D.3}, $z \leq 16$ & equal ($1/39191040$ for $z = 6$, $109/451480780800$ for $z = 10$) \\
+$A(T)$ against direct counts inside $A_{2}$, $A_{2}^{2}$, $A_{2}^{3}$, $E_{6}$, $E_{6}A_{2}$, $E_{8}$ & 44 values equal \\
+$(9,5)$, $(9,7)$, $(10,6)$, $(10,8)$, $(11,9)$, $(12,8)$, $(12,10)$, $(13,13)$: sum over the complete lists of Appendix~\ref{p1:sec:B.4} & equal (e.g. $65919403483/2612138803200$ for $(12,8)$, 51 classes) \\
+$(12,0)$: the 5 root systems with non-zero mass & $\varnothing$: $1/|6.\text{Suz}|$; $E_{8}^{3}$, $E_{6}^{4}$, $D_{4}^{6}$, $A_{2}^{12}$: $1/|U|$ of the lattices $E_{8}^{3}$, $E_{6}^{4}$, $D_{4}^{6}$, $A_{2}^{12}$ \\
+$(16,0)$: rootless mass $373348469/360972288000$ & equal to the sum over the eleven lattices of \cite[Table 4]{Hen13} \\
+masses of the classes with a given root system, all $(z,s)$ with $z \leq 16$ & none negative \\
+\bottomrule
+\end{longtable}
+}
+
+For $(12,0)$ the only rootless lattice is the Leech lattice with an automorphism $g$ of order 3 without fixed vectors; in $2.\operatorname{Co}_{1}$ these form the single class $3a$ (character value $- 12$ on the 24-dimensional representation), with centralizer of order $2690072985600 = 6|\text{Suz}|$ (character table library of GAP), and \eqref{p1:eq:D.8} gives exactly $1/2690072985600$. A random walk on 2-neighbours of the genus $(13,5)$, which does not use \eqref{p1:eq:D.8}, gives the rootless fraction $0.5975 \pm 0.0047$ against $0.59974$; this is a statistical check only.
+
+\subsubsection{The $p$-elementary $\mathbb{Z}$-lattices $F$}\label{p1:sec:D.4.6}
+
+Let $p_{0} \in \{ 3,5 \}$, and let $F$ be an even $\mathbb{Z}$-lattice of rank $d$ with $F^{\#}/F \cong {\mathbb{F}}_{p_{0}}^{s}$; these lattices form one genus \cite[Cor. 1.9.4]{Nik79}. We need the rootless mass $\mu_{F}^{\varnothing}(d,s) = \sum_{\min F \geq 4}1/|\operatorname{Aut} F|$ for $( p_{0};d,s ) = (3;20,6)$ and $(5;16,4)$.
+
+\textbf{Inclusion–exclusion.} With the coefficients $c$ of King's inclusion–\allowbreak exclusion over the root lattices of type $ADE$ \cite[Prop. 1]{Kin03} (Proposition~\ref{p1:Proposition:C.2} over $\mathbb{Z}$),
+
+\begin{equation}\label{p1:eq:D.10}
+\mu_{F}^{\varnothing}(d,s) = \sum_{T}c(T)\frac{A(T)}{|\operatorname{Aut} T|},\quad A(T) = \sum_{F}\frac{r(T,F)}{|\operatorname{Aut} F|},
+\end{equation}
+
+the sum over the $10\,632$ root lattices $T$ of rank at most 20 (for $d = 20$). As before $A(T) = \sum_{C}A_{\text{prim }}( T_{C} )$ over the isotropic subgroups $C$ of the discriminant form of $T$, and for a primitive $T' \subset F$ with complement $Y$ of rank $N = d - \operatorname{rank} T'$, $F$ is glued from $T' \perp Y$ \cite[§1.5, Prop. 1.5.1]{Nik79}. At a prime $p \neq p_{0}$, $F_{p}$ is unimodular, so the gluing at $p$ is an anti-isometry of all of $D_{p}(T')$ onto all of $D_{p}(Y)$, and $Y_{p}$ is determined by $T'_{p}$ \cite[Cor. 1.9.3]{Nik79}; at $p_{0}$ the gluing is along a subgroup $\mathcal{H} \subset D_{p_{0}}(T')$ as in \eqref{p1:eq:D.5}. By Siegel's mass formula in the form \cite[(2), (3)]{CS88}, the mass of the genus of $Y$ is $c_{\infty}(N)\prod_{p}2m_{p}(Y)$ with $c_{\infty}(N) = 2\pi^{- N(N + 1)/4}\prod_{j = 1}^{N}\Gamma(j/2)$ and $m_{p}$ depending only on $Y_{p}$. Since both the gluing data and the local factors are local, the sum over $C$ and over the genera of $Y$ factors over the primes; each choice of local data comes from one global genus, since the rational complement exists globally by the Hasse–Minkowski theorem and Witt cancellation:
+
+\begin{equation}\label{p1:eq:D.11}
+A(T) = c_{\infty}(N)\prod_{p}\Psi_{p}(T),\quad\Psi_{p}(T) = \sum_{C_{p}}\sum_{( \mathcal{H},\gamma )\text{ at }p}2m_{p}( Y_{C_{p},\mathcal{H}} ),
+\end{equation}
+
+where for $p \notin S = \{ 2,p_{0} \} \cup \{ p~|~\det T \}$ the only term is $C_{p} = 0$ with $Y_{p}$ unimodular, and the product of these factors with $c_{\infty}(N)$ is the standard mass of \cite[(6)–(8)]{CS88} (written there with $\zeta_{D}$; we use the primitive $L( s,\chi_{D_{0}} )$ and remove the factors at $S$, which gives the same value). For $N = 1$ the leading 2 of \cite[(2)]{CS88} is replaced by 1 \cite[§6]{CS88}, and $N = 0$ is counted directly by overlattices.
+
+At $p = p_{0}$, $\Psi_{p}$ is computed from \cite[(3), (5), Table 2]{CS88}, since $Y_{p}$ is a Jordan sum of components of scales $1$, $p$ and (when $T$ has a component $A_{8}$ or $A_{17}$) $p^{2}$. At $p \neq p_{0}$ we avoid the Jordan decomposition of $Y_{p}$, which at $p = 2$ involves the type I and bound components of \cite[Table 1]{CS88}, by the following local formula.
+
+\begin{theorem}\label{p1:Theorem:D.10}
+Let $L_{p}$ be a unimodular ${\mathbb{Z}}_{p}$-lattice of rank $d$ (even if $p = 2$), $T' \subset L_{p}$ a primitive sublattice of rank $n$ with orthogonal complement $Y$ of rank $N \geq 1$, and $v = v_{p}( \det T' )$. With $m_{p}$ as in \cite[§12]{CS88},
+
+\begin{equation}\label{p1:eq:D.12}
+2m_{p}(Y) \cdot |O( D_{p}(T') )| = p^{v(N - 1)/2} \cdot 2m_{p}( L_{p} ) \cdot \alpha_{\text{prim }}( T',L_{p} ),
+\end{equation}
+
+where, with $Q(x) = (x,x)/2$,
+
+\begin{multline*}
+\alpha_{\text{prim }}( T',L_{p} ) = \varepsilon_{p} \cdot p^{- ( dn - n(n + 1)/2 )}\\ \cdot \#\{ \text{isometric injections }(T'/pT',Q) \rightarrow ( L_{p}/pL_{p},Q ) \},
+\end{multline*}
+
+with $\varepsilon_{p} = 1$ for odd $p$ and $\varepsilon_{p} = 2^{n}$ for $p = 2$.
+\end{theorem}
+
+\emph{Strategy of the proof.} Both sides of \eqref{p1:eq:D.12} are local volumes. The primitive embeddings of $T'$ into $L_{p}$ form finitely many orbits of $O( L_{p} )$, one for each anti-isometry $D_{p}(T') \rightarrow D_{p}(Y)$ modulo the image of $O(Y)$. Computing the volume of the set of primitive embeddings in two ways, by these orbits and by counting solutions modulo $p$ and lifting them, gives \eqref{p1:eq:D.12}.
+
+\begin{proof}
+\emph{Measures.} For a symmetric matrix $S$ of size $k$ let $\omega_{S} = dX/dS$ be the measure on $O(S)$ given by the fibres of $X \mapsto X^{t}SX$, with $dS$ normalized by $\text{vol}( \operatorname{Sym}_{k}( {\mathbb{Z}}_{p} ) ) = 1$. By the definition of the density, $\text{vol}_{\omega_{S}}O(\Lambda) = \alpha_{p}(\Lambda)$, and \cite[§12]{CS88} defines $m_{p}(\Lambda) = p^{v_{p}( \det\Lambda )(k + 1)/2}/\alpha_{p}(\Lambda)$. If $S' = C^{t}SC$ then $dS' = |\det C|^{k + 1}dS$, so $\omega^{0} = |\det S|^{(k + 1)/2}\omega_{S}$ is independent of the basis and $m_{p}(\Lambda) = 1/\text{ vol}_{\omega^{0}}O(\Lambda)$.
+
+\emph{Decomposition.} Let $X = \{ A:A^{t}SA = S_{T'} \}$ with $\omega_{X} = dA/dS_{T'}$ and $G_{Y} = O( Y \otimes {\mathbb{Q}}_{p} )$. In a basis adapted to $S_{0} = S_{T'} \perp S_{Y}$ write $g = (A,B)$; near $A = (I,0)^{t}$, with $B = ( B_{1},B_{2} )^{t}$, $A^{t}S_{0}B = S_{T'}B_{1}$, so $d(A^{t}S_{0}B) = |\det S_{T'}|^{N}dB_{1}$ and $\omega_{S_{0}} = \omega_{X,S_{0}} \land |\det S_{T'}|^{- N}\omega_{S_{Y}}$. Returning to a basis of $L_{p}$, $S_{0} = C^{t}SC$ with $|\det C| = |\det S_{T'}| = |\det S_{Y}|$ (as $L_{p}$ is unimodular and $T'$ primitive), $\omega_{S} = |\det C|^{d + 1}\omega_{S_{0}}$ and $\omega_{X,S} = |\det C|^{n}\omega_{X,S_{0}}$. Collecting the factors, $\omega_{O(L)}^{0} = |\det S_{T'}|^{(1 - N)/2}\omega_{X} \land \omega_{G_{Y}}^{0}$.
+
+\emph{Orbits.} Let $X_{\text{prim }} \subset X$ be the primitive embeddings. The complement of each is isometric to $Y$, since it has the same rank, determinant class and discriminant form, which determine a $p$-adic (even, if $p = 2$) lattice \cite[Cor. 1.9.3]{Nik79}. The $O( L_{p} )$-orbits on $X_{\text{prim}}$ correspond to the classes of anti-isometries $D_{p}(T') \rightarrow D_{p}(Y)$ modulo the image of $O(Y)$, and the stabilizer of an embedding is the kernel of $O(Y) \rightarrow O( D_{p}(Y) )$. Hence
+
+\begin{multline*}
+\text{vol}_{\omega_{X}}( X_{\text{prim}} ) = |\det S_{T'}|^{(N - 1)/2}|O( D_{p}(T') )|\frac{\text{vol}^{0}O( L_{p} )}{\text{vol}^{0}O(Y)}\\ = p^{- v(N - 1)/2}|O( D_{p}(T') )|\frac{m_{p}(Y)}{m_{p}( L_{p} )}.
+\end{multline*}
+
+The left side is the primitive density.
+
+\emph{Lifting.} For odd $p$, $B \mapsto A^{t}SB + B^{t}SA$ maps onto all symmetric matrices when $A$ is primitive and $S$ unimodular, and Hensel's lemma gives the count modulo $p$. For $p = 2$ the image is the set $\operatorname{Sym}^{e}$ of even symmetric matrices, whose volume for $dS$ is $2^{- n}$; measuring with $\text{vol}( \operatorname{Sym}^{e} ) = 1$ instead multiplies by $2^{n}$. In that normalization the solutions are counted modulo $2^{r}$ (diagonal modulo $2^{r + 1}$); for $r = 1$ they are exactly the injections preserving $Q$, and since $B \mapsto A^{t}SB + B^{t}SA$ maps onto $\operatorname{Sym}^{e}$, each lifts by the same factor $2^{dn - n(n + 1)/2}$ at every level.
+\end{proof}
+
+For a unimodular ${\mathbb{Z}}_{p}$-lattice $L_{p}$ of rank $d$ (even if $p = 2$) put $\varepsilon = ( ( - 1)^{d/2}\det L_{p}/p )$ (Kronecker symbol) when $d$ is even; for $p = 2$, $\varepsilon = 1$ exactly when $L_{2}$ is an orthogonal sum of hyperbolic planes. Put
+
+\[
+\hat{s}(p,d,\varepsilon) = \prod_{i = 1}^{\left\lceil {d/2} \right\rceil - 1}( 1 - p^{- 2i} )^{- 1} \cdot \begin{cases}
+( 1 - \varepsilon p^{- d/2} )^{- 1} & ( d\text{ even} ) \\
+1 & ( d\text{ odd} )
+\end{cases},
+\]
+
+so that $\hat{s}(p,d,\varepsilon) = 2p^{\dim\text{ GO}_{d}}/|\text{GO}_{d}^{\varepsilon}( {\mathbb{F}}_{p} )|$ for odd $p$, with $\dim\text{ GO}_{d} = d(d - 1)/2$; this is twice the standard $p$-mass of \cite[(6)–(8)]{CS88}. Formally, for $n = d$ (so $T' = L_{p}$, outside the hypothesis $N \geq 1$) the formula gives $2m_{p}( L_{p} ) = \hat{s}(p,d,\varepsilon)$ for odd $p$ and $\hat{s}(2,d,\varepsilon)/2^{d}$ for $p = 2$; and for $N = 1$, $2m_{p}( \langle a\rangle ) = 1$ ($p$ odd) or $1/2$ ($p = 2$), in agreement with \cite[§6]{CS88}. The numbers of isometric injections are given by Witt's theorem in terms of the radical of $T'/pT'$ and the type of its non-degenerate part; for $p = 2$ the invariants are the dimension of the radical, whether $Q$ vanishes on it, and if so the Arf invariant of the non-degenerate part.
+
+\textbf{The sums over $C$ at $p = 2$.} As in \S\ref{p1:sec:C.6}, the distribution of the isotropic subgroups $C_{2} \subset D_{2}(T)$ by the invariants entering \eqref{p1:eq:D.12} is computed by adding the irreducible components of $T$ one at a time. Write $D_{2}(T) = E \perp C_{\text{cyc}}$, where $E$ is 2-elementary and $C_{\text{cyc}}$ is a sum of cyclic blocks ${\mathbb{Z}}/2^{e}$, $e = 2,3,4$, each with $q = u/2^{e}$ ($u$ odd, modulo $2^{e + 1}$). The 2-elementary part is recorded by $(\rho,\delta,\operatorname{Br})$: $\rho = \dim_{{\mathbb{F}}_{2}}E$, $\delta$ as in \S\ref{p1:sec:2.3}, and $\operatorname{Br} \in {\mathbb{Z}}/8{\mathbb{Z}}$ its Brown invariant, additive under orthogonal sums, with $\operatorname{Br} = 1,7,0,4$ for $\langle 1/2\rangle$, $\langle 3/2\rangle$, the hyperbolic plane $q(x,y) = xy$ and the anisotropic plane $q(x,y) = x^{2} + xy + y^{2}$. For $\delta = 0$, $\operatorname{Br} \in \{ 0,4 \}$ is the type ($+ 1$ or $- 1$) of the quadratic space; for $\delta = 1$, $E \cong \langle 1/2\rangle^{a} \perp \langle 3/2\rangle^{b}$ with $a + b = \rho$ and $a - b \equiv \operatorname{Br}$ (mod 8). The isotropic subgroups of $E$ are counted in closed form ($\delta = 0$: totally singular subspaces of a quadratic space; $\delta = 1$: split by the subspace $D_{0}$ where $q$ is integral and the characteristic vector $c$); the cyclic blocks are then added one at a time by a dynamic programme on the graph of a map from a subgroup of the new block, counting images by orbits of the block automorphisms. The state of the programme is the pair $( (\rho,\delta,\operatorname{Br}),C_{\text{cyc}} )$ of the residual form $C^{\perp}/C$, with integer weights indexed by $\log_{2}|C|$. At the end only three invariants of $T' = T_{C}$ enter \eqref{p1:eq:D.12} at $p = 2$: the number $\rho'$ of generators of $D_{2}(T')$ (the dimension of the radical of $(T'/2T',Q)$), $\delta' = \delta$ (whether $Q$ vanishes on that radical), and, if $\delta' = 0$, the type $\eta = ( (w/2) )s_{E}\prod\varepsilon(b)$ of the non-degenerate part, where $w$ is the odd part of $\det T$, $s_{E} = \pm 1$ the type of $E$, $\varepsilon(b) = ( (u/2) )$ for a cyclic block and $\pm 1$ for a hyperbolic or anisotropic plane, and $( ( \cdot /2) )$ is the Kronecker symbol. The programme agrees with brute-force enumeration for 42 small discriminant forms and for the 515 forms with $|D_{2}| \leq 2^{9}$ that occur \calcref{C17}.
+
+% --- from integer2-orbits.typ
+
+\textbf{The 2-adic finite transition.} The sum over primitive closures uses the same graph decomposition as in \S\ref{p1:sec:C.6}, now for finite quadratic modules over ${\mathbb{Z}}_{2}$. For an added cyclic factor, enumerate its actual subgroups and every possible image of a fixed generator in the preceding quotient. Require the annihilator relation and cancellation of the quadratic values. Reducing the isotropic graph gives the next quotient; replacing a coordinate of least valuation gives an overlattice basis. Orbits of actual isometries may be used with their sizes because they preserve all these conditions and the residual form. Equal repeated factors have the corresponding multinomial multiplicity.
+
+The elementary part requires a separate orbit justification. For $\delta = 0$, use Witt's theorem on the non-degenerate quadratic space over ${\mathbb{F}}_{2}$. For $\delta = 1$, diagonalize as
+
+\[
+E = \langle 1/2\rangle^{a} \perp \langle 3/2\rangle^{b}.
+\]
+
+To absorb a binary integer-valued plane with basis $u,v$, $b(u,v) = 1/2$, take an orthogonal vector $c$ of norm $1/2$. The three vectors $c + u,c + v,c + u + v$ are an orthogonal basis. Their norms are $1/2,1/2,3/2$ for the hyperbolic plane, and $3/2,3/2,3/2$ for the other plane. The case $q(c) = 3/2$ reverses the signs. On four coordinates of the same sign, the matrix $I + J$ over ${\mathbb{F}}_{2}$ reverses all four signs, where every entry of $J$ is 1. Thus dimension and the Brown invariant $a - b$ modulo 8 determine the needed diagonal representative.
+
+Put $B = 2b$. In diagonal coordinates it is the standard dot product. The following are actual isometries: permutations of coordinates with equal coefficient; $x \mapsto x + B(x,w)w$ for $q(w) = 1$; and, on two positive and two negative coordinates, $(I + J)P$, where $P$ interchanges the positive and negative pairs. For the last transformation, the norm numerators of the four coordinates sum to 8, and each column is the complement of a basis vector of the opposite sign. Its columns therefore have the original norms and are pairwise $B$-orthogonal.
+
+Modulo equal-coefficient permutations, a vector is represented by its two support sizes $(i,j)$. A transvection with support $(r,s)$ and overlap $(u,v)$ acts, when $u + v$ is odd, by
+
+\[
+(i,j) \mapsto (i + r - 2u,j + s - 2v),\quad r + 3s \equiv 2\:( \operatorname{mod}4 ).
+\]
+
+All feasible overlaps are included. For the four-coordinate isometry the targets are $(i - u + v,j - v + u)$ for even overlap and $(i - u + 2 - v,j - v + 2 - u)$ for odd overlap. The finite graph on these support pairs is connected for each fixed norm after separating zero and the characteristic vector $(a,b)$, for every $1 \leq a + b \leq 20$ and every $a,b$ \calcref{C18}. Each support pair represents $\binom{a}{i}\binom{b}{j}$ vectors. Consequently each such class is a single orbit, and those sizes justify the compression used by the finite transition. The zero-dimensional case is immediate. The bound 20 covers the present root inputs and their residual generator numbers; no assertion for arbitrary dimension is needed.
+
+\textbf{The 3-adic outer sum.} With a single order-9 factor $A = \langle v\rangle \perp W$, $q(v) = 2a/9$ with $3 \nmid a$, every isotropic subgroup is killed by 3: an element of order 9 has a unit norm numerator modulo 3, which the elementary part cannot cancel. Put $K = \langle 3v\rangle$. If an isotropic subgroup contains $K$, it is $K$ plus an isotropic subspace $U$ of $W$, and its reduction removes the order-9 factor. If it avoids $K$, it is the graph of a map $U \rightarrow K$, with $3^{\dim U}$ choices, and the reduction retains an order-9 factor together with the Witt reduction of $W$. With more than one order-9 factor the code enumerates actual finite subgroups and their orthogonal quotients. This outer sum over primitive closures is distinct from the primitive-gluing count below.
+
+% --- from exponent9.typ
+
+\textbf{The sums at $p = 3$ with ${\mathbb{Z}}/9$: the reduction.} Let $A = D_{3}(T')$, $B = D_{3}(Y)$, and let $C \subset A \perp B$ be the isotropic graph of a primitive gluing. Primitivity says $C \cap A = C \cap B = 0$, and the ambient discriminant is 3-elementary precisely when $3C^{\perp} \subset C$. More generally use an odd prime $p$ below.
+
+The projection $C^{\perp} \rightarrow A$ is onto: the character on the gluing subgroup in $B$ prescribed by any $a \in A$ extends to $B$, and non-degeneracy represents it by pairing with an element of $B$. The same holds for the other projection. The elementary condition then forces $pA$ and $pB$ into the gluing subgroups and identifies them. This argument does not assume an exponent bound on $B$: if $A$ has exponent at most $p^{2}$, the resulting isomorphism $pA \cong pB$ proves that $B$ has exponent at most $p^{2}$ as well.
+
+On $pA$ define a separate quadratic form ${\widetilde{Q}}_{A}(px) = ( p^{2}/2 )q_{A}(x)$ modulo $p$. It is well defined since changing $x$ by an element of $A\lbrack p\rbrack$ changes this value by a multiple of $p$. It is non-degenerate on the $p^{2}$ constituents. This is not the restriction of $q_{A}$, and the original $q_{A}$ need not descend to $A/pA$. Define ${\widetilde{Q}}_{B}$ in the same way.
+
+The restriction $\varphi_{0}:pA \rightarrow pB$ of the gluing is an anti-isometry for these new forms. To see this, choose $(a,b) \in C^{\perp}$ for each $a$; then $pb = \varphi_{0}(pa)$, and orthogonality to $( px,\varphi_{0}(px) ) \in C$, multiplied by $p$, gives the anti-isometry identity on the polar forms. Since $p$ is odd this also determines the quadratic forms. Put $I = \text{graph}( \varphi_{0} )$. The correct reduction is $E = I^{\perp}/I$. It is $p$-elementary: orthogonality to $I$ and non-degeneracy force $pb = \varphi_{0}(pa)$ for every $(a,b) \in I^{\perp}$.
+
+Further gluings correspond to isotropic subspaces $J = C/I$ of $E$. Primitivity is preserved by requiring $J$ to meet each of the images of $A\lbrack p\rbrack$ and $B\lbrack p\rbrack$ trivially. These images inject into $E$ but may intersect each other.
+
+\textbf{Two constituents.} In rank 20 with ambient discriminant $3^{6}$, two surviving order-9 constituents require $A_{8}^{2}$ in the original root lattice. If $A = ({\mathbb{Z}}/9)^{2} \perp {\mathbb{F}}_{3}^{w}$, its rank $n$ is at least $16 + 2w$: extra 3-elementary constituents cost at least two root dimensions each, and saturation preserving the two order-9 constituents cannot increase $w$. Put $N = 20 - n$ and $B = ({\mathbb{Z}}/9)^{2} \perp {\mathbb{F}}_{3}^{b}$. If $h = \dim J$, orders give
+
+\[
+6 = (4 + w) + (4 + b) - 2(2 + h),\quad b = 2 - w + 2h.
+\]
+
+The minimal number $2 + b$ of generators of $B$ is at most $N \leq 4 - 2w$. Therefore $w + 2h \leq 0$, forcing $w = h = 0$, $b = 2$, $N = 4$. No nonzero $J$ is possible. For $A_{8}$, $q(x) = 8/9$, so ${\widetilde{Q}}_{A}(3x) = 1$ modulo 3. The two constituents give the anisotropic binary form $x_{1}^{2} + x_{2}^{2}$ over ${\mathbb{F}}_{3}$. Its orthogonal group has order $2(3 + 1) = 8$, giving the eight anti-isometry graphs when the opposite form exists. Thus the extra branches excluded by the implementation cannot occur in this application.
+
+\textbf{One constituent.} Write $A = \langle v\rangle \perp W$, $B = \langle y\rangle \perp V$ with $q(v) = 2a/9$ and $q(y) = - 2a/9$, and put $w = \dim W$, $b = \dim V$. Let $\text{Anti}(W,V;h)$ count anti-isometry graphs from $h$-dimensional subspaces of $W$ into $V$, including degenerate subspaces.
+
+If $C$ has no element of order 9, the graph on $3A$ has two choices. For either one, $E$ is a hyperbolic plane $\langle e,f\rangle$ plus $W \perp V$, with $e = \left\lbrack (3v,0) \right\rbrack$, $f = \left\lbrack (v, \pm y) \right\rbrack$. The subspace $J$ has no $f$ component and is the graph of a linear map from an anti-isometry graph in $W \perp V$ to $\langle e\rangle$. For $h = \dim(C/I)$ there are $3^{h}$ such maps. This branch has multiplicity $2 \cdot 3^{h}\text{ Anti}(W,V;h)$ and $|C| = 3^{1 + h}$, whence $b = s - 2 - w + 2h$.
+
+If $C$ has an order-9 element, let $G$ count all pairs $(v',y')$ of such elements with $q(v') + q(y') = 0$. Their cyclic graphs $C_{1}$ have six generators each, giving $G/6$ choices. The non-degenerate cyclic factors split off; their complements are isometric to $W,V$. Now put $h = \dim(C/C_{1})$, which is one less than $\dim(C/I)$. The remaining gluing contributes $\text{Anti}(W,V;h)$. Each final $C \cong {\mathbb{Z}}/9 \times ({\mathbb{Z}}/3)^{h}$ contains $3^{h}$ cyclic subgroups $C_{1}$ of order 9, so the multiplicity is $(G/6)\text{Anti}(W,V;h)/3^{h}$. Here $|C| = 3^{2 + h}$ and $b = s - w + 2h$.
+
+In the elementary-form convention $3q$, let $\delta_{W},\delta_{V}$ be the determinant characters and $\varphi$ that of the ambient discriminant. Witt reduction gives $\delta_{V} = \varphi\delta_{W} \cdot ( - 1)^{h + 1}$ in the first branch and $\delta_{V} = \varphi\delta_{W} \cdot ( - 1)^{h}$ in the second. These are the two local branches and multiplicities used in \calcref{C17}. The coefficients arise from finite graph choices and the two stated overcounts, not from a form on $A/3A$. The outer sum over primitive closures and the local mass factors remain the separate operations specified above.
+
+\begin{theorem}\label{p1:Theorem:D.11}
+$\mu_{F}^{\varnothing}(20,6) = 3275143/7464960 \approx 0.43874$ for $p_{0} = 3$, and $\mu_{F}^{\varnothing}(16,4) = 1/288000$ for $p_{0} = 5$.
+\end{theorem}
+
+In the first case 811 of the $10\,632$ root types have non-zero mass and none is negative; in the second 329 \calcref{C17}. The 24 classes $F$ of the genus $(20,6)$ listed in Appendix~\ref{p1:sec:B.4} are pairwise non-isometric, rootless, and the sum of $1/|\operatorname{Aut} F|$ over them equals Theorem~\ref{p1:Theorem:D.11}; so the list is complete. For $(16,4)$, $p_{0} = 5$, the value is attained by a single lattice with $|\operatorname{Aut} F| = 288000$ (the fixed lattice of an element of frame shape $5^{4}1^{12}$, that is of type $5 - (4,16) - 4$, of $\Lambda'_{32}$, Table~\ref{p1:tab:A1}), which is therefore the only rootless lattice of the genus.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.507\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.413\linewidth}}
+\caption{Checks of \eqref{p1:eq:D.10}–\eqref{p1:eq:D.12} \calcref{C17}. They are consistency checks; the values rest on the proofs above.}\label{p1:tab:D5}\\
+\toprule
+\textrm{check} & \textrm{result} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{check} & \textrm{result} \\
+\midrule
+\endhead
+$2m_{p}$ against \cite[Table 2]{CS88} ($p = 3,5,7$, $n \leq 5$) and the standard mass against \cite[Tables 3, 6]{CS88} & equal \\
+\eqref{p1:eq:D.12} against Sage's implementation of the local factors of \cite{CS88}, for the 40 parabolic sublattices of $E_{8}^{3}$ (including type I and bound components at 2) & equal \\
+$p_{0} = 3$: masses by root system against the complete lists of the genera $(12,6)$, $(12,8)$, $(12,10)$, $(14,7)$, $(14,9)$, $(16,8)$, all classes with roots included & equal for every root system (e.g. $\mu_{F}^{\varnothing}(16,8) = 59/1036800$, 79 root systems) \\
+$p_{0} = 3$: $(8,0)$ and $(16,0)$ & $\mu_{F}^{\varnothing} = 0$ ($E_{8}$; $E_{8}^{2}$, $D_{16}^{+}$) \\
+$p_{0} = 5$: masses by root system against the complete lists of the genera of rank below 24, as for $p_{0} = 3$; in rank 24, the rootless mass against a value computed directly & equal \\
+\bottomrule
+\end{longtable}
+}
+
+\begin{remark}[vectors of norm $2/3$ in $F^{\#}$]
+For the type $3 - (6,20) - 6$ the extremal gluings need $F^{\#}$ free of vectors of norm $2/3$ (Lemma~\ref{p1:Lemma:4.3}). For a rootless $F$ and $v \in F^{\#}$ of norm $2/3$, $r = 3v \in F$ is primitive of norm 6 with $(r,F) = 3{\mathbb{Z}}$, and $(F, \pm v) \leftrightarrow Y = r^{\perp}$ is a bijection onto the rootless lattices of the genus $\mathcal{K}_{19}$ of even lattices of rank 19 and determinant $2 \cdot 3^{5}$ with discriminant form $\langle 1/2\rangle \perp q'$, where $q'$ is the restriction of $q_{F}$ to the orthogonal complement of a vector of norm $2/3$ in $D(F) \cong {\mathbb{F}}_{3}^{6}$ (well defined by Witt's theorem). Indeed $\lbrack F:{\mathbb{Z}}r \perp Y\rbrack = 2$, glued along $r/2$ with $q = 3/2$, and at 3 the summand ${\mathbb{Z}}_{3}r$ splits off; the genus is determined by the discriminant form \cite[Cor. 1.9.4]{Nik79}. Moreover $|\operatorname{Aut}(F, \pm v)| = 2|\operatorname{Aut} Y|$, the factor 2 being the reflection in $r$, which lies in $\operatorname{Aut} F$ since $(r,F) = 3{\mathbb{Z}}$ and $(r,r) = 6$; the same method gives $\mu^{\varnothing}( \mathcal{K}_{19} ) = 1/648$ \calcref{C17}, so the lattices $F$ with such vectors carry total weight $\sum n(F)/|\operatorname{Aut} F| = 1/1296$, where $n(F)$ is the number of pairs $\pm v$ of vectors of norm $2/3$ in $F^{\#}$. In the list exactly two classes have such vectors, each with one pair $\pm v$ and $|\operatorname{Aut} F| = 2592$, which accounts for $1/1296$. This is a check; the list is complete by Theorem~\ref{p1:Theorem:D.11}.
+\end{remark}
+

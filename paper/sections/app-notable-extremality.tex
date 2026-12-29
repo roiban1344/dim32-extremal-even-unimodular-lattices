@@ -1,0 +1,33 @@
+% Appendix text (edit by hand).
+\subsection{Origins of extremality}\label{p2:sec:8}\label{p2:s8}
+
+An extremal lattice of dimension 32 is one without roots. For lattices obtained by gluing two components, we separate the case in which the absence of roots follows from the components alone (Lemma~\ref{p2:Lemma:8.1}) from the other cases, and give lattices of both kinds (Proposition~\ref{p2:Theorem:8.2}). On the 83 pairs of components of involution type of \S\ref{p1:sec:4.1} the criterion of Lemma~\ref{p2:Lemma:8.1} coincides with ``every gluing is extremal''.
+
+For a lattice $M$ put $m_{M} = \min\{ (u,u):u \in M^{\#},u \notin M \}$, the smallest norm of a non-zero class of $M^{\#}/M$.
+
+\begin{lemma}\label{p2:Lemma:8.1}
+Let $L$ be an even unimodular lattice with primitive sublattices $F$ and $K = F^{\perp}$, $\min F \geq 4$, $\min K \geq 4$. If $m_{F} + m_{K} > 2$, then $\min L \geq 4$, and the same holds for every even unimodular lattice obtained by gluing $F$ and $K$.
+\end{lemma}
+
+\begin{proof}
+A vector of $L$ is $u + w$ with $u \in F^{\#}$, $w \in K^{\#}$ in glued classes. If the class of $u$ is $0$, then $u \in F$ and $w \in K$ and $(u + w,u + w) = (u,u) + (w,w)$ is $0$ or at least 4. Otherwise $(u,u) + (w,w) \geq m_{F} + m_{K} > 2$, and the norm is even, hence at least 4.
+\end{proof}
+
+\begin{proposition}\label{p2:Theorem:8.2}
+\begin{enumerate}[label=(\roman*)]
+\item If $\sigma\in\Aut L$ is an involution of type $(8,24)$, then $F=L^{\sigma}\cong\sqrt2E_8$, and $m_F+m_K\ge3$ for $K=L^{-\sigma}$. Hence every gluing of $F$ and $K$ to an even unimodular lattice is extremal.
+\item The components alone also give $m_{F} + m_{K} > 2$ for the involution of type $(16,16)$ that glues two copies of $F_{16}$ in \lbl{32.53084160.20.432.1}, \lbl{32.74317824.16.810.1} and \lbl{32.91321742131200.32.135.1} (\S\ref{p2:sec:5}; $3/2+3/2$), for the involution class of size $1\,054$ of $\text{BW}_{32}$ = \lbl{32.48126558103142400.32.2295.1} ($2+2$), and for an element of order $3$ with fixed lattice $\sqrt{3}E_{8}$ of \lbl{32.4608.12.288.1} and \lbl{32.58752.10.7344.1} ($2/3+2$).
+\item For each of the seven lattices \lbl{32.1536.14.24.1}, \lbl{32.2880.12.36.1}, \lbl{32.3072.16.6.1}, \lbl{32.7680.12.16.1}, \lbl{32.10240.14.80.1}, \lbl{32.4896.10.8568.1} and \lbl{32.19584.10.7344.1}, every decomposition by a conjugacy class of involutions $\sigma \neq \pm 1$ or of elements of order $3$ with non-zero fixed vectors has $m_{F} + m_{K} = 2$. For the first five every such decomposition gives $1+1$; for the last two the involutions give $1+1$ and the elements of order $3$ give $2/3+4/3$. The lattice \lbl{32.4896.10.8568.1} has no involution other than $-1$, and \lbl{32.10240.14.80.1} has no element of order $3$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The component of rank 8 of an involution of type $(8,24)$ is $\sqrt2E_8$ (\S\ref{p1:sec:4.1.3}). Its dual is $E_8/\sqrt2$, whose vectors of norm $1$ are not in $\sqrt2E_8$, so $m_F=1$. Every class of $E_8/2E_8$ has a representative of norm at most $4$ in $E_8$, so every class of $F^{\#}/F$ has a representative $u$ with $(u,u)\le2$. Since $L$ is unimodular, every non-zero class of $K^{\#}/K$ is glued to a non-zero class of $F^{\#}/F$. If $w$ lies in such a class and $u$ is a representative of norm at most $2$ of the glued class, then $u+w$ is a non-zero vector of $L$, so $(u,u)+(w,w)\ge4$ and $(w,w)\ge2$. Hence $m_K\ge2$ (this is the condition $\min K^{\#}\ge2$ of Proposition~\ref{p1:Proposition:B.2}) and $m_F+m_K\ge3$, and Lemma~\ref{p2:Lemma:8.1} gives the rest. (ii) and (iii) are computations \calcref{A11}, described below.
+\end{proof}
+
+\textbf{Method.} For (ii) and (iii) we took decompositions $L \supset F \oplus K$ by an involution $\sigma \neq \pm 1$ ($F = L^{\sigma}$, $K = L^{- \sigma}$) or by an element $h$ of order 3 with non-zero fixed vectors ($F = L^{h}$, $K = \ker(h^{2} + h + 1)$). For each, we computed the minimal norm of every non-zero class of $F^{\#}/F$ and $K^{\#}/K$ that has a representative of norm at most 2, by short vectors of the dual lattices \calcref{A11}. Lemma~\ref{p2:Lemma:8.1} does not depend on the type of the discriminant groups. For an element of order 3 the norms of the classes are multiples of $2/3$, and $m_{F} + m_{K} > 2$ again forces $\min L \geq 4$. For (iii) we examined every conjugacy class of involutions other than $-1$ and every class of elements of order 3 with non-zero fixed vectors.
+
+The proposition is restricted to decompositions by involutions and by elements of order 3. Decompositions by elements of order 5 or 17 were not tried.
+
+\textbf{Comparison with the pairs of components.} For the 83 pairs of components of involution type in \S\ref{p1:sec:4.1.3}, all double cosets are extremal exactly for the 7 pairs with $m_{F} + m_{K} > 2$. The other 76 pairs have $m_{F} + m_{K} = 2$, and for them the extremal part of the mass is a proper fraction of the mass, $M_{\text{ext }}/M$ between $3/34 \approx 0.09$ (the pair with list identifier \texttt{12-20-c35}) and $7/8$ (\texttt{12-20-c4} and \texttt{12-20-c61}) \calcref{A11}. On these pairs the criterion of Lemma~\ref{p2:Lemma:8.1} therefore coincides with ``every gluing is extremal''. In the first five lattices of (iii), the components of every involution have discriminant classes with a representative of norm 1 (between 16 and 240 such classes for the involutions of type $(16,16)$); the other two are the lattices of \cite{Jur15}. Such a lattice is extremal because its gluing map does not join two classes of norm 1. In the pairs of components of \S\ref{p1:sec:4.1} from which these lattices come, only 6.5 and 20.1 per cent of the double cosets are extremal (22.6 and 49.4 per cent of the mass), for the pair of \S\ref{p1:sec:4.1} with $(s,\delta) = (16,0)$ and components $\sqrt{2}D_{16}^{+}$, $\sqrt{2}D_{16}^{+}$ (list identifier \texttt{16-16-s16d0c}; $74/1\,141$ of the double cosets) and the pair with $(s,\delta) = (16,1)$ and both components $\sqrt{2}( D_{8}^{2} )^{+}$ (\texttt{16-16d8}; $44\,686/222\,208$).
+

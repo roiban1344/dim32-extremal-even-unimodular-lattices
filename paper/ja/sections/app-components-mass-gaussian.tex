@@ -1,0 +1,384 @@
+% source-sha256: 78cfbb572a8d3bb1fff2fcc5ca16fc4b43fc02efbc7b7512f0e1a61aa61da895
+% 付録 D（第1論文から、書き直し）の日本語直訳。
+\section{${\mathbb{Z}}\lbrack i\rbrack$ 上のルートを持たない格子の質量}\label{p1:sec:C}\label{p1:appC}
+
+定理~\ref{p1:Theorem:4.5} を証明する。\S\ref{p1:sec:C.1} では問題を設定し、方針（ルート系にわたる King の包除）を述べる。\S\ref{p1:sec:C.2} では ${\mathbb{Z}}\lbrack i\rbrack$ 上のルート格子を、\S\ref{p1:sec:C.3} ではそのルート部分格子を分類する。これが包除の係数を与える。\S\ref{p1:sec:C.4} では、格子 $T$ の埋め込みの個数の平均に対する Siegel 型の公式を証明し、\S\ref{p1:sec:C.5} ではその局所因子を計算する。本質的に新しい点は、分岐する素数2である。\S\ref{p1:sec:C.6} では2進の和をどのように計算したかを説明し、\S\ref{p1:sec:C.7} では検査を挙げる。この付録は、\S\ref{p1:sec:2.4} を除き、論文の残りなしに読むことができる。
+
+\subsection{設定と方針}\label{p1:sec:C.1}
+
+$\mathcal{O} = {\mathbb{Z}}\lbrack i\rbrack$, $\varpi = 1 + i$ とし、$\chi = \chi_{- 4}$ を ${\mathbb{Q}}(i)$ の指標とする。階数 $r$ の\emph{テータ格子}とは、階数 $r$ の自由 $\mathcal{O}$-加群 $L$ で、正定値 Hermite 形式 $h$（第1変数について線形）を持ち、$h(L,L) \subset \mathcal{O}$、すべての $x$ に対し $h(x,x) \in 2{\mathbb{Z}}$、かつ $L = \{ x \in L \otimes {\mathbb{Q}}:h(x,L) \subset \mathcal{O} \}$ であるものをいう \cite{HKN12}。$(x,y) = \text{ Re }h(x,y)$ により、階数 $r$ のテータ格子は、ちょうど、$g^{2} = - 1$ を満たす自己同型 $g$（$x \mapsto ix$）を持つ階数 $2r$ の偶ユニモジュラー格子である。これは補題~\ref{p1:Lemma:2.2} の証明の正規化 $H' = dH$, $d = 2$ である。\emph{ルート}とは $h(x,x) = 2$ であるベクトルをいう。同型類にわたる質量 $\mu_{r} = \sum_{L}1/|U(L)|$ は知られている \cite[Thm 2]{HKN12}。以下の \eqref{p1:eq:C.6} の記号では、$r \equiv 0\:( \operatorname{mod}4 )$ に対し $\mu_{r} = S'_{r}$ であり、これは \cite[Thm 2]{HKN12} の場合であって、我々が使う唯一の場合である。求めたいのはルートを持たない格子の質量 $\mu_{r}^{\varnothing}$ であり、そのとき $M_{2} = \mu_{16}^{\varnothing}$ である。
+
+\cite[Prop. 1]{Kin03} の同値な Möbius の形では、ルートで生成される格子 $T$ に対し、$r(T,L)$ を埋め込み $T \rightarrow L$（等長な $\mathcal{O}$-線形写像）の個数とし、次のようにおく。
+
+\begin{equation}\label{p1:eq:C.1}
+A_{r}(T) = \sum_{L}\frac{r(T,L)}{|U(L)|}.
+\end{equation}
+
+\S\ref{p1:sec:C.4}–\S\ref{p1:sec:C.5} では、類 $L$ を知らずに、局所的なデータから $A_{r}(T)$ を計算する。\S\ref{p1:sec:C.3} では、$\mu_{r}^{\varnothing}$ を $A_{r}(T)$ の有限の線形結合として表す。
+
+\subsection{${\mathbb{Z}}\lbrack i\rbrack$ 上のルート格子}\label{p1:sec:C.2}
+
+テータ格子のルートは、トレース形式においてルート系をなし、$g$ で保たれる。$g^{2} = - 1$ はすべての既約成分を保つので、$g$ は成分の集合に対合として作用する。
+
+\begin{proposition}\label{p1:Proposition:C.1}
+$\mathcal{O}$ 上の既約ルート格子は次のものである。ここで $C\lbrack i\rbrack = C \otimes_{\mathbb{Z}}\mathcal{O}$ であり、$G_{m} = \{ z \in \mathcal{O}^{m}:\sum z_{k} \in \varpi\mathcal{O} \}$ は標準形式を持つ。
+
+\begin{center}
+
+{\small
+\begin{longtable}{l>{\raggedright\arraybackslash\hspace{0pt}}p{0.241\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.165\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.296\linewidth}}
+\toprule
+\textrm{名前} & \textrm{$\mathbb{Z}$ 上のルート系} & \textrm{$\mathcal{O}$ 上の階数} & \textrm{$|U|$} \\
+\midrule
+\endhead
+$A_{n}\lbrack i\rbrack$, $n \geq 1$ & $A_{n}^{2}$ & $n$ & $n = 1$ のとき $4$、それ以外は $4(n + 1)!$ \\
+$D_{n}\lbrack i\rbrack$, $n \geq 4$ & $D_{n}^{2}$ & $n$ & $n = 4$ のとき $2304$、それ以外は $2^{n + 1}n!$ \\
+$E_{n}\lbrack i\rbrack$, $n = 6,7,8$ & $E_{n}^{2}$ & $n$ & $2|\operatorname{Aut} E_{n}|$ \\
+$G_{m}$, $m \geq 2$ & $D_{2m}$ & $m$ & $m = 2$ のとき $96$、それ以外は $4^{m}m!$ \\
+$E_{8}^{g}$ & $E_{8}$ & 4 & $46\,080$ \\
+\bottomrule
+\end{longtable}
+}
+
+\end{center}
+\end{proposition}
+
+\begin{proof}
+$g$ が2つの成分 $C$ と $Cg$ を入れ替えるならば、それらを $g$ で同一視すると $C\lbrack i\rbrack$ が得られる。$g$ が成分 $C$ を保つならば、$g \in \operatorname{Aut} C$ で $g^{2} = - 1$ である。$A_{n}$（$n \geq 2$）と $E_{6}$ に対しては、$\operatorname{Aut} C = W \times \{ \pm 1 \}$ で $- 1 \notin W$ なので、$g^{2} = w^{2} = - 1$ は不可能である。$A_{1}$, $E_{7}$、および $n$ が奇数の $D_{n}$ は、階数が奇数である。$D_{2m}$, $m \geq 3$ に対しては、$\operatorname{Aut} C$ は符号付き置換の群であり、$g^{2} = - 1$ から、固定点のない対合の置換で、各互換が符号の積 $- 1$ を持つものになる。これらは1つの共役類をなし、$G_{m}$ を与える。$D_{4}$ に対しては、$W( F_{4} )$ の中の $g^{2} = - 1$ である12個の元が1つの類をなし（$|W( F_{4} )|/96 = 12$）、$G_{2}$ を与える。$E_{8}$ に対しては、特性多項式が $\Phi_{4}^{4}$ である $W( E_{8} )$ の元が1つの共役類をなし、その大きさは $15\,120$、中心化群の位数は $46\,080$ である \calcref{C11,C20}。これが $E_{8}^{g}$ を与える。表の中の位数 $|U|$ は $g$ の中心化群の位数である。$g$ が $C$ と $Cg$ を入れ替えるならば、$\operatorname{Aut}(C \perp Cg) = \operatorname{Aut} C \wr C_{2}$ の中での $g$ の中心化群は、両方の成分に同じ $a \in \operatorname{Aut} C$ で作用する元と、それらと $g$ との積からなる。したがって $|U( C\lbrack i\rbrack )| = 2|\operatorname{Aut} C|$ であり、これが最初の3行を与える（$|\operatorname{Aut} A_{1}| = 2$、$n \geq 2$ に対し $|\operatorname{Aut} A_{n}| = 2(n + 1)!$、$|\operatorname{Aut} D_{4}| = 1152$、$n \geq 5$ に対し $|\operatorname{Aut} D_{n}| = 2^{n}n!$）。$G_{m}$, $m \geq 3$ に対しては、符号付き置換の群の中での $g$ の中心化群は、位数 $4^{m}m!$ の $({\mathbb{Z}}/4)^{m} \rtimes S_{m}$ である。$G_{2}$ と $E_{8}^{g}$ の値は、上の中心化群の位数である。
+\end{proof}
+
+$\mathbb{Z}$ 上の同じルート系に $g$ を異なる仕方で作用させたものは、$\mathcal{O}$ 上の異なる型である。たとえば $E_{8}^{3}$ は型 $( E_{8}^{g} )^{3}$ と $E_{8}\lbrack i\rbrack \perp E_{8}^{g}$ を与える。全階数がちょうど $0,4,8,12,16$ である $\mathcal{O}$ 上の既約ルート格子の多重集合の個数は $1,12,113,802,4663$ である。16以下のすべての全階数にわたると $12\,934$ 個ある。
+
+\subsection{包除}\label{p1:sec:C.3}
+
+\begin{proposition}\label{p1:Proposition:C.2}
+既約ルート格子 $Y$ に対し、$c(0) = 1$ とし、$\mathcal{O}$-加群としてルートで生成される $Y$ の部分格子 $Q$ にわたる和によって $c(Y) = - \sum_{Q \subsetneq Y}c(Q)$ と定義し、$c$ を直交和に乗法的に拡張する。このとき
+
+\begin{equation}\label{p1:eq:C.2}
+\mu_{r}^{\varnothing} = \sum_{T}c(T)\frac{A_{r}(T)}{|U(T)|}
+\end{equation}
+
+である。和は、階数が高々 $r$ である $\mathcal{O}$ 上のルート格子 $T$ の同型類にわたる。
+\end{proposition}
+
+\begin{proof}
+$R$ を $L$ のルート格子とする。ルートで生成されるすべての部分格子 $Q \subset L$ は $R$ に含まれる。偶正定値格子の直交和のルートは、0でない成分をちょうど1つ持つ。0でない成分はすべてノルムが2以上だからである。よって $Q$ は、$R$ の既約成分 $Y_{k}$ の中のそのルートで生成される部分格子 $Q_{k}$ の直交和であり、$Q \cap Y_{k} = Q_{k}$ である。よって $\sum_{Q \subset R}c(Q) = \prod_{k}\sum_{Q_{k} \subset Y_{k}}c( Q_{k} )$ であり、これは $c$ の定義により、$R = 0$ のとき1、それ以外のとき0である。$T$ と同型でルートで生成される $L$ の部分格子の個数は $r(T,L)/|U(T)|$ である。$1/|U(L)|$ の重みを付けて $L$ にわたって和をとる。
+\end{proof}
+
+$c$ を計算するには、各既約な $Y$ のすべてのルート部分格子が必要である。$0 \leq \kappa \leq 2$ に対し $\mathcal{O}_{\kappa} = {\mathbb{Z}}\left\lbrack \zeta_{2^{\kappa}} \right\rbrack$（$\mathcal{O}_{0} = \mathcal{O}_{1} = {\mathbb{Z}}$）とし、$\mu_{2^{i}}$ を1の $2^{i}$ 乗根の群とし、$i \geq 2$ に対し $\varpi_{i} = 1 - \zeta_{2^{i}}$、$\varpi_{1} = 2$, $\varpi_{0} = 0$ とする。$\kappa \geq 1$ に対し $G_{k}^{(\kappa)} = \{ z \in \mathcal{O}_{\kappa}^{k}:\sum z_{p} \in \varpi_{\kappa}\mathcal{O}_{\kappa} \}$ とおく。標準形式により、$G_{k}^{(\kappa)}$ は $D_{2^{\kappa - 1}k}$ であり、$G_{k}^{(1)} = D_{k}$, $G_{k}^{(2)} = G_{k}$ である。また $G_{k}^{(0)} = \{ z \in {\mathbb{Z}}^{k}:\sum z_{p} = 0 \} = A_{k - 1}$ とおく。1の冪根を除いて、$G_{k}^{(\kappa)}$ のルートは、\emph{辺} $e_{p} - \varepsilon e_{q}$（$p \neq q$, $\varepsilon \in \mu_{2^{\kappa}}$）と\emph{半辺} $(1 - \eta)e_{p}$（$\eta \in \mu_{2^{\kappa}}$, $\eta \neq \pm 1$）である。$\kappa = 0$ のときは、$\varepsilon = 1$ の辺だけである。
+
+\begin{proposition}\label{p1:Proposition:C.3}
+$0 \leq \kappa \leq 2$ とし、$Q$ をルートで生成される $G_{k}^{(\kappa)}$ の $\mathcal{O}_{\kappa}$-部分加群とする。このとき、$k$ 個の座標のブロック $V$ への分割と、各ブロックに対する1の冪根 $u_{p}$（$p \in V$）および $0 \leq i \leq \kappa$ が存在して、$Q$ は次のものの直交和になる。
+
+\[
+Q_{V} = \{ \sum_{p \in V}z_{p}u_{p}e_{p}:z_{p} \in \mathcal{O}_{\kappa},\sum_{p}z_{p} \in \varpi_{i}\mathcal{O}_{\kappa} \},
+\]
+
+ここで $|V| = 1$ のときは、$Q_{V} = 0$ であるか $i \geq 2$ である。組 $(V,i)$ は $Q$ で決まり、固定した $(V,i)$ に対し、そのような $Q_{V}$ は $( 2^{\kappa - i} )^{|V| - 1}$ 個ある。$Q_{V}$ の型は、$i = 0$ のとき $A_{|V| - 1}$ の、$i = 1$ のとき $D_{|V|}$ の、$\mathcal{O}_{\kappa}$ への係数拡大であり（$\kappa = 2$ に対し、これらは $A_{|V| - 1}\lbrack i\rbrack$ と $D_{|V|}\lbrack i\rbrack$ である）、$i \geq 2$ のとき $G_{|V|}^{(i)} \otimes \mathcal{O}_{\kappa}$ である。
+\end{proposition}
+
+\begin{proof}
+$V$ を、$Q$ の辺を辺とする座標の上のグラフの連結成分とする。全域木を1つ選び、木の辺が $e_{p} - e_{q}$ になるように、基底ベクトルを1の冪根で取り直す（$e_{q} \mapsto u_{q}e_{q}$。これは $G_{k}^{(\kappa)}$ の等長写像である）。このとき $p,q \in V$ に対し $e_{p} - e_{q} \in Q$ である。$\Gamma = \{ \eta \in \mu_{2^{\kappa}}:(1 - \eta)e_{p} \in Q \}$ とおく。$(1 - \eta)e_{q} = (1 - \eta)e_{p} - (1 - \eta)( e_{p} - e_{q} )$ なので、$\Gamma$ は $p \in V$ によらず、$1 - \eta\eta' = (1 - \eta) + \eta(1 - \eta')$ は、それが部分群 $\Gamma = \mu_{2^{i}}$ であることを示す。辺 $e_{p} - \varepsilon e_{q} = ( e_{p} - e_{q} ) + (1 - \varepsilon)e_{q}$ が $Q$ に属するのは $\varepsilon \in \Gamma$ のときだけである。よって $Q_{V}$ は、$e_{p} - e_{q}$ と、$\Gamma$ の生成元 $\eta_{i}$ に対する $( 1 - \eta_{i} )e_{p}$ で生成される。$( 1 - \eta_{i} )\mathcal{O}_{\kappa} = \varpi_{i}\mathcal{O}_{\kappa}$ なので、$Q_{V}$ は述べた形をしている（$i = 1$ のとき、$2e_{p}$ はルートではないが、$e_{p} \pm e_{q}$ の張る部分に属する）。逆に、$j \geq 1$ である位数 $2^{j}$ の $\eta$ に対し、2の上にある $\mathcal{O}_{\kappa}$ の素点での $1 - \eta$ の付値は $2^{\kappa - j}$ なので、$1 - \eta \in \varpi_{i}\mathcal{O}_{\kappa}$ となるのは、$\eta \in \mu_{2^{i}}$ のとき、かつそのときに限る。したがって $Q_{V}$ のルートは $\eta,\varepsilon \in \mu_{2^{i}}$ であるものであり、$i$ は $Q_{V}$ で決まり、新しいルートは生じない。個数は、木に沿った比 $u_{q}/u_{p}$ の $\mu_{2^{i}}$ を法とする類の個数である。
+\end{proof}
+
+$1 \leq \kappa \leq 2$ に対し、$C$ が $0 \leq b \leq \kappa$ である $\mathcal{O}_{b}$ 上の格子ならば、$C \otimes_{\mathcal{O}_{b}}\mathcal{O}_{\kappa}$ のルートは、$C$ のルートの $2^{\kappa - \max(b,1)}$ 個の直交する複製に分かれ、それらは $g$ によって巡回的に置換される。よって $C \otimes \mathcal{O}_{\kappa}$ のルート部分格子は、$C$ のルート部分格子と1対1に対応する。とくに $A_{k}\lbrack i\rbrack$ と $D_{k}\lbrack i\rbrack$ のルート部分格子は、$\mathbb{Z}$ 上の $A_{k}$ と $D_{k}$ のルート部分格子に対応し、それらは $\kappa = 0,1$ の命題~\ref{p1:Proposition:C.3} で与えられる。$\kappa = 2$ に対しては、$G_{m}$ のルート部分格子は、座標の分割と、各ブロック $V$ の上の $A_{|V| - 1}\lbrack i\rbrack$（$4^{|V| - 1}$ 通り）、$D_{|V|}\lbrack i\rbrack$（$2^{|V| - 1}$ 通り）、$G_{|V|}$（1通り）のいずれかで与えられる。1元のブロックは、使われないか $G_{1} = A_{1}\lbrack i\rbrack$ である。$n$ 個の座標のブロックの全係数を $w(n)$ と書くと（たとえば $\kappa = 1$ に対し $w(n) = 2^{n - 1}c( A_{n - 1} ) + c( D_{n} )$）、命題~\ref{p1:Proposition:C.3} は、$k$ 個の座標の集合の分割 $\mathcal{P}$ にわたる $\prod_{V \in \mathcal{P}}w( |V| )$ の和が、$G_{k}^{(\kappa)}$ のすべてのルート部分格子 $Q$ にわたる $c(Q)$ の和であることを述べている。それは $k \geq 2$ のとき（$G$ の族ではすべての $k$ に対し）$0$ であり、それ以外で $k = 1$ のとき $1$ である。よって $A,D$ の族に対しては $\exp\sum_{n}w(n)x^{n}/n! = 1 + x$、$G$ の族に対しては $= 1$ であり、すなわち $w(n) = ( - 1)^{n - 1}(n - 1)!$ または $0$ である。$w(n)$ の最後の項について解くと
+
+\begin{gather*}
+c( A_{n} ) = ( - 1)^{n}n!,\quad c( D_{n} ) = ( - 1)^{n}(n - 1)!( 2^{n - 1} - 1 ),\\ c( G_{m} ) = ( - 1)^{m}2^{m - 1}(m - 1)!
+\end{gather*}
+
+となる。$D$ の公式は $D_{2} = A_{1}^{2}$, $D_{3} = A_{3}$ を含み、$G$ の公式は $G_{1} = A_{1}\lbrack i\rbrack$ を含む。係数拡大は $c( C\lbrack i\rbrack ) = c_{\mathbb{Z}}(C)$ を与える。$E_{n}\lbrack i\rbrack$ と $E_{8}^{g}$ に対しては、ルート部分格子を明示的なルートから数えた（$c( E_{8}\lbrack i\rbrack ) = - 28183680$, $c( E_{8}^{g} ) = - 5184$）。ADE 系に対し、ルートの和について閉じた対称なルートの部分集合は、ちょうどその整数係数の張る部分の中のルートの集合なので、$g$-安定性を課すと、ルートで生成される部分加群を表す。閉じた公式は、小さい $(\kappa,k)$ に対し、これらの部分集合の明示的な列挙と一致する \calcref{C11}。
+
+\textbf{例外型の係数。} $E_{6}\lbrack i\rbrack,E_{7}\lbrack i\rbrack,E_{8}\lbrack i\rbrack$ に対しては、実のルート系の階数以下の階数を持つすべての ADE のルートの型を列挙する。各型の正定値な単純ルートの Gram 行列を持つ、順序付きのルートの組を数え、もとのルート格子の自己同型群全体の位数で割る。これは各ルート部分格子を1回ずつ数える。再帰の各段階で、プログラムは、すでに選んだ組に直交するルートについての鏡映を使い、候補をその軌道に分け、続きの1つの個数に軌道の大きさを掛ける。これらの鏡映は選んだ組を各点ごとに固定するので、1つの軌道の中のすべての続きの間に全単射を与える。部分群が固定群の全体である必要はない。
+
+$E_{8}^{g}$ に対しては、240個の明示的な実のルートと、連続する座標の対の回転 $g$ をとる。Hermite の Gram 行列の実部と虚部の両方を検査する。ルート $x$ についての Hermite 鏡映は、直交するルート $x,gx$ についての実の鏡映の積である。それはルートの集合を保ち、$g$ と可換であり、先行する Hermite の意味で直交する組を固定する。階数が高々4の可能な Gauss のルートの型を列挙すると、同じ軌道の数え上げの論法が得られる。全体の例外型格子そのものを除いて、係数の和の符号を変えたものをとると、$c( E_{6}\lbrack i\rbrack ) = 7680$, $c( E_{7}\lbrack i\rbrack ) = - 233280$, $c( E_{8}\lbrack i\rbrack ) = - 28183680$, $c( E_{8}^{g} ) = - 5184$ が得られる \calcref{C11,C19}。
+
+\subsection{Siegel 型の公式}\label{p1:sec:C.4}
+
+$\Lambda_{n}$ を、$\mathcal{O}$ 上の偶 Hermite $n \times n$ 行列（対角成分は $2{\mathbb{Z}}$ に属する）の格子とする。$\mathcal{O}_{p} = \mathcal{O} \otimes {\mathbb{Z}}_{p}$ 上の Gram 行列 $S$ を持つテータ格子と、正定値な $T \in \Lambda_{n}$ に対し、局所密度は次のとおりである。
+
+\[
+\alpha_{p}(T) = \lim\limits_{a \rightarrow \infty}p^{- a( 2rn - n^{2} )}\#\{ X \in M_{r \times n}( \mathcal{O}/p^{a} ):X^{\ast}SX \equiv T\:( \operatorname{mod}p^{a}\Lambda_{n} ) \}.
+\]
+
+階数 $r$ のテータ格子はすべて1つの種に属する（$p = 2$ では補題~\ref{p1:Lemma:C.9}(iii)、奇数の $p$ では古典的な理論による）ので、$\alpha_{p}(T)$ は $L$ によらない。
+
+\begin{theorem}\label{p1:Theorem:C.4}
+$n < r$ に対し
+
+\begin{equation}\label{p1:eq:C.3}
+A_{r}(T) = \mu_{r} \cdot 2^{n}\frac{\pi^{n(2r - n + 1)/2}}{\prod_{j = 0}^{n - 1}\Gamma(r - j)}{\det(T)}^{r - n}\prod_{p}\alpha_{p}(T)
+\end{equation}
+
+であり、積は絶対収束する。
+\end{theorem}
+
+\emph{証明の方針。} これは「表現の個数の平均は局所密度の積である」という形の Siegel の公式であり、アデール上の積分を展開して証明する。Witt の定理により、ユニタリ群は $X^{\ast}SX = T$ の解の上に推移的に作用するので、埋め込みにわたる和は解にわたる積分になり、それは局所的な体積に分解する。ユニタリ群の玉河数と固定群の玉河数はともに2であり、打ち消し合う。
+
+\begin{proof}
+$V = L \otimes {\mathbb{Q}}$, $G = \operatorname{U}(V)$, $\Omega = \{ X \in V^{n}:X^{\ast}SX = T \}$ とする。$\Omega({\mathbb{Q}})$ は空でない。$\delta = \det S\det T > 0$ とすると、形式 $T \perp \langle\delta,1,\ldots,1\rangle$ は $V$ と同じ次元を持ち、正定値で、行列式は $\det S( \det T )^{2}$ である。$\det T \in {\mathbb{Q}}^{\times}$ なので、それはノルムを法とする $\det S$ の類に属する。よってそれは $V$ と等長である。代数体上の Hermite 空間は、その次元、実素点での指数、およびノルムを法とする行列式で決まるからである \cite[Thm 2.2(i)]{Shi08}（Landherr）。Witt の定理により、$G$ は $\Omega$ の上に、$\mathbb{Q}$ 上でもすべての完備化の上でも推移的に作用し、固定群は階数 $r - n \geq 1$ の $W = T^{\perp}$ に対する $H = \operatorname{U}(W)$ である。$K_{f} \subset G( {\mathbb{A}}_{f} )$ を $L \otimes \hat{\mathbb{Z}}$ の固定群とし、$\varphi$ を $( L \otimes \hat{\mathbb{Z}} )^{n}$ の特性関数とする。展開すると
+
+\[
+\int_{G({\mathbb{Q}})\backslash G({\mathbb{A}})}\sum_{x \in \Omega({\mathbb{Q}})}\varphi(g^{- 1}x)dg = \text{ vol}( H({\mathbb{Q}})\backslash H({\mathbb{A}}) )\int_{\Omega({\mathbb{A}})}\varphi d\mu
+\]
+
+となり、$G({\mathbb{R}})$ がコンパクトなのでこれは収束する。左辺は $\text{vol}( K_{f}G({\mathbb{R}}) )\allowbreak A_{r}(T)$ であり、$T = \varnothing$ に対しては $\text{vol}( K_{f}G({\mathbb{R}}) )\mu_{r} = \text{ vol}( G({\mathbb{Q}})\backslash G({\mathbb{A}}) )$ を与える。玉河測度 $\omega_{G} = \omega_{\Omega} \land \omega_{H}$ により、$G$ と $H$ の収束因子 $L_{p}(1,\chi)$ は打ち消し合い、$\tau(H) = \tau(G)$ である \cite[n°53–54]{Wei65}（ノルム1のトーラス $m = 1$ を含むすべての $m \geq 1$ に対し $\tau(U(m)) = 2$）。$\mathcal{O}_{p}^{rn}$ と $\Lambda_{n} \otimes {\mathbb{Z}}_{p}$ の体積が1となるように正規化した $\omega_{\Omega} = dX/dT$ の局所的な体積は $\alpha_{p}(T)$ であり、無限素点では、補題~\ref{p1:Lemma:C.5} の $c$ により $\alpha_{\infty}(T) = 2^{n}c{\det(T)}^{r - n}$ である。$\det S = 1$ なので ${\mathbb{C}}^{rn}$ の中の $\mathcal{O}^{rn}$ の余体積は1であり、$\Lambda_{n}$ の余体積は $2^{n}$ である。
+\end{proof}
+
+\begin{lemma}\label{p1:Lemma:C.5}
+$dX$ を $M_{r \times n}({\mathbb{C}}) = {\mathbb{R}}^{2rn}$ 上の Lebesgue 測度とし、$dT$ を、座標 $t_{kk}$, $\text{Re }t_{kl}$, $\operatorname{Im} t_{kl}$（$k < l$）による Hermite 行列の上の Lebesgue 測度とする。$X \mapsto T = X^{\ast}X$（$n \leq r$）のもとで、$dX$ の像測度は、正定値な $T$ の上の $c{\det(T)}^{r - n}dT$ である。ここで $c = \pi^{rn - n(n - 1)/2}/\prod_{j = 0}^{n - 1}\Gamma(r - j)$ である。
+\end{lemma}
+
+\begin{proof}
+$g \in \operatorname{GL}_{n}({\mathbb{C}})$ に対し、$X \mapsto Xg$ は $dX$ を $|\det g|^{2r}$ 倍し、$T \mapsto g^{\ast}Tg$ は $dT$ を $|\det g|^{2n}$ 倍する。$\operatorname{GL}_{n}({\mathbb{C}})$ は正定値行列の上に推移的に作用するので、密度は $c{\det(T)}^{r - n}$ の形をしている。$c$ を求めるために、$\pi^{rn} = \int e^{- \operatorname{tr} X^{\ast}X}dX = c\int_{T > 0}e^{- \operatorname{tr} T}{\det(T)}^{r - n}dT$ を比較する。$B$ を対角成分が正の上三角行列として $T = B^{\ast}B$ と書く。このとき $dT = 2^{n}\prod_{k}b_{kk}^{2(n - k) + 1}dB$ かつ $\det T = \prod_{k}b_{kk}^{2}$ であり、積分は $\pi^{n(n - 1)/2}\prod_{k = 1}^{n}\Gamma(r - k + 1)$ である。
+\end{proof}
+
+$n = r$ のときは \eqref{p1:eq:C.3} を使わない。その場合、$L$ にわたって和をとった $r(T,L)/|U(L)|$ は、$T \otimes {\mathbb{Q}}$ の中の偶ユニモジュラーな上格子 $T' \supset T$ を数える。階数が最大の格子の埋め込みはその像で決まり、$T$ を各点ごとに固定する $T'$ の自己同型は恒等写像だけだからである。上格子は、$C^{\perp} = C$ であり $q(x) = h(x,x)\operatorname{mod}2$ に関して等方的な部分加群 $C \subset T^{\ast}/T$ に対応し、$T^{\ast}/T$ はその $p$-部分の直和である。したがって
+
+\begin{equation}\label{p1:eq:C.4}
+A_{r}(T) = \prod_{p}\#\{ C \subset D_{p}(T):C\text{ は等方的},C^{\perp} = C \}\quad(n = r)
+\end{equation}
+
+である。ここで $D_{p}(T) = T^{\ast}/T \otimes {\mathbb{Z}}_{p}$ である。
+
+\subsection{局所密度}\label{p1:sec:C.5}
+
+埋め込み $X$ が $p$ で\emph{原始的}であるとは、$p$ の上にある $\mathcal{O}$ のすべての素イデアルを法として、$X$ が階数 $n$ を持つことをいう。
+
+\begin{lemma}\label{p1:Lemma:C.6}
+$X$ が原始的ならば、$X \mapsto X^{\ast}SX$ の微分は $\Lambda_{n} \otimes {\mathbb{Z}}_{p}$ の上への全射である。その結果、$\alpha_{p}(T)$ の原始的な部分 $\alpha_{p,\text{ prim}}(T)$ は、奇数の $p$ では $p$ を法とする解で、$p = 2$ では2を法とする解で決まる。
+\end{lemma}
+
+\begin{proof}
+微分は $A \mapsto X^{\ast}SA + ( X^{\ast}SA )^{\ast}$ である。$X^{\ast}S$ は $\mathcal{O}_{p}^{r}$ を $\mathcal{O}_{p}^{n}$ の上に写し、$Y \mapsto Y + Y^{\ast}$ は $M_{n}( \mathcal{O}_{p} )$ を $\Lambda_{n} \otimes {\mathbb{Z}}_{p}$ の上に写す。$\operatorname{Tr}_{\mathcal{O}/{\mathbb{Z}}}( \mathcal{O} ) = 2{\mathbb{Z}}$ が偶の対角成分を覆うからである。$X$ を $X + 2A$ に置き換えると $X^{\ast}SX$ は $2dF_{X}(A) + 4A^{\ast}SA$ だけ変わり、$L$ は偶なので $4A^{\ast}SA \in 4\Lambda_{n}$ である。よって $2\Lambda_{n}$ を法とする各解は、それより高いすべてのレベルで、ちょうど $2^{2rn - n^{2}}$ 個の解に持ち上がる。奇数の場合は通常の Hensel の論法である。
+\end{proof}
+
+$\overline{V} = L/\varpi L \cong {\mathbb{F}}_{2}^{r}$ の上の形式 $\omega(x,y) = h(x,y)\operatorname{mod}\varpi$ は、非退化で交代である（補題~\ref{p1:Lemma:2.2} の証明）。$T$ に対し、$T/\varpi T$ の上の $\omega$ の階数を $2a$ とし、その根基の次元を $d = n - 2a$ とする。$d$ は $\mathcal{O}$-加群 $D_{2}(T)$ の生成元の個数である。
+
+\begin{proposition}\label{p1:Proposition:C.7}
+$\alpha_{2,\text{ prim}}(T) = \prod_{k = 0}^{(n + d)/2 - 1}( 1 - 4^{k}2^{- r} )$ である。奇数の $p$ に対しては、$d$ を $D_{p}(T)$ の生成元の個数として、$\alpha_{p,\text{ prim}}(T) = \prod_{j = r - n - d + 1}^{r}( 1 - {\chi(p)}^{j}p^{- j} )$ である。
+\end{proposition}
+
+\begin{proof}
+2を法とする $X$ の列を、独立な $w_{j} \in \overline{V}$（原始性）と $u_{j} \in \overline{V}$ によって $x_{j} = {\hat{w}}_{j} + \varpi u_{j}$ と書く。2を法として $\overline{\varpi} \equiv \varpi$ なので、
+
+\begin{gather*}
+h( x_{j},x_{k} ) \equiv h( {\hat{w}}_{j},{\hat{w}}_{k} ) + \varpi( \omega(w_{j},u_{k}) + \omega(u_{j},w_{k}) ),\\ h( x_{j},x_{j} )/2 \equiv h( {\hat{w}}_{j},{\hat{w}}_{j} )/2 + \omega(w_{j},u_{j})\quad( \operatorname{mod}2 ).
+\end{gather*}
+
+固定した $w$ に対し、これらは $u$ についての線形条件である。写像 $u \mapsto B = ( \omega(w_{k},u_{j}) )_{k,j} \in M_{n}( {\mathbb{F}}_{2} )$ は全射であり、条件は $B_{jj}$ と $B_{jk} + B_{kj}$ を指定する。これらは $n(n + 1)/2$ 個の独立な線形形式である。よって、許容される各 $w$ に対し、$u$ の選び方は $2^{rn - n(n + 1)/2}$ 通りある。対角でない条件は、$\varpi$ で割り切れない部分と $\varpi$ で割り切れる部分に分かれる。前者は $w$ に $\omega(w_{j},w_{k}) \equiv T_{jk}$ を課し、後者は $u$ について線形である。$\omega$ は交代なので、対角の条件は $w$ に何も課さない。許容される $w$ は $(T/\varpi T,\omega)$ の $( \overline{V},\omega )$ への等長な単射であり、その個数は $\prod_{k = 0}^{a - 1}( 2^{r - 2k} - 1 )2^{r - 2k - 1} \cdot \prod_{j = 0}^{d - 1}( 2^{r - 2a - j} - 2^{j} )$ である。$2^{2rn - n^{2}}$ を掛けて割ると公式が得られる。奇数の $p$ に対しては、$\mathcal{O}/p$ 上の同じ数え上げ（$p \equiv 3\:( \operatorname{mod}4 )$ のとき ${\mathbb{F}}_{p^{2}}$ 上の Hermite 空間、$p \equiv 1$ のとき ${\mathbb{F}}_{p}$ 上の双対空間の対）が第2の公式を与える。
+\end{proof}
+
+\begin{theorem}\label{p1:Theorem:C.8}
+$t = r - n$ とする。各等方的な $\mathcal{O}$-部分加群 $C \subset D_{p}(T)$ に対し、$T_{C} \supset T$ を対応する偶の上格子とし、$d(C)$ を $C^{\perp}/C$ の生成元の個数とする。このとき
+
+\begin{equation}\label{p1:eq:C.5}
+\alpha_{p}(T) = \sum_{C}|C|^{- t}\alpha_{p,\text{ prim}}( T_{C} )
+\end{equation}
+
+であり、$S_{t} = 2^{1 - t}\prod_{j = 1}^{t}|L( 1 - j,\chi^{j} )|$（奇数の $j$ に対し $\chi^{j} = \chi$、偶数の $j$ に対し自明な指標、したがって $L( 1 - j,\chi^{j} ) = \zeta(1 - j)$）、$S'_{t} = 2^{- t\left\lbrack t\text{ odd} \right\rbrack}S_{t}$、$S'_{0} = 1$ とすると、
+
+\begin{equation}\label{p1:eq:C.6}
+\begin{aligned}A_{r}(T) &= S'_{t}{\det(T)}^{t}\prod_{p}f_{p}(T,t),\\ f_{p}(T,t) &= \sum_{C}|C|^{- t}\prod_{j \in J_{p}( t,d(C) )}( 1 - {\chi(p)}^{j}p^{- j} ),\end{aligned}
+\end{equation}
+
+となる。ここで、奇数の $p$ に対し $J_{p}(t,d) = \{ t - d + 1,\ldots,t \}$ であり、$J_{2}(t,d) = \{ j\text{ even }:t - d + 2 \leq j \leq t \}$ であり、${\chi(2)}^{j}$ は1と読む。
+\end{theorem}
+
+\emph{証明の方針。} $T$ の埋め込みは原始的とは限らない。その像の閉包は、等方的な部分加群 $C$ で与えられる上格子 $T_{C} \supset T$ である。\eqref{p1:eq:C.5} はこの上格子に従って局所密度を分け、命題~\ref{p1:Proposition:C.7} が各原始密度を閉じた形で与える。\eqref{p1:eq:C.6} については、$T$ によらない因子を割り出し、$L$-関数の関数等式を使って、定数 $S'_{t}$ にまとめる。
+
+\begin{proof}
+\eqref{p1:eq:C.5}：$X$ の像の閉包はある $T_{C}$ である。閉包が $T_{C}$ である埋め込みは、$T_{C}$ の原始的な埋め込みと包含写像との合成であり、基底の変換は、$X$ の側の体積を $|C|^{- r}$ 倍し、$\Lambda_{n}$ の側の体積を $|C|^{- n}$ 倍する。
+
+$n < r$ に対する \eqref{p1:eq:C.6}：$p \nmid \det T$ ならば $D_{p}(T) = 0$ であり、命題~\ref{p1:Proposition:C.7} により $\alpha_{p}(T) = \prod_{j = t + 1}^{r}( 1 - {\chi(p)}^{j}p^{- j} )$ である（$p = 2$ に対しては、$j = r - 2k$ が偶数の因子）。$\alpha_{p}(T)$ をこの積で割ると、再び命題~\ref{p1:Proposition:C.7} により、すべての $p$ に対して $f_{p}(T,t)$ が得られる。すべての $p$ にわたる除数の積は $\prod_{j = t + 1}^{r}{L( j,\chi^{j} )}^{- 1}$ である。関数等式により $|L( 1 - j,\chi^{j} )| = 2(j - 1)! \cdot 2^{(2j - 1)\left\lbrack j\text{ odd} \right\rbrack}(2\pi)^{- j}L( j,\chi^{j} )$ である。これと $\mu_{r} = S'_{r}$ を \eqref{p1:eq:C.3} に代入すると、因子 $\pi$ と $(j - 1)!$ は \eqref{p1:eq:C.3} のものと打ち消し合い、残る2の冪は $2^{E}$, $E = \sum_{j = t + 1}^{r}( 1 - j + (2j - 1)\left\lbrack j\text{ odd} \right\rbrack ) - r\left\lbrack r\text{ odd} \right\rbrack + t\left\lbrack t\text{ odd} \right\rbrack$ である。和の項は、奇数の $j$ に対し $j$、偶数の $j$ に対し $1 - j$ なので、連続する対（奇数の $j$ と $j + 1$）は打ち消し合い、偶奇の項は対にならない端の項を打ち消す。よって $E = 0$ であり、\eqref{p1:eq:C.6} が成り立つ。
+
+$n = r$ に対する \eqref{p1:eq:C.6}：$t = 0$, $S'_{0} = 1$ であり、$f_{p}(T,0)$ の中の積は $d(C) = 0$ でない限り0である（それは因子 $j = 0$ を含み、$p = 2$ では $d(C)$ は偶数である。$n = r$ のとき階数 $n$ は偶数なので、$d = n - 2a$ は偶数だからである）。よって $f_{p}(T,0)$ は $C^{\perp} = C$ である $C$ を数え、これは \eqref{p1:eq:C.4} である。
+\end{proof}
+
+この公式は、平均した埋め込みの個数を、補空間の階数 $t = r - n$ と局所的な貼り合わせのデータによって表す。それが1つの補空間の種の通常の質量であるとは限らない。
+
+\subsection{2進の和の計算}\label{p1:sec:C.6}
+
+奇数の $p$ に対しては $D_{p}(T)$ は小さく、等方的な部分加群は閉じた形で数えられる。$p = 2$ では $D_{2}(T)$ は大きくなりうる（$D_{2}( A_{1}\lbrack i\rbrack^{12} )$ は約 $2.2 \times 10^{14}$ 個の等方的な部分加群を持つ）が、必要なのは $( |C|,d(C) )$ の分布だけである。それを、$T$ の既約成分を1つずつ加えることによって計算する。状態は、すでに加えた部分の上格子の判別加群の等長型であり、その Jordan 分解によって記録する。
+
+\begin{lemma}\label{p1:Lemma:C.9}
+$L$ を $\mathcal{O}_{2} = {\mathbb{Z}}_{2}\lbrack i\rbrack$ 上の偶格子とする。
+
+\begin{enumerate}[label=(\roman*)]
+\item $L$ は階数1と2の Jordan 成分の直交和である。
+\item 階数1の成分 $\langle 2^{e}u\rangle$ は $u\operatorname{mod}4$ で決まる。
+\item スケール $\varpi^{2e}$ の平面は $2^{e}H$ である。ここで $H$ は双曲平面である。とくに、偶ユニモジュラー格子は $H^{r/2}$ である。
+\item スケール $\varpi^{2e + 1}$ の平面は、Gram 行列 $\begin{pmatrix}
+2^{e + 1}t & \varpi^{2e + 1} \\
+{\overline{\varpi}}^{2e + 1} & 2^{e + 1}t
+\end{pmatrix}$ を持つ2つの平面 $P(e,t)$, $t = 0,1$ のいずれかである。$P(e,0)$ は原始的な等方ベクトルを持ち、$P(e,1)$ は持たないので、それらは等長でない。
+\item $\langle 2^{e}\rangle^{2} \cong \langle 3 \cdot 2^{e}\rangle^{2}$ かつ ${P(e,1)}^{2} \cong {P(e,0)}^{2}$ である。
+
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+単数のノルムが $N( \mathcal{O}_{2}^{\times} ) = 1 + 4{\mathbb{Z}}_{2}$ であることを使う。$u + vi$ が単数ならば $u^{2} + v^{2} \equiv 1$ なので、4を法として包含が成り立ち、$5 = N(1 + 2i)$ は $1 + 4{\mathbb{Z}}_{2}$ を位相的に生成する一方で、ノルムの群は閉じているからである。$s$ を $L$ の $\varpi$ 進のスケールとする。
+
+(i) ある対角成分がスケールに達するならば、それは階数1の成分として分離する。そうでなければ、対角でない成分だけがスケールに達し、2つの基底ベクトルの張る平面が分離する。
+
+(ii) $\langle 2^{e}u\rangle \cong \langle 2^{e}u'\rangle$ となるのは、$u'/u$ が単数のノルムであるとき、すなわち4を法として $u' \equiv u$ であるとき、かつそのときに限る。
+
+(iii) 平面を、$\varepsilon$ を単数として $2^{e}\begin{pmatrix}
+2a & \varepsilon \\
+\overline{\varepsilon} & 2b
+\end{pmatrix}$ とする。基底を取り直して $\varepsilon = 1$ としてよい。$x = e_{1} + \lambda e_{2}$, $\lambda = u + vi$ に対し、ノルムの半分を $2^{e}$ で割ったものは $a + b( u^{2} + v^{2} ) + u$ であり、その $u$ についての微分は奇数なので、Hensel の補題が適用できる。2を法とする根は常に存在する（$a$ が偶数ならば $(0,0)$、$a$ と $b$ が奇数ならば $(1,1)$、$b$ が偶数ならば $(1,0)$）。よって $h( x,e_{2} )$ が単数である原始的な等方的 $x$ が存在し、$\operatorname{Tr}( \mathcal{O} ) = 2{\mathbb{Z}}$ なので、$e_{2}$ を $x$ の倍元だけ動かして等方ベクトルにできる。したがって平面は $2^{e}H$ である。
+
+(iv) 平面を、$s = 2e + 1$ として $\begin{pmatrix}
+2^{e + 1}a & \varpi^{s}\varepsilon \\
+\overline{\varpi^{s}\varepsilon} & 2^{e + 1}b
+\end{pmatrix}$ とする。$x = e_{1} + \lambda e_{2}$ に対し、ノルムは、$c,d$ を奇数として $2^{e + 1}( a + b( u^{2} + v^{2} ) + cu + dv )$ である。$a$ が偶数ならば、$(0,0)$ での Hensel の補題が等方的な $x$ を与え、(iii) と同様に、平面は $P(e,0)$（等方的な原始ベクトルを持つ平面）である。$b$ が偶数ならば $e_{1}$ と $e_{2}$ を入れ替える。$a$ と $b$ が奇数ならば、2を法とする $a - 1$ の根 $(0,0)$ からの Hensel の補題が、ノルム $2^{e + 1}$ の $x$ を与える。$h( x,e_{2} ) = \varpi^{s}$ となるように $e_{2}$ を取り直す。$\rho = 2^{e + 1}\varpi^{- s}$ と $y = \eta e_{2} + \mu x$, $\eta = 1 - \mu\overline{\rho}$ により $h(x,y) = \varpi^{s}$ が保たれ、$y$ のノルムを $2^{e + 1}$ で割ったものは、$\mu = 0$ で奇数であり、微分が奇数の係数を持つような $\mu$ の多項式である。Hensel の補題がノルム $2^{e + 1}$ の $y$ を与える。この平面が $P(e,1)$ である。
+
+(v) $\langle 2^{e}\rangle^{2}$ において、ベクトル $(1,\varpi)$ はスケールに等しいノルム $3 \cdot 2^{e}$ を持つので分離し、その補空間は行列式で決まる。基底 $e_{1},f_{1},e_{2},f_{2}$ を持つ ${P(e,1)}^{2}$ において、ベクトル $e_{1} + e_{2}$ と $f_{1}$ は等方的な原始ベクトルを持つ平面、したがって $P(e,0)$ を張る。$\rho$ を上のとおりとすると、$z = - \rho e_{1} + f_{1} + \rho e_{2} - f_{2}$ はその直交補空間の、ノルム $2 \cdot 2^{e + 1}$ の原始ベクトルなので、補空間も $P(e,0)$ である。$P(e,1)$ に対しては、$a$, $b$ が奇数の場合の上の計算により、すべての原始的な $x$ に対して $h(x,x)/2^{e + 1} \equiv 1\:( \operatorname{mod}2 )$ である。
+\end{proof}
+
+% --- m2-odd-factors.typ から
+
+\textbf{奇素数での閉じた和。} $R_{p} = {\mathbb{Z}}_{p}\lbrack i\rbrack$, $t = r - n$ とおく。奇素数では、Gauss の階数が高々16のルートの入力は
+
+\[
+D_{p}(T) \cong ( R_{p}/p )^{a} \perp ( R_{p}/p^{2} )^{b}
+\]
+
+を持つ。ここで $b = 0,1$ であるか、または $(p,a,b) = (3,0,2)$ である。$p^{2}$ の因子を寄与するのは $A_{8}\lbrack i\rbrack$ だけである。$d$ 個の生成元を必要とする剰余の加群に対し、次のように略記する。
+
+\[
+\ell_{p}(d) = \prod_{j = t - d + 1}^{t}( 1 - {\chi(p)}^{j}p^{- j} ).
+\]
+
+すべての部分加群は \eqref{p1:eq:C.6} に $|C|^{- t}\ell_{p}( d(C) )$ を寄与する。$d > t$ のときは $j = 0$ で因子が0になる。
+
+$p \equiv 1\:( \operatorname{mod}4 )$ ならば $b = 0$ であり、判別群は ${\mathbb{F}}_{p}$ 上の互いに双対な2つの $a$ 次元空間に分かれる。等方的な部分加群は、$C_{-} \subset C_{+}^{\perp}$ である対 $( C_{+},C_{-} )$ である。次元 $k_{1},k_{2}$ に対し、その重複度は
+
+\[
+\binom{a}{k_{1}}_{p}\binom{a - k_{1}}{k_{2}}_{p}
+\]
+
+である。ここで $\binom{n}{k}_{p}$ は ${\mathbb{F}}_{p}$ 上の $k$ 次元部分空間を数える。それは $|C| = p^{k_{1} + k_{2}}$ と $d(C) = a - k_{1} - k_{2}$ を持つ。
+
+$p \equiv 3\:( \operatorname{mod}4 )$ ならば、剰余体は ${\mathbb{F}}_{p^{2}}$ である。非退化な Hermite の $a$ 次元空間は
+
+\[
+N(a,k) = ( \prod_{j = 0}^{k - 1}( p^{a - 2j}{- ( - 1)}^{a - 2j} )( p^{a - 2j - 1}{- ( - 1)}^{a - 2j - 1} ) )/( \prod_{j = 1}^{k}( p^{2j} - 1 ) )
+\]
+
+個の全等方的な $k$ 次元部分空間を持つ。これは $2k > a$ のとき0、$k = 0$ のとき1である。第 $j$ 段階で、直交商の選んだ0でない等方ベクトルのそれぞれは、$p^{2j}$ 個の持ち上げを持つ。これらの因子は、${\mathbb{F}}_{p^{2}}$ 上の $k$ 次元空間の順序付き基底の個数の中の $p$ の同じ冪を打ち消し、上に示した分母を残す。$b = 0$ に対し、これらの部分空間は $|C| = p^{2k}$ と $d(C) = a - 2k$ を持つ。
+
+$b = 1$ に対しては、初等的な直和因子と巡回的な直和因子 $B = R_{p}/p^{2}$ にグラフの遷移を適用する。初等的な直和因子の中で次元 $k$ の $C_{0}$ を選んだ後、その商 $A_{0}$ は次元 $a' = a - 2k$ を持つ。$B$ への射影 $Z$ は $0$, $pB$, $B$ のいずれかである。最後の場合は起こりえない。生成元の $A_{0}$ での像はノルムの分母が高々 $p$ であり、$B$ の上の単数を分子とする分母 $p^{2}$ を打ち消すことができないからである。残る選択は次のとおりである。
+
+{\small
+\begin{longtable}{llll}
+\toprule
+\textrm{射影と写像} & \textrm{重複度} & \textrm{$\log_{p}|C|$} & \textrm{$d(C)$} \\
+\midrule
+\endhead
+$Z = 0$ & 1 & $2k$ & $a' + 1$ \\
+$Z = pB$、零写像 & 1 & $2k + 2$ & $a'$ \\
+$Z = pB$、0でない等方的な像 & $N(a',1)( p^{2} - 1 )$ & $2k + 2$ & $a' - 1$ \\
+\bottomrule
+\end{longtable}
+}
+
+最後の行の最終的な商は、$A_{0}$ の1つの双曲平面と $B$ を巡回的な $p^{2}$ の因子に置き換える。ほかの $a' - 2$ 個の初等的な因子は残る。各行に $N(a,k)$ とその局所的な重みを掛けると、コードで使う3つの項が得られる。
+
+$(p,a,b) = (3,0,2)$ に対しては、$D_{3}( A_{8}\lbrack i\rbrack^{2} ) = ( R_{3}/9 )^{2}$ であり、形式は $\operatorname{diag}(8/9,8/9)$ である。8は3で単数なので、実装は $\operatorname{diag}(1/9,1/9)$ を使う。これは同じ等方的な部分加群と同じ直交空間 $C^{\perp}$ を持ち、したがって同じ $|C|$ と $d(C)$ を持つ。\eqref{p1:eq:C.6} が使うのはそれらだけである。実装は実際の有限集合 $( R_{3}/9 )^{2}$ を扱う。零から始めて、等方的な $x \in C^{\perp}$ に対し $x,ix$ を加え、その加法的な生成する部分をとり、重複する部分集合を捨てる。すべての等方的な部分加群は、その生成元をこのように添加することで到達できる。3で消える $C^{\perp}/C$ の部分群は大きさ $9^{d(C)}$ を持ち、これが必要な生成元の個数を決める。この有限の列挙、奇素数の閉じた和、以下の2進の遷移が、\calcref{C11} の局所的な操作である。
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.115\linewidth}l>{\raggedright\arraybackslash\hspace{0pt}}p{0.175\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.38\linewidth}}
+\caption{有限の遷移の2進の Jordan ブロック。4を法として $u \in \{ 1,3 \}$である。判別加群はブロックのものであり、その生成元とともに示す。}\label{p1:tab:C1}\\
+\toprule
+\textrm{ブロック} & \textrm{Gram 行列} & \textrm{判別加群} & \textrm{現れるルート格子} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{ブロック} & \textrm{Gram 行列} & \textrm{判別加群} & \textrm{現れるルート格子} \\
+\midrule
+\endhead
+$\langle 2^{e}u\rangle$, $e \geq 1$ & $( 2^{e}u )$ & $\mathcal{O}/2^{e}$、生成元 $e_{1}/2^{e}$, $q = u/2^{e}$ & $A_{n}\lbrack i\rbrack$ ($n + 1 = 2^{e}m$, $m$ は奇数、$u \equiv mn$), $D_{n}\lbrack i\rbrack$ ($n$ が奇数：$e = 2$, $u \equiv n$; $n \equiv 2$ mod 4：$e = 1$ の2つのブロック, $u \equiv n/2$), $E_{7}\lbrack i\rbrack$ ($e = 1$, $u = 3$), $G_{m}$ （$m$ が奇数、$e = 1$, $u \equiv m$） \\
+$2^{e}H$, $e \geq 1$ & $2^{e}\begin{pmatrix}
+0 & 1 \\
+1 & 0
+\end{pmatrix}$ & $( \mathcal{O}/2^{e} )^{2}$ & $D_{n}\lbrack i\rbrack$, $n \equiv 0$ mod 4 ($e = 1$) \\
+$P(e,t)$, $e \geq 0$, $t = 0,1$ & $\begin{pmatrix}
+2^{e + 1}t & \varpi^{2e + 1} \\
+{\overline{\varpi}}^{2e + 1} & 2^{e + 1}t
+\end{pmatrix}$ & $( \mathcal{O}/\varpi^{2e + 1} )^{2}$ & $G_{m}$、$m$ は偶数 ($e = 0$; $t = 1$ となるのはちょうど $m \equiv 2$ mod 4 のとき) \\
+\bottomrule
+\end{longtable}
+}
+
+プログラムの状態は組 $(\ell,E)$ である。$\ell = \log_{2}|C|$ であり、$E$ は現在の上格子のユニモジュラーでない Jordan ブロックの多重集合で、補題~\ref{p1:Lemma:C.9}(v) によって正規化したものである（${P(e,1)}^{2} \rightarrow {P(e,0)}^{2}$, $\langle 3 \cdot 2^{e}\rangle^{2} \rightarrow \langle 2^{e}\rangle^{2}$）。ユニモジュラーなブロックは除く。最初にブロック $P(0,t)$ を閉じた形で（以下）、次に平面 $2^{e}H$、最後に階数1のブロックを処理する。遷移は $\ell$ に $c = \log_{2}|Z|$ を加え、$E$ を $\Gamma_{\varphi}^{\perp}/\Gamma_{\varphi}$ の正規化された Jordan 分解で置き換える。最後に、重みを $( \ell,d(E) )$ によって集計する。$d(E)$ は $E$ のブロックの階数の和である。$E_{6}\lbrack i\rbrack$, $E_{8}\lbrack i\rbrack$, $E_{8}^{g}$ は2でブロックを寄与しない。
+$G_{m}$ に対しては、$D_{2m}$ の判別群は $\{ 0,v,s,c \}$ で、$q(v) = 1$, $q(s) = q(c) = m/2$ である。$g$ は $m$ 個の符号の変化を持つので、偶数の $m$ に対しては $W( D_{2m} )$ に属し、$s$ と $c$ を固定し、判別加群は $( \mathcal{O}/\varpi )^{2}$ であり、4を法として $m \equiv 0$ または $2$ であるのに応じて $t = 0$ または $1$ である。奇数の $m$ に対しては $s$ と $c$ を入れ替え、加群は $\mathcal{O}/2$ である。
+
+\textbf{有限の遷移。} $\mathcal{O}_{2} = {\mathbb{Z}}_{2}\lbrack i\rbrack$, $\varpi = 1 + i$ と書く。ブロック $B_{1},\ldots,B_{a}$ を加えた後の状態は $(\ell,E)$ であり、その整数の重み $W_{a}(\ell,E)$ は、それらの直和の等方的な部分加群 $C$ のうち $|C| = 2^{\ell}$ かつ $C^{\perp}/C \cong E$ であるものの個数に等しい。初期状態は $W_{0}(0,0) = 1$ である。
+
+\begin{lemma}[グラフの遷移]\label{p1:Lemma:C.10}
+$A,B$ を有限の判別加群とする。等方的な部分加群 $C \subset A \perp B$ は、等方的な $C_{0} \subset A$、部分加群 $Z \subset B$、およびグラフ $\Gamma_{\varphi} \subset E \perp B$ が等方的である $\mathcal{O}_{2}$-線形写像 $\varphi:Z \rightarrow E = C_{0}^{\perp}/C_{0}$ からなる3つ組と1対1に対応する。写像は単射でなくてもよい。このとき $|C| = |C_{0}| \cdot |Z|$ かつ $C^{\perp}/C \cong \Gamma_{\varphi}^{\perp}/\Gamma_{\varphi}$ である。
+\end{lemma}
+
+\begin{proof}
+$C_{0} = C \cap A$ をとり、$C$ を $B$ に射影する。$C_{0}$ との直交性により、$C$ は $C_{0}^{\perp} \perp B$ に含まれる。$C_{0}$ を法として、その像 $Z$ への射影は単射なので、それは一意な線形写像のグラフである。逆に、そのような等方的なグラフの逆像は、対応する一意な $C$ である。位数と剰余形式の等式は同じ商から従う。
+\end{proof}
+
+新しいブロックの実際の部分加群 $Z$ のそれぞれに対し、1つの生成系を固定し、許容される各写像を1回ずつ数える。$|\operatorname{Aut} Z|$ による割り算はない。$c = \log_{2}|Z|$, $E' = \Gamma_{\varphi}^{\perp}/\Gamma_{\varphi}$ とおく。この組は $W_{a + 1}(\ell + c,E')$ に $W_{a}(\ell,E)$ を加える。$E$ の等長な代表は、これらの遷移の集合の間に全単射を持つ。各正規化が等長性を保てば十分であり、状態のキーの完全な標準分類は必要ない。
+
+\textbf{写像についての条件。} 階数1のブロックは $B \cong \mathcal{O}_{2}/\varpi^{s}$ であり、その部分加群はすべて $\varpi^{j}B$, $0 \leq j \leq s$ である。生成元 $z = \varpi^{j - s}$ を固定すると、その像 $y$ は $\varpi^{s - j}y = 0$ と $q_{E}(y) + q_{B}(z) = 0$ を満たさなければならない。階数2のブロックは $B \cong ( \mathcal{O}_{2}/\varpi^{s} )^{2}$ である。その部分加群は高々2元で生成される。巡回的な部分加群を、次にその2つずつの和を列挙し、得られる各部分集合を1回だけ残す。固定した生成元 $z_{1},z_{2}$ に対し、像の候補 $y_{1},y_{2}$ は、すべての関係
+
+\[
+a_{1}z_{1} + a_{2}z_{2} = 0\quad \Rightarrow \quad a_{1}y_{1} + a_{2}y_{2} = 0
+\]
+
+と、$\text{ann}( z_{i} )y_{i} = 0$、${\mathbb{Q}}_{2}/2{\mathbb{Z}}_{2}$ における $q_{E}( y_{i} ) + q_{B}( z_{i} ) = 0$、および ${\mathbb{Q}}_{2}(i)/\mathcal{O}_{2}$ における $h_{E}( y_{1},y_{2} ) + h_{B}( z_{1},z_{2} ) = 0$ を満たさなければならない。これらの条件は、グラフが等方的であるための必要十分条件である。$\varpi^{s}y_{i} = 0$ なので、係数が $\mathcal{O}_{2}/\varpi^{s}$ に属する関係で十分である。個々の位数やノルムだけでは、これらの関係や混合の Hermite の条件の代わりにはならない。
+
+\textbf{軌道による圧縮。} 各 Jordan ブロックで、その実際の等長群の部分群を使う。1つの像に対しては元の上のその軌道を使い、2つの像に対しては、相対的な位置を保つ順序対の上のその対角的な軌道を使う。あるブロックが $m$ 回現れるとき、大きさ $v_{j}$ の軌道の $k_{j}$ 個の複製を持つ軌道のパターンは
+
+\[
+m!/( \prod_{j}k_{j}! )\prod_{j}v_{j}^{k_{j}},\quad\sum_{j}k_{j} = m
+\]
+
+個の像の候補を表す。等しいブロックを置換し、その等長写像を適用すると、このパターンの任意の2つの候補は互いに移り、関係、等方性、剰余形式は保たれる。よって1つの代表がこの重複度を持つ。ブロックの等長群の全体の代わりに部分群を使うと、軌道が細かくなって作業が増えるが、候補を落とすことはない。実装は、2つの周辺的な元の軌道だけでなく、順序対の同時の軌道を保持する。
+
+\textbf{新しい状態と終点。} グラフの生成元を局所的な格子に加え、その Jordan 分解を計算する。生成元が1つの段階では、$\varpi$ 進付値が最小の座標の基底ベクトルを新しいベクトルで置き換える。もとの基底ベクトルはすべて、この新しい局所的な基底の上でも整である。その指数は、加えた類を零化する指数である。これを繰り返すと、指数 $2^{c}$ と剰余形式が得られる。すべての遷移は $|E'| = |E| \cdot |B|/2^{2c}$ を満たす。
+最初に $P(0,t)$ のブロックを処理する。その判別形式は、$t = 0$ に対し $q(x,y) = xy$、$t = 1$ に対し $q(x,y) = x + y + xy$ である二元の平面である。符号 $\varepsilon = ( - 1)^{\sum t}$ を持つ $m$ 個のそのような平面に対し、全特異な $k$ 次元部分空間の個数は
+
+\[
+( \prod_{j = 0}^{k - 1}( 2^{m - j} - \varepsilon )( 2^{m - j - 1} + \varepsilon ) )/( \prod_{j = 1}^{k}( 2^{j} - 1 ) )
+\]
+
+である。それは $k > m$ のときと $\varepsilon = - 1$, $k = m$ のとき0であり、$k = 0$ のとき1である。剰余の空間は次元 $2(m - k)$ と符号 $\varepsilon$ を持つ。順序付き基底を数える。全特異な $V_{j} = \langle v_{1},\ldots,v_{j}\rangle$ が与えられたとき、$v_{j + 1}$ は $V_{j}^{\perp}/V_{j}$ の0でない特異ベクトルの持ち上げである。この商は次元 $2(m - j)$、符号 $\varepsilon$ の非退化な空間であり、そのようなベクトルを $( 2^{m - j} - \varepsilon )( 2^{m - j - 1} + \varepsilon )$ 個持ち、それぞれが $2^{j}$ 個の持ち上げを持ち、それらはすべて特異である。$|\operatorname{GL}_{k}( {\mathbb{F}}_{2} )| = 2^{k(k - 1)/2}\prod_{j = 1}^{k}( 2^{j} - 1 )$ で割ると因子 $2^{j}$ が打ち消される。これらが、$H$ と階数1のブロックを加える前の、閉じた形の初期の重みである。
+最後に $( \ell,d(E) )$ によって集計し、個数を \eqref{p1:eq:C.6} に代入する。ここで $d(E)$ は、残るユニモジュラーでないブロックの階数の和である。ここでの偶数の全階数では、$t$ と $d(E)$ は同じ偶奇を持つ。$d(E) > t$ ならば、積は $j = 0$ で0となる因子を含む。$t = 0$ に対しては $d(E) = 0$ だけが残る。これは階数が最大の、Lagrange 部分空間の終点を含む。有限の計算とその局所的な基底の操作は \calcref{C11} の一部である。小さい場合の検査はその実装を支持するものであり、この遷移の論法に代わるものではない。
+
+ルートの型の全体の索引と \eqref{p1:eq:C.2} のすべての項は、\calcref{C19} にも記録されている。この再構成は、例外型のルートの係数を生成し直し、索引を $\prod_{Y}( 1 - x^{\operatorname{rank} Y} )^{- 1}$ からの係数の抽出と照合し、厳密な算術で和をとる。それはブロックの1498個の多重集合に対する固定された局所的な DP の統計を再利用する。これらの遷移の個数は、この集計では独立に再計算されない。
+
+\subsection{検査と値}\label{p1:sec:C.7}
+
+階数 $r = 4,8,12$ に対しては、ルートを持たない格子の質量が独立に知られており、\eqref{p1:eq:C.2} はそれらを厳密に再現する（表~\ref{p1:tab:C2}）。階数12では、ルートを持たない唯一のテータ格子は、$\operatorname{Co}_{0}$ の中の $g^{2} = - 1$ である自己同型 $g$ の唯一の類を持つ Leech 格子であり、その中心化群の位数は $2\,012\,774\,400$ である（GAP の $2.\operatorname{Co}_{1}$ の指標表から計算した）。この値は \eqref{p1:eq:C.2} とは独立に得られる。階数8では3個のルート系が0でない質量を持ち、3個すべてについて $1/m(R)$ は対応する格子のユニタリ群の位数に等しい。階数12では、0でない質量を持つ25個のルート系は、${\mathbb{Z}}\lbrack i\rbrack$ 上の構造を許す19個の Niemeier ルート系にちょうど写る \cite[Remark 4(d)]{HKN12}。
+
+{\small
+\begin{longtable}{rr>{\raggedright\arraybackslash\hspace{0pt}}p{0.25\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.385\linewidth}}
+\caption{\eqref{p1:eq:C.2} によって計算したテータ格子のルートを持たない格子の質量 \calcref{C11} と、独立な値。}\label{p1:tab:C2}\\
+\toprule
+\textrm{$r$} & \textrm{ルートの型} & \textrm{$\mu_{r}^{\varnothing}$（\eqref{p1:eq:C.2} による）} & \textrm{独立な値} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{$r$} & \textrm{ルートの型} & \textrm{$\mu_{r}^{\varnothing}$（\eqref{p1:eq:C.2} による）} & \textrm{独立な値} \\
+\midrule
+\endhead
+4 & 22 & 0 & 0（唯一のテータ格子は $E_{8}$ である \cite[Cor. 1]{HKN12}） \\
+8 & 254 & 0 & 0（階数16のルートを持たない偶ユニモジュラー格子は存在しない） \\
+12 & 2035 & $1/2012774400$ & $1/|C_{\operatorname{Co}_{0}}(g)|$ （Leech 格子） \\
+16 & $12\,934$ & $\tfrac{4128748922231417}{120324096000}$ & 命題~\ref{p1:Proposition:4.6} \\
+\bottomrule
+\end{longtable}
+}
+
+階数16での値は $\mu_{16}^{\varnothing} \approx 34313.567$ であり、分母は $2^{21} \cdot 3^{3} \cdot 5^{3} \cdot 17$ である。$12\,934$ 個のルートの型 $R$ のうち、値 $A_{16}(T)$ から $A_{16}(T) = \sum_{R}m(R)r(T,R)$ を解いて得られる、ルート系がちょうど $R$ であるテータ格子の質量 $m(R)$ は、$1154$ 個の型に対して0でなく、ほかの $11\,780$ 個に対してちょうど0であり、負になることはない。1つの値 $A_{r}(T)$ に誤りがあれば、$12\,933$ 個の空でない型 $T$ のうち240個を除いて、本当は0である質量のどれかが0でなくなる。これらは整合性の検査である。この値は上の証明に依拠し、命題~\ref{p1:Proposition:4.6} によって確認される。
+

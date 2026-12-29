@@ -1,0 +1,92 @@
+% Appendix text (edit by hand).
+\subsection{Elements of type $3 - (9,14) - 7$}\label{p2:sec:6}\label{p2:s6}
+
+An element of order 3 of type $3 - (9,14) - 7$ (notation of \S\ref{p1:sec:3.3}) has a fixed lattice of rank 14 and determinant $3^{7}$. We show that exactly two extremal lattices have such an element, that they are 3-neighbours, and that in the larger one the type of an element of $Z( O_{3}(G) )$ is read off from an invariant quadratic form.
+
+\begin{theorem}\label{p2:Theorem:6.1}
+Exactly two extremal even unimodular lattices of dimension 32 have an automorphism of order 3 of type $3 - (9,14) - 7$: \lbl{32.23328.12.9.1}, with $F^{\ast}(\operatorname{Aut} L) = 2 \times 3_{-}^{1 + 4}$ and $\operatorname{Aut} L/F^{\ast} \cong \operatorname{GL}(2,3)$, and \lbl{32.839808.12.81.1} with $|\operatorname{Aut} L| = 2^{7}3^{8}$ and $O_{3}(G)$ special of order $3^{3 + 4}$. They are 3-neighbours.
+\end{theorem}
+
+\emph{Strategy of the proof.} The proof is identity \eqref{p1:eq:4.1} for one pair of components. Each of the two genera contains exactly one lattice of minimum at least 4, so there is one pair $(F,Z)$, and the right side of \eqref{p1:eq:4.1} is computed from $|O( q_{F} )|$, $|\operatorname{Aut} F|$ and $|U(Z)|$. Two lattices known to have such an element contribute two terms that already add up to the right side; as every term is positive, there are no other double cosets. The 3-neighbour relation is then exhibited by a reflection of the discriminant group.
+
+\begin{proof}
+Let $L$ be an extremal even unimodular lattice of dimension 32 and $h \in \operatorname{Aut} L$ of type $3 - (9,14) - 7$. As in \S\ref{p1:sec:4.1.1} put $F = L^{h}$ and $Z = F^{\perp} \cap L$, a Hermitian lattice over ${\mathbb{Z}}\lbrack\omega\rbrack$ with $\omega$ acting as $h$, and let $G_{F} = \operatorname{Aut} F$ and $G_{Z} = \operatorname{U}(Z)$, the centralizer of $h|_{Z}$ in $\operatorname{Aut} Z$. Then $F$ lies in the genus $(14,7)$ of even 3-elementary lattices of rank 14 with $F^{\#}/F \cong {\mathbb{F}}_{3}^{7}$, $Z$ lies in the genus $(9,7)$ of Hermitian lattices, and both have minimum at least 4. By Appendix~\ref{p1:sec:B.4}, Table~\ref{p1:tab:B4} each of these two genera has exactly one class of minimum at least 4. So there is exactly one pair of components $(F,Z)$, and by Proposition~\ref{p1:Proposition:4.1}(ii) the isometry classes of pairs $(L',h)$ with these components, $L'$ even unimodular of dimension 32, correspond to the double cosets ${\overline{G}}_{Z}\backslash\operatorname{Iso}( q_{F}, - q_{Z} )/{\overline{G}}_{F}$. For these components $|\operatorname{Aut} F| = 8\,491\,392 = 2^{7}3^{6}7 \cdot 13$ \calcref{A5}, and $|U(Z)| = 22\,674\,816 = 2^{7}3^{11}$, computed in \calcref{C8} and recorded in its certificate \texttt{odd-prime-masses.json} (\S\ref{p1:sec:7.4}); it is half of $|\operatorname{Aut} Z| = 45\,349\,632$ \calcref{A5}.
+
+\emph{The right side of \eqref{p1:eq:4.1}.} Write $q_{F}(a) = 2Q(a)/3$ with $Q(a) \in {\mathbb{F}}_{3}$ Table~\ref{p1:tab:3}. Then $Q$ is a quadratic form on $F^{\#}/F \cong {\mathbb{F}}_{3}^{7}$ with polar form $3b_{F}\operatorname{mod}3$, which is non-degenerate because the discriminant bilinear form $b_{F}$ is. Hence $O( q_{F} ) = O(Q)$ is the full orthogonal group $\text{GO}_{7}(3)$. For odd $q$, the full orthogonal group of a non-degenerate quadratic form on ${\mathbb{F}}_{q}^{2m + 1}$ has order $2q^{m^{2}}\prod_{i = 1}^{m}( q^{2i} - 1 )$; the two isometry classes of such forms differ by a non-square scalar and have the same orthogonal group. With $q = 3$ and $m = 3$,
+
+\[
+|O( q_{F} )| = 2 \cdot 3^{9}( 3^{2} - 1 )( 3^{4} - 1 )( 3^{6} - 1 ) = 2 \cdot 19\,683 \cdot 8 \cdot 80 \cdot 728 = 18341406720.
+\]
+
+The set $\operatorname{Iso}( q_{F}, - q_{Z} )$ is not empty, since the lattices below exist, so $|\operatorname{Iso}( q_{F}, - q_{Z} )| = |O( q_{F} )|$ and the right side of \eqref{p1:eq:4.1} is
+
+\[
+\frac{18341406720}{8491392 \cdot 22674816} = \frac{5}{52488}.
+\]
+
+\emph{Two pairs exhaust it.} In \lbl{32.23328.12.9.1} the centre of $O_{3}(G)$ has order 3. A generator $h$ is of type $3 - (9,14) - 7$, its class is $\{ h,h^{- 1}\}$, and $|C(h)| = 11\,664$. In \lbl{32.839808.12.81.1} the 8 isotropic elements of $Z( O_{3}(G) )$ (Proposition~\ref{p2:Proposition:6.2}) are of this type. They form one conjugacy class, which contains $h^{- 1}$ with $h$, and $|C(h)| = 104\,976$ (Table~\ref{p2:tab:8a}). By Proposition~\ref{p1:Proposition:4.1}(iii) each pair $(L,h)$ contributes $1/|C(h)|$ to the left side of \eqref{p1:eq:4.1}, and the two pairs are not isometric, since the two lattices have different $|\operatorname{Aut} L|$. Since
+
+\[
+\frac{1}{11664} + \frac{1}{104976} = \frac{10}{104976} = \frac{5}{52488},
+\]
+
+these two terms already make up the right side. Every term of the left side is positive, so there are exactly two double cosets, and every pair with the components $F$ and $Z$ is isometric to one of the two pairs above. In particular both double cosets are extremal. Every extremal lattice with an automorphism of this type has these components, so it is one of the two lattices, and they are distinct.
+
+The certificate of \calcref{C8} lists this pair term by term: $|O( q_{F} )| = 18\,341\,406\,720$, $|\operatorname{Aut} F| = 8\,491\,392$, $|U(Z)| = 22\,674\,816$, two double cosets with $|\operatorname{Stab}(\varphi)| = 11\,664$ and $104\,976$, both extremal, and the extremal mass $5/52\,488$. These agree with the values above; of them the argument uses only $|U(Z)|$.
+
+\emph{3-neighbours.} The two lattices are $L( \varphi_{0} )$ and $L( \varphi_{1} )$ for representatives $\varphi_{0},\varphi_{1}$ of the two double cosets, glued along the discriminant groups $D_{F} \cong {\mathbb{F}}_{3}^{7}$. Let $r$ be the reflection of $D_{F}$ in a vector $v$ with $q(v) \neq 0$, so that $r$ fixes $v^{\perp}$ pointwise, and put $\varphi' = \varphi_{0} \circ r$. Then $L( \varphi_{0} )$ and $L(\varphi')$ both contain $F \oplus Z$ and the gluing over $v^{\perp}$, of order $3^{6}$, so their intersection has index 3 in each. The double coset of $\varphi'$ is determined by the order of ${\overline{G}}_{F} \cap \varphi'^{- 1}{\overline{G}}_{Z}\varphi'$, which is $1\,296$ for $\varphi_{0}$ and $11\,664$ for $\varphi_{1}$. In general the image of $C(h) \cong \operatorname{Stab}(\varphi)$ in $\operatorname{Aut} F$ is the preimage of ${\overline{G}}_{F} \cap \varphi^{- 1}{\overline{G}}_{Z}\varphi$ under $\operatorname{Aut} F \rightarrow O( q_{F} )$. Here this map is injective (the certificate of \calcref{C8} records a trivial kernel), so $1\,296$ and $11\,664$ are also the orders of the images of $C(h)$ in $\operatorname{Aut} F$ for the two lattices, $8\,491\,392/6\,552$ and $8\,491\,392/728$ (Table~\ref{p2:tab:8a}). Of the 729 reflections, 72 move $\varphi_{0}$ into the double coset of $\varphi_{1}$, for instance the reflection in $v = (2,1,0,1,0,0,0)$ with $q(v) = 2$ \calcref{A7}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.800pt,y=-0.800pt,every node/.style={font=\tiny,align=center,inner sep=2pt}]
+\node[draw,minimum height=32.0pt,text width=156.8pt,anchor=north west] (f) at (0.0,0.0) {$F$: the only lattice of minimum $\geq 4$ in the genus $(14,7)$ \\ rank 14, $F^{\#}/F \cong {\mathbb{F}}_{3}^{7}$, $|\operatorname{Aut} F| = 8\,491\,392$};
+\node[draw,minimum height=32.0pt,text width=156.8pt,anchor=north west] (z) at (240.0,0.0) {$Z$: the only lattice of minimum $\geq 4$ in the Hermitian genus $(9,7)$ \\ rank 9 over ${\mathbb{Z}}\lbrack\omega\rbrack$, $|U(Z)| = 22\,674\,816$};
+\node[draw,minimum height=32.0pt,text width=204.8pt,anchor=north west] (id) at (90.0,62.0) {right side of \eqref{p1:eq:4.1}: $|O( q_{F} )|/( |\operatorname{Aut} F||U(Z)| ) = 5/52\,488$ \\ $= 1/11\,664 + 1/104\,976$: exactly two double cosets};
+\node[draw,very thick,minimum height=32.0pt,text width=132.8pt,anchor=north west] (l0) at (0.0,124.0) {$L( \varphi_{0} )$ = \lbl{32.23328.12.9.1} \\ $|C(h)| = 11\,664$};
+\node[draw,very thick,minimum height=32.0pt,text width=132.8pt,anchor=north west] (l1) at (270.0,124.0) {$L( \varphi_{0} \circ r ) \cong L( \varphi_{1} )$ \\ = \lbl{32.839808.12.81.1} \\ $|C(h)| = 104\,976$};
+\node[,minimum height=32.0pt,text width=73.6pt,anchor=north west] (nb) at (172.0,124.0) {3-neighbours: \\ $\varphi_{0} \circ r$ for 72 of the \\ 729 reflections $r$ of $D_{F}$};
+\node[draw,minimum height=32.0pt,text width=172.8pt,anchor=north west] (cap) at (110.0,182.0) {$L( \varphi_{0} ) \cap L( \varphi_{0} \circ r )$: index 3 in each; \\ it contains $F \oplus Z$ and the gluing over $v^{\perp}$};
+\draw[-{Stealth[length=4pt]},black!70] (100.0,40.0) -- (155.0,62.0);
+\draw[-{Stealth[length=4pt]},black!70] (340.0,40.0) -- (285.0,62.0);
+\draw[-{Stealth[length=4pt]},black!70] (142.0,102.0) -- (85.0,124.0);
+\draw[-{Stealth[length=4pt]},black!70] (298.0,102.0) -- (355.0,124.0);
+\draw[-{Stealth[length=4pt]},black!70] (110.0,202.0) -- (85.0,164.0);
+\draw[-{Stealth[length=4pt]},black!70] (330.0,202.0) -- (355.0,164.0);
+\end{tikzpicture}
+\caption{Theorem~\ref{p2:Theorem:6.1} in a picture. The two components are unique (Table~\ref{p1:tab:B4}), so the right side of \eqref{p1:eq:4.1} is one number; the two lattices already fill it. A reflection $r$ of the discriminant group $D_{F}$ in a vector $v$ with $q(v) \neq 0$ changes the gluing on the line of $v$ only, so $L( \varphi_{0} )$ and $L( \varphi_{0} \circ r )$ share a sublattice of index 3; for 72 of the 729 reflections $L( \varphi_{0} \circ r ) \cong L( \varphi_{1} )$.}\label{p2:fig:2}
+\end{figure}
+
+\begin{proposition}\label{p2:Proposition:6.2}
+For $L$ = \lbl{32.839808.12.81.1} the group $G$ acts irreducibly on $\mathcal{Z} = Z( O_{3}(G) ) \cong {\mathbb{F}}_{3}^{3}$ and preserves a non-degenerate quadratic form $Q_{3}$, unique up to scalars; we normalize it so that $Q_{3}(w) = 1$ for the six elements whose fixed lattice is $\sqrt{3}E_{8}$. A non-zero $w \in \mathcal{Z}$ is of type $3 - (9,14) - 7$ if $Q_{3}(w) = 0$ (8 elements), $3 - (12,8) - 8$ with fixed lattice $\sqrt{3}E_{8}$ if $Q_{3}(w) = 1$ (6), and $3 - (6,20) - 6$ if $Q_{3}(w) = 2$ (12) \calcref{A8}.
+\end{proposition}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.332\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.268\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.295\linewidth}}
+\caption{The two lattices with an element $h$ of type $3 - (9,14) - 7$ \calcref{A2,A5}. Chief factors are listed from the top; $\ast$ marks a non-split factor. $F$ is the fixed lattice of $h$ (rank 14) and $Z$ the sublattice of rank 18 on which $h^{2} + h + 1 = 0$.}\label{p2:tab:8a}\\
+\toprule
+\textrm{} & \textrm{\lbl{32.23328.12.9.1}} & \textrm{\lbl{32.839808.12.81.1}} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{} & \textrm{\lbl{32.23328.12.9.1}} & \textrm{\lbl{32.839808.12.81.1}} \\
+\midrule
+\endhead
+$|\operatorname{Aut} L|$ & $23\,328 = 2^{5}3^{6}$ & $839\,808 = 2^{7}3^{8}$ \\
+$F^{\ast}(G)$ & $\langle - 1\rangle \times 3_{-}^{1 + 4}$, exponent 9 & $\langle - 1\rangle \times 3^{3 + 4}$, exponent 3 \\
+$G/F^{\ast}$ & $\operatorname{GL}(2,3)$, order 48 & order 192, $O_{2} = 2_{+}^{1 + 4}$, quotient $S_{3}$ \\
+chief factors & $2,\allowbreak 3,\allowbreak 2^{2},\allowbreak 2^{\ast},\allowbreak 2,\allowbreak 3^{2},\allowbreak 3,\allowbreak 3,\allowbreak 3^{\ast}$ & $2,\allowbreak 3,\allowbreak 2^{2},\allowbreak 2^{2},\allowbreak 2^{\ast},\allowbreak 2^{\ast},\allowbreak 3^{4},\allowbreak 3^{3 \ast}$ \\
+classes & 140 & 107 \\
+orbits on minimal vectors & 35, of lengths $108$ to $23\,328$ & 8: $216,864,1944,3888,$ \\ $17\,496,17496,34992,69984$ \\
+$|C(h)|$ & $11\,664$ & $104\,976$ \\
+index of the image of $C(h)$ in $\operatorname{Aut} F$ & $6\,552 = 2^{3}3^{2}7 \cdot 13$ & $728 = 2^{3}7 \cdot 13$ \\
+index of the image of $C(h)$ in $U(Z)$ & $1\,944$ & $216$ \\
+\bottomrule
+\end{longtable}
+}
+
+In both lattices $F$ is the same lattice and $Z$ is the same Hermitian lattice, as the uniqueness of the pair $(F,Z)$ requires. The automorphism group of $Z$ as a $\mathbb{Z}$-lattice has order $45\,349\,632 = 2|U(Z)|$, the factor 2 coming from a semilinear element. $C(h)$ acts faithfully on $Z$, and its image lies in $U(Z)$ since it commutes with $h$. The kernel of $C(h) \rightarrow \operatorname{Aut} F$ has order 9: it is generated by $h$ and a second element of order 3 acting only on $Z$. The primes 7 and 13 of $|\operatorname{Aut} F|$ do not divide $|C(h)|$. The image of $C(h)$ in $\operatorname{Aut} F \times \operatorname{U}(Z)$ consists of the pairs that preserve the gluing Proposition~\ref{p1:Proposition:4.1}(iii).
+
+How $G/F^{\ast} = 2_{+}^{1 + 4}.S_{3}$ of \lbl{32.839808.12.81.1} maps to the orthogonal group of $( \mathcal{Z},Q_{3} )$, and how the three 3-groups $3_{-}^{1 + 4}$, $3^{3 + 4}$ and $3^{4}$ that occur over $O_{3}/\Phi(O_{3}) = 3^{4}$ in \lbl{32.23328.12.9.1}, \lbl{32.839808.12.81.1} and \lbl{32.62208.14.702.1} are related, we leave open.
+

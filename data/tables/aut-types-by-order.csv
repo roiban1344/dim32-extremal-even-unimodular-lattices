@@ -1,0 +1,45 @@
+$|\operatorname{Aut} L|$,lattices,groups,most frequent \texttt{IdGroup}
+$6$,$2308$,$1$,"\texttt{[6,2]} \texttt{C6}"
+$8$,$7055$,$3$,"\texttt{[8,2]} \texttt{C4 x C2} ($3737$)"
+$10$,$6$,$1$,"\texttt{[10,2]} \texttt{C10}"
+$12$,$674$,$4$,"\texttt{[12,4]} \texttt{D12} ($278$)"
+$16$,$1233$,$12$,"\texttt{[16,3]} \texttt{(C4 x C2) : C2} ($283$)"
+$18$,$4$,$2$,2 groups with 2 each
+$20$,$13$,$3$,"\texttt{[20,4]} \texttt{D20} ($6$)"
+$24$,$272$,$12$,"\texttt{[24,5]} \texttt{C4 x S3} ($61$)"
+$32$,$284$,$30$,"\texttt{[32,22]} \texttt{C2 x ((C4 x C2) : C2)} ($72$)"
+$36$,$17$,$4$,"\texttt{[36,13]} \texttt{C2 x ((C3 x C3) : C2)} ($8$)"
+$40$,$23$,$5$,"\texttt{[40,5]} \texttt{C4 x D10} ($8$)"
+$48$,$163$,$29$,"\texttt{[48,30]} \texttt{A4 : C4} ($25$)"
+$54$,$2$,$2$,2 groups with 1 each
+$64$,$110$,$48$,"\texttt{[64,60]} \texttt{(C2 x ((C4 x C2) : C2)) : C2} ($10$)"
+$72$,$17$,$9$,"\texttt{[72,46]} \texttt{C2 x S3 x S3} ($5$)"
+$80$,$5$,$4$,"\texttt{[80,14]} \texttt{(C20 x C2) : C2} ($2$)"
+$96$,$39$,$24$,"\texttt{[96,87]} \texttt{((C4 x C2) : C2) x S3} ($5$)"
+$108$,$2$,$2$,2 groups with 1 each
+$120$,$8$,$6$,2 groups with 2 each
+$128$,$61$,$37$,"\texttt{[128,2163]} \texttt{C2 x C2 x ((C2 x C2 x C2 x C2) : C2)} ($8$)"
+$144$,$11$,$8$,"\texttt{[144,128]} \texttt{S3 x SL(2,3)} ($3$)"
+$160$,$3$,$2$,"\texttt{[160,81]} \texttt{C5 : ((C4 x C2) : C4)} ($2$)"
+$192$,$23$,$18$,"\texttt{[192,991]} \texttt{(C2 x (A4 : C4)) : C2} ($5$)"
+$216$,$4$,$4$,4 groups with 1 each
+$224$,$1$,$1$,"\texttt{[224,75]} \texttt{((C4 x C2) : C2) x D14}"
+$240$,$3$,$3$,3 groups with 1 each
+$256$,$27$,$22$,"\texttt{[256,26531]} \texttt{C2 x ((((C2 x C2 x C2) : (C2 x C2)) : C2) : C2)} ($3$)"
+$288$,$19$,$11$,"\texttt{[288,851]} \texttt{S3 x GL(2,3)} ($5$)"
+$320$,$2$,$2$,2 groups with 1 each
+$324$,$1$,$1$,"\texttt{[324,63]} \texttt{C2 x (((C9 x C3) : C3) : C2)}"
+$384$,$21$,$21$,21 groups with 1 each
+$432$,$2$,$2$,2 groups with 1 each
+$480$,$5$,$4$,"\texttt{[480,943]} \texttt{C4 x S5} ($2$)"
+$576$,$3$,$3$,3 groups with 1 each
+$672$,$1$,$1$,"\texttt{[672,1122]} \texttt{C7 : (C2 x (((C4 x C2) : C2) : C3))}"
+$768$,$10$,$10$,10 groups with 1 each
+$800$,$1$,$1$,"\texttt{[800,957]} \texttt{(C5 x C5) : ((C4 x C2) : C4)}"
+$864$,$1$,$1$,"\texttt{[864,4687]} \texttt{C2 x (((C3 x C3) : Q8) x S3)}"
+$896$,$1$,$1$,"\texttt{[896,12517]} \texttt{(((C2 x C2 x C2 x C2) : C2) : C2) x D14}"
+$960$,$2$,$2$,2 groups with 1 each
+$1152$,$5$,$4$,"\texttt{[1152,157851]} \texttt{C2 x S4 x S4} ($2$)"
+$1440$,$2$,$2$,2 groups with 1 each
+$1728$,$2$,$2$,2 groups with 1 each
+$1920$,$1$,$1$,"\texttt{[1920,241002]} \texttt{(C2 x C2 x C2 x C2) : SL(2,5)}"

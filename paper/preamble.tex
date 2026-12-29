@@ -1,0 +1,97 @@
+% Preamble of the paper.  pdfLaTeX only (Hexagon accepts pdfLaTeX sources).
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{newunicodechar}
+\usepackage[hidelinks]{hyperref}
+
+% Characters that occur in the migrated text
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≔}{\ensuremath{\coloneqq}}
+\newunicodechar{≢}{\ensuremath{\not\equiv}}
+\newunicodechar{†}{\textdagger}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{Φ}{\ensuremath{\Phi}}
+
+% ---------------------------------------------------------------------------
+% Theorem environments of the new text
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}[theorem]{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{fact}[theorem]{Computational fact}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+% ---------------------------------------------------------------------------
+% Provisional names of the parts of the classification (decisions J18/J19 open).
+% Change them here only.
+% K34: only TAL/NTAL are named. \Sgen, \SCC, \SCQ, \Slarge are used only by the record files legacy/p1-01 and p2-01, which are not typeset.
+\newcommand{\Sgen}{S_{\mathrm{gen}}}
+\newcommand{\SCC}{S_{C_2^2}}
+\newcommand{\SCQ}{S_{\mathrm{CQ}}}
+\newcommand{\Slarge}{S_{\mathrm{large}}}% lattices of S whose group has no IdGroup (|Aut L|>2000 or 512, 1024, 1536)
+\newcommand{\Lext}{\mathcal{L}}
+\newcommand{\TAL}{\mathrm{TAL}}
+\newcommand{\NTAL}{\mathrm{NTAL}}
+\newcommand{\methodname}{frame--glue enumeration}% decision K39
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Stab}{Stab}
+
+% ---------------------------------------------------------------------------
+% Drafting aids.  In the final version the notes are set in a box that is thrown away; \everypar{} keeps a pending
+% run-in heading (amsart \subsection) out of that box, so that the heading is set with the next paragraph.  \drafttrue shows notes and open places; \draftfalse hides the notes.
+\newif\ifdraft \drafttrue
+% In the final version (\draftfalse) an open place stops the build, so that the text around it cannot pass as finished.
+\newcommand{\todo}[1]{\ifdraft{\color{red!70!black}\textbf{[To do:} #1\textbf{]}}\else\PackageError{paper}{an open \string\todo\space is left in the final version}{Resolve it, or set \string\drafttrue.}\fi}
+\newcommand{\migrationtodo}[1]{{\color{red!70!black}\textbf{[migration:} \texttt{#1}\textbf{]}}}
+\newenvironment{draftnote}{\par\ifdraft\begingroup\color{blue!50!black}\small\noindent\textbf{Draft note.} \else\setbox0\vbox\bgroup\everypar{}\fi}{\ifdraft\par\endgroup\else\egroup\fi\par}
+
+% ---------------------------------------------------------------------------
+% Environments of the text migrated from the Typst manuscripts (legacy/).
+% The theorem-like boxes there carry their own number in bold ("Theorem A.", "Lemma 2.1.").
+\newenvironment{statement}{\par\medskip\noindent\ignorespaces}{\par\medskip}
+\newenvironment{factbox}{\par\medskip\noindent\ignorespaces}{\par\medskip}
+\newenvironment{remarkbox}{\par\medskip\noindent\small\ignorespaces}{\par\medskip}
+\newenvironment{sectionnote}{\par\ifdraft\begingroup\small\color{black!60}\noindent\ignorespaces\else\setbox0\vbox\bgroup\everypar{}\fi}{\ifdraft\par\endgroup\else\egroup\fi\par}
+% Lean: one footnote of the same form on each formalized statement; all are listed in the appendix app:lean.
+% \lbl{32.2304.13.5.1}: a label of the list, in typewriter type, breakable after each dot.
+\makeatletter
+% Creator of the Zenodo records [Data] and [CR], as Zenodo shows it: roiban1344 here; the submitted
+% version sets the author's name in author-submission.tex (\renewcommand{\recordauthor}{...}).
+\newcommand{\recordauthor}{roiban1344}
+\newcommand\lbl[1]{\texttt{\lbl@a#1.\@nil}}
+\def\lbl@a#1.#2\@nil{#1\ifx\relax#2\relax\else.\allowbreak\lbl@a#2\@nil\fi}
+\makeatother
+\newcommand{\lean}[2]{\footnote{Formalized in Lean as \texttt{#1} (Appendix~\ref{app:lean}).\ifdraft\ \todo{#2}\fi}}
+\newcommand{\calcref}[1]{[#1]}
+\newcommand{\printlegacyrefs}{}
+\newcommand{\legacybibitem}[3]{\bibitem[#1]{#2} #3}
+
+\setlist[enumerate]{itemsep=1pt}
+\setlist[itemize]{itemsep=1pt}
+
+% Allow a little extra interword stretch before a line is set overfull.
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4pt}% narrower columns: the wide tables fit the text width

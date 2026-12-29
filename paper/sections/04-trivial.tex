@@ -1,0 +1,170 @@
+% Section 4.  New text (plan task P3); the method is called frame--glue enumeration (decision K39).
+% Part of the method: what the proof of the classification needs from the search.
+\section{Enumeration of the lattices with trivial automorphism group}\label{sec:method}\label{sec:trivial}
+
+\subsection{Why frames}\label{sec:why-frames}
+
+The method rests on one idea, the frame, and we first explain why it works.
+
+\emph{Frames in place of root systems.} Even unimodular lattices with roots are classified by their root systems and the gluing of the root lattice (Niemeier in dimension $24$, and by a mass formula in general). An extremal lattice has no roots, so this route is closed. A frame is the nearest substitute. The norm-8 lines of a coset $c$ with $k(c)=k\ge2$ generate, together with their half-sums and half-differences, a sublattice $\sqrt2D_k$ (Lemma~\ref{lem:same-coset}); and the proof of Lemma~\ref{lem:frame-sizes} shows that the even $2$-neighbour of $L$ defined by one of these lines has root system exactly $kA_1$. A frame thus moves a rootless lattice to a neighbour with roots, where gluing arguments apply. In the extreme cases the frame is a coordinate system: the five lattices with $k_{\max}=32$ are, by their fingerprints, the code lattices of \cite{KV89} of the five doubly even self-dual codes $B$ of length $32$ and minimum weight $8$ (Section~\ref{sec:kmax}). Construction~A \cite[Ch.~5, \S2]{SPLAG} gives from $B$ the even unimodular lattice $A(B)=\{x/\sqrt2:x\in\Z^{32},\ x\bmod2\in B\}$, which has the roots $\pm\sqrt2e_i$ and is not extremal; the code lattice is its even $2$-neighbour $M\cup(M+u)$, where $M=\{y\in A(B):(y,w)\in2\Z\}$ with $w=2u$ and $u=\frac1{2\sqrt2}(1,\dots,1)$; the $\sqrt2e_i$ are not in $M$, and the $32$ vectors $2\sqrt2e_i$ of $M$ form a frame. The size of the largest frame measures how close a lattice is to such a code lattice.
+
+\emph{How common large frames are.} By Lemma~\ref{lem:Fj}, every lattice has about $2.4\times10^{9}$ norm-8 lines distributed over $2^{32}\approx4.3\times10^{9}$ cosets, and lines in one coset must be orthogonal. Under this constraint large frames are common: a lattice of $\Lext$ has on average $39.17$ frames of size $12$ or $13$ (a TAL $38.89$), and only one lattice with $\Aut L=\{\pm1\}$ has none (Section~\ref{sec:no-large-frames}). These counts do not explain why large frames are so common; that every lattice has a frame of size at least~$10$ is read from the complete list (Proposition~\ref{prop:kmax}), and we know no proof independent of the classification (Section~\ref{sec:questions}).
+
+\emph{The size of the complements.} We use the frames whose lattice $\sqrt2D_k$ is primitive in $L$, the \emph{saturated} ones (Section~\ref{sec:frame-glue}). The orthogonal complement of a saturated frame of size $13$ or $12$ has rank $19$ or $20$ and determinant $2^{15}$ or $2^{14}$, and the complements met by the search fall into few isometry classes: $20$ for $k=13$ and $531$ for $k=12$ (Section~\ref{sec:pipeline}). Conversely one complement gives up to millions of lattices. The difficulty moves from the geometry of $L$ to gluings over a finite discriminant group.
+
+\emph{Why the TALs are the convenient case.} The gluings are subsets of a vector space over $\F_2$, and isometry of the glued lattices is decided by canonical forms on the complement rather than on $L$. The group acting on the gluings of a complement $C$ is $W_k\times\Aut C$, and $(-1,-1)$ fixes every gluing. If $\Aut L=\{\pm1\}$, the stabilizer of the gluing is $\{(1,1),(-1,-1)\}$, so its orbit has weight $\frac12$ and is a free orbit of the quotient $(W_k\times\Aut C)/\{\pm1\}$; free orbits are the simplest to enumerate and to count. For the neighbour method the situation is the opposite: lattices with small automorphism groups are the most numerous and the hardest to tell apart. Here they are the most convenient, and they are $98.7\%$ of all classes. By \eqref{eq:frame-mass}, the pairs $(L,\mathcal{F})$ with a given complement $C$ have total mass $|O(q_R)|/(|W_k|\,|\Aut C|)$, so complements with small groups carry most of the lattices.
+
+\emph{One scan for building and for recognition.} The scan of $L/2L$ that finds the frames also gives the frame distribution, hence the fingerprint (Section~\ref{sec:correctness}), the record of scanned lattices used to remove duplicates, and new classes of complements. Each $F_j=\sum_k\binom kj a_k$ is a Fourier coefficient of the Siegel theta series of degree~$j$: if $v_1,\dots,v_j$ are orthogonal norm-8 vectors in one coset, then $w_1=v_1$ and $w_i=(v_1+v_i)/2$ ($i\ge2$) lie in $L$ and have the Gram matrix $T_j$ with entries $8$ at $(1,1)$, $4$ at $(i,i)$ and $(1,i)$, and $2$ at $(i,l)$ for $2\le i<l$; conversely $v_i=2w_i-w_1$, so $F_j$ is the number of representations of $T_j$ by $L$ divided by $2^jj!$. Since $F_0,\dots,F_3$ do not depend on $L$ (Lemma~\ref{lem:Fj}) and $a_k=\sum_{j\ge k}(-1)^{j-k}\binom jk F_j$, the frame distribution carries exactly the information of these coefficients in degrees $4$ to $k_{\max}$; that it separates many classes is natural, though that it separates all of them was not expected (Remark~\ref{rem:fp-surprise}).
+
+\emph{Limits.} Lattices without a frame of size $12$ or $13$ are out of reach of the gluing step and were found otherwise (Section~\ref{sec:no-large-frames}). Consider the graph whose vertices are the lattices that have a saturated frame of size $12$ or $13$ and the classes of the complements of these frames, a lattice being joined to the complements of its frames. If it is connected, the enumeration started from any complement reaches all its vertices. The proof does not need it (Lemma~\ref{lem:mass}), but the data of the run decide it for all but a few vertices. An output row of \ref{E-scan} joins the lattice to the complement it was built from; an entry of the queue joins the lattice whose scan produced it to the class of the new complement; and \ref{E-census} joins each of the $20\,000$ sampled lattices to the classes of all its saturated frames of size $12$ and $13$. With these edges, all $551$ classes with tables ($20$ for $k=13$, $531$ for $k=12$) and the $19$ further classes met only in the queue or in \ref{E-census} lie in one component, and with them every lattice built from a table. These are all the vertices except some of the $42$ lattices of $S$ that the enumeration did not build: each of them has frames of size $12$ or $13$, but their complements are in none of the $551$ classes. For $27$ of the $42$ all these frames are not saturated, so the lattices are not vertices. Not decided are the other $15$: for ten the frames were not computed, for four some complements were not tested for saturation, and one has a saturated frame whose complement (determinant $2^{14}$) occurs in no other lattice met by the run. Deciding them needs the gluings of complements whose orthogonal groups were too large for tables (orders up to about $1.6\times10^{9}$); we stopped there because no statement of this paper depends on the answer (Section~\ref{sec:questions}).
+
+\subsection{The Walsh sums}
+
+\begin{lemma}\label{lem:walsh}
+Let $q(c)=(c,c)/2\bmod2$ and $B(c,x)=(c,x)\bmod2$ on $L/2L$ (identifying $L/2L$ with $D(\sqrt2L)$ by $c\mapsto c/\sqrt2$, $q$ is the discriminant form of $\sqrt2L$), and for a coset $c$ put $\mathcal{W}(c)=\sum_{x}(-1)^{B(c,x)}$, the sum over the $73\,440$ minimal lines. Then $\mathcal{W}(0)=73\,440$, $\mathcal{W}(c)=9\,952$ if $c$ contains a minimal vector, and
+\[
+\mathcal{W}(c)=256\,k(c)-288
+\]
+for every other coset with $q(c)=0$.
+\end{lemma}
+
+\begin{proof}
+The first two values follow from the counts in the proof of Lemma~\ref{lem:Fj}: for $c=0$ every term is $1$, and if $c$ contains the minimal vector $x$, then $\mathcal{W}(c)=(N_0+N_2+N_4-N_1)/2=9\,952$.
+
+Let $c$ contain a norm-8 vector $v$, and let $n_j$ be the number of minimal lines $x$ with $|(v,x)|=j$; then $j\le4$, since otherwise $v\mp x$ would have norm at most~$2$. If $(v,x)=4$, then $v-2x$ is a norm-8 vector of $c$ orthogonal to $v$; conversely each of the other $k(c)-1$ lines $\pm e$ of $c$ gives the two minimal lines $(v\pm e)/2$, so $n_4=2(k(c)-1)$. By \eqref{eq:design} for the lines, with $(v,v)=8$ and $s=1,2,3$,
+\[
+\sum_{j}j^{2}n_j=73\,440,\qquad \sum_{j}j^{4}n_j=207\,360,\qquad \sum_{j}j^{6}n_j=921\,600.
+\]
+These three equations in $n_1,n_2,n_3$, with $n_4=2(k(c)-1)$, give $n_1+n_3=36\,864-128\,k(c)$ (and $n_2=8\,128+56\,k(c)$). Since $B(c,x)=(v,x)\bmod2$, $\mathcal{W}(c)=73\,440-2(n_1+n_3)=256\,k(c)-288$.
+
+There remain the cosets $c\ne0$ with $q(c)=0$, no minimal vector and $k(c)=0$. Let $\mathcal{E}$ be the set of cosets with $q=0$, and write the Gauss sum as $\sum_c(-1)^{q(c)}=\varepsilon2^{16}$ with $\varepsilon=\pm1$. Its sign depends only on the isomorphism class of $q$, which is the discriminant form of $\sqrt2L$ and so is the same for all lattices of the genus $\mathrm{II}_{32}$ \cite{Nik79}. For $L=E_8^4$ it is the orthogonal sum of four copies of the form on $E_8/2E_8$, which is $0$ on the class $0$ and on the $135$ classes of norm-4 vectors and $1$ on the $120$ classes of roots, with Gauss sum $136-120=2^4$. Hence $\varepsilon=1$ and $|\mathcal{E}|=2^{31}+2^{15}$.
+
+Moreover $\sum_{c\in \mathcal{E}}(-1)^{B(c,t)}=2^{31}[t=0]+2^{15}(-1)^{q(t)}$ for every $t$. Summing over the minimal lines, and over pairs of them, gives
+\[
+\sum_{c\in \mathcal{E}}\mathcal{W}(c)=2^{15}\cdot73\,440,\qquad \sum_{c\in \mathcal{E}}\mathcal{W}(c)^2=2^{31}\cdot73\,440+2^{15}\cdot73\,440\cdot9\,952,
+\]
+so $\sum_{c\in\mathcal{E}}(\mathcal{W}(c)+288)^2=361\,170\,242\,371\,584$. The coset $0$ contributes $(73\,440+288)^2$, the $73\,440$ cosets of minimal vectors contribute $(9\,952+288)^2$ each, and the cosets with $k(c)\ge1$ contribute $\sum_c(256k(c))^2=256^2(F_1+2F_2)$ by the first part and Lemma~\ref{lem:Fj}. These three contributions add up to $361\,170\,242\,371\,584$ exactly. So every remaining coset has $\mathcal{W}(c)+288=0$, which is the claim, since $k(c)=0$ for it.
+\end{proof}
+
+The identity is used by the production fingerprint program, which reads $k(c)$ from $\mathcal{W}(c)$ in three cases. If $q(c)\ne0$, then $k(c)=0$, since a norm-8 vector has $q=0$. If $c=0$ or $c$ is one of the $73\,440$ cosets of the minimal vectors, then $k(c)=0$ as well; the program knows these cosets from the list of minimal vectors, and must except them, because the formula below would give $288$ and $40$. For every other coset $k(c)=(\mathcal{W}(c)+288)/256$. This is what makes the scan of the $2^{32}$ cosets fast. The identity is therefore part of the proof of \ref{F2} (Table~\ref{tab:dependencies}), and since it is proved here, what remains assumed is only the implementation. To test the implementation, note that the reference program of \ref{K-fp} counts the norm-8 lines directly, without the identity; its agreement on the samples therefore tests the identity and its implementation together.
+
+\subsection{Frames, complements and gluing}\label{sec:frame-glue}
+
+Let $L\in\Lext$. A frame is the set of all norm-8 lines of a coset (Section~\ref{sec:frames}); a gluing sees only the lines that were chosen, so we call a set of $k$ of the lines of a frame a \emph{subframe of size $k$}. Let $\mathcal{F}=\{\pm v_1,\dots,\pm v_k\}$ be a subframe of size $k\ge2$ of $L$ (Figure~\ref{fig:frame-glue}), and let $R\subset L$ be the sublattice generated by the vectors $(v_i\pm v_j)/2$; in coordinates $v_i=2\sqrt2\,e_i$ it is $R=\sqrt2D_k$ (Section~\ref{sec:frames}). We call $\mathcal{F}$ \emph{saturated} if $L\cap(R\otimes\mathbb{Q})=R$, and then put $C=L\cap R^{\perp}$, the \emph{complement} of $\mathcal{F}$. It is an even lattice of rank $32-k$ with minimum at least~$4$, primitive in $L$, and since $R$ is primitive too and $L$ is unimodular, $\det C=\det R=2^{k+2}$ and the projections induce an isomorphism $\varphi\colon D(R)\to D(C)$ of the discriminant groups with $q_C\circ\varphi=-q_R$ \cite[Prop.~1.6.1]{Nik79}. For $k=13$ and $k=12$,
+\[
+D(C)\cong\Z/8\times\F_2^{12}\quad(k=13),\qquad D(C)\cong(\Z/4)^2\times\F_2^{10}\quad(k=12).
+\]
+The group $D(R)$ is generated by the classes $\xi_i$ of $e_i/\sqrt2$ ($1\le i\le k$) and $\xi_s$ of $(e_1+\dots+e_k)/(2\sqrt2)$, so $\varphi$ is given by the images of these $k+1$ classes.
+
+\begin{figure}[ht]
+\centering\small
+\begin{tikzpicture}[x=1cm,y=1cm,box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,text width=4.2cm},arr/.style={-{Stealth[length=2mm]}}]
+\node[box] (L) at (3,2.4) {$L$, extremal, dimension $32$};
+\node[box] (R) at (0,0) {$R=\sqrt2D_k$, rank $k$\\ spanned by the lines $\pm v_1,\dots,\pm v_k$\\ and the $(v_i\pm v_j)/2$};
+\node[box] (C) at (6,0) {$C=L\cap R^\perp$, rank $32-k$\\ minimum $\ge4$, $\det C=2^{k+2}$};
+\node (AR) at (0,-1.7) {$D(R)=R^\#/R$};
+\node (AC) at (6,-1.7) {$D(C)=C^\#/C$};
+\draw[arr] (R) -- (L);
+\draw[arr] (C) -- (L);
+\draw[arr] (AR) -- node[above,font=\footnotesize]{$\varphi$, \ $q_C\circ\varphi=-q_R$} (AC);
+\draw[dashed] (R) -- (AR); \draw[dashed] (C) -- (AC);
+\end{tikzpicture}
+\caption{A saturated subframe of size $k$ of $L$ splits $L$ into the lattice $R$ that it spans, the complement $C$, and the gluing $\varphi$ between their discriminant groups. Conversely $R$, $C$ and $\varphi$ determine $L$ (Proposition~\ref{prop:frame-glue}). For $k=13$ and $12$ the complement has rank $19$ or $20$.}\label{fig:frame-glue}
+\end{figure}
+
+Write $W_k=W(B_k)$ for the group of signed permutations of the $e_i$; it is the stabilizer of $\mathcal{F}$ in $O(R\otimes\mathbb{Q})$, and it acts on $D(R)$. For $\varphi\in\mathrm{Iso}(q_R,-q_C)$ let $L_\varphi=\{x+y:x\in R^\#,\ y\in C^\#,\ \varphi(x+R)=y+C\}$.
+
+\begin{proposition}\label{prop:frame-glue}
+Fix $k$ and an even lattice $C$ of rank $32-k$ with minimum at least $4$ and $q_C\cong-q_R$.
+\begin{enumerate}[label=(\roman*)]
+\item For every $\varphi\in\mathrm{Iso}(q_R,-q_C)$, $L_\varphi$ is an even unimodular lattice of dimension~$32$ in which the lines $\pm2\sqrt2e_i$ lie in one coset of $L_\varphi/2L_\varphi$.
+\item $\varphi\mapsto(L_\varphi,\mathcal{F})$ induces a bijection between the orbits of $W_k\times \Aut C$ on $\mathrm{Iso}(q_R,-q_C)$ and the isometry classes of pairs $(L,\mathcal{F})$, where $L$ is an even unimodular lattice of dimension~$32$, $\mathcal{F}$ a saturated set of $k$ orthogonal lines of norm~$8$ in one coset of $L/2L$ (for extremal $L$, a saturated subframe), and the complement of $\mathcal{F}$ is isometric to $C$.
+\item The stabilizer of $\varphi$ in $W_k\times \Aut C$ is isomorphic to the stabilizer of $\mathcal{F}$ in $\Aut L_\varphi$, and
+\begin{equation}\label{eq:frame-mass}
+\sum_{[\varphi]}\frac{1}{|\mathrm{Stab}(\varphi)|}=\frac{|O(q_R)|}{|W_k|\,|\Aut C|}.
+\end{equation}
+\item $L_\varphi$ has no vector of norm~$2$ if and only if $\min(a)+\min(\varphi(a))>2$ for every $a\in D(R)\smallsetminus\{0\}$, where $\min(a)$ and $\min(b)$ are the smallest norms of the vectors in the cosets $a\subset R^\#$ and $b\subset C^\#$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $L_\varphi$ is even unimodular because $\varphi$ is an anti-isometry of the discriminant forms \cite[Prop.~1.4.1, 1.6.1]{Nik79}, and $2\sqrt2e_i-2\sqrt2e_j=2\sqrt2(e_i-e_j)\in2R\subset2L_\varphi$. (ii) In $L_\varphi$, $R\otimes\mathbb{Q}\cap L_\varphi=R$ since $L_\varphi\cap(R\otimes\mathbb{Q})$ is the preimage of $\varphi^{-1}(0)=0$; so $\mathcal{F}$ is saturated with complement $C$. Conversely, a pair $(L,\mathcal{F})$ as in (ii) gives $R$, $C$ and $\varphi$ as above, with $L=L_\varphi$ after an isometry $C\cong C'$. An isometry $(L_\varphi,\mathcal{F})\to(L_{\varphi'},\mathcal{F})$ maps $R$ to $R$ preserving $\mathcal{F}$, hence acts on $R$ by an element $u\in W_k$, and maps $C$ to $C$ by some $v\in \Aut C$, with $\bar v\varphi\bar u^{-1}=\varphi'$; conversely such a pair $(u,v)$ extends to an isometry. (iii) Take $\varphi=\varphi'$ in (ii): the pairs $(u,v)$ with $\bar v\varphi\bar u^{-1}=\varphi$ are exactly the restrictions to $R\perp C$ of the automorphisms of $L_\varphi$ that preserve $\mathcal{F}$, and an automorphism is determined by its restriction. Identity~\eqref{eq:frame-mass} is the orbit–stabilizer formula for the action $(u,v)\cdot\varphi=\bar v\varphi\bar u^{-1}$ of the group $W_k\times \Aut C$ on $\mathrm{Iso}(q_R,-q_C)$, a set with $|O(q_R)|$ elements when it is not empty. (iv) A vector of $L_\varphi$ is $x+y$ with $x\in a$, $y\in\varphi(a)$. If $a=0$ it lies in $R\perp C$, whose non-zero vectors have norm at least~$4$. Otherwise $x,y\ne0$, and $(x+y,x+y)=(x,x)+(y,y)$ takes the value $\min(a)+\min(\varphi(a))$ for suitable $x,y$; since $L_\varphi$ is even, a vector of norm at most~$2$ has norm $2$.
+\end{proof}
+
+Part (ii) is the precise sense in which a frame replaces a root system: a lattice with a saturated subframe of size $k$ is determined by the class of its complement and an orbit of gluings. Part (iii) explains why the lattices with $\Aut L=\{\pm1\}$ are the convenient ones here. For them the stabilizer of every subframe is $\{\pm1\}$, so each subframe gives a free orbit of $(W_k\times \Aut C)/\{\pm1\}$, and an orbit can be enumerated and recognized by a canonical representative without computing any automorphism group of~$L$. The gluings are subsets of a finite abelian group, so the enumeration is combinatorial. Part (iv) makes extremality a condition on the images of the $k+1$ generators and their sums: only the classes of $D(C)$ whose cosets have small minimal norm matter.
+
+The set $\mathcal{F}$ of (ii) need not be a whole frame: a subframe of size $12$ of $L_\varphi$ may be part of a frame of size $13$ or more. This is decided by one class of $D(R)$. Let $\tau=2\xi_1$, the class of $\sqrt2e_1$; it is also $2\xi_i$ for every $i$, since $\sqrt2(e_1-e_i)\in R$.
+
+\begin{lemma}\label{lem:frame-extends}
+The coset of $L_\varphi/2L_\varphi$ containing $\mathcal{F}$ contains a line of norm~$8$ outside $\mathcal{F}$ if and only if $\varphi(\tau)$ contains a vector of norm~$2$.
+\end{lemma}
+
+\begin{proof}
+Let $u\in L_\varphi$ have norm~$8$, $u\equiv v_1\pmod{2L_\varphi}$ and $u\ne\pm v_i$. By Lemma~\ref{lem:same-coset}, $u$ is orthogonal to every $v_i$, so $u\in C$, and $(u+v_1)/2=\sqrt2e_1+u/2\in L_\varphi$; hence $u/2\in C^\#$ lies in $\varphi(\tau)$ and has norm~$2$. Conversely, if $y\in\varphi(\tau)$ has norm~$2$, then $\sqrt2e_1+y\in L_\varphi$, so $u=2y=2(\sqrt2e_1+y)-v_1$ lies in $L_\varphi$, has norm~$8$, is orthogonal to $R$, and $u+v_1\in2L_\varphi$.
+\end{proof}
+
+So $\mathcal{F}$ is a frame of size $k$ of $L_\varphi$ exactly when $\varphi(\tau)$ contains no vector of norm~$2$. The enumeration below uses this test for $k=12$ to leave out the gluings whose lattice was already built for $k=13$ from the larger set of lines.
+
+\subsection{The enumeration}\label{sec:pipeline}
+
+The enumeration has five steps, shown in Figure~\ref{fig:pipeline}. None of them is part of the proof of Theorem~\ref{thm:classification}, which checks only its output (Section~\ref{sec:correctness}); we describe each by its input, its output and what it accepts.
+
+\begin{figure}[ht]
+\centering\small
+\begin{tikzpicture}[x=1cm,y=1cm,box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,text width=3.1cm},arr/.style={-{Stealth[length=2mm]}}]
+\node[box] (walk) at (0,0) {random walks on\\ $2$-neighbours};
+\node[box] (clean) at (8.4,0) {clean-up walk: keep\\ lattices not built};
+\node[box] (cls) at (0,-2.4) {classes of\\ complements $C$\\ ($k=13$: $20$, $k=12$: $531$)};
+\node[box] (orb) at (4.2,-2.4) {orbits of gluings\\ under $W_k\times \Aut C$};
+\node[box] (scan) at (8.4,-2.4) {build $L_\varphi$, scan\\ all $2^{32}$ cosets};
+\node[box] (fp) at (8.4,-5) {frame distribution\\ and fingerprint};
+\node[box] (fin) at (4.2,-5) {final check\\ (Section~\ref{sec:correctness})};
+\draw[arr] (walk) -- node[right,align=left,font=\footnotesize]{complements\\ of frames} (cls);
+\draw[arr] (walk) -- node[above,font=\footnotesize]{samples} (clean);
+\draw[arr] (clean) -- (scan);
+\draw[arr] (cls) -- (orb);
+\draw[arr] (orb) -- (scan);
+\draw[arr] (scan) -- (fp);
+\draw[arr] (fp) -- (fin);
+\draw[arr] ([xshift=-9mm]scan.south) -- ++(0,-0.55) -| node[pos=0.25,below,font=\footnotesize]{new complements (self-closure)} (cls.south);
+\end{tikzpicture}
+\caption{The enumeration of the lattices with $\Aut L=\{\pm1\}$. Complements found in a scan that are not yet in the tables are added and their orbits enumerated (self-closure). Every lattice that reaches the final check has been built and scanned; the check uses only the Gram matrices and the frame distributions.}\label{fig:pipeline}
+\end{figure}
+
+\begin{enumerate}[label=(E\arabic*)]
+\item\label{E-census} \emph{Complements.} Input: the Gram matrices of a sample of lattices from random walks on $2$-neighbours (\S\ref{sec:no-large-frames}). Output: the classes of the complements of their saturated frames of size $13$ and $12$, each with an invariant of its graph of minimal vectors. Two complements with the same invariant are identified only by an explicit isometry.
+\item\label{E-tables} \emph{Tables.} For each class of $C$: the form $q_C$, the minimal norms $\min(b)$ of the classes $b\in D(C)$, and $\Aut C$ acting on the classes that can be the image of some $\xi_i$ by Proposition~\ref{prop:frame-glue}(iv). For $k=12$ only the gluings in which the $12$ lines are a whole frame are kept (Lemma~\ref{lem:frame-extends}).
+\item\label{E-orbits} \emph{Orbits.} Output: one representative of each orbit of $W_k\times \Aut C$ on the gluings that satisfy Proposition~\ref{prop:frame-glue}(iv), by orderly generation \cite{Rea78,McK98} (a partial gluing is extended only if it is the smallest in its orbit under the group).
+\item\label{E-scan} \emph{Building and scanning.} For each representative: build the Gram matrix of $L_\varphi$, reduce it by LLL \cite{LLL82}, and compute $k(c)$ for all $2^{32}$ cosets by the Walsh sums of Lemma~\ref{lem:walsh}, with $k(c)=0$ for the cosets that the lemma excepts. Output: the frame distribution and the fingerprint, and the complements of all saturated frames of size $13$ and $12$ of $L_\varphi$. A complement not in the tables goes back to \ref{E-tables} (self-closure). A representative whose lattice has already been scanned from another frame is recognized by the canonical form of that frame and skipped.
+\item\label{E-final} \emph{Clean-up.} A random walk on $2$-neighbours keeps a sample only if \ref{E-census}--\ref{E-scan} cannot build it, that is, if it has no saturated frame of size $13$ or $12$ with a complement in the tables (\S\ref{sec:no-large-frames}).
+\end{enumerate}
+
+The lattices are taken in decreasing order of the frame size: first all orbits for $k=13$, then those for $k=12$. Self-closure stopped with $20$ classes of complements for $k=13$ and $531$ for $k=12$; these are not shown to be all the classes, and the proof does not need them to be (Lemma~\ref{lem:mass}).
+
+\begin{table}[ht]
+\centering\small
+\caption{Size and computing time of the enumeration. Times are in vCPU-hours, hours of one virtual CPU of the cloud machines (AMD Zen~4; one single-threaded worker per vCPU). A scan of one lattice takes about $0.5$ to $1$ second of one vCPU; most orbits for $k=12$ belong to lattices already scanned from a frame of size $13$ and cost almost nothing. The runs were divided between two cloud providers. The time of the step $k=13$ was not summed by the workers; it is the machine time of the production run (the steps $k=13$ and $k=12$, the clean-up and the final check), about $8\,300$ vCPU-hours, less the other three.}\label{tab:computing-time}
+\begin{tabular}{lrrr}
+\toprule
+step & work & new TALs & vCPU-hours \\
+\midrule
+$k=13$ & $3.44\times10^{7}$ orbits, $1.21\times10^{7}$ scans & $9\,086\,040$ & about $6\,000$ \\
+$k=12$ & $3.92\times10^{8}$ orbits, $2.6\times10^{6}$ scans & $1\,814\,898$ & $837$ \\
+random walks & $1\,196\,660$ samples & none & about $1\,500$ \\
+clean-up & $1.93\times10^{7}$ samples & $1$ & $1\,409$ \\
+final check & $1.09\times10^{7}$ lattices & --- & about $150$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The table shows where the work went. The scan, which every lattice needs once, is cheap; what is expensive is the number of orbits, which is far larger than the number of lattices because a lattice has many frames. That the step $k=13$ alone gives $83\%$ of the lattices with $\Aut L=\{\pm1\}$ reflects how common frames of size $13$ are (\S\ref{sec:why-frames}).
+
+\subsection{Lattices without large frames}\label{sec:no-large-frames}
+
+A lattice that has no saturated frame of size $13$ or $12$ with a complement in the tables is not built by the enumeration. Such lattices are reached only by random walks. The walk moves from a lattice $L$ to a random even $2$-neighbour without roots: it picks a coset $c\neq0$ of $L/2L$ with $q(c)=0$ uniformly, and rejects it if the neighbour has roots, which happens exactly when $c$ contains vectors of norm~$8$, that is, when $k(c)\ge1$. By Lemma~\ref{lem:walsh} there are $2^{31}+2^{15}-1$ cosets $c\ne0$ with $q(c)=0$, so $L$ has
+\[
+\operatorname{nb}(L)=2^{31}+2^{15}-1-\sum_{k\ge1}a_k
+\]
+rootless even $2$-neighbours, counted by cosets. The relation of being $2$-neighbours is symmetric for the weight $1/|\Aut L|$, so the stationary distribution on the connected component of the starting lattice gives each class $L$ the weight $\operatorname{nb}(L)/|\Aut L|$, normalized. The number $\operatorname{nb}(L)$ hardly varies. For the $1\,126\,778$ distinct lattices with $\Aut L=\{\pm1\}$ met by the walks it lies within $4\times10^{-4}$ of its mean $7.341\times10^{8}$; for the lattices of $S$ it lies between $7.337\times10^{8}$ and $9.705\times10^{8}$, the largest value being that of $\mathrm{BW}_{32}$. The graph of $2$-neighbours on the whole genus $\mathrm{II}_{32}$ is connected by Kneser's neighbour theorem \cite{Kne57}; whether its subgraph on the rootless lattices, and so the component of the walk, is all of $\Lext$ is not known (Section~\ref{sec:questions}). The walks show only that the $1\,126\,778$ distinct lattices they met lie in the components of their starting lattices. Deciding it would need, for each of the $11\,044\,268$ classes, a path of rootless $2$-neighbours into one component, so at least one scan of a neighbour per class, about $1.5\times10^{3}$ core hours at $0.5$ seconds a scan; we did not do it because only the planning of the clean-up uses the assumption, not the proof (Lemma~\ref{lem:mass}). The statistics of the random walks in Table~\ref{tab:computations} agree with the assumption that it is. Under this assumption a sample hits a given lattice with $\Aut L=\{\pm1\}$ with probability $1/(2m)$ to within $4\times10^{-4}$. If $r$ lattices are missed by the enumeration and the samples were independent, the clean-up of \ref{E-final} would collect all of them after about $2m\,(1+\frac12+\dots+\frac1r)$ samples on average. The samples are consecutive steps of walks and are not independent, so this number was used only to plan the run.
+
+After the steps $k=13$ and $k=12$ the mass was short by $r/2$. Since every lattice outside $S$ has $\Aut L=\{\pm1\}$ (Theorem~\ref{thm:nontrivial}), this means exactly $r$ missing lattices, and the clean-up was run until it had found them. In the end only one lattice needed it. It has $k_{\max}=11$, and it is the only TAL with no frame of size $12$ or $13$ (Appendix~\ref{app:fano}). We did not expect the enumeration to come so close to complete: the $1.2\times10^{6}$ samples of the random walks contained no lattice outside its reach, and the clean-up found the only one after $1.9\times10^{7}$ samples.

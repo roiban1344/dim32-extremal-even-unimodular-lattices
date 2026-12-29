@@ -1,0 +1,32 @@
+% source-sha256: cc040387af002658d899dadd7b52c4fe534ebad0f4866c018448e575efe612d8
+% Lean の付録の日本語直訳（英語版 sections/G-lean.tex と同じ版から）。
+\section{Lean で形式化した命題}\label{app:lean}
+
+Lean のコードはリポジトリ \cite{Code} とデータ \cite{Data} のディレクトリ \texttt{lean/} にある。Lean~4（v4.38.0-rc2）と Mathlib（コミット \texttt{3b556f8}）を使う。定理~\ref{thm:classification} の証明のうち、計算に依らない論理の部分を形式化する：格子は整数の Gram 行列で与え、計算した値（$X$ の Gram 行列、位数 $|\Aut L|$、King の質量）は仮定として入る。表~\ref{tab:lean} は名前空間 \texttt{Extremal32} の命題を挙げる。すべて、\texttt{sorry} も \texttt{native\_decide} も使わずに証明した。使った公理は Lean の標準の3つ、\texttt{propext}・\texttt{Classical.choice}・\texttt{Quot.sound} だけである。
+
+{\small
+\begin{longtable}{@{}>{\raggedright\hspace{0pt}}p{0.26\textwidth}>{\raggedright\hspace{0pt}}p{0.28\textwidth}>{\raggedright\hspace{0pt}}p{0.19\textwidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.16\textwidth}@{}}
+\caption{Lean で形式化した本論文の命題。}\label{tab:lean}\\
+\toprule
+命題 & Lean の名前 & ファイル & 状態 \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+命題 & Lean の名前 & ファイル & 状態 \\
+\midrule
+\endhead
+補題~\ref{lem:mass} の抽象形：正の重みの和が等しい有限集合の部分集合は全体である & \texttt{list\_\allowbreak{}complete\_\allowbreak{}of\_\allowbreak{}mass}, \texttt{eq\_\allowbreak{}of\_\allowbreak{}sum\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}pos} & \texttt{Mass\allowbreak{}Completeness} & 証明済み \\
+極値格子の類についての補題~\ref{lem:mass} & \texttt{complete\_\allowbreak{}of\_\allowbreak{}mass} & \texttt{Completeness} & 証明済み \\
+不変量を指紋、またはフレームの分布の任意の関数とした同じ命題。その不変性は、仮定ではなく証明されている & \texttt{complete\_\allowbreak{}of\_\allowbreak{}mass\_\allowbreak{}of\_\allowbreak{}frameDist} & \texttt{Completeness} & 証明済み \\
+最小値 $4$ の偶双線形形式についての補題~\ref{lem:same-coset} & \texttt{norm8\_\allowbreak{}same\_\allowbreak{}coset\_\allowbreak{}orth} & \texttt{FrameCoset} & 証明済み \\
+Gram 行列についての補題~\ref{lem:same-coset}、および $k(c)\le32$ & \texttt{norm8\_\allowbreak{}same\_\allowbreak{}coset\_\allowbreak{}orth\_\allowbreak{}gram}, \texttt{frameSize\_\allowbreak{}le} & \texttt{FrameCoset} & 証明済み \\
+補題~\ref{lem:fp-invariant}：フレームの分布は等長不変量である & \texttt{frameDist\_\allowbreak{}of\_\allowbreak{}isometric} & \texttt{Fingerprint} & 証明済み \\
+命題~\ref{prop:frame-glue}(iii) の軌道の和 $\sum1/|\mathrm{Stab}|$ & \texttt{sum\_\allowbreak{}orbits\_\allowbreak{}inv\_\allowbreak{}card\_\allowbreak{}stabilizer}, \texttt{orbit\_\allowbreak{}reps\_\allowbreak{}complete} & \texttt{OrbitSum} & 証明済み \\
+\S\ref{p1:sec:2.1} と補題~\ref{lem:Fj} の証明：$32$ 次元の偶ユニモジュラー格子が極値であることは、ノルム $2$ のベクトルを持たないことと同じである。テータ級数が $\mathrm{SL}_2(\mathbb{Z})$ に対する重さ $16$ のモジュラー形式ならば、極値格子はノルム $4$ のベクトルを $146\,880$ 個持つ & \texttt{extremal\_\allowbreak{}iff\_\allowbreak{}rootless}, \texttt{kissing\_\allowbreak{}number} & \texttt{Theta} & 証明済み。テータ級数のモジュラー性は仮定 \\
+\ref{F1} の条件で極値性が決まる：対角が偶数の対称な整数行列で、$d_i>0$ かつ $\prod d_i=1$ の $LDL^{\mathsf T}$ 証明書を持ち、ノルム $2$ 以下の $0$ でないベクトル（Fincke--Pohst の列挙で探す）がないものは、極値格子の Gram 行列である & \texttt{check\_\allowbreak{}sound}, \texttt{check\_\allowbreak{}correct} & \texttt{Checker} & 証明済み。$1\,000$ 個の標本に実行（\ref{K-lean}） \\
+\bottomrule
+\end{longtable}
+}
+
+定義（\texttt{IsExtremal32}、\texttt{Isometric}、\texttt{Aut}、\texttt{frameSize}、\texttt{frameDist}、\texttt{mass}、\texttt{kingMass}）は \texttt{Defs} にある。あるべきことを述べていない定義は証明では見つけられないので、定義こそが形式化の読むべき部分である。

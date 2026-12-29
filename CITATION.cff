@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this list, please cite it as below."
+title: "Classification of the extremal even unimodular lattices of dimension 32"
+type: dataset
+authors:
+  - alias: roiban1344
+doi: 10.5281/zenodo.25716020
+url: "https://math.roiban1344.com/extremal32/"
+repository-code: "https://github.com/roiban1344/dim32-extremal-even-unimodular-lattices"
+license:
+  - CC-BY-4.0
+  - Apache-2.0
+date-released: 2026-12-29
+keywords:
+  - extremal lattices
+  - even unimodular lattices
+  - dimension 32
+  - classification
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25716020
+    description: "The list and the verification kit"
+  - type: doi
+    value: 10.5281/zenodo.25716515
+    description: "Computation record and the programs of the search"

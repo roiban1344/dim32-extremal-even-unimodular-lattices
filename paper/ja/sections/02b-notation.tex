@@ -1,0 +1,44 @@
+% source-sha256: cc06d2ce4546a1428fe26dfebc43ab6b7c9be873076eb5d70896c5c6cd057a72
+% 記号表（旧 legacy/p1-02 の冒頭から第2節の末尾へ移したもの）の日本語直訳。
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.17\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.6\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.15\linewidth}}
+\caption{2つ以上の節で使う記号。1つの証明または1つの付録の中でさらに別の意味を持つ文字は、使う場所で定義する。}\label{p1:tab:2}\\
+\toprule
+\textrm{記号} & \textrm{意味} & \textrm{定義の場所} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{記号} & \textrm{意味} & \textrm{定義の場所} \\
+\midrule
+\endhead
+$\mathcal{L}$, $N$ & 32次元の極値偶ユニモジュラー格子の同型類。$N = |\mathcal{L}|$ & \S\ref{p1:sec:2.1} \\
+$m$ & King の質量 $\sum_{L \in \mathcal{L}}1/|\operatorname{Aut} L|$ & \S\ref{p1:sec:2.2} \\
+$S$; TAL, NTAL & $S=\{ L \in \mathcal{L}:|\operatorname{Aut} L| > 2 \}$、すなわち NTAL。他の格子は TAL & \S\ref{sec:main} \\
+$X$ & 定理~\ref{thm:classification} の Gram 行列の一覧 & \S\ref{sec:correctness} \\
+$C(h)$ & $\operatorname{Aut} L$ における $h$ の中心化群（常に引数つき） & \S\ref{p1:sec:2.1} \\
+$F$, $K$, $Z$ & 固定格子 $L^{h}$ と、その直交補空間（対合では $K = L^{- \sigma}$、奇素数位数では $Z$） & \S\ref{p1:sec:4.1.1} \\
+$h$, $H$, $\widetilde{H}$ & $h$ は組 $(L,h)$ のような $\operatorname{Aut} L$ の元。$H$ は $(x,y) = \operatorname{Tr} H(x,y)$ となる Hermite 形式、$\widetilde{H}$ は補題~\ref{p1:Lemma:4.4} でのそのスケールの変更。元 $h$ が現れない付録~\ref{p1:sec:C} と \ref{p1:sec:D} では、$h$ をその Hermite 形式に使う（表~\ref{p1:tab:3}） & \S\ref{p1:sec:2.4} \\
+$\mathbb{K}$, $\nu$ & 円分体 ${\mathbb{Q}}(\zeta)$（\S\ref{p1:sec:2.4}）または ${\mathbb{Q}}(\zeta_{p})$（\S\ref{p1:sec:4.2}、付録~\ref{p1:sec:D}）。$\nu = \varpi\overline{\varpi}$（補題~\ref{p1:Lemma:4.4}、付録~\ref{p1:sec:D}） & \S\ref{p1:sec:2.4} \\
+$\sigma$, $g$ & $\sigma \neq \pm 1$ は $\operatorname{Aut} L$ の対合。$g$ は $g^{2^{a - 1}} = - 1$ となる自己同型で、$g^{2} = - 1$ なら Gauss 構造 & \S\S\ref{p1:sec:2.4}, \ref{p1:sec:3.3} \\
+$\omega$ & $L/\varpi L$ 上の交代形式 $H'(x,y)\operatorname{mod}\varpi$（\S\ref{p1:sec:2.4}、付録~\ref{p1:sec:C} では $h(x,y)\operatorname{mod}\varpi$）。\S\ref{p1:sec:7.2} では Hermite 格子の構造。付録~\ref{p1:sec:D} では $\zeta_{3}$ & \S\ref{p1:sec:2.4} \\
+$s$, $\delta$ & 判別群 ${\mathbb{F}}_{p}^{s}$ の階数。$p = 2$ では 2-初等的格子の偶奇の不変量 & \S\ref{p1:sec:2.3} \\
+$q$, $O(q)$ & 判別二次形式とその直交群 & \S\ref{p1:sec:2.3} \\
+$\lbrack\varphi\rbrack$, $\operatorname{Stab}(\varphi)$ & 貼り合わせ $\varphi$ の両側剰余類とその固定群 & \S\ref{p1:sec:4.1.1} \\
+$p - (z,f) - s$ & 奇素数位数 $p$ の元 $h$ の型：$\operatorname{rank}_{{\mathbb{Z}}\left\lbrack \zeta_{p} \right\rbrack}( L^{h} )^{\perp} = z$、$\operatorname{rank} L^{h} = f$、$L^{h}$ の行列式は $p^{s}$ & \S\ref{p1:sec:3.3} \\
+$f$ & 型 $p - (z,f) - s$ では $L^{h}$ の階数。Hermite ${\mathbb{Z}}\lbrack i\rbrack$-格子では、複素共役と等長でないか等長であるかに応じて2または1 & \S\S\ref{p1:sec:3.3}, \ref{p1:sec:6.1} \\
+$\mathrm{U}$, $U$ & 立体の $\mathrm{U}$ はユニタリ群 $U(L,H) = C(g)$（ルート格子や成分のもの、付録~\ref{p1:sec:D} の有限ユニタリ群も）。イタリック体の $U$ はユニモジュラーな部分格子 & \S\ref{p1:sec:2.4} \\
+$D$ & $D(M)$ は判別群、$D_k$ はルート格子、$D$ 単独では \S\ref{p1:sec:7.2} の組 $(L,\pm g)$ の不変量 & \S\S\ref{p1:sec:2.3}, \ref{p1:sec:7.2} \\
+$\varpi$ & 素元：\S\ref{p1:sec:2.4} では $1 - \zeta$、\S\ref{p1:sec:4.2} と付録~\ref{p1:sec:D} では $1 - \zeta_{p}$、\S\ref{p1:sec:7.2} と付録~\ref{p1:sec:C} では $1 + i$ & \S\ref{p1:sec:2.4} \\
+$M_{2}$ & 階数16の Hermite ${\mathbb{Z}}\lbrack i\rbrack$-格子のルートを持たない格子の質量 & \S\ref{p1:sec:4.3} \\
+$(z,s)$, $\operatorname{mass}^{\varnothing}$ & Hermite ${\mathbb{Z}}\left\lbrack \zeta_{p} \right\rbrack$-格子の型と、その種のルートを持たない格子の質量 & 付録~\ref{p1:sec:D} \\
+$e(h)$ & 補助の数え上げで $h$ に割り当てる $\operatorname{Aut} L$ の元の個数。検査であって数え上げの入力ではない & \cite[§3.2]{Aux} \\
+\midrule
+$k(c)$, $a_k$, $k_{\max}$ & 剰余類 $c\in L/2L$ の中のノルム8の直線の本数。フレームの分布。フレームの最大の大きさ & \S\ref{sec:frames} \\
+$F_j$ & $\sum_c\binom{k(c)}{j}$、数（添字つき。格子ではない） & 補題~\ref{lem:Fj} \\
+$\mathcal{W}(c)$ & 最小直線にわたる剰余類の Walsh 和 & 補題~\ref{lem:walsh} \\
+$\mathcal{F}$, $R$, $C$ & フレーム、それが張る格子 $\sqrt2D_k$、その補空間 $L\cap R^\perp$（引数なし） & \S\ref{sec:frame-glue} \\
+$W_k$ & フレームの座標の符号付き置換の群 $W(B_k)$ & \S\ref{sec:frame-glue} \\
+\bottomrule
+\end{longtable}
+}

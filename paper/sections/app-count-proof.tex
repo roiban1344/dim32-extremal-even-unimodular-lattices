@@ -1,0 +1,110 @@
+% source-sha256: 29b807eeeda9004adc05a5bee5ff080f5397e95d789b3651f3dd129c53710f23
+% Appendix F (from the first preprint, rewritten).
+\begin{remark}\label{rem:count-reading}
+Three points of the argument are easy to misread.
+\begin{enumerate}[label=(\roman*)]
+\item \eqref{p1:eq:5.1} is not an independent check of Theorem~\ref{thm:nontrivial}. It is an exact identity, true for any finite set of lattices whose automorphism groups contain $\pm 1$. It turns the classification of $S$ into the number $N$, and it is only as reliable as the list of $S$ and the orders $|\operatorname{Aut} L|$ it reads (Section~\ref{sec:claims}).
+\item A ``trivial'' entry is not a trivial element. An involution entry is trivial when $C(\sigma) = \{ \pm 1, \pm \sigma \}$ and $\sigma \nsim - \sigma$; a Hermitian entry of order 4 is trivial when $N_{G}( \langle g\rangle ) = \langle g\rangle$ (\S\ref{p1:sec:6.1}, Lemma~\ref{p1:Lemma:6.1}). Such an entry still comes from an automorphism other than $\pm 1$, and its lattice still belongs to $S$.
+\item An identifier names the class of an entry in one of the lists of \S\ref{p1:sec:4}, and some rows of the records have none (\S\ref{p1:sec:6.3}). A key is an isometry invariant used to separate and sort (\S\ref{p1:sec:7.2}). Equal keys prove isomorphism only in the situation of Lemma~\ref{p1:Lemma:7.2}.
+\end{enumerate}
+\end{remark}
+
+\subsection{Reduction to the classification of $S$}\label{p1:sec:5.1}\label{p1:sec:5}\label{p1:s5}
+
+For every $L \in \mathcal{L}$, since $\operatorname{Aut} L$ contains $\pm 1$,
+
+\begin{equation}\label{p1:eq:5.1}
+N = 2m + \sum_{L \in S}( 1 - 2/|\operatorname{Aut} L| ).
+\end{equation}
+
+Indeed, for each class split $1$ as $2/|\operatorname{Aut} L| + ( 1 - 2/|\operatorname{Aut} L| )$ and sum. The second summand vanishes exactly for the classes outside $S$.
+
+Theorem~\ref{thm:nontrivial}, proved in \S\ref{p1:sec:6} from the complete lists of pairs $(L,g)$ of a lattice and an automorphism, supplies a non-redundant list of $S$ and the orders $|\operatorname{Aut} L|$. Substitution in \eqref{p1:eq:5.1}, in exact rational arithmetic, gives $N = 11044268$. The computation reads only King's mass and the saved classified-lattice table \calcref{C13}. This proves the count $N$ of Theorem~\ref{thm:classification}, conditional on precisely the classification and mass inputs described above, without the list of the TALs. The proof of Theorem~\ref{thm:nontrivial} does not use this numerical value.
+
+\begin{example}[the method in rank 24]
+In rank 24 the bound of Section~\ref{sec:intro} is again $\min L \leq 4$, and the only extremal lattice is the Leech lattice $\Lambda$, with $\operatorname{Aut} \Lambda = \operatorname{Co}_{0}$ \cite[Table 16.1]{SPLAG}. The note \cite{Aux} runs the tools of \S\ref{p1:sec:4} and of Appendices~\ref{p1:sec:C} and \ref{p1:sec:D} in rank 24 and compares every value with the conjugacy classes of $\operatorname{Co}_{0}$ \cite[§5.6, Table 7c]{Aux}. King's rootless mass of rank 24 is $1/|\operatorname{Co}_{0}|$, with $|\operatorname{Co}_{0}| = 8315553613086720000$. For involutions of type $(16,8)$ the list of \S\ref{p1:sec:4.1} has one double coset; it is extremal, and it is $\Lambda$, with $|\operatorname{Stab}(\varphi)| = |C(\sigma)| = 178362777600$. For type $(12,12)$ the list has six double cosets, and only one is extremal: $\Lambda$ again, with $\sigma \sim - \sigma$. Since $\Lambda$ is the only extremal lattice, $S = \{ \Lambda \}$ in rank 24, and \eqref{p1:eq:5.1} gives
+
+\[
+2/|\operatorname{Co}_{0}| + ( 1 - 2/|\operatorname{Co}_{0}| ) = 1.
+\]
+
+In rank 24 the mass term is negligible, and the count comes from $S$. In dimension 32 it is the other way round: $2m \approx 10968923.3$ is 99.3\% of $N$, and the $143\,329$ lattices of $S$ add only about $75344.7$. The comparison in rank 24 checks the programs; it does not check the values of dimension 32.
+\end{example}
+
+\subsection{The statements on which the count rests}\label{p1:sec:5.2}
+
+This proof is assembled from the statements of Table~\ref{p1:tab:7}. Each row states its output, the equivalence relation and weight under which a list is complete, how it is proved, which software assumptions of Table~\ref{p1:tab:10} it uses, and the computations of Table~\ref{p1:tab:11} that support it. Long proofs and finite calculations are in the other appendices.
+
+Figure~\ref{p1:fig:2} draws the same dependencies as a diagram.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.800pt,y=-0.800pt,every node/.style={font=\tiny,align=center,inner sep=2pt}]
+\node[draw,fill=black!4,minimum height=30.4pt,text width=76.8pt,anchor=north west] (det) at (0.0,0.0) {\textbf{detection} \\ Proposition~\ref{p1:Proposition:3.1} \\ row 9};
+\node[draw,fill=black!4,minimum height=30.4pt,text width=76.8pt,anchor=north west] (types) at (113.0,0.0) {\textbf{possible types} \\ Propositions~\ref{p1:Proposition:3.2}, \ref{p1:Proposition:3.3} \\ row 2};
+\node[draw,fill=black!4,minimum height=30.4pt,text width=76.8pt,anchor=north west] (keys) at (339.0,58.0) {\textbf{keys} \\ \S\ref{p1:sec:7.2}, Lemmas~\ref{p1:Lemma:7.1}, \ref{p1:Lemma:7.2} \\ row 8};
+\node[draw,fill=black!4,minimum height=30.4pt,text width=76.8pt,anchor=north west] (inv) at (0.0,58.0) {\textbf{involution components} \\ App.~\ref{p1:sec:B.2}--\ref{p1:sec:B.3}, \eqref{p1:eq:B.1} \\ row 3};
+\node[draw,fill=black!4,minimum height=30.4pt,text width=76.8pt,anchor=north west] (odd) at (113.0,58.0) {\textbf{odd-order components} \\ App.~\ref{p1:sec:B.4}, \ref{p1:sec:D}, \eqref{p1:eq:B.2} \\ row 4};
+\node[draw,fill=black!4,minimum height=30.4pt,text width=76.8pt,anchor=north west] (mass2) at (226.0,58.0) {\textbf{Gaussian mass} $M_{2}$ \\ Theorem~\ref{p1:Theorem:4.5}, App.~\ref{p1:sec:C} \\ row 6};
+\node[draw,fill=black!4,minimum height=30.4pt,text width=76.8pt,anchor=north west] (glue) at (56.0,116.0) {\textbf{gluing classes} \\ Proposition~\ref{p1:Proposition:4.1}, \eqref{p1:eq:4.1} \\ row 5};
+\node[draw,fill=black!4,minimum height=30.4pt,text width=76.8pt,anchor=north west] (glist) at (226.0,116.0) {\textbf{Gaussian list} \\ Proposition~\ref{p1:Proposition:4.6} \\ row 7};
+\node[draw,fill=black!4,minimum height=30.4pt,text width=76.8pt,anchor=north west] (groups) at (339.0,116.0) {\textbf{finite groups} \\ Lemmas~\ref{p1:Lemma:6.1}, \ref{p1:Lemma:6.2}, \\ Props.~\ref{p1:Proposition:6.4}, \ref{p1:Proposition:6.5}; row 9};
+\node[draw,fill=black!4,minimum height=30.4pt,text width=76.8pt,anchor=north west] (gen) at (56.0,174.0) {\textbf{lattices with an element of} \\ \textbf{odd prime order or a} \\ \textbf{non-trivial involution} \\ \S\ref{p1:sec:6.3}, Lemma~\ref{p1:Lemma:6.3} \\ row 10};
+\node[draw,fill=black!4,minimum height=30.4pt,text width=76.8pt,anchor=north west] (sub) at (282.0,174.0) {\textbf{subtraction} \\ Lemma~\ref{p1:Lemma:6.6}: sets (b), (c) \\ row 11};
+\node[draw,very thick,minimum height=30.4pt,text width=76.8pt,anchor=north west] (theoremb) at (170.0,232.0) {\textbf{Theorem~\ref{thm:nontrivial}} \\ the classification of $S$};
+\node[draw,fill=black!4,minimum height=30.4pt,text width=76.8pt,anchor=north west] (king) at (339.0,232.0) {\textbf{King's mass} $m$ \\ \S\ref{p1:sec:2.2}, \eqref{p1:eq:2.1} \\ row 1};
+\node[draw,fill=black!4,minimum height=30.4pt,text width=108.8pt,anchor=north west] (agg) at (226.0,290.0) {\textbf{identity \eqref{p1:eq:5.1}} \\ $N = 2m + \sum_{L \in S}( 1 - 2/|\operatorname{Aut} L| )$ \\ row 12};
+\node[draw,very thick,minimum height=30.4pt,text width=76.8pt,anchor=north west] (theorema) at (246.0,348.0) {\textbf{the number $N$} \\ in Theorem~\ref{thm:classification}, \\ and Corollary~\ref{cor:trivial}};
+\draw[-{Stealth[length=4pt]},black!70] (100.0,19.0) -- (113.0,19.0);
+\draw[-{Stealth[length=4pt]},black!70] (143.0,38.0) -- (60.0,58.0);
+\draw[-{Stealth[length=4pt]},black!70] (163.0,38.0) -- (163.0,58.0);
+\draw[-{Stealth[length=4pt]},black!70] (70.0,96.0) -- (86.0,116.0);
+\draw[-{Stealth[length=4pt]},black!70] (143.0,96.0) -- (126.0,116.0);
+\draw[-{Stealth[length=4pt]},black!70] (276.0,96.0) -- (276.0,116.0);
+\draw[-{Stealth[length=4pt]},black!70] (354.0,96.0) -- (326.0,129.3);
+\draw[-{Stealth[length=4pt]},black!70] (106.0,154.0) -- (106.0,174.0);
+\draw[-{Stealth[length=4pt]},black!70] (156.0,146.4) -- (297.0,174.0);
+\draw[-{Stealth[length=4pt]},black!70] (296.0,154.0) -- (322.0,174.0);
+\draw[-{Stealth[length=4pt]},black!70] (379.0,154.0) -- (362.0,174.0);
+\draw[-{Stealth[length=4pt]},black!70] (156.0,193.0) -- (282.0,193.0);
+\draw[-{Stealth[length=4pt]},black!70] (126.0,212.0) -- (200.0,232.0);
+\draw[-{Stealth[length=4pt]},black!70] (312.0,212.0) -- (240.0,232.0);
+\draw[-{Stealth[length=4pt]},black!70] (240.0,270.0) -- (268.0,290.0);
+\draw[-{Stealth[length=4pt]},black!70] (389.0,270.0) -- (338.0,290.0);
+\draw[-{Stealth[length=4pt]},black!70] (296.0,328.0) -- (296.0,348.0);
+\end{tikzpicture}
+\caption{The dependencies of the proof of Theorem~\ref{thm:nontrivial} and of this proof of the number $N$ in Theorem~\ref{thm:classification} and of Corollary~\ref{cor:trivial}, drawn from Table~\ref{p1:tab:7} (``row $k$'' is its row). An arrow means ``is used by''. The computations behind each box are listed in Table~\ref{p1:tab:7}. Proposition~\ref{p1:Proposition:3.1} also gives the three parts of $S$ (\S\ref{p1:sec:6.1}), and the keys of \S\ref{p1:sec:7.2} also separate the lattices with an element of odd prime order or a non-trivial involution; these two uses are not drawn. Theorem~\ref{thm:nontrivial} does not use King's mass or the value of $N$. That the list $X$ represents every class, the other part of Theorem~\ref{thm:classification}, is not proved here but by \ref{F1}--\ref{F4} (Figure~\ref{fig:dependencies}).}\label{p1:fig:2}
+\end{figure}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.17\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.15\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.19\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.15\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.14\linewidth}}
+\caption{The statements used by the proof of Theorem~\ref{thm:nontrivial} and by this proof of the number $N$ in Theorem~\ref{thm:classification} and of Corollary~\ref{cor:trivial}. Theorem~\ref{thm:nontrivial} uses rows 2–11, the number $N$ and Corollary~\ref{cor:trivial} in addition rows 1 and 12. For the list $X$ of Theorem~\ref{thm:classification} see \ref{F1}--\ref{F4}.}\label{p1:tab:7}\\
+\toprule
+\textrm{statement} & \textrm{classes, weights} & \textrm{argument} & \textrm{assumptions (Table~\ref{p1:tab:10})} & \textrm{compu\-tations} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{statement} & \textrm{classes, weights} & \textrm{argument} & \textrm{assumptions (Table~\ref{p1:tab:10})} & \textrm{compu\-tations} \\
+\midrule
+\endhead
+1. King's rootless mass $m$ (\S\ref{p1:sec:2.2}) & $\mathbb{Z}$-isometry; $1/|\operatorname{Aut} L|$ & \cite[Table 1]{Kin03}; recomputation of the same inclusion–exclusion & King's table; our code & C14, C15 \\
+2. Possible types (Propositions~\ref{p1:Proposition:3.2}, \ref{p1:Proposition:3.3}) & — & \cite{Nik79}, \cite{SPLAG}, \cite{CE03}, \cite{Neb13b}; six finite LP certificates; rootless Hermitian masses of Appendix~\ref{p1:sec:D} (reason~(iii)) & dimensions of spaces of modular forms; theta coefficients; our implementation of the mass formulas of Appendix~\ref{p1:sec:D} & C2, C3 \\
+3. Involution components (Appendix~\ref{p1:sec:B.2}--\ref{p1:sec:B.3}) & $\mathbb{Z}$-isometry; $1/|\operatorname{Aut}|$ & (Lemma~\ref{p1:Lemma:B.1}, Proposition~\ref{p1:Proposition:B.2}, Theorem~\ref{p1:Theorem:B.3}): complete by an enumeration that reaches every lattice, except the lattices $K$ of type $(8,24)$ for $A_{2}^{12}$, which are complete by identity \eqref{p1:eq:B.1} & \texttt{qfminim}, \texttt{qfauto}, \texttt{qfisom}, bliss, GAP (the orbits of \S\ref{p1:sec:B.3}) & C5, C6, C7 \\
+4. Components of odd prime order (Appendices~\ref{p1:sec:B.4}, \ref{p1:sec:D}) & $F$: $\mathbb{Z}$-isometry; $( Z,h|_{Z} )$: isometries commuting with $h$, not identified under Galois; $1/|\operatorname{Aut} F|$, $1/|U(Z)|$ & equality with genus and rootless masses; the 2-adic and 9-torsion counts of \S\ref{p1:sec:D.4}; \cite{Hen13}, \cite{Jur15} & SageMath masses; our code for Appendix~\ref{p1:sec:D}; \texttt{qfauto} & C2, C8, C9, C16, C17, C18 \\
+5. Gluing classes (Proposition~\ref{p1:Proposition:4.1}, \S\S\ref{p1:sec:4.1.3}, \ref{p1:sec:4.2}) & pairs $(L,h)$ up to isometry; orientation as in \S\ref{p1:sec:4.1.2}; $1/|\operatorname{Stab}(\varphi)|$ & (Proposition~\ref{p1:Proposition:4.1}, Lemmas~\ref{p1:Lemma:4.2}--\ref{p1:Lemma:4.4}); identity \eqref{p1:eq:4.1} as an equality of fractions for each pair of components & GAP double cosets; canonical form of gluings; \texttt{qfminim} for extremality & C4, C6, C8, C9 \\
+6. Gaussian rootless mass $M_{2}$ (Theorem~\ref{p1:Theorem:4.5}, Appendix~\ref{p1:sec:C}) & ${\mathbb{Z}}\lbrack i\rbrack$-linear isometry; $1/|U|$; conjugates not identified & Appendix~\ref{p1:sec:C}; exact sum over $12\,934$ root types & our code for Appendix~\ref{p1:sec:C}; GAP for the Weyl group classes & C11, C19, C20 \\
+7. Gaussian list (Proposition~\ref{p1:Proposition:4.6}) & isometry and complex conjugation; $f/|U|$ & Lemma~\ref{p1:Lemma:7.1} with row 6; keys of \S\ref{p1:sec:7.2} & bliss; backtrack search; canonical forms & C12 \\
+8. Keys (Lemmas~\ref{p1:Lemma:7.1}, \ref{p1:Lemma:7.2}, \S\ref{p1:sec:7.2}) & one relation per key & invariance of each key & bliss canonical labelling & — \\
+9. Finite groups (Proposition~\ref{p1:Proposition:3.1}, Lemmas~\ref{p1:Lemma:6.1}, \ref{p1:Lemma:6.2}, Propositions~\ref{p1:Proposition:6.4}, \ref{p1:Proposition:6.5}) & — & \cite{Gor80} & none & C21 (check) \\
+10. The lattices with an element of odd prime order or a non-trivial involution (\S\ref{p1:sec:6.3}, Lemma~\ref{p1:Lemma:6.3}) & $\mathbb{Z}$-isometry; full $|\operatorname{Aut} L|$ & shared exact identifiers and integer isometries for equality; Lemma~\ref{p1:Lemma:6.3} (exact types) and minimum-shell profiles for distinctness & bliss and GAP for full groups and classes; \texttt{qfminim}; exactness of identifiers (Table~\ref{p1:tab:10}, our code) & C1, C22, C23, C24, C25 \\
+11. Subtraction (Lemma~\ref{p1:Lemma:6.6}) & entries of each lattice & from rows 3–10 & the records of \S\ref{p1:sec:6.3} list all involution and Hermitian entries of the full group & C25, C26, C27, C28, C29 \\
+12. Identity \eqref{p1:eq:5.1} & — & exact finite sum & — & C13 \\
+\bottomrule
+\end{longtable}
+}
+
+The integer obtained in \eqref{p1:eq:5.1}, the auxiliary thirteen-term sum and the distribution of group orders do not replace any row of Table~\ref{p1:tab:7}.
+
+The auxiliary thirteen-term computation of \cite{Aux} uses rows 1–6 but neither row 10 nor row 11: it never computes a full automorphism group of dimension 32. Its agreement with \eqref{p1:eq:5.1} is therefore a global check by a different arithmetic route of the full-group orders and the identifications of rows 10–11. It does not test the rows shared by both routes, and it cannot detect errors that cancel. It also relies on its own inputs $e(h)$ and $M_{3},M_{4},M_{5}$. It is not a premise of the proof.
+

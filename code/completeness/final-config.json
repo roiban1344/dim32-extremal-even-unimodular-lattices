@@ -1,0 +1,16 @@
+{
+ "descent": [
+  {"k": 13, "dirs": ["out-all"], "tables": "tables13"},
+  {"k": 12, "dirs": ["out-all"], "tables": "tables12"}
+ ],
+ "gram": [
+  "final-in/p2-new-1126778-part00.jsonl.gz",
+  "final-in/p2-new-1126778-part01.jsonl.gz",
+  "final-in/candidates.jsonl",
+  "final-in/candidates-leak.jsonl"
+ ],
+ "S": {"fp": "final-in/s-fp-143329.jsonl.gz", "db": "final-in/classified-lattices.jsonl"},
+ "mass": "1310037331282023326658917/238863431761920000",
+ "N": 11044268,
+ "driver": "descent-driver"
+}

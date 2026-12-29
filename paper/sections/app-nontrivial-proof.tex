@@ -1,0 +1,286 @@
+% source-sha256: 2f05f1874347e80a908e0f5f000e21356e515a0a6977b5d56c875b223ba81c5e
+% Appendix B, second part (from the first preprint, rewritten).
+\subsection{Proof of Theorem~\ref{thm:nontrivial}}\label{p1:sec:6}\label{p1:s6}
+
+We group the pairs of \S\ref{p1:sec:4} lattice by lattice. \S\ref{p1:sec:6.1} defines the three parts. \S\ref{p1:sec:6.2} proves Lemma~\ref{p1:Lemma:6.2}: a lattice whose entries are all trivial has $|\operatorname{Aut} L| = 4$. \S\ref{p1:sec:6.3} identifies the lattices of the set (a) of \S\ref{p1:sec:6.1} and proves them distinct (Lemma~\ref{p1:Lemma:6.3}). \S\ref{p1:sec:6.4} and \S\ref{p1:sec:6.5} prove Propositions~\ref{p1:Proposition:6.4} and \ref{p1:Proposition:6.5} on the groups of the sets (b) and (c) of \S\ref{p1:sec:6.1}. \S\ref{p1:sec:6.6} removes the entries of the lattices of (a) (Lemma~\ref{p1:Lemma:6.6}) and counts both parts. \S\ref{p1:sec:6.7} obtains the total from the classified lattices and separates it from the consistency checks, and \S\ref{p1:sec:6.8} gives the distribution of $|\operatorname{Aut} L|$.
+
+\subsubsection{Entries and the three parts}\label{p1:sec:6.1}
+Fix $L \in S$ and put $G = \operatorname{Aut} L$. Proposition~\ref{p1:Proposition:3.1} gives the structures needed for the classification. We use the following \emph{entries}:
+
+\begin{itemize}
+\item an \emph{odd entry} is a conjugacy class $\lbrack h\rbrack$ with $h$ of odd prime order;
+\item an \emph{involution entry} is the set $\{ \lbrack\sigma\rbrack,\lbrack - \sigma\rbrack \}$ for $\sigma \neq \pm 1$, a single class if $\sigma \sim - \sigma$;
+\item a \emph{Hermitian entry} of order $2^{a}$ is the set $\{ \lbrack g\rbrack,\lbrack - g\rbrack \}$ with $g^{2^{a - 1}} = - 1$.
+
+\end{itemize}
+For order 4 put $U = C(g)$ and $f = 2$ or 1 according as $g$ is not or is conjugate to $- g$. Its Gaussian mass weight is $f/|U|$.
+
+In terms of the gluings of \S\ref{p1:sec:4.1}, an involution entry of type $(d,32 - d)$ with $d \neq 16$, or with $d = 16$ and $F \nsim K$, is one gluing class $\lbrack\varphi\rbrack$ (seen from $\sigma$; from $- \sigma$ it is the class of $\varphi^{- 1}$ in the list of type $(32 - d,d)$). For $d = 16$ and $F \cong K$ it is the pair $\{ \lbrack\varphi\rbrack,\left\lbrack \varphi^{- 1} \right\rbrack \}$ of classes in the same list, which coincide exactly when $\sigma \sim - \sigma$.
+
+An entry is \emph{trivial} if it is an involution entry with $|C(\sigma)| = 4$ and $\sigma \nsim - \sigma$, or a Hermitian entry of order 4 with weight $1/2$. A trivial involution entry has $C(\sigma) = \{ \pm 1, \pm \sigma \}$. All other entries are \emph{non-trivial}.
+
+\begin{lemma}\label{p1:Lemma:6.1}
+A Hermitian entry of order 4 has weight $1/2$ if and only if $N_{G}( \langle g\rangle ) = \langle g\rangle$.
+\end{lemma}
+
+\begin{proof}
+We have $\langle g\rangle \subseteq \operatorname{U}  \subseteq N_{g} ≔ N_{G}( \langle g\rangle )$, and $N_{g}/\operatorname{U}$ embeds in $\operatorname{Aut} \langle g\rangle \cong C_{2}$, with $\left\lbrack N_{g}:\operatorname{U} \right\rbrack = 2$ exactly when $g$ is conjugate to $g^{- 1} = - g$, that is when $f = 1$. Hence $f/|U| = 1/2$ if and only if $f = 2$ and $|U| = 4$, if and only if $N_{g} = \operatorname{U}  = \langle g\rangle$.
+\end{proof}
+
+The proof treats three sets of lattices of $S$ separately; the descriptions in brackets are the automorphism groups that they turn out to have:
+
+\begin{itemize}
+\item[(a)] $L$ has an odd entry or a non-trivial involution entry, that is, an element of odd prime order or an involution $\sigma \neq \pm 1$ with $|C(\sigma)| > 4$ or $\sigma \sim - \sigma$;
+\item[(b)] $L$ is not in (a) and has an involution $\sigma \neq \pm 1$; by Proposition~\ref{p1:Proposition:6.4}, $\operatorname{Aut} L \cong C_{2} \times C_{2}$;
+\item[(c)] $L$ has neither an element of odd prime order nor an involution other than $- 1$, so $\operatorname{Aut} L$ is a 2-group with $- 1$ as its only involution, cyclic or generalized quaternion (Proposition~\ref{p1:Proposition:6.5}).
+
+\end{itemize}
+These sets are disjoint by definition and exhaust $S$ by Proposition~\ref{p1:Proposition:3.1}. If there is no odd entry or involution entry, the group is a 2-group whose only involution is $- 1$. In (c) the condition that $\operatorname{Aut} L$ is a 2-group matters: a group such as $C_{6}$ has $- 1$ as its only involution but contains an element of order 3, so its lattices are in (a). (In the list, $2759$ lattices of (a) have $- 1$ as their only involution, $2308$ of them with $\operatorname{Aut} L \cong C_{6}$; the others have groups such as $C_{12}$, $\text{Dic}_{3}$, $\operatorname{SL}(2,3)$, $\operatorname{SL}(2,5)$ and $\operatorname{SL}(2,17)$ \calcref{C30}.)
+
+\subsubsection{Lattices with only trivial entries}\label{p1:sec:6.2}
+
+\begin{lemma}\label{p1:Lemma:6.2}
+Let $L \in S$ and $G = \operatorname{Aut} L$.
+
+\begin{enumerate}[label=(\roman*)]
+\item $|G| = 4$ if and only if all entries of $L$ are trivial. In that case $L$ has exactly one entry.
+\item If $G$ is a 2-group of order at least 8, then $L$ has no trivial entry.
+\item $L$ has at most one trivial entry, and if it has one, then $|G| = 4k$ with $k$ odd.
+
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use that in a finite $p$-group every proper subgroup is properly contained in its normalizer.
+
+\emph{Step 1.} Let $P$ be a 2-subgroup of $G$. (a) If $\sigma \in P$ is an involution $\neq \pm 1$, $- 1 \in P$ and $H = \{ \pm 1, \pm \sigma \} \neq P$, then the entry of $\sigma$ is non-trivial. Indeed, take $y \in N_{P}(H) \smallsetminus H$; then $y\sigma y^{- 1}$ is an involution in $H$ other than $\pm 1$, so it is $\sigma$ or $- \sigma$. In the first case $y \in C(\sigma) \smallsetminus H$ and $|C(\sigma)| > 4$; in the second $\sigma \sim - \sigma$. (b) If $g \in P$ satisfies $g^{2} = - 1$ and $\langle g\rangle \neq P$, then $N_{G}( \langle g\rangle ) \supseteq N_{P}( \langle g\rangle ) \supsetneq \langle g\rangle$, so the entry of $g$ is non-trivial by Lemma~\ref{p1:Lemma:6.1}.
+
+\emph{Proof of (ii).} Apply Step 1 with $P = G$, which has order at least 8 and contains $- 1$. Involution entries and Hermitian entries of order 4 are non-trivial, odd entries do not occur, and the remaining entries are non-trivial by definition.
+
+\emph{Proof of (iii).} If $\sigma$ gives a trivial involution entry, let $P$ be a Sylow 2-subgroup of $G$ containing $H = \{ \pm 1, \pm \sigma \}$; by Step 1(a), $P = H$. If $g$ gives a trivial Hermitian entry, let $P$ be a Sylow 2-subgroup containing $\langle g\rangle$; by Step 1(b), $P = \langle g\rangle$. In both cases $|P| = 4$, so $|G| = 4k$ with $k$ odd. If $L$ had two trivial entries, the corresponding Sylow 2-subgroups $P_{1},P_{2}$ would be conjugate, $uP_{1}u^{- 1} = P_{2}$. They cannot be $C_{2} \times C_{2}$ and $C_{4}$. If $P_{i} = \{ \pm 1, \pm \sigma_{i} \}$, then $u\sigma_{1}u^{- 1}$ is an involution of $P_{2}$ other than $\pm 1$, hence $\pm \sigma_{2}$, and the two entries coincide. If $P_{i} = \langle g_{i}\rangle$, then $ug_{1}u^{- 1} \in \{ \pm g_{2} \}$, and again the entries coincide.
+
+\emph{Proof of (i).} If $|G| = 4$, then $G = \{ \pm 1, \pm \sigma \} \cong C_{2} \times C_{2}$ or $G = \langle g\rangle \cong C_{4}$ with $g^{2} = - 1$. In the first case the only entry is the involution entry of $\sigma$; $C(\sigma) = G$ and $\sigma \nsim - \sigma$ since $G$ is abelian, so it is trivial. In the second case the only entry is the Hermitian entry of $g$, and $N_{G}( \langle g\rangle ) = G = \langle g\rangle$, so it is trivial by Lemma~\ref{p1:Lemma:6.1}. Conversely, suppose all entries of $L$ are trivial. By Proposition~\ref{p1:Proposition:3.1} and $L \in S$, $L$ has an entry; by (iii) it has exactly one, and $|G| = 4k$ with $k$ odd. If $k > 1$, $G$ contains an element of odd prime order by Cauchy's theorem, whose odd entry is non-trivial. Hence $|G| = 4$.
+\end{proof}
+
+The lemma is a statement about finite groups containing a central involution $- 1$; \calcref{C21} checks it on all such groups of order at most 190.
+
+\subsubsection{The lattices of (a)}\label{p1:sec:6.3}
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.800pt,y=-0.800pt,every node/.style={font=\tiny,align=center,inner sep=2pt}]
+\node[draw,minimum height=33.6pt,text width=76.8pt,anchor=north west] (rec) at (0.0,0.0) {$17\,736$ successful \\ full-group records};
+\node[draw,minimum height=33.6pt,text width=76.8pt,anchor=north west] (ids) at (113.0,0.0) {$13\,396$ classes \\ shared exact identifiers};
+\node[draw,minimum height=33.6pt,text width=76.8pt,anchor=north west] (inv) at (226.0,0.0) {$12\,585$ classes \\ + $8716$ inverse identifiers};
+\node[draw,minimum height=33.6pt,text width=77.6pt,anchor=north west] (iso) at (339.0,0.0) {$12\,546$ classes \\ + 39 isometries among \\ the 66 unlabelled records};
+\node[draw,minimum height=33.6pt,text width=105.6pt,anchor=north west] (exh) at (0.0,76.0) {\textbf{none is missing} \\ Lemma~\ref{p1:Lemma:6.3}(ii): the rows carry \\ the whole weight of every list};
+\node[draw,minimum height=33.6pt,text width=108.8pt,anchor=north west] (ex) at (150.0,76.0) {$12\,519$ classes with an \\ identifier of an exact type: \\ distinct by Lemma~\ref{p1:Lemma:6.3}(i)};
+\node[draw,minimum height=33.6pt,text width=105.6pt,anchor=north west] (un) at (304.0,76.0) {27 unlabelled lattices: \\ distinct by their \\ minimum-shell profiles};
+\node[draw,very thick,minimum height=33.6pt,text width=204.8pt,anchor=north west] (res) at (110.0,152.0) {(a): $12\,546$ pairwise non-isometric lattices, \\ and every lattice of (a) is one of them};
+\draw[-{Stealth[length=4pt]},black!70] (100.0,21.0) -- (113.0,21.0);
+\draw[-{Stealth[length=4pt]},black!70] (213.0,21.0) -- (226.0,21.0);
+\draw[-{Stealth[length=4pt]},black!70] (326.0,21.0) -- (339.0,21.0);
+\draw[-{Stealth[length=4pt]},black!70] (369.3,42.0) -- (248.0,76.0);
+\draw[-{Stealth[length=4pt]},black!70] (399.6,42.0) -- (385.6,76.0);
+\draw[-{Stealth[length=4pt]},black!70] (349.1,42.0) -- (108.8,76.0);
+\draw[-{Stealth[length=4pt]},black!70] (68.0,118.0) -- (149.0,152.0);
+\draw[-{Stealth[length=4pt]},black!70] (220.0,118.0) -- (240.0,152.0);
+\draw[-{Stealth[length=4pt]},black!70] (372.0,118.0) -- (331.0,152.0);
+\end{tikzpicture}
+\caption{How the records of \S\ref{p1:sec:6.3} become the lattices of (a). Top row: records are joined into identification classes by positive identifications only. Middle row: why different classes are different lattices (Lemma~\ref{p1:Lemma:6.3}(i) and the profiles), and why no lattice is missing (Lemma~\ref{p1:Lemma:6.3}(ii)).}\label{p1:fig:3}
+\end{figure}
+
+Every lattice of (a) has a non-trivial involution entry or an odd entry, and every such entry is a double coset in the lists of \S\ref{p1:sec:4} with $|\operatorname{Stab}(\varphi)| > 4$, or with $|\operatorname{Stab}(\varphi)| = 4$ and $\lbrack\varphi\rbrack = \left\lbrack \varphi^{- 1} \right\rbrack$, or of odd prime order. From entries of these lists (and, starting from their published descriptions (codes, Hermitian and quaternionic structures), from 26 of the 27 lattices of Appendix~\ref{p1:sec:A}; the remaining one, $\left\lbrack 4.L_{3}(4).2^{2} \right\rbrack_{32,2}$ of \cite{Neb98q} with $|\operatorname{Aut} L| = 2^{10}3^{2}5 \cdot 7$, is reached from an entry of type $(12,20)$) we construct lattices $L_{\varphi}$, compute $\operatorname{Aut} L$ with bliss and its conjugacy classes and centralizers with GAP, and list all entries of $L$ with their weights \calcref{C1}. We call the result of this computation for one constructed lattice, that is $|\operatorname{Aut} L|$, the conjugacy classes and centralizers and the rows of the entries of $L$ with their identifiers, a \emph{record}, and the record \emph{successful} if the computation finished and returned these data. Two constructed lattices are identified when they share an entry (the same double coset in the same list, including the partner class $\left\lbrack \varphi^{- 1} \right\rbrack$ for $F \cong K$); the 66 \emph{unlabelled} constructed records, none of whose computed entries received an exact identifier (their odd entries are of order 5, or of order 3 of the inexact types below) were grouped into 27 lattices by explicit isometries, checked in integers. This gives $12\,546$ lattices. For each of them:
+
+\begin{itemize}
+\item as an auxiliary check, the weights computed from all group elements add up to $1 - 2/|\operatorname{Aut} L|$;
+\item every computed entry that can be matched with an entry of the lists of \S\ref{p1:sec:4} has the same $|C|$ and the same auxiliary assignment count $e$ computed inside the full group \cite{Aux} (no mismatch).
+
+\end{itemize}
+For the ten lattices with $|\operatorname{Aut} L| > 10^{7}$, all identified with known lattices or with each other by explicit isometries, the conjugacy classes of two of them ($\text{BW}_{32}$ and one code lattice, with $|\operatorname{Aut} L| = 2^{31}3^{5}5^{2}7 \cdot 17 \cdot 31$ and $2^{31}3^{5}5^{2}7$) were obtained from the structure of the group, not in a faithful permutation representation (Section~\ref{sec:groups} computes them directly, on the minimal vectors, and finds the same classes of involutions and of elements of odd prime order, with the same centralizer orders): with $E = O_{2}( \operatorname{Aut} L )$, the classes of $\operatorname{Aut} L$ are obtained from the classes of $\operatorname{Aut} L/E$ and, for a representative $tE$ of each, the orbits on the coset $tE$, under conjugation, of the preimage of the centralizer of $tE$ in $\operatorname{Aut} L/E$ \calcref{C1}.
+
+For these two lattices the full group was also computed from their Gram matrices alone, with no supplied group order or generating set \calcref{C22}. The input Grams are exactly those used for the known representatives in this classification. The code lattice has order $91\,321\,742\,131\,200$ and $\text{BW}_{32}$ has order $48\,126\,558\,103\,142\,400$. Each is computed by the algorithm of \S\ref{p1:sec:7.1} as twice the orbit size of a minimal line $\pm x$ times the order of the stabilizer of $x$; every candidate image of the line is tested, so this is the order of the full group. The groups in which the conjugacy classes were computed \calcref{C1} have these orders, so they are the full automorphism groups. These full-group computations are separate from the structural conjugacy-class calculations above. The rerun uses the same algorithm as the earlier full-group calculations, not an independent mathematical method.
+
+The positive identifications among the unlabelled records are preserved as 39 unimodular integer isometries \calcref{C23}. Each satisfies $T^{\mathsf{T}}G_{a}T = G_{b}$ and $|\det T| = 1$. The 27 resulting unlabelled lattices are pairwise non-isometric by the following invariant \calcref{C24}. Let $\overline{X} \subset L/2L$ be the image of the lines $\pm x$ of minimal vectors; the $73\,440$ images are distinct, which the program checks. For $v \neq 0$ let $c(v)$ be the number of unordered pairs $\{ a,b \} \subset \overline{X}$ of distinct elements with $a + b = v$, and attach to each $a \in \overline{X}$ the integers $s_{j}(a) = \sum_{b \in \overline{X},b \neq a}{c(a + b)}^{j}$, $j = 1,2,3$. An isometry of lattices induces a linear isomorphism of $L/2L$ that maps $\overline{X}$ onto $\overline{X}$, so the multiset of the triples $( s_{1},s_{2},s_{3} )(a)$ is an isometry invariant, and so is the triple chosen from it by least frequency and then lexicographic order. We call this triple the \emph{minimum-shell profile}. The profiles of the 27 lattices are pairwise different. Different profiles prove non-isometry; equal profiles are never used to infer an isometry.
+
+As a second, independent reason, the unlabelled records are separated from all others by their \emph{full-group signature}: the order of $\operatorname{Aut} L$ together with the multiset, over the entries of $L$, of their kind, their type and the order of their centralizer, and for Hermitian entries also $|U|$ and $f$. These quantities are determined by $\operatorname{Aut} L$ and its conjugacy classes, so they are isometry invariants; no record with an exact identifier has the signature of an unlabelled record \calcref{C24}. Of the ten lattices with $|\operatorname{Aut} L| > 10^{7}$, nine are lattices of Appendix~\ref{p1:sec:A}, and 54 explicit isometries identify their records with them; the tenth, with $|\operatorname{Aut} L| = 2^{17}3^{4}5$, is not among the lattices of Appendix~\ref{p1:sec:A}, and 13 explicit isometries identify its records with each other; all 67 are checked in integers \calcref{C24}.
+
+The identifications above are positive: two records are put together when they share an exact identifier (defined below), when their entries are the two classes $\lbrack\varphi\rbrack$, $\left\lbrack \varphi^{- 1} \right\rbrack$ of one involution entry with $F \cong K$ (\S\ref{p1:sec:4.1.2}; all $8716$ such inverse identifiers ($5005$ unordered pairs, $3711$ of them recorded in both directions; the certificate also lists the reverses of six of them) were recomputed \calcref{C24}), or by an explicit integer isometry \calcref{C23,C24}. Call the resulting classes of records \emph{identification classes}. Step by step, the $17\,736$ successful full-group records fall into $13\,396$ classes by shared exact identifiers, into $12\,585$ when the inverse identifiers are added, and into $12\,546$ by the 39 isometries among the 66 unlabelled records; the 67 isometries for the ten lattices with $|\operatorname{Aut} L| > 10^{7}$ join no further classes, they confirm identifications already made by identifiers \calcref{C24,C25}. Distinctness of different identification classes needs a separate argument, because not every computed entry receives an identifier.
+
+The identifier of an entry row is \emph{exact} if it is the class of the entry in a list of \S\ref{p1:sec:4}. For involutions it is computed from the identified components and the canonical form of the gluing (\S\ref{p1:sec:7.2}); for four rows of type $(8,24)$ in groups of order above $10^{7}$ it was completed from the canonical key of type $(8,24)$ (\S\ref{p1:sec:7.2}), whose saved prefix matches a unique lattice $K$, and from the centralizer order. For odd prime order the components are identified and an identifier is attached only if exactly one extremal class of the list has those components and that $|\operatorname{Stab}(\varphi)|$; otherwise the row has none. A single candidate is the class of the entry by the completeness of the list, the identification of the components and the correctness of $|C(h)| = |\operatorname{Stab}(\varphi)|$. For each pair of components there is one ordered list, so the identifier of an involution row does not depend on whether $\sigma$ or $- \sigma$ represents the entry. A list type (a pair of components of an involution type, or a type $p - (z,f) - s$) is \emph{exact} if every row of that type in every successful full-group record has an exact identifier.
+
+\begin{lemma}[distinctness and exhaustion]\label{p1:Lemma:6.3}
+Assume that each successful record lists all conjugacy classes of the full automorphism group of its lattice, with their types and centralizer orders, and that its identifiers are exact as defined.
+
+\begin{enumerate}[label=(\roman*)]
+\item If some record of an identification class $\mathcal{I}_{1}$ has an identifier $x$ on a row of an exact type $T$, then the lattice of $\mathcal{I}_{1}$ is not isometric to the lattice of any other identification class.
+\item Let $L_{1},\ldots,L_{t}$ be pairwise non-isometric lattices, one for each identification class. For a list $\ell$ of \S\ref{p1:sec:4.1}–\S\ref{p1:sec:4.2} (for $p \geq 5$, the lists of the types with the same $p$ and $f$ taken together) give an extremal class $X$ the weight $w(X) = 1/|\operatorname{Stab}(\varphi)|$, and give a row of type $\ell$ of some $L_{i}$, with element $h$, the weight $1/|C(h)|$, or $2/|C(h)|$ if $\ell$ is an involution list with $F \cong K$ and $h \nsim - h$. Let $T_{0}(\ell)$ be a set of trivial classes of $\ell$ (\S\ref{p1:sec:6.1}; empty for the lists of odd prime order, which have none) such that no class of $T_{0}(\ell)$, and for $F \cong K$ no partner $\left\lbrack \varphi^{- 1} \right\rbrack$ of one, is a class of an entry of any $L_{i}$. If for every $\ell$ the rows of type $\ell$ of $L_{1},\ldots,L_{t}$ have total weight $\sum w(X)$ over the extremal classes $X$ of $\ell$ not in $T_{0}(\ell)$, then every lattice of (a) is isometric to one of $L_{1},\ldots,L_{t}$.
+
+\end{enumerate}
+\end{lemma}
+
+\emph{Strategy of the proof.} Part (i) transports an entry: an isometry of lattices carries an entry with an exact identifier to an entry with the same identifier, and records that share an identifier were put into one identification class. Part (ii) reads identity \eqref{p1:eq:4.1} backwards. Each row of the records is an entry: one class of a list of \S\ref{p1:sec:4}, or, for an involution list with $F \cong K$, the classes $\lbrack\varphi\rbrack$ and $\left\lbrack \varphi^{- 1} \right\rbrack$, which may be two. Distinct rows give disjoint sets of classes. If the rows already carry the whole weight of the list (less the trivial classes $T_{0}(\ell)$), no class is left over, so no lattice of (a) can be missing.
+
+\begin{proof}
+\emph{(i).} Let $\mathcal{I}_{2}$ be an identification class whose lattice is isometric to that of $\mathcal{I}_{1}$, and let $u$ be an isometry. It maps the entry of $x$ to an entry of the lattice of $\mathcal{I}_{2}$ of the same type $T$ and the same class in the list of \S\ref{p1:sec:4}, since isometric pairs have the same components and the same double coset (Proposition~\ref{p1:Proposition:4.1}). A record of $\mathcal{I}_{2}$ lists all entries of its full group, so it has a row for this entry; rows of odd prime order are indexed by conjugacy classes, so the transported class has its own row. As $T$ is exact, that row carries the identifier of its class, which is $x$, or for an involution type with $F \cong K$ possibly $x$ or the inverse class $x'$. Records sharing $x$ lie in one identification class, and $x$ and $x'$ are joined by an inverse identifier. Hence $\mathcal{I}_{2} = \mathcal{I}_{1}$.
+
+\emph{(ii).} A row of type $\ell$ of $L_{i}$ with element $h$ gives the pair $( L_{i},h )$, which is extremal; by Proposition~\ref{p1:Proposition:4.1} and the completeness of $\ell$ (\S\ref{p1:sec:4}), its isometry class is an extremal class $X$ of $\ell$ with $|\operatorname{Stab}(\varphi)| = |C(h)|$. For an involution list with $F \cong K$ the row stands for the entry $\{ \lbrack h\rbrack,\lbrack - h\rbrack \}$, whose classes $\lbrack\varphi\rbrack$, $\left\lbrack \varphi^{- 1} \right\rbrack$ in $\ell$ coincide exactly when $h \sim - h$ (\S\ref{p1:sec:6.1}); in every case the weight of the row is the total weight of the classes of its entry. Distinct rows give disjoint sets of classes: two rows of one $L_{i}$ are distinct entries, and $( L_{i},h ) \cong ( L_{i},h' )$ only if $h'$ is conjugate to $h$ in $\operatorname{Aut} L_{i}$; rows of different $L_{i}$ have non-isometric lattices. Hence the rows of type $\ell$ have the total weight of the set $A(\ell)$ of classes of $\ell$ that are classes of entries of $L_{1},\ldots,L_{t}$, and $A(\ell)$ is disjoint from $T_{0}(\ell)$. By hypothesis $A(\ell)$ and the set of extremal classes not in $T_{0}(\ell)$ have the same total weight; as all weights are positive, they are equal. Now let $L$ be in (a). It has an odd entry or a non-trivial involution entry; a class of this entry lies in one of the lists of \S\ref{p1:sec:4.1}–\S\ref{p1:sec:4.2}, which cover all types that occur (\S\ref{p1:sec:3.3}), and is extremal, and it is not trivial, so it is not in $T_{0}(\ell)$. Hence it is the class of an entry of some $L_{i}$: for elements $h$ of $\operatorname{Aut} L$ and $h_{i}$ of $\operatorname{Aut} L_{i}$, $(L,h) \cong ( L_{i},h_{i} )$, so $L \cong L_{i}$.
+\end{proof}
+
+The exact types are all lists of involutions (including type $(8,24)$ after the completion just described) and the types $3 - (12,8) - 8$, $3 - (10,12) - 6$, $3 - (10,12) - 8$, $3 - (10,12) - 10$ and $3 - (9,14) - 7$. The types $3 - (9,14) - 9$ and $3 - (8,16) - 8$ have 401 and 50 rows with two to twelve candidates; the types $3 - (13,6) - 5$, $3 - (6,20) - 6$, $3 - (16,0) - 0$ and all types with $p \geq 5$ have no exact identifiers. Of the $12\,546$ identification classes, $12\,519$ contain a record with an identifier on a row of an exact type \calcref{C25}; by Lemma~\ref{p1:Lemma:6.3} each of them is distinct from every other class. The remaining 27 classes are exactly the unlabelled lattices above, which are pairwise distinct by their minimum-shell profiles. Hence the $12\,546$ lattices of (a) are pairwise non-isometric. By Lemma~\ref{p1:Lemma:6.3}(ii) they are all the lattices of (a): for every list, the rows of the $12\,546$ lattices, one record for each, have the total weight of the extremal classes of the list less the trivial classes that \S\ref{p1:sec:6.6} assigns to the group $C_2\times C_2$, and none of these is the identifier of a row \calcref{C25}. This holds for each of the 83 involution lists, for type $(8,24)$ and for the types of odd prime order, and is checked from the saved rows (\S\ref{p1:sec:7.4}). It covers also the types whose rows carry no identifier, and the entries that were never processed because their lattices had already been reached. The full-group signatures give a second reason why the unlabelled lattices differ from the others. The ambiguous rows cannot simply be ignored: for 297 of the 451 ambiguous order-3 rows some candidate lies in another identification class \calcref{C25}.
+
+\subsubsection{The lattices with group $C_2\times C_2$}\label{p1:sec:6.4}
+
+\begin{proposition}\label{p1:Proposition:6.4}
+A lattice $L \in S$ lies in the set (b) if and only if it has a trivial involution entry and is not in (a). Then $\operatorname{Aut} L = \{ \pm 1, \pm \sigma \}$, and $L$ has exactly one entry.
+\end{proposition}
+
+\begin{proof}
+If $L$ is in (b), it has an involution $\sigma \neq \pm 1$, and since $L$ is not in (a) its entry is trivial. Conversely a trivial involution entry gives an involution $\neq \pm 1$. By Lemma~\ref{p1:Lemma:6.2}(iii), $|\operatorname{Aut} L| = 4k$ with $k$ odd; since $L$ is not in (a), $\operatorname{Aut} L$ has no element of odd prime order, so $k = 1$ by Cauchy's theorem, and Lemma~\ref{p1:Lemma:6.2}(i) applies.
+\end{proof}
+
+\subsubsection{The lattices with a cyclic or generalized quaternion group}\label{p1:sec:6.5}
+A finite 2-group with exactly one involution is cyclic or generalized quaternion $Q_{2^{n}} = \langle x,y:x^{2^{n - 1}} = 1,y^{2} = x^{2^{n - 2}},yxy^{- 1} = x^{- 1}\rangle$, $n \geq 3$. Indeed, such a group has no noncyclic abelian subgroup, since a noncyclic abelian 2-group contains $C_{2} \times C_{2}$ and hence three involutions; and a $p$-group without noncyclic abelian subgroups is cyclic or, for $p = 2$, generalized quaternion of order $2^{n}$, $n \geq 3$ \cite[Thm 5.4.10 (ii)]{Gor80}. For such $L$ every element $g \neq \pm 1$ has 2-power order $2^{a}$ with $g^{2^{a - 1}} = - 1$, so all entries of $L$ are Hermitian entries.
+
+\begin{proposition}\label{p1:Proposition:6.5}
+Let $L \in S$ have a Hermitian entry of order 4, $g^{2} = - 1$, which is not an entry of a lattice of (a).
+
+\begin{enumerate}[label=(\roman*)]
+\item If $g \nsim - g$, then $L$ is in (c), $\operatorname{Aut} L$ is cyclic, and $|\operatorname{Aut} L| = |U|$. This entry is the only Hermitian entry of order 4 of $L$.
+\item If $g \sim - g$, then $L$ is in (c), $\operatorname{Aut} L \cong Q_{2^{n}}$, and $L$ has exactly three Hermitian entries of order 4, all with $g \sim - g$, with $|U| = 4,4,2^{n - 1}$.
+
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$L$ is not in (a) by assumption, and not in (b) since $C_{2} \times C_{2}$ has no element with $g^{2} = - 1$. So $L$ is in the set (c) of \S\ref{p1:sec:6.1}, and $G = \operatorname{Aut} L$ is cyclic or generalized quaternion. If $G = C_{2^{n}}$, its elements of order 4 are $\pm g$; $G$ is abelian, so $g \nsim - g$ and $\operatorname{U}  = G$. If $G = Q_{2^{n}}$, its elements of order 4 are $\pm x^{2^{n - 3}}$, conjugate under $y$, with centralizer $\langle x\rangle$ of order $2^{n - 1}$, and the elements $yx^{i}$, which form two conjugacy classes ($i$ even, $i$ odd), each closed under $yx^{i} \mapsto - yx^{i} = yx^{i + 2^{n - 2}}$, with centralizer $\langle yx^{i}\rangle$ of order 4. In particular every element of order 4 of $Q_{2^{n}}$ is conjugate to its negative, so $g \nsim - g$ forces $G$ to be cyclic. In both cases the claims follow.
+\end{proof}
+
+\subsubsection{Subtraction of the set (a) and the sets (b), (c)}\label{p1:sec:6.6}
+
+\begin{lemma}[subtraction]\label{p1:Lemma:6.6}
+Let $\mathcal{T}$ be the set formed from the extremal classes $\lbrack\varphi\rbrack$ of the lists of \S\ref{p1:sec:4.1} with $|\operatorname{Stab}(\varphi)| = 4$ and $\lbrack\varphi\rbrack \neq \left\lbrack \varphi^{- 1} \right\rbrack$, taking the class $\lbrack\varphi\rbrack$ if $F \nsim K$ (where $\lbrack\varphi\rbrack \neq \left\lbrack \varphi^{- 1} \right\rbrack$ holds automatically, the inverse lying in the list with the components interchanged) and the pair $\{ \lbrack\varphi\rbrack,\left\lbrack \varphi^{- 1} \right\rbrack \}$ if $F \cong K$; by Proposition~\ref{p1:Proposition:4.1}(iii) and \S\ref{p1:sec:4.1.2} these are exactly the trivial involution entries, and let $\mathcal{G}$ be the list of Proposition~\ref{p1:Proposition:4.6}. Assume:
+
+\begin{enumerate}[label=(H\arabic*)]
+\item the lists of \S\ref{p1:sec:4.1}–\S\ref{p1:sec:4.2} and $\mathcal{G}$ are complete, the classes of $\mathcal{G}$ are pairwise distinct up to isometry and complex conjugation, and for each class $X \in \mathcal{G}$ the order $|U(X)|$ and the value $f(X)$ are correct;
+\item $L_{1},\ldots,L_{t}$ are pairwise non-isometric lattices of (a) and every lattice of (a) is isometric to one of them (\S\ref{p1:sec:6.3}, Lemma~\ref{p1:Lemma:6.3}(i) and (ii));
+\item for each $i$, the trivial involution entry of $L_{i}$, if any, is identified with its element of $\mathcal{T}$, and every Hermitian entry of order 4 of $L_{i}$ is identified with its class in $\mathcal{G}$; here the entries are those of the full group $\operatorname{Aut} L_{i}$.
+
+\end{enumerate}
+Let $\mathcal{T}_{\text{gen }} \subset \mathcal{T}$ and $\mathcal{G}_{\text{gen }} \subset \mathcal{G}$ be the sets so identified. Then:
+
+\begin{enumerate}[label=(\roman*)]
+\item $L \mapsto$ (its unique entry) is a bijection from the set of lattices with $\Aut L\cong C_2\times C_2$ onto $\mathcal{T} \smallsetminus \mathcal{T}_{\text{gen}}$, and $|\operatorname{Aut} L| = 4$ for these lattices;
+\item $L \mapsto$ (its Hermitian entry of order 4) is a bijection from the lattices with a cyclic $2$-group of order at least $4$ onto $\{ X \in \mathcal{G} \smallsetminus \mathcal{G}_{\text{gen }}:f(X) = 2 \}$, and $|\operatorname{Aut} L| = |U(X)|$;
+\item the relation ``same underlying lattice'' partitions $\{ X \in \mathcal{G} \smallsetminus \mathcal{G}_{\text{gen }}:f(X) = 1 \}$ into sets of three; these sets correspond bijectively to the lattices with a generalized quaternion group, and for a set with largest $|U| = 2^{n - 1}$ the group is $Q_{2^{n}}$.
+
+\end{enumerate}
+In particular $S$ is the disjoint union of $\{ L_{1},\ldots,L_{t} \}$ and the lattices described in (i)–(iii).
+\end{lemma}
+
+\emph{Strategy of the proof.} The lists of \S\ref{p1:sec:4} contain every trivial involution entry and every Hermitian entry of order 4, of every lattice. The entries that belong to lattices of (a) are known from the records of \S\ref{p1:sec:6.3}. The remaining entries belong to lattices not in (a), and the finite-group results say how many entries each of these lattices has: one for $C_{2} \times C_{2}$ (Proposition~\ref{p1:Proposition:6.4}) and for a cyclic group, three for a quaternion group (Proposition~\ref{p1:Proposition:6.5}). So counting the remaining entries counts these lattices.
+
+\begin{proof}
+\emph{(i).} Let $\tau \in \mathcal{T}$ with underlying lattice $L$. If $L$ is in (a), then $L \cong L_{i}$ for some $i$ by (H2), and $\tau$ is a trivial involution entry of $L_{i}$. By Lemma~\ref{p1:Lemma:6.2}(iii), $L_{i}$ has at most one, so $\tau \in \mathcal{T}_{\text{gen}}$ by (H3). Conversely, an element of $\mathcal{T}_{\text{gen}}$ has underlying lattice $L_{i}$. Hence $\mathcal{T} \smallsetminus \mathcal{T}_{\text{gen}}$ consists of the trivial involution entries of lattices not in (a), and these lattices have $\Aut L\cong C_2\times C_2$ by Proposition~\ref{p1:Proposition:6.4}. Every $L$ with $\Aut L\cong C_2\times C_2$ has a trivial involution entry by Proposition~\ref{p1:Proposition:6.4}, and it occurs in $\mathcal{T}$ by the completeness in (H1). Distinct elements of $\mathcal{T}$ are distinct entries by Proposition~\ref{p1:Proposition:4.1}(ii) and \S\ref{p1:sec:4.1.2}. Since $L$ has exactly one entry by Proposition~\ref{p1:Proposition:6.4}, two distinct elements of $\mathcal{T} \smallsetminus \mathcal{T}_{\text{gen}}$ have non-isometric lattices.
+
+\emph{(ii) and (iii).} Let $X \in \mathcal{G}$ be the class of $(L, \pm g)$. As in (i), $X \in \mathcal{G}_{\text{gen}}$ if and only if $L$ is in (a); here the identification in (H3) gives $X$ itself because the classes of $\mathcal{G}$ are distinct by (H1). If not, then $L$ is in (c) by Proposition~\ref{p1:Proposition:6.5}. By \S\ref{p1:sec:2.4}, $f(X) = 1$ exactly when $g$ is conjugate to $- g$ in $\operatorname{Aut} L$. Every $L$ with a cyclic or generalized quaternion $2$-group occurs: $\operatorname{Aut} L$ is a 2-group of order greater than 2 (as $L \in S$) whose only involution is $- 1$, so it contains $g$ with $g^{2} = - 1$, whose class lies in $\mathcal{G}$ by (H1). If $f(X) = 2$, Proposition~\ref{p1:Proposition:6.5}(i) shows that $X$ is the only Hermitian entry of order 4 of $L$ and that $|\operatorname{Aut} L| = |U(X)|$; this gives (ii). If $f(X) = 1$, Proposition~\ref{p1:Proposition:6.5}(ii) shows that $L$ has exactly three such entries, all with $f = 1$, and that their unitary groups have orders $4,4,2^{n - 1}$ with $\operatorname{Aut} L \cong Q_{2^{n}}$. Distinct lattices have disjoint sets of entries, which gives (iii). The last statement follows from the definitions of the three parts and Proposition~\ref{p1:Proposition:3.1}.
+\end{proof}
+
+The hypotheses (H2) and (H3) are where the computations of \S\ref{p1:sec:6.3} enter. For Hermitian entries, (H3) is met through the invariance of the keys (Lemma~\ref{p1:Lemma:7.2}) and the common key function of \S\ref{p1:sec:7.2}; for an involution entry with $F \cong K$, through the identifier of one of $\lbrack\varphi\rbrack$, $\left\lbrack \varphi^{- 1} \right\rbrack$ and the recomputed table of $8716$ inverse identifiers \calcref{C28,C24}. Hypothesis (H3) requires the entries of the \emph{full} group: an entry missing from the computed list of some $L_{i}$ would leave its class in $\mathcal{T} \smallsetminus \mathcal{T}_{\text{gen}}$ or $\mathcal{G} \smallsetminus \mathcal{G}_{\text{gen}}$, and $L_{i}$ would be counted twice; a wrong identification would remove the class of a different lattice. By Lemma~\ref{p1:Lemma:6.2}(iii), only representatives with $|\operatorname{Aut} L_{i}| \equiv 4\:( \operatorname{mod}8 )$ can have a trivial involution entry. No odd entry and no identifier of an odd entry is used here. In the saved full-group records, every involution type is exact in the sense of \S\ref{p1:sec:6.3} \calcref{C25}, so every trivial involution entry has an exact pair identifier; no record has two trivial involution entries, and no record with a trivial involution entry has a group order not congruent to 4 modulo 8; every Hermitian entry of order 4 has a key, and all $11\,545$ distinct keys of these $16\,163$ entries belong to the list of Proposition~\ref{p1:Proposition:4.6}, with the same $|U|$ and $f$ \calcref{C29}. The four involution entries of type $(8,24)$ whose identifiers were completed from the canonical key of type $(8,24)$ (\S\S\ref{p1:sec:6.3}, \ref{p1:sec:7.2}) belong to lattices with $|\operatorname{Aut} L| > 10^{7}$; they are non-trivial and do not enter $\mathcal{T}_{\text{gen}}$ in any case. These record checks confirm the bookkeeping of (H3); that each record lists all conjugacy classes of the full group is the software assumption of Table~\ref{p1:tab:10} on bliss and GAP.
+
+\textbf{Counting the two parts.} A lattice of (a) can also have a trivial involution entry; then $|\operatorname{Aut} L| = 4k$ with $k > 1$ odd by Lemma~\ref{p1:Lemma:6.2}(iii), so it has an odd entry, and the computation of \S\ref{p1:sec:6.3} lists that trivial entry among its entries. We say that the double cosets so listed are \emph{met by (a)}. Hence, by Lemma~\ref{p1:Lemma:6.6}(i), the set of lattices with $\Aut L\cong C_2\times C_2$ is in bijection with the double cosets not met by (a) with $|\operatorname{Stab}(\varphi)| = 4$ and $\lbrack\varphi\rbrack \neq \left\lbrack \varphi^{- 1} \right\rbrack$, except that for $F \cong K$ the two classes $\lbrack\varphi\rbrack$, $\left\lbrack \varphi^{- 1} \right\rbrack$ of one entry give one lattice. Counting them gives $67\,284$ \calcref{C26,C28}; for the pair with $s = 16$, $\delta = 1$, for instance, $33\,006$ classes not met by (a) give $16\,503$ lattices.
+
+The Hermitian entries of order 4 of all lattices in $\mathcal{L}$ are the $76\,742$ classes of Proposition~\ref{p1:Proposition:4.6}. Removing those that are entries of lattices of (a) leaves $65\,197$ classes, which Lemma~\ref{p1:Lemma:6.6}(ii)–(iii) describes. By Proposition~\ref{p1:Proposition:6.5}(i), the $62\,650$ classes with $g \nsim - g$ are the lattices with a cyclic $2$-group of order at least $4$, with $|\operatorname{Aut} L| = |U| = 4,8,16$ for $62\,468$, $175$, $7$ of them. The values of $|U| = |C(g)|$ are those of the enumeration of Proposition~\ref{p1:Proposition:4.6}, where for the $62\,468$ classes with $|U| = 4$ the canonical form is discrete, which forces $\operatorname{U}  = \langle g\rangle$, and for the $182$ classes with $|U| \geq 8$ they come from a backtrack search and were all confirmed with bliss. The remaining $2547$ classes, with $g \sim - g$, fall into $849$ triples with equal isometry invariants, and each triple was shown to be a single lattice by two explicit isometries checked in integers \calcref{C27,C28}. By Proposition~\ref{p1:Proposition:6.5}(ii), the patterns of $|U|$ in the triples, $(4,4,4)$, $(4,4,8)$, $(4,4,16)$, $(4,4,32)$, occurring $793$, $48$, $6$, $2$ times, give the quaternion groups of orders $8$, $16$, $32$, $64$. The saved triples form an exact partition of these 2547 Gaussian classes. Different triples cannot represent the same integer lattice, since Proposition~\ref{p1:Proposition:6.5} gives exactly three Gaussian entries for each quaternion lattice and Proposition~\ref{p1:Proposition:4.6} makes the entries distinct. This proves Table~\ref{p1:tab:8}.
+
+{\small
+\begin{longtable}{lrrrl}
+\caption{The lattices with a cyclic or generalized quaternion $2$-group (Theorem~\ref{thm:nontrivial}).}\label{p1:tab:8}\\
+\toprule
+\textrm{$\operatorname{Aut} L$} & \textrm{lattices} & \textrm{$1 - 2/|\operatorname{Aut} L|$} & \textrm{total} & \textrm{entries of order 4} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{$\operatorname{Aut} L$} & \textrm{lattices} & \textrm{$1 - 2/|\operatorname{Aut} L|$} & \textrm{total} & \textrm{entries of order 4} \\
+\midrule
+\endhead
+$C_{4}$ & $62\,468$ & $1/2$ & $31\,234$ & 1 \\
+$C_{8}$ & $175$ & $3/4$ & $525/4$ & 1 \\
+$C_{16}$ & $7$ & $7/8$ & $49/8$ & 1 \\
+$Q_{8}$ & $793$ & $3/4$ & $2379/4$ & 3 \\
+$Q_{16}$ & $48$ & $7/8$ & $42$ & 3 \\
+$Q_{32}$ & $6$ & $15/16$ & $45/8$ & 3 \\
+$Q_{64}$ & $2$ & $31/32$ & $31/16$ & 3 \\
+\textbf{total} & \textbf{$63\,499$} &  & \textbf{$512251/16$} &  \\
+\bottomrule
+\end{longtable}
+}
+
+\begin{example}[one lattice of each kind]
+
+\begin{itemize}
+\item \lbl{32.4.12.8.101} has $\Aut L\cong C_2\times C_2$. Its only entry is an involution entry for the pair of components $\sqrt{2}( D_{8}^{2} )^{+}$, $\sqrt{2}( D_{8}^{2} )^{+}$ ($s = 16$, $\delta = 1$, the last row of Table~\ref{p1:tab:6}). The entry consists of two classes $\lbrack\varphi\rbrack \neq \left\lbrack \varphi^{- 1} \right\rbrack$ of that list, both with $|\operatorname{Stab}(\varphi)| = 4$, and neither is met by (a). By Lemma~\ref{p1:Lemma:6.6}(i) the two classes give one lattice, with $\operatorname{Aut} L = \{ \pm 1, \pm \sigma \}$; they are the pairs $(L,\sigma)$ and $(L, - \sigma)$. The lattice contributes $1 - 2/4 = 1/2$ to \eqref{p1:eq:5.1}.
+\item \lbl{32.4.14.5.291} has $\operatorname{Aut} L \cong C_{4}$. Its only entry is one Gaussian class of Proposition~\ref{p1:Proposition:4.6}, with $f = 2$ and $|U| = 4$. By Lemma~\ref{p1:Lemma:6.6}(ii), $\operatorname{Aut} L = \langle g\rangle$.
+\item \lbl{32.8.12.22.7} has $\operatorname{Aut} L \cong Q_{8}$. It has three Gaussian classes, each with $f = 1$ and $|U| = 4$: the pattern $(4,4,4)$ of \S\ref{p1:sec:6.6}. By Lemma~\ref{p1:Lemma:6.6}(iii) they are one lattice with group $Q_{8}$, and the three classes are its three subgroups of order 4.
+
+\end{itemize}
+\end{example}
+
+\subsubsection{The total from the classified lattices}\label{p1:sec:6.7}
+
+The three parts proved complete in \S\S\ref{p1:sec:6.3}--\ref{p1:sec:6.5} are disjoint and exhaust $S$. Consequently the correction in \eqref{p1:eq:5.1} is obtained by adding $1 - 2/|\operatorname{Aut} L|$ over their representatives. Each lattice with $\Aut L\cong C_2\times C_2$ contributes $1/2$ (its group has order 4); the cyclic and quaternionic contributions use Table~\ref{p1:tab:8}, and the general part uses the full-group orders of \S\ref{p1:sec:6.3}.
+
+The aggregation \calcref{C13} computes this correction directly from the classified rows, with no expected total as its pass condition; Appendix~\ref{app:count} uses it. The thirteen-term sum of \cite{Aux} (check~\ref{K-aux}) shares the component lists, so agreement with it is a consistency check, not an independent proof of completeness. Because it uses no full automorphism group of dimension 32, it checks rows 10 and 11 of Table~\ref{p1:tab:7} by a different arithmetic route (\S\ref{p1:sec:5.2}); it does not test the shared component and gluing lists.
+
+For the general-part calculation, every classified general-part row is linked to an original successful full-group record with the same group order \calcref{C13}. That the entries which were not processed, because their lattices had already been reached from other entries, are entries of these lattices is Lemma~\ref{p1:Lemma:6.3}(ii), for all types, including those without identifiers. These provenance checks do not establish that the original lists of pairs are exhaustive. The completeness arguments of \S\ref{p1:sec:4} and Lemma~\ref{p1:Lemma:6.3} remain necessary.
+
+\subsubsection{The distribution of $|\operatorname{Aut} L|$}\label{p1:sec:6.8}
+Table~\ref{p1:tab:9} gives the distribution of $|\operatorname{Aut} L|$ over $\mathcal{L}$. For the $12\,546$ lattices of (a) it lists the orders computed with bliss (\S\ref{p1:sec:6.3}, Table~\ref{p1:tab:10}); the $67\,284$ lattices with $\Aut L\cong C_2\times C_2$ have $|\operatorname{Aut} L| = 4$, those with a cyclic or generalized quaternion $2$-group are in Table~\ref{p1:tab:8}, and the remaining $10\,900\,939$ lattices have $\operatorname{Aut} L = \{ \pm 1 \}$ (Corollary~\ref{cor:trivial}). The column of numbers sums to $|S| = 143329$ without the first row and to $N$ with it, and the orders satisfy \eqref{p1:eq:5.1} as an equality of fractions \calcref{C31,C30}. In (a), $104$ distinct orders occur. The most frequent are $8$ ($7055$ lattices), $6$ ($2308$) and $16$ ($1233$); the largest is $|\operatorname{Aut} \text{ BW}_{32}|$.
+
+The group of each lattice of (a) was also identified \calcref{C30}. The generators are checked in integers to be automorphisms, and the conjugacy classes, with their sizes summing to $|\operatorname{Aut} L|$, were computed with GAP. For $|\operatorname{Aut} L| \leq 10^{7}$, that is, for all but ten lattices of (a), the group was identified as follows. For $12\,447$ lattices it was identified by its number in the Small Groups Library of GAP, with $365$ distinct groups; the most frequent are $C_{4} \times C_{2}$ ($3737$ lattices), $C_{2}^{3}$ ($2495$), $C_{6}$ ($2308$) and $D_{8}$ ($823$). For $80$ lattices it was described by the structure description of GAP (a description, not a proof of isomorphism), and for the remaining nine only by the orders of a chief series. Each of the $12\,536$ groups was also given by a presentation. Its relations were checked on the generators, and the order of the finitely presented group was computed and equals $|\operatorname{Aut} L|$. For nine groups of order above $10^{5}$ the identification run did not count this order; it was counted afterwards, by coset enumeration along a chain of point stabilizers in a permutation representation of small degree, with Reidemeister–Schreier presentations of the stabilizers \calcref{C30}. None of these identifications is used in Theorems~\ref{thm:classification} and~\ref{thm:nontrivial}.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{rrrrrrrr}
+\caption{The number of $L \in \mathcal{L}$ with a given $|\operatorname{Aut} L|$, read down the columns. Only the orders $4,8,16,32,64$ receive lattices with $\Aut L\cong C_2\times C_2$ or with a cyclic or generalized quaternion $2$-group (Table~\ref{p1:tab:8}); all others except 2 (the lattices outside $S$) are orders of lattices of (a) \calcref{C30}.}\label{p1:tab:9}\\
+\toprule
+$|\Aut L|$ & \textrm{lattices} & $|\Aut L|$ & \textrm{lattices} & $|\Aut L|$ & \textrm{lattices} & $|\Aut L|$ & \textrm{lattices} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+$|\Aut L|$ & \textrm{lattices} & $|\Aut L|$ & \textrm{lattices} & $|\Aut L|$ & \textrm{lattices} & $|\Aut L|$ & \textrm{lattices} \\
+\midrule
+\endhead
+$2$ & $10\,900\,939$ & $240$ & $3$ & $3072$ & $5$ & $62\,208$ & $1$ \\
+$4$ & $129\,752$ & $256$ & $27$ & $4032$ & $1$ & $65\,536$ & $1$ \\
+$6$ & $2308$ & $288$ & $19$ & $4096$ & $1$ & $196\,608$ & $2$ \\
+$8$ & $8023$ & $320$ & $2$ & $4608$ & $2$ & $207\,360$ & $1$ \\
+$10$ & $6$ & $324$ & $1$ & $4896$ & $1$ & $245\,760$ & $1$ \\
+$12$ & $674$ & $384$ & $21$ & $5184$ & $1$ & $262\,144$ & $1$ \\
+$16$ & $1288$ & $432$ & $2$ & $5760$ & $2$ & $294\,912$ & $1$ \\
+$18$ & $4$ & $480$ & $5$ & $6144$ & $2$ & $322\,560$ & $1$ \\
+$20$ & $13$ & $512$ & $12$ & $7680$ & $2$ & $368\,640$ & $1$ \\
+$24$ & $272$ & $576$ & $3$ & $8192$ & $1$ & $393\,216$ & $1$ \\
+$32$ & $290$ & $672$ & $1$ & $9216$ & $3$ & $589\,824$ & $1$ \\
+$36$ & $17$ & $768$ & $10$ & $10\,240$ & $1$ & $839\,808$ & $1$ \\
+$40$ & $23$ & $800$ & $1$ & $10\,368$ & $1$ & $1\,179\,648$ & $1$ \\
+$48$ & $163$ & $864$ & $1$ & $11\,520$ & $1$ & $1\,548\,288$ & $1$ \\
+$54$ & $2$ & $896$ & $1$ & $12\,288$ & $1$ & $2\,073\,600$ & $1$ \\
+$64$ & $112$ & $960$ & $2$ & $15\,360$ & $1$ & $26\,542\,080$ & $1$ \\
+$72$ & $17$ & $1024$ & $7$ & $16\,128$ & $1$ & $44\,040\,192$ & $1$ \\
+$80$ & $5$ & $1152$ & $5$ & $16\,384$ & $1$ & $53\,084\,160$ & $1$ \\
+$96$ & $39$ & $1440$ & $2$ & $17\,280$ & $1$ & $74\,317\,824$ & $1$ \\
+$108$ & $2$ & $1536$ & $6$ & $18\,432$ & $1$ & $975\,175\,680$ & $1$ \\
+$120$ & $8$ & $1728$ & $2$ & $19\,584$ & $1$ & $1\,244\,160\,000$ & $1$ \\
+$128$ & $61$ & $1920$ & $1$ & $20\,736$ & $1$ & $1\,509\,949\,440$ & $1$ \\
+$144$ & $11$ & $2016$ & $1$ & $23\,328$ & $1$ & $16\,911\,433\,728$ & $1$ \\
+$160$ & $3$ & $2048$ & $5$ & $24\,000$ & $1$ & $91\,321\,742\,131\,200$ & $1$ \\
+$192$ & $23$ & $2304$ & $2$ & $27\,648$ & $2$ & $48\,126\,558\,103\,142\,400$ & $1$ \\
+$216$ & $4$ & $2592$ & $1$ & $51\,840$ & $1$ &  &  \\
+$224$ & $1$ & $2880$ & $1$ & $58\,752$ & $1$ &  &  \\
+\bottomrule
+\end{longtable}
+}
+

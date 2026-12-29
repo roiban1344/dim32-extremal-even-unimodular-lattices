@@ -1,0 +1,95 @@
+% Section 3.  The classification of the NTALs: the argument and its results.  The detailed proofs from the first
+% paper (legacy/p1-04, p1-06) are in Appendix app:nontrivial; the lists of components in Appendix p1:sec:B.
+\section{The lattices with nontrivial automorphisms}\label{sec:nontrivial}
+
+This section proves Theorem~\ref{thm:nontrivial} without using the list of Theorem~\ref{thm:classification}. We state the steps and their results here; the case analyses and the long tables are in Appendix~\ref{app:nontrivial}, and the lists of components with their proofs of completeness in Appendices~\ref{p1:sec:B}--\ref{p1:sec:D}.
+
+The plan is as follows. Every $L\in S$ carries one of three structures (Proposition~\ref{p1:Proposition:3.1}). A lattice with such a structure is determined by two smaller lattices and a gluing between them, and the gluings of two given lattices are counted by an exact identity of masses (\S\ref{sec:gluing}). So for each structure we list the smaller lattices, list the gluings, and prove both lists complete by the masses (\S\S\ref{sec:odd}--\ref{sec:gaussian}). Finally we sort the pairs $(L,g)$ by their lattices $L$ (\S\ref{sec:pairs-to-lattices}).
+
+The last step needs a word of explanation. The lists of \S\S\ref{sec:odd}--\ref{sec:gaussian} are lists of pairs $(L,h)$, and a lattice with a large group occurs in them many times. For most of $S$ this does not matter: $130\,783$ of the $143\,329$ lattices have a group of order at most~$64$ with very few structures, and finite group theory says exactly how often each of them occurs (Propositions~\ref{p1:Proposition:6.4} and~\ref{p1:Proposition:6.5}). Only for the remaining $12\,546$ lattices is the full automorphism group computed.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt},
+  arr/.style={-{Stealth[length=2mm]}},lab/.style={font=\footnotesize,align=center,inner sep=2pt}]
+\node[box] (x) at (0,0) {$x\in\Aut L$, $x\ne\pm1$};
+\node[box] (odd) at (-4,-3.6) {an element of\\odd prime order\\(\S\ref{sec:odd})};
+\node[box] (pow) at (2.8,-1.9) {$x$ has order $2^n$;\\$\sigma=x^{2^{n-1}}$ is an involution};
+\node[box] (inv) at (0.6,-4.1) {an involution\\$\sigma\ne\pm1$\\(\S\ref{sec:involutions})};
+\node[box] (gau) at (5,-4.1) {$g=x^{2^{n-2}}$\\with $g^2=-1$\\(\S\ref{sec:gaussian})};
+\draw[arr] (x.south west) -- node[lab,left,pos=0.4,xshift=-3pt] {a power of $x$, if an odd\\prime divides its order} (odd);
+\draw[arr] (x.south east) -- node[lab,right,pos=0.4] {otherwise} (pow);
+\draw[arr] (pow) -- node[lab,left] {$\sigma\ne-1$} (inv);
+\draw[arr] (pow) -- node[lab,right] {$\sigma=-1$} (gau);
+\end{tikzpicture}
+\caption{The three structures of Proposition~\ref{p1:Proposition:3.1}: every automorphism $x\neq\pm1$ gives one of them by taking a power.}\label{fig:three}
+\end{figure}
+
+\input{sections/03a-structures}
+
+\subsection{Gluing along a fixed lattice}\label{sec:gluing}
+Let $h\in\Aut L$ have prime order $p$, with $h\neq-1$ if $p=2$. Its fixed lattice $F=L^{h}$ and the complement $Z=F^{\perp}\cap L$ are primitive sublattices of $L$, and $L$ is recovered from $F$, $Z$ and the isomorphism $\varphi\colon F^{\#}/F\to Z^{\#}/Z$ induced by the two projections, which reverses the sign of the discriminant forms. Let $G_Z$ be the centralizer of $h|_Z$ in $\Aut Z$ (for $p=2$, $h|_Z=-1$ and $G_Z=\Aut Z$), and let $\overline{G}_F$ and $\overline{G}_Z$ be the images of $\Aut F$ and $G_Z$ in $O(q_F)$ and $O(q_Z)$. Proposition~\ref{p1:Proposition:4.1} (Appendix~\ref{app:nontrivial}) shows that, for fixed $F$ and $(Z,h|_Z)$, the isometry classes of the pairs $(L,h)$ correspond bijectively to the double cosets $\overline{G}_Z\backslash\mathrm{Iso}(q_F,-q_Z)/\overline{G}_F$, that the stabilizer of $\varphi$ is the centralizer $C(h)$, and that
+\begin{equation}\label{eq:gluing-mass}
+\sum_{[\varphi]}\frac{1}{|C(h_\varphi)|}=\frac{|O(q_F)|}{|\Aut F|\,|G_Z|}.
+\end{equation}
+The right side is computed from $F$ and $Z$ alone, and every term of the left side is positive. A list of double cosets whose terms add up to the right side therefore contains every double coset, however the list was found. This identity is used for every list of gluings below, and identities of the same form, the mass formulas of genera, prove the lists of the components $F$ and $Z$ complete.
+
+A gluing need not be extremal. Since $F$ and $Z$ have minimum at least~$4$, a vector of norm~$2$ of $L_\varphi$ is $x+y$ with $x\in F^\#\smallsetminus F$ and $y\in Z^\#\smallsetminus Z$, and whether one exists depends only on the classes of $F^\#/F$ that contain short vectors and on where $\varphi$ sends them (Lemma~\ref{p1:Lemma:4.3} and the criterion of \S\ref{p1:sec:4.1.3}). So extremality is decided from finite data attached to the double coset.
+
+\subsection{Automorphisms of odd prime order}\label{sec:odd}
+For $h$ of odd prime order $p$ and type $p-(z,f)-s$ (Proposition~\ref{p1:Proposition:3.3}), $F$ is an even $p$-elementary lattice of rank $f$ and determinant $p^{s}$, and $Z$ is a Hermitian $\Z[\zeta_p]$-lattice of rank $z$ on which $h$ acts as $\zeta_p$. The genus of each is determined by the type, so the components are found by classifying finitely many genera of rank at most~$32$ with the extra condition of minimum at least~$4$. Each list is proved complete by its mass, or, where vectors of norm~$2$ must be excluded, by the rootless masses of Appendix~\ref{p1:sec:D}, which are obtained from the masses of the genera by removing the summands $A_{p-1}$ (equation~\eqref{p1:eq:4.2}).
+
+\begin{proposition}\label{prop:odd-pairs}
+There are exactly $6\,835$ isometry classes of pairs $(L,h)$ with $L\in\Lext$ and $h$ of odd prime order: $6\,617$ with $p=3$ (in ten types) and $218$ with $p\in\{5,7,17,31\}$ (in nine types). No element of order $11$, $13$, $19$, $23$ or $29$ occurs.
+\end{proposition}
+
+The proof is \S\ref{p1:sec:4.2}, with the components in Appendix~\ref{p1:sec:B.4} (Table~\ref{p1:tab:B4}). The excluded types and primes are those of Proposition~\ref{p1:Proposition:3.3}.
+
+\subsection{Involutions other than $\pm1$}\label{sec:involutions}
+For an involution $\sigma\neq\pm1$ of type $(d,32-d)$ the components $F=L^\sigma$ and $K=L^{-\sigma}$ are even and $2$-elementary, of minimum at least~$4$, with the same invariants $(s,\delta)$. Since $\sigma$ and $-\sigma$ give the same lattice, we may take $d\le16$; only the five types $(8,24)$, $(12,20)$, $(14,18)$, $(15,17)$ and $(16,16)$ occur (Proposition~\ref{p1:Proposition:3.2}). The components are the $2$-elementary lattices of Appendix~\ref{p1:sec:B.2}; for $d\le15$ there is exactly one $F$, of the form $\sqrt2U$ with $U$ unimodular. A gluing is extremal exactly when no class of $F^\#/F$ containing a vector of norm~$1$ is sent to a class of $K^\#/K$ containing a vector of norm~$1$.
+
+\begin{proposition}\label{prop:involution-pairs}
+The numbers of gluing classes, and of extremal ones, of the five types are those of Table~\ref{tab:involutions}. Every list is complete by identity~\eqref{eq:gluing-mass}.
+\end{proposition}
+
+\begin{table}[ht]
+\centering\small
+\caption{Pairs $(L,\sigma)$ with an involution $\sigma\neq\pm1$, by type. For $(8,24)$ each $K$ gives exactly one gluing, so only the extremal ones are listed: the $14\,482$ lattices $K$ of rank~$24$ that give extremal lattices. Components and masses are in Table~\ref{p1:tab:5}.}\label{tab:involutions}
+\begin{tabular}{lrr}
+\toprule
+type & gluing classes & extremal \\
+\midrule
+$(15,17)$ & $82\,086$ & $20\,502$\\
+$(14,18)$ & $54\,649$ & $16\,590$\\
+$(12,20)$ & $27\,434$ & $13\,798$\\
+$(16,16)$ & $233\,544$ & $46\,805$\\
+$(8,24)$ & --- & $14\,482$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The proof is \S\ref{p1:sec:4.1}. For $(8,24)$ the work lies in the list of the $14\,482$ lattices $K$, since $W(E_8)$ maps onto $O(q_F)$ and each $K$ gives one gluing. These $K$ are reached through Niemeier lattices: every $K$ lies in $270$ even unimodular overlattices of rank~$24$, and, because the vectors of norm~$4$ of $L$ form a spherical $7$-design, these have on average exactly $80$ roots, so one of them is the Leech lattice, $A_1^{24}$ or $A_2^{12}$ (Theorem~\ref{p1:Theorem:B.3}). The list is then complete by an enumeration of subspaces of $P/2P$ for the first two and by an orbit identity for the third (Appendix~\ref{p1:sec:B.3}).
+
+\subsection{Automorphisms with square $-1$}\label{sec:gaussian}
+An automorphism $g$ with $g^2=-1$ makes $L$ a $\Z[i]$-module, and $L$ becomes a Hermitian $\Z[i]$-lattice of rank~$16$ whose trace form is even unimodular. Here there is no fixed lattice to split off, and the method of \S\ref{sec:gluing} does not apply. Instead we prove the list of these Hermitian lattices complete directly, by their mass. The extremal ones are the Hermitian lattices without \emph{roots}, vectors with $\operatorname{Tr}H(x,x)=2$, and their mass is computed by King's method, an inclusion–exclusion over the root sublattices, carried out over $\Z[i]$.
+
+Theorem~\ref{p1:Theorem:4.5} states that the rootless mass of the Hermitian $\Z[i]$-lattices of rank $16$ with even unimodular trace form is
+\[
+M_2=\frac{4128748922231417}{120324096000}.
+\]
+
+The proof is Appendix~\ref{p1:sec:C}. By Proposition~\ref{p1:Proposition:4.6}, a list of $76\,742$ such lattices, pairwise non-isometric up to complex conjugation, has total weight $M_2$, and is therefore complete.
+
+This is the step of the classification that we find least expected to work. The lattices with a Gaussian structure and no other structure have groups of order at most~$64$, so they are almost invisible to the methods of \S\S\ref{sec:odd}--\ref{sec:involutions}, and they could only be reached through a mass formula of their own. That formula needs the local densities at the ramified prime~$2$ of $\Z[i]$, which reduce to counting on $L/2L$ (Appendix~\ref{p1:sec:C.6}).
+
+\subsection{From pairs to lattices}\label{sec:pairs-to-lattices}
+The lists above are lists of structures, and we now group them by their underlying lattices. Call an involution $\sigma\neq\pm1$ \emph{trivial} if $C(\sigma)=\{\pm1,\pm\sigma\}$ and $\sigma$ is not conjugate to $-\sigma$. Finite group theory gives the following (Lemma~\ref{p1:Lemma:6.2} and Propositions~\ref{p1:Proposition:6.4}, \ref{p1:Proposition:6.5}).
+\begin{enumerate}[label=(\roman*)]
+\item If $L\in S$ has no element of odd prime order and an involution $\sigma\neq\pm1$, all of whose involutions $\neq\pm1$ are trivial, then $\Aut L=\{\pm1,\pm\sigma\}\cong C_2\times C_2$, and $L$ occurs exactly once in the lists of involutions.
+\item If $L\in S$ has neither an element of odd prime order nor an involution other than $\pm1$, then $\Aut L$ is cyclic of order $2^n$ with $n\ge2$, or generalized quaternion of order $2^n$ with $n\ge3$. It occurs in the list of \S\ref{sec:gaussian} once if the group is cyclic, and three times if it is quaternion. Here an occurrence is a conjugacy class of pairs $\pm g$ with $g^2=-1$, since that list does not distinguish a Hermitian lattice from its complex conjugate (the Hermitian entries of \S\ref{p1:sec:6.1}).
+\end{enumerate}
+The other lattices of $S$, those with an element of odd prime order or a non-trivial involution, are identified one by one: their full automorphism groups are computed, which gives every structure that each of them carries, and two of them are put together only if they share an exact identifier in the lists or are related by an explicit isometry (Lemma~\ref{p1:Lemma:6.3}). There are $12\,546$ of them. Removing their structures from the lists leaves the structures of the lattices of (i) and (ii), and counting these, by (i) and (ii), counts the lattices: $67\,284$ with $\Aut L\cong C_2\times C_2$, and $63\,499$ with a cyclic or quaternion group (Lemma~\ref{p1:Lemma:6.6}). Hence
+\[
+|S|=12\,546+67\,284+63\,499=143\,329,
+\]
+which proves Theorem~\ref{thm:nontrivial} and Proposition~\ref{prop:small-groups}. The details are in \S\ref{p1:sec:6}.

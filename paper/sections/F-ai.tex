@@ -1,0 +1,32 @@
+% Appendix F.  Declaration of the use of AI (plan task P5).
+\section{Use of AI}\label{app:ai}
+
+Large parts of this work were done by AI systems. This appendix states which systems were used and for what, what the author did, how the results were checked, and how much of the paper the author has checked and understood.
+
+\paragraph{Systems.}
+Two systems did this work, both as agents that read and write files and run programs: Claude (Anthropic; the models recorded are Opus~5.5 and Opus~5.6) and Codex (OpenAI; mainly the models GPT-6.3~Astra and GPT-6.2~Sol). ChatGPT (OpenAI) was also used occasionally, in an auxiliary role. The computations themselves were done by ordinary programs, which are described in Section~\ref{sec:data}. No proof uses the judgement of an AI system as a premise.
+
+\paragraph{Role of the author.}
+The author chose the problem, set the goal of a complete list, directed the work, and chose among the approaches that the AI systems proposed. The author also approved the computations that had to be paid for, and decided the scope and the form of the paper and of the published data. The author is responsible for the content of the paper.
+
+\paragraph{Role of the AI systems.}
+\begin{itemize}
+\item \emph{Mathematics.} The AI systems worked out most of the arguments in detail and wrote the proofs. This includes the classification of the lattices with nontrivial automorphisms (Section~\ref{sec:nontrivial}) and the reduction of the enumeration to frames, complements and gluings (Section~\ref{sec:method}).
+\item \emph{Programs and computations.} The AI systems wrote the programs and ran them. For the enumeration of Section~\ref{sec:method}, Claude wrote the main programs and ran the search; Codex contributed several of the methods that make the scan of $L/2L$ faster, and separate checks of intermediate results.
+\item \emph{Text.} The text of the paper, including this appendix, was drafted by Claude, in part from two earlier papers that were also written with AI systems. The author gave instructions on content, structure and wording.
+\item \emph{Literature.} Claude searched the literature and compared the published lattices with the list (Appendix~\ref{app:literature}).
+\item \emph{Formalization.} The Lean statements and proofs of Appendix~\ref{app:lean} were written by Claude; Codex was not used for them. The proofs are checked by Lean.
+\end{itemize}
+
+\paragraph{Checking.}
+Arguments and programs were also reviewed by AI systems, in sessions separate from the one that had produced them. Some of these reviews derived the statements again, or computed the values again with new programs, before comparing them with the original. Such a review is not a substitute for a check by a human expert: two AI systems, and even more so two sessions of the same system, can make the same mistake. The proof of Theorem~\ref{thm:classification} is therefore arranged so that it does not depend on how the list was found. It rests on the four facts of Section~\ref{sec:correctness}, which can be tested on the published data, and on the inputs listed in Table~\ref{tab:dependencies}. Among these inputs, Theorem~\ref{thm:nontrivial} has a long proof that has been reviewed only by AI systems. The further checks of Section~\ref{sec:checks} test the data and this theorem in other ways.
+
+% The next paragraph is also the statement for the "human understanding: some
+% parts" field of Hexagon; keep the two identical.  It describes the state at
+% submission: confirm it after the author has read the proof of completeness.
+\paragraph{Human understanding.}
+The author has checked and understood the statements of the main theorems and
+the overall structure of the completeness proof: the listed lattices are
+pairwise non-isometric, and the sum of $1/|\Aut L|$ over the list equals the
+mass computed by King. The author has not checked every detail of the proofs
+or of the code.

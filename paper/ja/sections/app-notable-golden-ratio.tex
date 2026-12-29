@@ -1,0 +1,59 @@
+% source-sha256: 9e4ea1c1ff7f62fb03c7883a486d9b8399f2eae2d0634728ba86090a6af7074b
+% 付録の本文の日本語直訳。
+\subsection{黄金比}\label{p2:sec:7}\label{p2:s7}
+
+固定点のない位数5の自己同型は、格子を ${\mathbb{Z}}\lbrack\varphi\rbrack$ 上の加群にする。そのような自己同型を持つ極値格子がちょうど6個であることを示し（命題~\ref{p2:Proposition:7.2}）、そのうちどれで群全体が ${\mathbb{Z}}\lbrack\varphi\rbrack$-線形であるかを述べ、そのうちの1個の icosian 部分を記述する。
+
+\begin{lemma}\label{p2:Lemma:7.1}
+$\tau \in \operatorname{Aut} L$ が位数5で、零でない固定ベクトルを持たないならば、$s = \tau + \tau^{4} - \tau^{2} - \tau^{3}$ と $\Psi = - ( \tau^{2} + \tau^{3} )$ は整であり、$s^{2} = 5$、$\Psi = (1 + s)/2$、$\Psi^{2} = \Psi + 1$ であって、$s$ は自己随伴で $(sx,sx) = 5(x,x)$ である。よって $L$ は階数16の ${\mathbb{Z}}\lbrack\varphi\rbrack$-加群であり、$H(x,y) = ( (x,y) + (x,sy)/\sqrt{5} )/2$ は、$\mathfrak{d}^{- 1}$ に値をとり、トレースが $(x,y)$ である ${\mathbb{Z}}\lbrack\varphi\rbrack$-双線形形式である。
+\end{lemma}
+
+\begin{proof}
+$\tau$ は零でない固定ベクトルを持たないので、$\tau - 1$ は $L \otimes {\mathbb{Q}}$ の上で可逆であり、$(\tau - 1)( \tau^{4} + \tau^{3} + \tau^{2} + \tau + 1 ) = \tau^{5} - 1 = 0$ から $\Phi_{5}(\tau) = 0$ が得られる。ここで $\Phi_{5}(x) = x^{4} + x^{3} + x^{2} + x + 1$ である。$\Phi_{5}$ は既約なので ${\mathbb{Z}}\lbrack\tau\rbrack \cong {\mathbb{Z}}\left\lbrack \zeta_{5} \right\rbrack$ である。したがって ${\mathbb{Z}}\left\lbrack \zeta_{5} \right\rbrack$ における恒等式 $( \zeta + \zeta^{4} - \zeta^{2} - \zeta^{3} )^{2} = 5$ と $- ( \zeta^{2} + \zeta^{3} ) = ( 1 + \sqrt{5} )/2$ は $\tau$ について成り立ち、$\tau$ が整数行列なので $s$ と $\Psi$ も整数行列である。$\tau$ は形式を保つので、その随伴は $\tau^{- 1} = \tau^{4}$ である。よって $s$ の随伴は $\tau^{4} + \tau - \tau^{3} - \tau^{2} = s$ であり、$(sx,sx) = ( x,s^{2}x ) = 5(x,x)$ である。$a = (x,y)$, $b = (x,sy)$ とおくと $( x,s^{2}y ) = 5a$ である。$\Psi = (1 + s)/2$ と合わせて $H(x,\Psi y) = ( (a + b)/2 + (b + 5a)/( 2\sqrt{5} ) )/2 = \varphi( a + b/\sqrt{5} )/2 = \varphi H(x,y)$ を得る。$\Psi$ は自己随伴なので $H(\Psi x,y) = \varphi H(x,y)$ も成り立ち、$H$ は ${\mathbb{Z}}\lbrack\varphi\rbrack$-双線形である。その $\mathbb{Q}$ 上のトレース、すなわち $H$ と、$\sqrt{5} \mapsto - \sqrt{5}$ によるその共役との和は $(x,y)$ である。最後に、$(x,sy) = 2(x,\Psi y) - (x,y)$ は2を法として $(x,y)$ と合同な整数なので、$2H(x,y) = (x,y) + (x,sy)/\sqrt{5}$ は、両方の係数の偶奇が等しい ${\mathbb{Z}} + ( 1/\sqrt{5} ){\mathbb{Z}}$ の元であり、$H(x,y) \in ( 1/\sqrt{5} ){\mathbb{Z}}\lbrack\varphi\rbrack = \mathfrak{d}^{- 1}$ である。
+\end{proof}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.28\linewidth}rr>{\raggedright\arraybackslash\hspace{0pt}}p{0.24\linewidth}}
+\caption{固定点のない位数5の自己同型を持つ6個の格子 \calcref{A10}。第3列は、補題~\ref{p2:Lemma:7.1} のために選んだ元 $\tau$ の類の大きさである。そのような類を複数持つ格子もある。\lbl{32.1244160000.14.10800.1} は大きさ $13\,824$, $1\,728$, $96$ の3つを持ち、\lbl{32.11520.14.180.1} はどちらも大きさ2の2つを持つ。}\label{p2:tab:9}\\
+\toprule
+\textrm{格子} & \textrm{$|\operatorname{Aut} L|$} & \textrm{$\tau$ の類} & \textrm{$\sqrt{5}$ への $G$ の作用} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{格子} & \textrm{$|\operatorname{Aut} L|$} & \textrm{$\tau$ の類} & \textrm{$\sqrt{5}$ への $G$ の作用} \\
+\midrule
+\endhead
+\lbl{32.51840.12.810.1} & $2^{7}3^{4}5$ & 24 & $\tau$ による \\
+\lbl{32.2073600.12.720.1} & $2^{10}3^{4}5^{2}$ & 288 & $\tau$ による \\
+\lbl{32.15360.12.480.1} & $2^{10}3 \cdot 5$ & 4 & 指数2の部分群は線形、残りは $\sqrt{5} \mapsto - \sqrt{5}$ \\
+\lbl{32.11520.14.180.1} & $2^{8}3^{2}5$ & 2 & $G$ の全体が ${\mathbb{Z}}\lbrack\varphi\rbrack$-線形 \\
+\lbl{32.1244160000.14.10800.1} & $2^{13}3^{5}5^{4}$ & 13824 & $\tau$ による \\
+\lbl{32.48126558103142400.32.2295.1} & $2^{31}3^{5}5^{2}7 \cdot 17 \cdot 31$ & $2\,901\,147\,648$ & $\tau$ による \\
+\bottomrule
+\end{longtable}
+}
+
+\begin{proposition}\label{p2:Proposition:7.2}
+次元 $32$ の極値偶ユニモジュラー格子のうち、零でない固定ベクトルを持たない位数 $5$ の自己同型を持つものはちょうど6個であり、表~\ref{p2:tab:9} のものである。
+\end{proposition}
+
+\begin{proof}
+そのような自己同型 $\tau$ の特性多項式は $\Phi_{5}(x)^{8}$ なので、$\operatorname{tr}\tau=-8$ である。逆に、トレース $-8$ の位数 $5$ の元は固有値 $1$ を持たない。$m$ 個の固有値 $1$ はトレース $m-(32-m)/4$ を与えるからである。そのような $\tau$ を持つ格子は $5\mid|\Aut L|$ を満たすので NTAL である。$|\Aut L|\le2000$ かつ $5\mid|\Aut L|$ である NTAL については、データの生成元から群全体を整数行列として生成し、それが $|\Aut L|$ 個の元を持つことを検査し、トレース $-8$ の位数 $5$ の元がないことを確認した。その他の NTAL については、プロファイルの共役類（\S\ref{p2:sec:2.4}）がフレームシェイプを与え、フレームシェイプ $5^{8}1^{-8}$ の類を持つのはちょうど表の6個の格子である \calcref{A10}。
+\end{proof}
+
+類はプロファイルから来る。$\text{BW}_{32}$ = \lbl{32.48126558103142400.32.2295.1} では \calcref{A4} の類を使った。フレームシェイプ $5^{8}1^{- 8}$ の類は固定ベクトルを持たず、元の個数は $2\,901\,147\,648$、中心化群の位数は $16\,588\,800$ である。各格子について1つの $\tau$ をとり、$s$ と $\Psi$ が整であること、$s^{2} = 5$、$s$ が自己随伴であること、$\Psi^{2} = \Psi + 1$ であることを整数で検査した \calcref{A10}。表~\ref{p2:tab:9} の最後の列は、bliss の返した $G$ の生成元 $g$ について、$g^{- 1}sg$ を $\pm s$ と比較したものである。
+
+\begin{itemize}
+\item \lbl{32.11520.14.180.1} では、$\tau$ の類は2つの元を持つ。よって Sylow 5部分群の個数は高々2で、5を法として1と合同なので1であり、$O_{5}(G) = \langle\tau\rangle$ は正規である。すべての生成元は $s$ と可換なので、$G$ は $\tau$ を $\tau^{\pm 1}$ にだけ移す（$\tau$ を $\tau^{\pm 2}$ に移す元は $s$ を $- s$ に移すことになる）。よって $G$ の全体が ${\mathbb{Z}}\lbrack\varphi\rbrack$-線形であり、$\operatorname{Aut} L$ は階数16の ${\mathbb{Z}}\lbrack\varphi\rbrack$-格子の ${\mathbb{Z}}\lbrack\varphi\rbrack$-線形な等長写像の群である。
+\item \lbl{32.15360.12.480.1} では、$\tau$ の類は4つの元を持ち、同じ議論により $O_{5}(G) = \langle\tau\rangle$ は正規である。$g^{- 1}sg = \pm s$ における符号 $g \mapsto \pm 1$ は、自明でない準同型 $G \rightarrow \{ \pm 1\}$ を定める。指数2のその核は ${\mathbb{Z}}\lbrack\varphi\rbrack$-線形であり、他の元は ${\mathbb{Z}}\lbrack\varphi\rbrack$ に Galois 自己同型 $\sqrt{5} \mapsto - \sqrt{5}$ として作用する。
+\item 残る4個の格子では $\tau$ の類は大きく、$s$ は $\tau$ の選び方による。群は、得られる ${\mathbb{Z}}\lbrack\varphi\rbrack$-構造を置換する。
+
+\end{itemize}
+
+文献に現れる表~\ref{p2:tab:9} の3個の格子については、${\mathbb{Z}}\lbrack\varphi\rbrack$-構造は $\tau$ の存在から直ちに従う。それが表~\ref{p2:tab:5} の出典で論じられているのは見いだせなかった。この節は固定点のない位数5の元に限定している。$\tau$ が固定ベクトルを持てば、$s$ はその上で消え、5の平方根ではないからである。
+
+\textbf{\lbl{32.51840.12.810.1} の icosian 部分。} ここでは $|\operatorname{Aut} L| = 2^{7}3^{4}5$、$F^{\ast}(G) = 2 \times 3^{1 + 2} \circ E$ であり、層は $E \cong \operatorname{SL}(2,5)$ である（明示的な同型写像 \calcref{A6}）。${\mathbb{Q}}^{32} \otimes {\mathbb{C}}$ の上の $E$ の指標は $2\chi_{2} + 2\chi'_{2} + 6\chi_{4}$ である。ここで $\chi_{2}$ と $\chi'_{2}$ は ${\mathbb{Q}}(\sqrt{5})$ に値をとる、Galois 共役な次数2の2つの指標であり、$\chi_{4}$ は次数4の有理指標である \calcref{A10}。よって ${\mathbb{Q}}^{32} = V_{8} \oplus V_{24}$ であり、$V_{8}$ は $\chi_{2}$ と $\chi'_{2}$ の等型成分の和、$V_{24}$ は $\chi_{4}$ の等型成分である。異なる $\mathbb{Q}$-既約成分の間には零でない $E$-準同型がないので、$\operatorname{End}_{E}( {\mathbb{Q}}^{32} ) = \operatorname{End}_{E}( V_{8} ) \times \operatorname{End}_{E}( V_{24} )$ である。各因子は、$\mathbb{Q}$-既約表現の自己準同型の可除代数の上の全行列環であり、その中心は指標の値の体、すなわち $\chi_{2} + \chi'_{2}$ に対し ${\mathbb{Q}}(\sqrt{5})$、$\chi_{4}$ に対し $\mathbb{Q}$ である。よって $\operatorname{End}_{E}( {\mathbb{Q}}^{32} )$ の中心は ${\mathbb{Q}}(\sqrt{5}) \times {\mathbb{Q}}$ であり、中心の元で ${\mathbb{Q}}^{32}$ の全体に $\sqrt{5}$ として作用するものはない。$L \cap V_{8}$ は、$\chi_{2}$ と $\chi'_{2}$（どちらも次数2）の中心的冪等元の和である中心的冪等元 $e = ( \chi_{2}(1)/|E| )\sum_{g \in E}( \chi_{2} + \chi'_{2} )( g^{- 1} )g$ によって切り出した。その Gram 行列 $G_{8}$ について、$G_{8}/3$ は整、偶で、行列式は1である。$E_{8}$ は階数8の唯一の偶ユニモジュラー格子なので、$L \cap V_{8} \cong \sqrt{3}E_{8}$ であり、最小値は6である \calcref{A10}。行列式により、$( L \cap V_{8} ) \oplus ( L \cap V_{24} )$ は $L$ において指数 $3^{8}$ を持ち、$L \cap V_{24}$ は行列式 $3^{8}$、最小値4を持つ。
+
+群 $E \cong 2.A_{5}$ は120個の icosian の抽象群であり、その有限和は icosian 環 $\mathcal{I}$ をなす \cite[Ch. 8, §2.1, p. 207]{SPLAG}。四元数のノルムに適用した Euclid ノルム $\text{EN}( a + b\sqrt{5} ) = a + b$ について、$\mathcal{I}$ は、最小値1にスケール変換した $E_{8}$ に等長である \cite[Ch. 8, (2)–(3), p. 208]{SPLAG}。$2\text{ EN}$ では $E_{8}$ そのものであり、$6\text{ EN}$ では $\sqrt{3}E_{8}$ である。よって $L \cap V_{8}$ は格子として $( \mathcal{I},6\text{ EN} )$ に等長である。$E$ がその上に、icosian が $\mathcal{I}$ に積で作用するように作用するかどうかは、確認していない。
+

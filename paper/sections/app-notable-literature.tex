@@ -1,0 +1,90 @@
+% Lattices from the literature, groups explained by one involution, and group names (Appendix app:notable); edit by hand.
+\subsection{Lattices from the literature and their groups}\label{p2:sec:4}\label{p2:s4}
+
+This part of the appendix describes the lattices of the literature with large groups (\S\ref{p2:sec:4.1}), the groups that one involution explains (\S\ref{p2:sec:4.5}), the names of some groups (\S\ref{p2:sec:4.4}), and one lattice glued from two copies of a lattice of rank 16 (\S\ref{p2:sec:4.6}).
+
+\subsubsection{Lattices from the literature}\label{p2:sec:4.1}
+
+Six of the constructions and classifications of the literature (Appendix~\ref{p1:sec:A}) produce lattices with large groups: the code lattices, the lattices of \cite{KN93}, the Eisenstein lattices of \cite{Hen13}, the Hermitian lattices over ${\mathbb{Z}}\lbrack\zeta_{17}\rbrack$ of \cite{Jur15}, the lattices of the r.i.m.f.\ groups of \cite{Neb98q} and the Hurwitz lattices of \cite{BN97}. Table~\ref{p2:tab:5} lists the $27$ lattices that they give, under the construction in which they occur; all have $|\Aut L|>2\,000$. For 19 of them there is an explicit isometry to a Gram matrix of the catalogue \cite{NS}; that a page of \cite{NS} shows the lattice of a given source, and the grade of each identification, are those of Appendix~\ref{p1:sec:A}, Table~\ref{p1:tab:A1}. The catalogue \cite{NS} has 79 pages of dimension 32; 25 of them are extremal even unimodular lattices, and each of these 25 is isometric to a lattice of Table~\ref{p2:tab:5}. We found the isometry $T$ with bliss and checked $T^{\top}GT = G'$ and $|\det T| = 1$ in integers \calcref{A12}. The 25 pages give 19 distinct lattices, since several lattices have more than one page; for instance $\text{BW}_{32}$ = \lbl{32.48126558103142400.32.2295.1} has five. For the other $8$ of them \cite{NS} has no Gram matrix. Their identity rests on the classifications cited in Table~\ref{p2:tab:5} together with the agreement of the invariants that distinguish the lattices within each classification ($|\operatorname{Aut} L|$, and the order $|U|$ of the unitary group in \cite{Hen13}), as in Appendix~\ref{p1:sec:A}; we do not claim an isometry for them.
+
+One of the 19 is \lbl{32.322560.12.336.1}, which Table~\ref{p1:tab:A1} identifies only through the page \texttt{dim32f5} of \cite{NS} and, via that page, with the lattice $\left\lbrack 4.L_{3}(4).2^{2} \right\rbrack_{32,2}$ of \cite[§21, Thm 21.1]{Neb98q}. Here we also compare two invariants given there. The decomposition $8\,064 + 20\,160 + 2 \cdot 23\,040 + 32\,256 + 40\,320$ of its minimal vectors into orbits agrees with ours. \cite{Neb98q} gives the commutant of the group as ${\mathbb{Q}}\left\lbrack \sqrt{- 5} \right\rbrack$, and we confirmed this. The commutant $\operatorname{End}_{G}( {\mathbb{Q}}^{32} )$ has dimension 2. It is spanned by $1$ and an integral matrix $Z$ with $Z^{2} = - 5$, $(Zx,Zy) = 5(x,y)$ and $(Zx,y) = - (x,Zy)$ \calcref{A15}. So $L$ is a module of rank 16 over ${\mathbb{Z}}\left\lbrack \sqrt{- 5} \right\rbrack$, and $\operatorname{Aut} L$ acts ${\mathbb{Z}}\left\lbrack \sqrt{- 5} \right\rbrack$-linearly. The element $g$ of order 4 that generates $F(G) \cong C_{4}$ is not central, because $G$ contains elements that invert it. The commutant has dimension 4 for $C_{G}(g)$ and for the derived group $G'$, which have index 2 and 4 in $G$.
+
+\cite[§3.3]{BCDYY25} lists $|\operatorname{Aut} L|$ for 7 of the 19 extremal lattices of dimension 32 in the Magma database. Each of these 7 orders is the order of exactly one lattice of the classification, and that lattice is in Table~\ref{p2:tab:5}. For the other 12 lattices of that database neither orders nor Gram matrices are given, so we cannot say which lattices of the classification they are.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.312\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.312\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.272\linewidth}}
+\caption{The lattices of six constructions and classifications of the literature, by the construction or classification in which they occur; a lattice occurring in several rows is listed in each. ``$T$'' means an explicit isometry to a Gram matrix of \cite{NS}, checked in integers \calcref{A12}; the link from a page of \cite{NS} to the source of the row, and its grade, are those of Table~\ref{p1:tab:A1}; ``class.'' means the classification cited in the first column together with the agreement of the invariants that distinguish its lattices.}\label{p2:tab:5}\\
+\toprule
+\textrm{layer} & \textrm{labels} & \textrm{isometry to \cite{NS} or classification} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{layer} & \textrm{labels} & \textrm{isometry to \cite{NS} or classification} \\
+\midrule
+\endhead
+code lattices, neighbour defect 0 \cite{KV89} & \lbl{32.48126558103142400.32.2295.1}, \lbl{32.91321742131200.32.135.1}, \lbl{32.975175680.32.1.1}, \lbl{32.1509949440.32.1.1}, \lbl{32.16911433728.32.3.1} & $T$ (all 5) \\
+the twelve lattices of \cite{KN93} (neighbour defect 8 for ten; $S_{1}$ = \lbl{32.16911433728.32.3.1} and $S_{2}$ = \lbl{32.1509949440.32.1.1} have neighbour defect 0) & \lbl{32.262144.24.2.1}, \lbl{32.16384.24.1.1}, \lbl{32.196608.24.1.1}, \lbl{32.12288.24.1.1}, \lbl{32.393216.24.3.1}, \lbl{32.294912.24.1.1}, \lbl{32.245760.24.1.1}, \lbl{32.44040192.24.28.1}, \lbl{32.26542080.24.3.1}, \lbl{32.1509949440.32.1.1}, \lbl{32.16911433728.32.3.1}, \lbl{32.589824.24.3.1} & $T$ (all 12) \\
+Eisenstein, the 11 classes without roots, nos. 70–80 \cite{Hen13} & \lbl{32.48126558103142400.32.2295.1}, \lbl{32.1244160000.14.10800.1}, \lbl{32.74317824.16.810.1}, \lbl{32.26542080.24.3.1}, \lbl{32.1548288.20.84.1}, \lbl{32.58752.10.7344.1}, \lbl{32.20736.16.18.1}, \lbl{32.16128.16.42.1}, \lbl{32.11520.14.180.1}, \lbl{32.9216.14.96.1}, \lbl{32.5184.14.108.1} (nos. 70–80 in this order) & $T$ for nos. 70–73, 75; class. and $|U|$ for nos. 74, 76–80 \\
+${\mathbb{Q}}(\zeta_{17})$ \cite[Satz 3.6.9]{Jur15} & \lbl{32.4896.10.8568.1}, \lbl{32.19584.10.7344.1}, \lbl{32.58752.10.7344.1}, \lbl{32.48126558103142400.32.2295.1} & $T$ for the last two; class. for the first two \\
+r.i.m.f. groups \cite[§21]{Neb98q} & \lbl{32.48126558103142400.32.2295.1}, \lbl{32.1244160000.14.10800.1}, \lbl{32.322560.12.336.1}, \lbl{32.58752.10.7344.1} & $T$ (all 4) \\
+Hurwitz \cite{BN97} & \lbl{32.48126558103142400.32.2295.1}, \lbl{32.1244160000.14.10800.1}, \lbl{32.74317824.16.810.1} & $T$ (all 3) \\
+\bottomrule
+\end{longtable}
+}
+
+\subsubsection{Groups explained by one involution}\label{p2:sec:4.5}
+
+For an element $\sigma$ with a small conjugacy class the group is close to $C(\sigma)$. If $\sigma$ is central, then $G = C(\sigma)$. If the class has two elements, $\{\sigma, - \sigma\}$ or $\{ g,g^{- 1}\}$, then $G = C(\sigma).2$. In both cases $C(\sigma)$ maps to the automorphism groups of the fixed lattice $F = L^{\sigma}$ and of its orthogonal complement $K$, and its image consists of the pairs that preserve the gluing (Proposition~\ref{p1:Proposition:4.1}). The profiles of Appendix~\ref{app:group-methods} record, for an involution $\sigma \neq \pm 1$ in a smallest conjugacy class, the lattices $F$ and $K$, their automorphism groups and the images of $C(\sigma)$ \calcref{A5}. We describe the cases in which one of these images explains $G$, and give examples; the profiles of all lattices for which they were computed are in the computation record \cite{CR}.
+
+\textbf{Central involutions of type $(8,24)$.} Here the component of rank 8 is $\sqrt{2}E_{8}$, and $C(\sigma) = G$. By \S\ref{p1:sec:4.1.3}, type $(8, 24)$ every $v \in \operatorname{Aut} K$, for the component $K$ of rank 24, extends to exactly two elements of $C(\sigma)$. So $G \rightarrow \operatorname{Aut} K$ is onto with kernel $\{ 1, - \sigma\}$, the two elements acting trivially on $K$ (on which $\sigma$ acts as $- 1$), and $|G| = 2|\operatorname{Aut} K|$. The group of $L$ is the group of its component of rank 24. The type $(8,24)$ therefore needs no further explanation: the group of $L$ is twice the group of its component of rank 24.
+
+\textbf{Central involutions of type $(16,16)$ with $F \cong K$.} Here $C(\sigma)=G$ maps to $\operatorname{Aut}F$, but the image can be very small. For \lbl{32.16384.24.1.1}, $F$ is the component of Table~\ref{p1:tab:6} with $(s,\delta) = (14,0)$, discriminant group $2^{14}$ and $|\operatorname{Aut} F| = 53\,271\,016\,243\,200$, and the image of $G$ has order $4\,096$; for \lbl{32.4096.20.4.1} and \lbl{32.8192.20.4.1}, $F$ is the component with $(s,\delta) = (16,1)$, with the same $|\operatorname{Aut} F|$, and the index of the image is again more than $10^{10}$. For \lbl{32.2048.16.14.1}, $F$ is the component with $(s,\delta) = (12,1)$, with $|\operatorname{Aut} F| = 754\,974\,720$, and the image of $G$ has order $1\,024$ and index $737\,280$; for \lbl{32.262144.24.2.1} and \lbl{32.589824.24.3.1}, $F$ is the component with $(s,\delta)=(12,0)$, with $|\operatorname{Aut} F| = 195\,689\,447\,424$, and the images have orders $32\,768$ and $73\,728$ \calcref{A5}. In these lattices the group is not that of a component but that of the gluing.
+
+\textbf{A central involution of type $(12,20)$.} For \lbl{32.5760.12.76.1} the image of $G$ in the automorphism group of the component of rank 20 (determinant $2^{12}$, $|\operatorname{Aut}| = 2\,880$) is the whole group.
+
+\textbf{A central $g$ with $g^{2} = - 1$.} If $g\in\Aut L$ is central with $g^{2}=-1$, then $L$ is a Hermitian lattice of rank 16 over ${\mathbb{Z}}\lbrack i\rbrack$ with $i$ acting as $g$. Every automorphism commutes with $g$, so $\operatorname{Aut} L$ is the unitary group $U(L)$ of this Hermitian lattice. Examples are the groups $2^{8}.( S_{3} \times S_{3} )$ for \lbl{32.9216.16.36.1}, $2^{6}.S_{5}$ for \lbl{32.7680.20.1.1} and \lbl{32.7680.12.16.1}, and $( 2^{6} \times 3 ).D_{12}$ for \lbl{32.2304.16.24.1}, where the dots denote extensions with the given orders and quotients; for \lbl{32.19584.10.7344.1} the group has the non-abelian chief factor $L_{2}(17)$ and index $2$ over $F^{\ast}(G)$. The two groups $2^{6}.S_{5}$ are not isomorphic: $O_{2}(G)$ is elementary abelian for the first and has centre of order 4 and Frattini subgroup of order 2 for the second.
+
+\subsubsection{Names of some groups}\label{p2:sec:4.4}
+
+Table~\ref{p2:tab:7a} lists the names that we confirmed by an explicit isomorphism. In each case GAP's \texttt{IsomorphismGroups} returned a map onto a group given by name, and we checked that the map is a bijective homomorphism \calcref{A6}. Sixteen names were confirmed. For two groups every candidate we tried was rejected. For \lbl{32.2880.12.36.1} the group $G$ is not isomorphic to $C_{2} \times \operatorname{Aut}( A_{6} )$, $C_{2}^{2} \times S_{6}$, $C_{2}^{2} \times \operatorname{PGL}(2,9)$ or $C_{4} \times S_{6}$. For \lbl{32.5760.12.76.1} it is not isomorphic to $C_{2}^{2} \times \operatorname{Aut}( A_{6} )$, $D_{8} \times S_{6}$, $C_{2}^{3} \times S_{6}$ or $C_{2} \times C_{4} \times S_{6}$. In both, $E(G) = A_{6}$.
+
+{\small
+\begin{longtable}{lll}
+\caption{Group names confirmed by explicit isomorphisms \calcref{A6}. $E$ is the layer, $R$ the solvable radical; $\operatorname{SL}(2,9) \circ \operatorname{SL}(2,9)$ is the central product with the central elements $- 1$ identified.}\label{p2:tab:7a}\\
+\toprule
+\textrm{lattice} & \textrm{group} & \textrm{isomorphic to} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{lattice} & \textrm{group} & \textrm{isomorphic to} \\
+\midrule
+\endhead
+\lbl{32.23328.12.9.1}, \lbl{32.2592.12.36.1} & $G/F^{\ast}$ & $\operatorname{GL}(2,3)$ \\
+\lbl{32.24000.12.25.1} & $G$ & $C_{2} \times \text{ AGL}(2,5)$ \\
+\lbl{32.4896.10.8568.1} & $G$ & $\operatorname{SL}(2,17)$ \\
+\lbl{32.53084160.20.432.1} & $G/F^{\ast}$ & $\text{GO}_{6}^{- (2)} \cong W( E_{6} )$ \\
+\lbl{32.207360.20.27.1} & $E$; $G/R$ & $U_{4}(2)$; $\text{GO}_{6}^{- (2)}$ \\
+\lbl{32.2016.12.126.1}; \lbl{32.51840.12.810.1} & $E$ & $\operatorname{SL}(2,7)$; $\operatorname{SL}(2,5)$ \\
+\lbl{32.2073600.12.720.1} & $E$ & $\operatorname{SL}(2,9) \circ \operatorname{SL}(2,9)$ \\
+\lbl{32.4032.15.28.1} & $E$ & $L_{2}(7)$ \\
+\lbl{32.7680.20.1.1}, \lbl{32.7680.12.16.1} & $G/F^{\ast}$ & $S_{5}$ \\
+\lbl{32.368640.14.240.1} & $G/F^{\ast}$ & $S_{5} \times S_{3}$ \\
+\lbl{32.10368.14.216.1} & $G/F^{\ast}$ & $D_{8} \times S_{3}$ \\
+\lbl{32.975175680.32.1.1} & $G/F^{\ast}$ & $L_{2}(31)$ \\
+\bottomrule
+\end{longtable}
+}
+
+\subsubsection{Two copies of one lattice of rank 16 in the genus $\text{II}_{16}( 3^{+ 8} )$}\label{p2:sec:4.6}
+
+The lattice $L$ = \lbl{32.2073600.12.720.1}, with $|\operatorname{Aut} L| = 2^{10}3^{4}5^{2}$, has no small conjugacy class: no conjugacy class of an element other than $\pm 1$ has fewer than 160 elements. Its layer is $E(G) \cong \operatorname{SL}(2,9) \circ \operatorname{SL}(2,9)$, of order $259\,200$, with $E/Z(E) \cong A_{6} \times A_{6}$, since $\operatorname{SL}(2,9)/\{ \pm 1 \} \cong A_{6}$, and $G/F^{\ast}(G) \cong 2^{3}$, the group $\lbrack 8,5\rbrack$ of the Small Groups Library \calcref{A2}. The structure of $L$ is seen from $E$ \calcref{A9}.
+
+\begin{itemize}
+\item Restricted to either factor $\operatorname{SL}(2,9)$, the character of ${\mathbb{Q}}^{32} \otimes {\mathbb{C}}$ is four times the sum of the two irreducible characters of degree 4. Restricted to $E$ it is the sum of two irreducible characters of degree 16. An irreducible representation of a central product is a tensor product of irreducible representations of the factors, so ${\mathbb{Q}}^{32} = V \oplus V'$ with $V$ and $V'$ of dimension 16, each the tensor product of a 4-dimensional representation of one factor with a 4-dimensional representation of the other.
+\item The commutant $\operatorname{End}_{E}( {\mathbb{Q}}^{32} )$ has dimension 2, and the eigenspaces of a non-scalar element are $V$ and $V'$. The sublattices $U = L \cap V$ and $U' = L \cap V'$ have rank 16, determinant $3^{8}$, discriminant group $3^{8}$, minimum 4 and $|\operatorname{Aut}| = 1\,036\,800$, and they are isometric: we found an isometry with bliss and checked it in integers. Both are isometric to the class with $|\operatorname{Aut}| = 1\,036\,800$, the only one with this order among the 163 classes of the genus $\text{II}_{16}( 3^{+ 8} )$ Appendix~\ref{p1:sec:B.4}, Table~\ref{p1:tab:B4} (number 158, counted from 0, among the classes of the entry of \texttt{genera\_F} with $p = 3$, $f = 16$, $s = 8$ in the certificate \texttt{odd-prime-masses.json} of \cite{P1}).
+\item Hence $L$ is obtained by gluing two copies of $U$ along their discriminant groups $3^{8}$, and $U \oplus U'$ has index $3^{8}$ in $L$. The lattice $A_{2} \otimes E_{8}$ is in the same genus, with $|\operatorname{Aut}| = 4\,180\,377\,600$, but it is not $U$.
+
+\end{itemize}
+

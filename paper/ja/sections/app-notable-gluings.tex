@@ -1,0 +1,82 @@
+% source-sha256: 7acb8f72c483ba63cdf166d9cfc7b645f7cb661b0cf8b786a3e701b093894731
+% 付録の本文の日本語直訳。
+\subsection{階数16の1つの格子の4つの貼り合わせ}\label{p2:sec:5}\label{p2:s5}
+
+階数16の1つの格子 $F_{16}$ の2つのコピーを貼り合わせて32次元の極値格子を作る4通りの方法は、240個の剰余類 $O(q)/\overline{G}$ の上の $\operatorname{Sp}(6,2)$ の軌道だけが異なること（定理~\ref{p2:Theorem:5.1}）、そしてこれがそれらの4つの自己同型群を一度に説明することを示す。4つのうち2つは符号格子、1つは Hurwitz 格子であり、4つ目は我々の読んだ文献には見いだしていない。
+
+$F_{16}$ を $(s,\delta) = (10,1)$ である階数16の成分とする（\S\ref{p1:sec:4.1.3}、表~\ref{p1:tab:6}）。それは、これらの不変量を持つ $\mathcal{M}(16)$ の唯一の類である。（\S\ref{p1:sec:4} の文字 $F,K$ は対の2つの成分を表す。$F_{16}$ は特定の1つの格子の名前である。）格子 $F_{16}$ は階数16、判別群 $2^{10}$、最小値4を持ち、表~\ref{p1:tab:6} と一致して $|\operatorname{Aut} F_{16}| = 743\,178\,240 = 2^{9} \cdot 1\,451\,520$ である。$\operatorname{Aut} F_{16}$ の構造を決定する \calcref{A5}。$O_{2}( \operatorname{Aut} F_{16} )$ は位数 $2^{9}$、型 $+$ の超特殊群であり、商は $\operatorname{Sp}(6,2)$ に同型である。GAP の \texttt{IsomorphismGroups} が $\operatorname{Sp}(6,2)$ の上への同型写像を返し、我々はそれが全単射な準同型であることを検査した。よって $\operatorname{Aut} F_{16} = 2_{+}^{1 + 8}.\operatorname{Sp}(6,2)$ である。\S\ref{p1:sec:4.1.3} の型 $(16,16)$ の成分の組のうち、$F \cong K \cong F_{16}$ であるものはちょうど1つある。その貼り合わせはちょうど4つの両側剰余類をなし、すべて極値的である。質量の和が \eqref{p1:eq:4.1} の右辺になるので、一覧は完全である \calcref{C4}。
+
+\begin{figure}[ht]
+\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1pt,y=-1pt,every node/.style={font=\tiny,align=center}]
+\def\u{1.45}% points per unit (240 points in 348pt)
+\node[anchor=north west,text width=348pt,align=left,font=\scriptsize] at (0,0) {240個の点 $O(q)/\overline{G}$。ここで $\overline{G}=\operatorname{Aut}F_{16}/\{\pm1\}$ である。$\overline{G}$ の部分群 $2^{8}$ は自明に作用し、$\operatorname{Sp}(6,2)$ は4つの軌道を持つ（長さに比例して描いた）};
+\fill[black!80] (0,24) rectangle (1*\u,38);
+\fill[blue!35] (1*\u,24) rectangle (57*\u,38);
+\fill[green!30] (57*\u,24) rectangle (120*\u,38);
+\fill[orange!35] (120*\u,24) rectangle (240*\u,38);
+\foreach \m/\i in {0.5/0,29/1,88.5/2,180/3} {\draw[black!60] (\m*\u,38) -- (41+88*\i,62);}
+\foreach \l/\st/\lab/\prev/\c [count=\i from 0] in {
+  1/{$\operatorname{Sp}(6,2)$}/{32.91321742131200.32.135.1}/{符号格子}/1\,486\,356\,480,
+  56/{$U_{4}(2)$}/{32.53084160.20.432.1}/{読んだ文献にない}/26\,542\,080,
+  63/{$2^{5}:S_{6}$}/{32.1509949440.32.1.1}/{符号格子}/23\,592\,960,
+  120/{$G_{2}(2)$}/{32.74317824.16.810.1}/{Hurwitz 格子}/12\,386\,304} {
+  \node[draw,black!60,text=black,anchor=north west,text width=76pt,minimum height=74pt] at (88*\i,62)
+    {\textbf{軌道の長さ} $\ell=\l$\\ 点の固定群 \st\\ \expandafter\lbl\expandafter{\lab}\\ (\prev)\\ $|C(\sigma)|=2|\operatorname{Aut}F_{16}|/\ell$\\ $=\c$};
+}
+\end{tikzpicture}}
+\caption{定理~\ref{p2:Theorem:5.1} の図示。240個の点の上の $\operatorname{Sp}(6,2)$ の各軌道は、$F_{16}$ とそれ自身との貼り合わせの1つの両側剰余類、すなわち、$L^{\sigma}\cong F_{16}$ である対合 $\sigma$ を持つ1つの極値格子 $L=F_{16}\oplus_{\varphi}F_{16}$ である。軌道が短いことは中心化群が大きいことを意味する。$|C(\sigma)|=2|\operatorname{Aut}F_{16}|/\ell$ であり、$\operatorname{Sp}(6,2)$ における $C(\sigma)$ の像は軌道の点の固定群である。軌道の長さの和が240なので、$1/|C(\sigma)|$ の4つの値の和は \eqref{p1:eq:4.1} の右辺になる。}\label{p2:fig:1}
+\end{figure}
+
+\begin{theorem}\label{p2:Theorem:5.1}
+$\overline{G} = \operatorname{Aut} F_{16}/\{ \pm 1 \} \cong 2^{8}.\operatorname{Sp}(6,2)$ とし、$F_{16}$ の判別形式 $q$ に作用させる。このとき $\left\lbrack O(q):\overline{G} \right\rbrack = 240$ であり、正規部分群 $2^{8}$ は $O(q)/\overline{G}$ に自明に作用し（$\overline{G}$ は左からの積で作用する）、$\operatorname{Sp}(6,2)$ はこの240個の点の上に、長さ $\ell = 1,56,63,120$ の4つの軌道を持つ。4個の極値格子 $L = F_{16} \oplus_{\varphi}F_{16}$ は4つの軌道に対応し、$L^{\sigma} \cong F_{16}$ である対合 $\sigma$ に対し
+
+\[
+|C(\sigma)| = 2|\operatorname{Aut} F_{16}|/\ell.
+\]
+
+である。$\operatorname{Sp}(6,2)$ における $C(\sigma)$ の像は、軌道の点の固定群である。すなわち $\operatorname{Sp}(6,2)$, $U_{4}(2)$, $2^{5}:S_{6}$, $G_{2}(2)$ である。
+\end{theorem}
+
+\emph{証明の方針。} 組 $( F_{16},F_{16} )$ に対する命題~\ref{p1:Proposition:4.1}(ii) の両側剰余類を、240個の点、すなわち $O(q)$ における $\overline{G}$ の剰余類の上の群の軌道に置き換える。位数4の核を除いて、中心化群 $C(\sigma)$ は点の固定群であり、これが $|C(\sigma)| = 2|\operatorname{Aut} F_{16}|/\ell$ を与える。\S\ref{p1:sec:4.1} の一覧には4つの両側剰余類があり、その中心化群から得られる軌道の長さの和は240なので、これらがすべての軌道である。最後に、正規部分群 $2^{8}$ は各軌道の1点を、したがってすべての点を固定するので、作用は $\operatorname{Sp}(6,2)$ の作用である。
+
+\begin{proof}
+$h = \sigma$、$F \cong K \cong F_{16}$、$G_{F} = \operatorname{Aut} F$、$G_{K} = \operatorname{Aut} K$ として、命題~\ref{p1:Proposition:4.1} の記法を使う。$\operatorname{Aut} F_{16} \rightarrow O(q)$ の核は $\{ \pm 1\}$ なので \calcref{C4}（証明書 \texttt{involution-gluing-masses.json} の組 \texttt{16-16-s10d1}）、${\overline{G}}_{F} \cong \operatorname{Aut} F_{16}/\{ \pm 1\} = \overline{G}$ であり、その位数は $371\,589\,120$ である。$K$ についても同様である。$|O(q)| = 89\,181\,388\,800$ なので \calcref{C4}（その証明書の同じ組について記録されている）、$\left\lbrack O(q):\overline{G} \right\rbrack = 240$ を得る。
+
+\emph{軌道としての両側剰余類。} $\varphi_{0} \in \operatorname{Iso}( q_{F}, - q_{K} )$ を固定する。このとき $\varphi \mapsto \psi = \varphi_{0}^{- 1}\varphi$ は全単射 $\operatorname{Iso}( q_{F}, - q_{K} ) \rightarrow O( q_{F} )$ であり、$\overline{v}\varphi{\overline{u}}^{- 1}$ は $( \varphi_{0}^{- 1}\overline{v}\varphi_{0} )\psi{\overline{u}}^{- 1}$ に対応する。よって命題~\ref{p1:Proposition:4.1}(ii) の両側剰余類は、両側剰余類 $\mathcal{H}\backslash O(q)/\overline{G}$ に対応する。ここで $\mathcal{H} = \varphi_{0}^{- 1}{\overline{G}}_{K}\varphi_{0}$ は位数 $|\overline{G}|$ の $O(q)$ の部分群である。これらはさらに、240個の剰余類 $O(q)/\overline{G}$ の上の $\mathcal{H}$ の軌道に対応する。$\mathcal{H}$ における $\psi\overline{G}$ の固定群は $\mathcal{H} \cap \psi\overline{G}\psi^{- 1}$ であり、$\ell$ をその軌道の長さとすると、その位数は $|\mathcal{H}|/\ell$ である。
+
+\emph{$\varphi$ の固定群。} 命題~\ref{p1:Proposition:4.1}(iii) により $C(\sigma) \cong \operatorname{Stab}(\varphi)$ である。写像 $\operatorname{Stab}(\varphi) \rightarrow {\overline{G}}_{F}$, $(u,v) \mapsto \overline{u}$ の核は位数4の $\{ \pm 1\} \times \{ \pm 1\}$ である。実際、$\overline{u} = 1$ ならば $\overline{v} = 1$ であり、$\operatorname{Aut} F \rightarrow {\overline{G}}_{F}$ と $\operatorname{Aut} K \rightarrow {\overline{G}}_{K}$ の核は $\{ \pm 1\}$ である。その像は $\{\overline{u} \in \overline{G}:\varphi\overline{u}\varphi^{- 1} \in {\overline{G}}_{K}\}$ である。$\varphi\overline{u}\varphi^{- 1} = \varphi_{0}( \psi\overline{u}\psi^{- 1} )\varphi_{0}^{- 1}$ なので条件は $\psi\overline{u}\psi^{- 1} \in \mathcal{H}$ であり、したがって像は $\overline{G} \cap \psi^{- 1}\mathcal{H}\psi = \psi^{- 1}( \mathcal{H} \cap \psi\overline{G}\psi^{- 1} )\psi$、すなわち上の固定群の $\psi$ による共役である。特にその位数は $|\mathcal{H}|/\ell$ である。よって
+
+\[
+|C(\sigma)| = 4|\mathcal{H}|/\ell = 4|\overline{G}|/\ell = 2|\operatorname{Aut} F_{16}|/\ell.
+\]
+
+\emph{4つの軌道。} \calcref{C4} により、両側剰余類はちょうど表~\ref{p2:tab:8} の4つの類である。それらの $|C(\sigma)|$ の値は $\ell = 1,56,63,120$ を与え、その和は240なので、これらがすべての軌道である。長さ1の軌道は \lbl{32.91321742131200.32.135.1} のものである。$\psi_{1}$ がそれに対応するならば $\mathcal{H} \subseteq \psi_{1}\overline{G}\psi_{1}^{- 1}$ であり、2つの群は同じ位数を持つので $\mathcal{H} = \psi_{1}\overline{G}\psi_{1}^{- 1}$ である。$\varphi_{0}$ を $\varphi_{0}\psi_{1}$ で置き換えて $\mathcal{H} = \overline{G}$ と仮定してよい。すると軌道は $O(q)/\overline{G}$ の上の $\overline{G}$ の軌道であり、$\varphi$ の軌道は $\psi\overline{G}$ の軌道である。このとき各 $\varphi$ に対し、$\overline{G}$ における $C(\sigma)$ の像は $\overline{G} \cap \psi^{- 1}\overline{G}\psi$、すなわち（$\psi\overline{G}$ ではなく）点 $\psi^{- 1}\overline{G}$ の固定群である。それは $\overline{G}$ において指数 $\ell$ を持つので、$\psi^{- 1}\overline{G}$ の軌道の長さも $\ell$ である。4つの長さ $1,56,63,120$ は互いに異なるので、それは $\psi\overline{G}$ の軌道である。よって $\overline{G}$ における $C(\sigma)$ の像は、$\varphi$ の軌道の点の固定群である。次に、$O_{2}( \overline{G} ) = 2^{8}$ は $\overline{G}$ において正規である。それは $- 1$ を含む $O_{2}( \operatorname{Aut} F ) = 2_{+}^{1 + 8}$ の像である。この像は位数 $2^{8}$ の正規2部分群であり、商 $\operatorname{Sp}(6,2)$ は単純だからである。それは4つの軌道のそれぞれの点の固定群に含まれる。実際、\lbl{32.91321742131200.32.135.1} では固定群は $\overline{G}$ の全体であり、残る3個の格子では $\operatorname{Aut} F$ における $C(\sigma)$ の像が $O_{2}( \operatorname{Aut} F )$ を含むので \calcref{A5}、$\overline{G}$ における $C(\sigma)$ の像、すなわち上により軌道の点の固定群であるものは、$2^{8}$ を含む。$\overline{G}$ の正規部分群 $N$ が点 $x$ を固定するならば、すべての $g \in \overline{G}$ に対し $N = gNg^{- 1}$ は $gx$ を固定する。よって $2^{8}$ は4つの軌道のすべての点、すなわち240個すべての点を固定する。それは自明に作用し、作用は $\overline{G}/2^{8} \cong \operatorname{Sp}(6,2)$ を経由する。$2^{8}$ はすべての点の固定群に含まれるので、$\operatorname{Sp}(6,2)$ における点の固定群は、$\overline{G}$ におけるその固定群の像である。したがって、述べたとおり、$\operatorname{Sp}(6,2)$ における $C(\sigma)$ の像は $\varphi$ の軌道の点の固定群である。これらの像は、明示的な同型写像によって、指数 $1,56,63,120$ の $\operatorname{Sp}(6,2)$, $U_{4}(2)$, $2^{5}:S_{6}$, $G_{2}(2)$ と同定した \calcref{A5}。
+
+検算として、$\sum 1/|C(\sigma)| = \sum\ell/( 4|\overline{G}| ) = 240/1\,486\,356\,480$ であり、これは \eqref{p1:eq:4.1} の右辺 $|O(q)|/|\operatorname{Aut} F_{16}|^{2}$ に等しい。
+\end{proof}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.27\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.2\linewidth}r>{\raggedright\arraybackslash\hspace{0pt}}p{0.17\linewidth}r}
+\caption{$F_{16}$ の2つのコピーの4つの貼り合わせ。}\label{p2:tab:8}\\
+\toprule
+\textrm{格子} & \textrm{文献} & \textrm{$|C(\sigma)|$} & \textrm{像： $\operatorname{Sp}(6,2)$} & \textrm{$\ell$} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{格子} & \textrm{文献} & \textrm{$|C(\sigma)|$} & \textrm{像： $\operatorname{Sp}(6,2)$} & \textrm{$\ell$} \\
+\midrule
+\endhead
+\lbl{32.91321742131200.32.135.1} & 符号格子 \cite{KV89} & $1\,486\,356\,480$ & $\operatorname{Sp}(6,2)$ & 1 \\
+\lbl{32.53084160.20.432.1} & --- & $26\,542\,080$ & $U_{4}(2) \cong \text{ PSp}(4,3)$ & 56 \\
+\lbl{32.1509949440.32.1.1} & 符号格子 \cite{KV89}, \cite{KN93} & $23\,592\,960$ & $2^{5}:S_{6}$ & 63 \\
+\lbl{32.74317824.16.810.1} & Hurwitz \cite{BN97} & $12\,386\,304$ & $G_{2}(2)$ & 120 \\
+\bottomrule
+\end{longtable}
+}
+
+\textbf{4つ目の格子。} $L$ = \lbl{32.53084160.20.432.1} では、$\sigma$ の類は $\{\sigma, - \sigma\}$ なので $|G:C(\sigma)| = 2$ であり、$C(\sigma)$ の外の元は $F$ と $K$ を入れ替える。群は $G = O_{2}(G).\text{ GO}_{6}^{- (2)}$ である。ここで $F^{\ast}(G) = O_{2}(G)$ は、位数 $2^{10}$、位数4の中心、位数2の Frattini 部分群を持ち、$G/O_{2}(G)$ は位数 $51\,840$ の直交群全体 $\text{GO}_{6}^{- (2)} \cong W( E_{6} )$ に同型である（明示的な同型写像 \calcref{A6}）。その主組成因子は上から $2,\operatorname{U}_{4}(2),2^{8},2,2$ であり、$G/O_{2}(G)$ は因子 $2^{8}$ に忠実かつ絶対既約に作用する。表示は補題~\ref{p2:Lemma:2.3} の「根基と商」の場合によって証明される。最小ベクトルは長さ $1\,728$, $2\,304$, $34\,560$, $34\,560$, $73\,728$ の5つの軌道をなす。
+
+\textbf{注意。} 固定群 $2^{5}:S_{6}$（指数63）と $U_{3}(3):2 = G_{2}(2)$（指数120）は $\operatorname{Sp}(6,2) = S_{6}(2)$ の極大部分群である。固定群 $U_{4}(2)$ は、指数28の極大部分群 $U_{4}(2):2 \cong W( E_{6} )$ の、指数2の交換子群である \cite[$S_{6}(2)$]{ATLAS}。極大部分群の一覧は GAP の指標表ライブラリとも照合した \calcref{A16}。240個の点は剰余類 $O(q)/\overline{G}$ である。それらを、$U_{3}(3)$ の240個の剰余類の上の $\operatorname{Sp}(6,2)$ の作用と混同してはならない。後者は非原始的である。
+

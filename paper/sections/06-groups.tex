@@ -1,0 +1,134 @@
+% Section 6.  The automorphism groups of the lattices of the list.  Results: not needed for the main theorems.
+\section{The automorphism groups}\label{sec:groups}
+
+Figure~\ref{fig:aut-orders} shows the orders of the automorphism groups over the whole list. The groups of the NTALs are almost all small: $129\,752$ of the $143\,329$ have order~$4$, and the number of lattices falls by a factor of about~$15$ from the orders $4$ to $7$ to the orders $8$ to $15$, and more slowly after that. Only thirteen lattices have $|\Aut L|\ge2^{20}$, among them $\mathrm{BW}_{32}$ with $|\Aut L|\approx4.8\times10^{16}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.95\linewidth,height=5.2cm,ymode=log,ybar,bar width=2.2pt,
+  xmin=0,xmax=56,ymin=0.5,ymax=3e7,xlabel={$j$, where $2^{j}\le|\Aut L|<2^{j+1}$},ylabel={number of lattices},
+  xtick={1,5,10,15,20,25,30,35,40,45,50,55},log origin=infty,tick label style={font=\footnotesize},
+  label style={font=\footnotesize},axis x line*=bottom,axis y line*=left,ymajorgrids,grid style={black!12}]
+\addplot[fill=black!55,draw=none] coordinates {(1,10900939) (2,132060) (3,8703) (4,1577) (5,495) (6,183) (7,106) (8,77) (9,31) (10,24) (11,15) (12,11) (13,10) (14,9) (15,3) (16,1) (17,4) (18,5) (19,2) (20,3) (24,1) (25,2) (26,1) (29,1) (30,2) (33,1) (46,1) (55,1)};
+\end{axis}
+\end{tikzpicture}
+\caption{The orders of the automorphism groups of the $11\,044\,268$ extremal even unimodular lattices of dimension~$32$, in dyadic bins, on a logarithmic scale. The bar at $j=1$ is the $10\,900\,939$ TALs ($|\Aut L|=2$); every other bar is NTALs. The largest order is that of $\mathrm{BW}_{32}$ ($j=55$). Empty bins have no bar.}\label{fig:aut-orders}
+\end{figure}
+
+\subsection{How the groups are known}\label{sec:groups-how}
+For a TAL, $\Aut L=\{\pm1\}$ by Theorem~\ref{thm:nontrivial}. For an NTAL, Section~\ref{sec:pairs-to-lattices} sorts $S$ into three parts: (a) the $12\,546$ lattices with an element of odd prime order or an involution $\sigma\neq\pm1$ that is not trivial, (b) the $67\,284$ lattices with $\Aut L\cong C_2\times C_2$, and (c) the $63\,499$ lattices whose group is a cyclic or generalized quaternion $2$-group. In (b) and (c) the group is determined by finite group theory from the lists of structures (Propositions~\ref{p1:Proposition:6.4} and~\ref{p1:Proposition:6.5}).
+
+In (a) the group is computed from the Gram matrix \calcref{C1}, and the computation gives the exact group, not only a subgroup. Fix a minimal vector $x$. Every automorphism fixing $x$ permutes the minimal vectors $y$ with $(x,y)=2$, which span $L\otimes\mathbb{Q}$, and is determined by that permutation; so the stabilizer of $x$ is the group of automorphisms of the coloured graph on these vectors (computed with bliss \cite{JK07}) whose rational extension preserves $L$ (decided in GAP \cite{GAP} as the stabilizer of the subgroup $L/M$, where $M$ is the span of the vertices). Then every minimal line $\pm y$ is tested as an image of $\pm x$: an isometry of $L$ taking $x$ to $y$ exists if and only if one of the isomorphisms between the two graphs extends to an isometry preserving $L$, which is again a finite problem in GAP. Since every line is tested, the orbit of $\pm x$ is determined exactly, and $|\Aut L|=2\,|\text{orbit of }\pm x|\cdot|\Aut(L)_x|$. The details are in \S\ref{p1:sec:7.1}. Each order agrees with the order of the permutation group that the generators induce on the $146\,880$ minimal vectors, computed by GAP.
+
+\subsection{The distribution of the groups}\label{p2:sec:3}\label{p2:s3}
+Tables~\ref{p2:tab:2}--\ref{p2:tab:7} describe the groups of all $143\,329$ NTALs. The orders and the parts (a), (b), (c) are those of Section~\ref{sec:pairs-to-lattices}, and they agree order by order with Table~\ref{p1:tab:9} \calcref{A13}. The names of groups are GAP's \texttt{StructureDescription}, a description and not a proof of isomorphism; how the structure of each group was determined is described in Appendix~\ref{app:group-methods}. In the data \cite{Data} the row of every NTAL gives generators of the group, which determine it. Where they are known, the row also gives the number in the Small Groups Library, which determines the isomorphism type, and the name by \texttt{StructureDescription}; $19$ rows, all with $|\Aut L|\ge196\,608$, have neither, and there the group is given by the generators alone.
+
+{\small
+\begin{longtable}{rrrrrrrr}
+\caption{Number of NTALs by $|\operatorname{Aut} L|$ and by the part of Section~\ref{sec:pairs-to-lattices} (a: an element of odd prime order or a non-trivial involution; b: $\Aut L\cong C_2\times C_2$; c: a cyclic or generalized quaternion $2$-group), read down the columns. The orders above $2\,000$ are collected in the last row; they are shown in Figure~\ref{fig:aut-orders}. Order by order the three columns add up to Table~\ref{p1:tab:9}. In b the group is $C_{2} \times C_{2}$ throughout; in c it is $C_{4}$ at order 4, and $C_{2^{n}}$ or $Q_{2^{n}}$ at the higher orders, with the numbers of Table~\ref{p1:tab:8}.}\label{p2:tab:2}\\
+\toprule
+\textrm{$|\operatorname{Aut} L|$} & \textrm{a} & \textrm{b} & \textrm{c} & \textrm{$|\operatorname{Aut} L|$} & \textrm{a} & \textrm{b} & \textrm{c} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{$|\operatorname{Aut} L|$} & \textrm{a} & \textrm{b} & \textrm{c} & \textrm{$|\operatorname{Aut} L|$} & \textrm{a} & \textrm{b} & \textrm{c} \\
+\midrule
+\endhead
+$4$ &  & $67\,284$ & $62\,468$ & $224$ & $1$ &  &  \\
+$6$ & $2\,308$ &  &  & $240$ & $3$ &  &  \\
+$8$ & $7\,055$ &  & $968$ & $256$ & $27$ &  &  \\
+$10$ & $6$ &  &  & $288$ & $19$ &  &  \\
+$12$ & $674$ &  &  & $320$ & $2$ &  &  \\
+$16$ & $1\,233$ &  & $55$ & $324$ & $1$ &  &  \\
+$18$ & $4$ &  &  & $384$ & $21$ &  &  \\
+$20$ & $13$ &  &  & $432$ & $2$ &  &  \\
+$24$ & $272$ &  &  & $480$ & $5$ &  &  \\
+$32$ & $284$ &  & $6$ & $512$ & $12$ &  &  \\
+$36$ & $17$ &  &  & $576$ & $3$ &  &  \\
+$40$ & $23$ &  &  & $672$ & $1$ &  &  \\
+$48$ & $163$ &  &  & $768$ & $10$ &  &  \\
+$54$ & $2$ &  &  & $800$ & $1$ &  &  \\
+$64$ & $110$ &  & $2$ & $864$ & $1$ &  &  \\
+$72$ & $17$ &  &  & $896$ & $1$ &  &  \\
+$80$ & $5$ &  &  & $960$ & $2$ &  &  \\
+$96$ & $39$ &  &  & $1\,024$ & $7$ &  &  \\
+$108$ & $2$ &  &  & $1\,152$ & $5$ &  &  \\
+$120$ & $8$ &  &  & $1\,440$ & $2$ &  &  \\
+$128$ & $61$ &  &  & $1\,536$ & $6$ &  &  \\
+$144$ & $11$ &  &  & $1\,728$ & $2$ &  &  \\
+$160$ & $3$ &  &  & $1\,920$ & $1$ &  &  \\
+$192$ & $23$ &  &  & $>2\,000$ & $74$ &  &  \\
+$216$ & $4$ &  &  &  &  &  &  \\
+\bottomrule
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{rrr>{\raggedright\arraybackslash\hspace{0pt}}p{0.561\linewidth}}
+\caption{Isomorphism types of $\operatorname{Aut} L$ for the NTALs of part (a): the number of lattices, the number of distinct groups, and the most frequent group, with its identifier in the Small Groups Library \cite{BEO02} and its number of lattices. Only the orders with at least $100$ lattices are shown; the group of every NTAL is in the data \cite{Data}.}\label{p2:tab:3}\\
+\toprule
+\textrm{$|\operatorname{Aut} L|$} & \textrm{lattices} & \textrm{groups} & \textrm{most frequent group} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{$|\operatorname{Aut} L|$} & \textrm{lattices} & \textrm{groups} & \textrm{most frequent group} \\
+\midrule
+\endhead
+$6$ & $2\,308$ & $1$ & \texttt{[6,2]} \texttt{C6} \\
+$8$ & $7\,055$ & $3$ & \texttt{[8,2]} \texttt{C4 x C2} ($3\,737$) \\
+$12$ & $674$ & $4$ & \texttt{[12,4]} \texttt{D12} ($278$) \\
+$16$ & $1\,233$ & $12$ & \texttt{[16,3]} \texttt{(C4 x C2) : C2} ($283$) \\
+$24$ & $272$ & $12$ & \texttt{[24,5]} \texttt{C4 x S3} ($61$) \\
+$32$ & $284$ & $30$ & \texttt{[32,22]} \texttt{C2 x ((C4 x C2) : C2)} ($72$) \\
+$48$ & $163$ & $29$ & \texttt{[48,30]} \texttt{A4 : C4} ($25$) \\
+$64$ & $110$ & $48$ & \texttt{[64,60]} \texttt{(C2 x ((C4 x C2) : C2)) : C2} ($10$) \\
+\bottomrule
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{lr}
+\caption{Coarse structure of $\operatorname{Aut} L$ over the $143\,329$ NTALs.}\label{p2:tab:4}\\
+\toprule
+\textrm{class of groups} & \textrm{lattices} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{class of groups} & \textrm{lattices} \\
+\midrule
+\endhead
+2-groups & $139\,582$ \\
+solvable, not 2-groups & $3\,702$ \\
+non-solvable & $45$ \\
+\bottomrule
+\end{longtable}
+}
+
+The $45$ non-solvable groups all lie in (a). Table~\ref{p2:tab:7} lists their non-abelian simple sections. Each of these groups has exactly one non-abelian chief factor, and it is simple except for two lattices: $A_{6}^{2}$ for \lbl{32.2073600.12.720.1} and $A_{5}^{4}$ for \lbl{32.1244160000.14.10800.1}. The groups of order at most $2\,000$ among them are: of order $120$, $\operatorname{SL}(2,5)$ (two lattices) and $C_{2} \times A_{5}$; of order $240$, $A_{5}:C_{4}$ and $C_{4} \times A_{5}$; of order $480$, $C_{4} \times S_{5}$ (two lattices), $C_{2} \times ( \operatorname{SL}(2,5):C_{2} )$, $A_{5} \times D_{8}$ and $C_{2}^{2} \times S_{5}$; of order $960$, $A_{5}:( C_{4}:C_{4} )$ and $\operatorname{SL}(2,5):( C_{4} \times C_{2} )$; of order $1\,440$, $S_{3} \times ( A_{5}:C_{4} )$ and $C_{2} \times ( A_{6}:C_{2} )$; of order $1\,920$, $C_{2}^{4}:\operatorname{SL}(2,5)$. A quasisimple group can be the whole group: for \lbl{32.4896.10.8568.1}, $\Aut L\cong\operatorname{SL}(2,17)$, a non-split extension of $L_{2}(17)$ by its centre $\langle - 1\rangle$ (Appendix~\ref{app:notable}).
+
+{\small
+\begin{longtable}{lr}
+\caption{Non-abelian simple groups $T$ in the chief series of the $45$ non-solvable groups: the number of lattices with a chief factor $T$ or $T^{k}$. The simple groups are named by their order and invariants (\S\ref{p2:sec:2.5}).}\label{p2:tab:7}\\
+\toprule
+\textrm{$T$} & \textrm{lattices} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{$T$} & \textrm{lattices} \\
+\midrule
+\endhead
+$A_{5}$ & 23 \\
+$L_{2}(7)$, $A_{6}$ & 6 each \\
+$L_{2}(17)$ & 3 \\
+$U_{4}(2) \cong S_{4}(3)$ & 2 \\
+$L_{3}(4)$, $U_{3}(3)$, $L_{2}(31)$, $\Omega_{8}^{+}(2)$, $\Omega_{10}^{+}(2)$ & 1 each \\
+\bottomrule
+\end{longtable}
+}
+
+For $67\,899$ NTALs, $-1$ is the only central involution of $\Aut L$: all $63\,499$ lattices of (c), and $4\,400$ of the $12\,546$ lattices of (a). In (b) all three involutions are central.

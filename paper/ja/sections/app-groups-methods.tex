@@ -1,0 +1,141 @@
+% source-sha256: 95aedc8689d8f2aad102b09d568ca4489c5bb277c6a3e4a075d58872b81940d8
+% 自己同型群の方法（付録 app:group-methods）の日本語直訳。
+\subsection{プロファイル}\label{p2:sec:2.2}
+
+\begin{definition}[プロファイル]
+$G = \operatorname{Aut} L$ を持つ格子 $L$ の\emph{プロファイル}は、次の4項目からなる。各項目は、計算記録 \cite{CR} のファイル \texttt{code/cloud/largest-groups.jsonl} の $L$ の行の1つの項目であり、その行はラベル、Gram 行列、$G$ の生成元も与える。
+
+\begin{enumerate}[label=(\roman*)]
+\item \emph{構成}（\texttt{construction}）、$G$ が対合 $\sigma\neq\pm1$ を持つとき：最小の共役類にあるそのような $\sigma$ について、類の大きさ、$C(\sigma)$ の位数、$\sigma$ が $-\sigma$ と共役かどうか、固定格子 $F$ と補空間 $K$ とその Gram 行列、$\operatorname{Aut} F$ と $\operatorname{Aut} K$、$F\cong K$ かどうか、および $\operatorname{Aut} F$ と $\operatorname{Aut} K$ における $C(\sigma)$ の像。可能な場合には、これらが $G$ の大きさを説明する。
+\item \emph{構造}（\texttt{structure}）：一般 Fitting 部分群 $F^{\ast}(G)$、$G/F^{\ast}(G)$、中心、交換子群の位数、$G$ のアーベル不変量、および $G$ の主組成列と、各因子についてそれに作用する $G$ の像の位数、絶対既約性、分裂するかどうか。
+\item \emph{表示}（\texttt{presentation}）：位数が証明された表示の生成元と関係子、およびそれを証明する \S\ref{p2:sec:2.3} の補題。
+\item \emph{$L$ への作用}（\texttt{action\_on\_L}）：各共役類について、元の位数、類の大きさ、中心化群の位数、フレームシェイプ、トレース、固定格子の階数・行列式・判別群・最小ノルム（\S\ref{p2:sec:2.4}）、および $146\,880$ 個の最小ベクトルの上の $G$ の軌道。
+
+\end{enumerate}
+\end{definition}
+
+\begin{remarkbox}
+\textbf{群論の用語。} 格子の理論から来た読者のために述べる。いずれも標準的である。
+
+\begin{itemize}
+\item $O_{p}(G)$ は $G$ の最大の正規 $p$ 部分群であり、\emph{Fitting 部分群} $F(G)$ は、すべての素数 $p$ にわたる $O_{p}(G)$ の積である。
+\item $G$ の\emph{成分}とは、準正規な準単純部分群（完全で、中心を法として単純なもの）である。\emph{層} $E(G)$ は成分の積である。
+\item \emph{一般 Fitting 部分群}は $F^{\ast}(G) = F(G)E(G)$ である。$G$ におけるその中心化群はそれ自身に含まれるので、$G$ の構造の多くは $F^{\ast}(G)$ と、それへの $G$ の作用に現れる。
+\item $A \circ B$ は中心積、$\Phi(P)$ は $p$ 群 $P$ の Frattini 部分群である。
+\item \emph{主組成列}とは、$G$ の正規部分群の列 $1 = N_{0} < N_{1} < \ldots < N_{k} = G$ で、$G$ の正規部分群によって細分できないものである。その\emph{主組成因子} $N_{i + 1}/N_{i}$ は $G/N_{i}$ の極小正規部分群、したがって互いに同型な単純群の直積であり、順序を除いて $G$ で決まる。
+
+\end{itemize}
+\end{remarkbox}
+
+\subsection{位数が証明された表示}\label{p2:sec:2.3}
+
+表示 $\langle \Sigma~|~\mathcal{R}\rangle$ は群 $\widehat{G} = F(\Sigma)/\langle\langle\mathcal{R}\rangle\rangle$ を定義する。行列群 $G$ が関係子を満たす元で生成されるならば、$\widehat{G} \rightarrow G$ は全射である。その表示が $G$ の表示であることを証明するには $|\widehat{G}| \leq |G|$ を示さなければならない。一般にはこれを剰余類の列挙で行うが、位数が $10^{5}$ を超えるいくつかの群では 4 GB に収まらなかった。以下の補題は、決まった形の表示から $|\widehat{G}|$ の上界を与える。
+
+\begin{lemma}[多重巡回表示]\label{p2:Lemma:2.1}
+$\widehat{G}$ が $x_{1},\ldots,x_{m}$ で生成され、関係式 $x_{i}^{r_{i}} = w_{ii}$ と $x_{i}^{- 1}x_{j}x_{i} = w_{ij}$（$i < j$）を持つとする。ここで $r_{i} \geq 1$ であり、$w_{ii},w_{ij}$ は $x_{i + 1},\ldots,x_{m}$ の語である。このとき $|\widehat{G}| \leq r_{1}r_{2}\cdots r_{m}$ である。
+\end{lemma}
+
+\begin{proof}
+$\widehat{G}_{i} = \langle x_{i},\ldots,x_{m}\rangle$ および $\widehat{G}_{m + 1} = 1$ とおき、$|\widehat{G}_{i}| \leq r_{i}\cdots r_{m}$ を降下帰納法で示す。帰納法により $\widehat{G}_{i + 1}$ は有限であり、共役の関係式は $x_{i}^{- 1}\widehat{G}_{i + 1}x_{i} \subseteq \widehat{G}_{i + 1}$ を与える。両辺は同じ有限の位数を持つので等号が成り立ち、$x_{i}$ は $\widehat{G}_{i + 1}$ を正規化する。よって $\widehat{G}_{i + 1} \trianglelefteq \widehat{G}_{i}$ であり、$\widehat{G}_{i}/\widehat{G}_{i + 1}$ は $x_{i}$ の像で生成される巡回群で、冪の関係式により位数は高々 $r_{i}$ である。
+\end{proof}
+
+\begin{corollary}\label{p2:Corollary:2.2}
+行列群 $G$ の元 $s_{1},\ldots,s_{m}$ が補題~\ref{p2:Lemma:2.1} の関係式を満たし、$G$ を生成し、$r_{1}\cdots r_{m} = |G|$ であるならば、$x_{i} \mapsto s_{i}$ は同型 $\widehat{G} \cong G$ である。
+\end{corollary}
+
+\begin{lemma}[主組成列に沿った表示]\label{p2:Lemma:2.3}
+$\widehat{G}$ の生成元が段階 $1,\ldots,s$ に分けられ、各段階は次の2種類のどちらかであるとする。
+
+\begin{itemize}
+\item \emph{巡回段階} $t$ は、1つの生成元 $x_{t}$ と正の整数 $r_{t}$ を持ち、関係式は $x_{t}^{r_{t}} =$（$t$ より後の段階の語）である。
+\item \emph{ブロック段階} $t$ は、$k_{t}$ 組の生成元 $Y_{t,1},\ldots,Y_{t,k_{t}}$ を持つ。各組 $j$ に対し、既知の位数 $|T_{t}|$ の群の表示 $\langle Y_{t,j}~|~\mathcal{R}_{t,j}\rangle$ がある（表示は組によって異なってもよい）。関係式は次のとおりである。$\mathcal{R}_{t,j}$ の各関係子は $t$ より後の段階の語に等しく、異なる組の生成元 $a$, $b$ に対し、$a^{- 1}b^{- 1}ab$ は $t$ より後の段階の語に等しい。
+
+\end{itemize}
+さらに、すべての段階 $t$、段階 $t$ のすべての生成元 $x$、それより後の段階のすべての生成元 $y$ に対し、$x^{- 1}yx$ が $t$ より後の段階の語に等しいとする。このとき $|\widehat{G}| \leq \prod_{t}m_{t}$ である。ここで、巡回段階では $m_{t} = r_{t}$、ブロック段階では $m_{t} = |T_{t}|^{k_{t}}$ である。
+\end{lemma}
+
+\begin{proof}
+$t$ 以降の段階で生成される部分群を $\widehat{G}_{t}$ とし、$\widehat{G}_{s + 1} = 1$ とする。$|\widehat{G}_{t}| \leq m_{t}\cdots m_{s}$ を降下帰納法で示す。帰納法により $\widehat{G}_{t + 1}$ は有限である。最後の関係式により、段階 $t$ のすべての生成元 $x$ に対し $x^{- 1}\widehat{G}_{t + 1}x \subseteq \widehat{G}_{t + 1}$ であり、両辺は同じ位数の有限集合なので等号が成り立つ。よって $\widehat{G}_{t + 1}$ は $\widehat{G}_{t}$ において正規であり、$\widehat{G}_{t}/\widehat{G}_{t + 1}$ は段階 $t$ の生成元の像で生成される。巡回段階では、それは位数が高々 $r_{t}$ の巡回群である。ブロック段階では、組 $j$ の像は $\langle Y_{t,j}~|~\mathcal{R}_{t,j}\rangle$ の商 $H_{j}$ を生成するので $|H_{j}| \leq |T_{t}|$ である。$H_{j}$ は互いに可換であり、互いに可換な部分群で生成される群はそれらの積集合 $H_{1}H_{2}\cdots H_{k_{t}}$ であって、その位数は高々 $|T_{t}|^{k_{t}}$ である。
+\end{proof}
+
+\begin{lemma}[部分表示の列]\label{p2:Lemma:2.4}
+$\widehat{G} = \langle \Sigma~|~\mathcal{R}\rangle$ とし、$\Sigma_{0} \subseteq \Sigma$ とし、$\Sigma_{0}$ だけの語である関係子の全体を $\mathcal{R}_{0} \subseteq \mathcal{R}$ とする。このとき $\Sigma_{0}$ で生成される $\widehat{G}$ の部分群は $\langle \Sigma_{0}~|~\mathcal{R}_{0}\rangle$ の商であり、
+
+\[
+|\Phi| \leq \left\lbrack \widehat{G}:\langle \Sigma_{0}\rangle \right\rbrack \cdot |\langle \Sigma_{0}~|~\mathcal{R}_{0}\rangle|.
+\]
+
+が成り立つ。
+\end{lemma}
+
+\begin{proof}
+$\Sigma_{0}$ の各文字を同じ名前の $\widehat{G}$ の元に送ると、$\mathcal{R}_{0} \subseteq \mathcal{R}$ のすべての関係子は $1$ に移るので、$\langle \Sigma_{0}\rangle_{\widehat{G}}$ を像とする準同型 $\langle \Sigma_{0}~|~\mathcal{R}_{0}\rangle \rightarrow \widehat{G}$ が定まる。よって $|\langle \Sigma_{0}\rangle_{\widehat{G}}| \leq |\langle \Sigma_{0}~|~\mathcal{R}_{0}\rangle|$ であり、$|\widehat{G}| = \left\lbrack \widehat{G}:\langle \Sigma_{0}\rangle_{\widehat{G}} \right\rbrack \cdot |\langle \Sigma_{0}\rangle_{\widehat{G}}|$ である。
+\end{proof}
+
+補題~\ref{p2:Lemma:2.4} を $\Sigma \supset \Sigma_{0} \supset \Sigma_{1} \supset \cdots$ に沿って繰り返すと、$|\widehat{G}|$ は、それぞれ前の段階の群での剰余類の列挙で数えた指数の積と、最後の段階の位数との積で上から評価される。この上界が $|T|$ に等しく、関係子が $T$ で成り立ち、$\Sigma$ の像が $T$ を生成するならば、$\widehat{G} \rightarrow T$ は全射で $|\widehat{G}| = |T|$ である。Reidemeister–Schreier の書き換えは必要ない。これらの議論に現れる有限表示群はすべて、自由群と保存された関係子から再構築しているので、有限表示群への同型の像にソフトウェアが付けた位数を使うことはない。
+
+補題~\ref{p2:Lemma:2.1} は巡回段階だけの場合である。補題~\ref{p2:Lemma:2.3} の「根基と商」の場合は、$\operatorname{Rad} G$ を可解根基として、$Q = G/\operatorname{Rad} G$ に対する $k = 1$ の1つのブロック段階と、それに続く $\operatorname{Rad} G$ の巡回段階を持つ。その位数 $|Q|$ は、$G$ よりはるかに小さい $Q$ での剰余類の列挙で数える。主組成因子 $p^{d}$ は $r = p$ の $d$ 個の巡回段階を与える。非可換な主組成因子 $T^{k}$ は、$k$ 組を持つ1つのブロック段階を与え、各組は因子の1つの成分（極小正規部分群）に対応する。その $|T|$ は $T$ の表示の保存された関係子から、剰余類の列挙によって数えるか、$\Omega_{8}^{+}(2)$ と $\Omega_{10}^{+}(2)$ については補題~\ref{p2:Lemma:2.4} によって数える。
+
+どの場合も、生成元は主組成列に沿ってとり（可換な因子には GAP の \texttt{ModuloPcgs} を使う）、関係式の右辺の語は段階を順に通すふるい分けによって見つける。その後、すべての関係式を整数行列で検査するので、GAP の返す指数に誤りがあれば検出される。bliss の返した $G$ の生成元は新しい生成元の語として書き、これらの語も整数行列で検査する。積 $\prod m_{t}$ が $|G|$ に等しければ、$|G| \leq |\widehat{G}| \leq \prod m_{t} = |G|$ により、系~\ref{p2:Corollary:2.2} と同様に $\widehat{G} \cong G$ である。ここで $|G|$ は \S\ref{sec:groups-how} のように計算した $\operatorname{Aut} L$ の位数であり、最小ベクトルの上の置換群の位数と一致する。補題~\ref{p2:Lemma:2.4} では、部分集合 $\Sigma_{i + 1} \subset \Sigma_{i}$ は、生成元を4個まで落として、$T$ における像が真部分群になり、かつ残りの文字による $\mathcal{R}$ の関係子ができるだけ多くなるように選ぶ。列挙した指数が $T$ におけるその像の指数と異なる候補は棄却する。$\Sigma_{i + 1}$ の選び方は上界の正しさに影響しない。
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.28\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.24\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.12\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.22\linewidth}}
+\caption{最大の2つの単純切片に対する部分表示の列 \calcref{A4}。}\label{p2:tab:1}\\
+\toprule
+\textrm{格子} & \textrm{切片 $T$} & \textrm{生成元、関係子} & \textrm{指数の列} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{格子} & \textrm{切片 $T$} & \textrm{生成元、関係子} & \textrm{指数の列} \\
+\midrule
+\endhead
+\lbl{32.91321742131200.32.135.1} & $\Omega_{8}^{+}(2)$, $|T| = 174\,182\,400$ & 15, 88 & $120 \cdot 63 \cdot 23\,040$ \\
+\lbl{32.48126558103142400.32.2295.1} ($\text{BW}_{32}$) & $\Omega_{10}^{+}(2)$, $|T| = 23\,499\,295\,948\,800$ & 21, 250 & $496 \cdot 255 \cdot 126 \cdot 60 \cdot 24\,576$ \\
+\bottomrule
+\end{longtable}
+}
+
+\subsubsection{プロファイルの表示}\label{p2:sec:4.2}
+
+\begin{theorem}\label{p2:Theorem:4.1}
+$L$ を、その群が Small Groups Library に識別子を持たない NTAL とする。このとき $\operatorname{Aut} L$ は、補題~\ref{p2:Lemma:2.1}--\ref{p2:Lemma:2.4} によって位数が証明され、それが $|\operatorname{Aut} L|$ に等しい表示を持つ：群が可解ならば補題~\ref{p2:Lemma:2.1} により、\lbl{32.1244160000.14.10800.1}, \lbl{32.91321742131200.32.135.1}, \lbl{32.48126558103142400.32.2295.1} についてはブロック段階を持つ補題~\ref{p2:Lemma:2.3} により（後の2つの単純切片は補題~\ref{p2:Lemma:2.4} による）、その他の非可解群については補題~\ref{p2:Lemma:2.3} の「根基と商」の場合による（\lbl{32.322560.12.336.1} では商を補題~\ref{p2:Lemma:2.4} で上から評価する） \calcref{A3,A4}。
+\end{theorem}
+
+
+「根基と商」の場合、$Q = G/R$ の表示の位数は、$G$ よりはるかに小さい $Q$ での剰余類の列挙で数える。1つの商は収まらなかった。\lbl{32.322560.12.336.1} では $|Q| = 80\,640$ であり、自明な部分群に関する列挙は $3 \cdot 10^{7}$ 個の剰余類を超えた。ここで、表示 $Q_{\text{fp}}$ の1つの生成元 $y$ は関係子 $y^{4}$ を満たす。$\Sigma_{0} = \{ y \}$ と $\mathcal{R}_{0} = \{ y^{4} \}$ とした補題~\ref{p2:Lemma:2.4} は $|Q_{\text{fp}}| \leq \left\lbrack Q_{\text{fp }}:\langle y\rangle \right\rbrack \cdot 4$ を与える。$\langle y\rangle$ に関する剰余類の列挙で数えた指数は $20\,160$ なので、$|Q_{\text{fp}}| \leq 80\,640 = |Q|$ である \calcref{A3}。
+
+保存された表示は、我々の計算に現れるこれらの群の唯一の表示ではない。\S\ref{p2:sec:3} の群の同定の実行も、$|\operatorname{Aut} L| \leq 10^{7}$ である、奇素数位数の元または自明でない対合を持つ $12\,536$ 個の格子のそれぞれについて、$\operatorname{Aut} L$ で成り立つ生成元と関係子を生み出した。そのうち $|\operatorname{Aut} L|$ が $196\,608$ と $393\,216$ の間にある9個では、その表示の位数を実行の中で数えていなかった。9個すべてについて、それを別に数えた。次数の小さい置換表現における点の固定群に関する剰余類の列挙が指数を与え、Reidemeister–Schreier の書き換えが固定群の表示を与え、列の最後の群を自明な部分群に関して列挙する。積は9個すべての場合に $|\operatorname{Aut} L|$ に等しい \calcref{A14}。
+
+\subsection{共役類と固定格子}\label{p2:sec:2.4}
+
+$G$ の共役類は、最小ベクトルの上の $G$ の置換表現を、$L$ を張る軌道の和集合に制限したものの上で GAP で計算する。この表現は忠実である。各類について、その大きさ、元の位数、その中心化群の位数、フレームシェイプ（特性多項式を $\prod_{k}( x^{k} - 1 )^{\lambda_{k}}$ と書いたもので、$\prod k^{\lambda_{k}}$ と略記する）、および固定格子の階数・行列式・判別群・最小値を記録する。すべての場合に、類の大きさの和は $|G|$ になる。最大の2つの群、すなわち \lbl{32.91321742131200.32.135.1} と \lbl{32.48126558103142400.32.2295.1} の群の類も、次数 $8\,640$ と $146\,880$ の最小ベクトル上の忠実な置換表現の上で（より小さい忠実な表現を GAP で探索しても同じ次数が返された）、表示を使わずに、同じ方法で計算した \calcref{A4}。\S\ref{p1:sec:6.3} ではこの2つの群の類を群の構造から得ていた。そこで見つかった対合と奇素数位数の元の類は、中心化群の位数とともに、ここでのものと同じである。
+
+\subsection{仮定すること}\label{p2:sec:2.5}
+
+位数 $|\operatorname{Aut} L|$ は、\S\ref{p1:sec:7.1} の群全体のアルゴリズムで計算した \calcref{C1} のものであり、それぞれが、GAP で計算した最小ベクトルの上の置換群の位数と一致する。使用する自己同型、関係式、等長写像はすべて整数で検査する。仮定することは、\S\ref{p1:sec:7.3} の表~\ref{p1:tab:10} の形式で表~\ref{p2:tab:1a} に挙げる。非可換単純切片の名前は GAP の \texttt{IsomorphismTypeInfo}\allowbreak\texttt{FiniteSimpleGroup} で付ける。これは有限単純群を位数といくつかの不変量から同定する。有限単純群の分類により、これらは群を決定するので、以後証明なしにこれらの名前を書く。$\cong$ で書いた他の群の名前は明示的な同型写像で確認しており \calcref{A6}、$\operatorname{Aut} F_{16}/O_{2}$ の名前と定理~\ref{p2:Theorem:5.1} の固定群の名前は \S\ref{p2:sec:5} の計算で確認している \calcref{A5}。直交群は ATLAS のとおりに書くが、単純なものは $\Omega_{8}^{+}(2)$ と $\Omega_{10}^{+}(2)$ と書き、$\text{GO}$ は直交群全体を表す。$U_{4}(2) \cong S_{4}(3)$ と $U_{3}(3):2 = G_{2}(2)$ を使う \cite{ATLAS}。
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.481\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.439\linewidth}}
+\caption{表~\ref{p1:tab:10} のほかに、第~\ref{sec:groups} 節と付録~\ref{app:group-methods}, \ref{app:notable} の結果が仮定すること。整数で検査した出力（自己同型、関係式、語、等長写像）は仮定ではない。}\label{p2:tab:1a}\\
+\toprule
+\textrm{仮定} & \textrm{使う場所} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{仮定} & \textrm{使う場所} \\
+\midrule
+\endhead
+\calcref{C1} の位数 $|\operatorname{Aut} L|$（\S\ref{p1:sec:7.1} の群全体のアルゴリズム）と、GAP で計算した置換群の位数 & すべての位数；表示の上界（\S\ref{p2:sec:2.3}、定理~\ref{p2:Theorem:4.1}） \\
+GAP：剰余類の列挙（有限表示の商と単純切片の位数、補題~\ref{p2:Lemma:2.4} の指数） & 定理~\ref{p2:Theorem:4.1} \calcref{A3,A4,A14} \\
+GAP：共役類と中心化群 & \S\ref{p2:sec:2.4}；\S\ref{p2:sec:4.5}；命題~\ref{p2:Proposition:7.2}；プロファイルにおける $L$ への作用 \calcref{A2,A4} \\
+GAP：$F^{\ast}(G)$、主組成列、各主組成因子への作用、絶対既約性と分裂 & 表~\ref{p2:tab:4} と \ref{p2:tab:7}；プロファイルにおける構造 \calcref{A2} \\
+GAP：\texttt{IsomorphismTypeInfo}\allowbreak\texttt{FiniteSimpleGroup} と \texttt{StructureDescription}（記述であり、同型の証明ではない）；\texttt{IsomorphismGroups} の写像は全単射な準同型であることを検査する & 単純切片と群の名前（表~\ref{p2:tab:3}, \ref{p2:tab:7}, \ref{p2:tab:7a}） \calcref{A6} \\
+bliss と GAP：成分の自己同型群と $C(\sigma)$ の像、特にその像が $O_{2}( \operatorname{Aut} F )$ を含むこと & \S\ref{p2:sec:4.5}, \S\ref{p2:sec:5}, 定理~\ref{p2:Theorem:5.1} \calcref{A5} \\
+PARI \texttt{qfminim}：成分の双対の短いベクトルの列挙が完全であること & 命題~\ref{p2:Theorem:8.2}(ii), (iii) \calcref{A11} \\
+我々のコード：可換子代数と、固定格子の不変量（階数、行列式、判別群、最小値） & \S\ref{p2:sec:2.4}, \S\ref{p2:sec:4.1}, \S\ref{p2:sec:4.6}, \S\ref{p2:sec:6} \calcref{A2,A7,A8} \\
+\bottomrule
+\end{longtable}
+}
+

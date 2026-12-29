@@ -1,0 +1,136 @@
+% source-sha256: 97e152ffe585874a4efdc49c0337039c9e7fd06017f51793b75aa2df7bee6bd7
+% 第6節の日本語直訳（英語版 sections/06-groups.tex と同じ版から）。
+\section{自己同型群}\label{sec:groups}
+
+図~\ref{fig:aut-orders} は一覧全体での自己同型群の位数を示す。NTAL の群はほとんどすべて小さい。$143\,329$ 個のうち $129\,752$ 個は位数~$4$ であり、格子の数は位数 $4$〜$7$ から位数 $8$〜$15$ へ約 $15$ 分の1に減り、その後はゆっくり減る。$|\Aut L|\ge2^{20}$ の格子は13個だけで、その中に $|\Aut L|\approx4.8\times10^{16}$ の $\mathrm{BW}_{32}$ がある。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.95\linewidth,height=5.2cm,ymode=log,ybar,bar width=2.2pt,
+  xmin=0,xmax=56,ymin=0.5,ymax=3e7,xlabel={$j$（$2^{j}\le|\Aut L|<2^{j+1}$）},ylabel={格子の数},
+  xtick={1,5,10,15,20,25,30,35,40,45,50,55},log origin=infty,tick label style={font=\footnotesize},
+  label style={font=\footnotesize},axis x line*=bottom,axis y line*=left,ymajorgrids,grid style={black!12}]
+\addplot[fill=black!55,draw=none] coordinates {(1,10900939) (2,132060) (3,8703) (4,1577) (5,495) (6,183) (7,106) (8,77) (9,31) (10,24) (11,15) (12,11) (13,10) (14,9) (15,3) (16,1) (17,4) (18,5) (19,2) (20,3) (24,1) (25,2) (26,1) (29,1) (30,2) (33,1) (46,1) (55,1)};
+\end{axis}
+\end{tikzpicture}
+\caption{32次元の $11\,044\,268$ 個の極値偶ユニモジュラー格子の自己同型群の位数。2進の区間ごと、対数目盛。$j=1$ の棒は $10\,900\,939$ 個の TAL（$|\Aut L|=2$）であり、他の棒はすべて NTAL である。最大の位数は $\mathrm{BW}_{32}$ のもの（$j=55$）である。空の区間には棒がない。}\label{fig:aut-orders}
+\end{figure}
+
+\subsection{群がどのようにして分かるか}\label{sec:groups-how}
+TAL については、定理~\ref{thm:nontrivial} により $\Aut L=\{\pm1\}$ である。NTAL については、\S\ref{sec:pairs-to-lattices} で $S$ を3つの部分に分ける。(a) 奇素数位数の元、または自明でない対合 $\sigma\neq\pm1$ を持つ $12\,546$ 個の格子、(b) $\Aut L\cong C_2\times C_2$ である $67\,284$ 個の格子、(c) 群が巡回 $2$-群または一般四元数 $2$-群である $63\,499$ 個の格子である。(b) と (c) では、群は構造の一覧から有限群論によって決まる（命題~\ref{p1:Proposition:6.4} と~\ref{p1:Proposition:6.5}）。
+
+(a) では、群は Gram 行列から計算し \calcref{C1}、この計算は部分群だけでなく正確な群を与える。最小ベクトル $x$ を1つ固定する。$x$ を固定する自己同型はどれも、$(x,y)=2$ となる最小ベクトル $y$ を置換する。これらのベクトルは $L\otimes\mathbb{Q}$ を張るので、自己同型はその置換で決まる。よって $x$ の固定群は、これらのベクトルの上の彩色グラフの自己同型（bliss \cite{JK07} で計算）のうち、有理数体上への拡張が $L$ を保つもの（頂点の張る格子を $M$ として、部分群 $L/M$ の固定群として GAP \cite{GAP} で判定）のなす群である。次に、すべての最小直線 $\pm y$ を $\pm x$ の像の候補として検査する。$x$ を $y$ に移す $L$ の等長写像が存在するのは、2つのグラフの間の同型のどれかが $L$ を保つ等長写像に拡張されるときであり、かつそのときに限る。これも GAP での有限の問題である。すべての直線を検査するので、$\pm x$ の軌道は正確に決まり、$|\Aut L|=2\,|\text{orbit of }\pm x|\cdot|\Aut(L)_x|$ である。詳細は \S\ref{p1:sec:7.1} にある。各位数は、生成元が $146\,880$ 個の最小ベクトルの上に誘導する置換群の位数（GAP で計算）と一致する。
+
+\subsection{群の分布}\label{p2:sec:3}\label{p2:s3}
+
+表~\ref{p2:tab:2}--\ref{p2:tab:7} は、$143\,329$ 個の NTAL すべての群を記述する。位数と部分 (a), (b), (c) は第~\ref{sec:pairs-to-lattices} 節のものであり、位数ごとに表~\ref{p1:tab:9} と一致する \calcref{A13}。群の名前は GAP の \texttt{StructureDescription} であり、記述であって同型の証明ではない。各群の構造をどのように決定したかは付録~\ref{app:group-methods} で述べる。データ \cite{Data} では、すべての NTAL の行が群の生成元を与え、それによって群が決まる。分かっている場合には、同型類を決める Small Groups Library での番号と、\texttt{StructureDescription} による名前も行にある。そのどちらも持たない行は $19$ 行で、すべて $|\Aut L|\ge196\,608$ であり、そこでは群は生成元だけで与えられる。
+
+{\small
+\begin{longtable}{rrrrrrrr}
+\caption{$|\operatorname{Aut} L|$ と第~\ref{sec:pairs-to-lattices} 節の部分（a：奇素数位数の元または自明でない対合を持つ、b：$\Aut L\cong C_2\times C_2$、c：巡回または一般四元数の $2$-群）ごとの NTAL の個数。列ごとに下へ読む。$2\,000$ を超える位数は最後の行にまとめ、それらは図~\ref{fig:aut-orders} に示す。位数ごとに3つの列の和は表~\ref{p1:tab:9} になる。b では群はすべて $C_{2} \times C_{2}$ であり、c では位数4で $C_{4}$、それより大きい位数では $C_{2^{n}}$ または $Q_{2^{n}}$ であり、その個数は表~\ref{p1:tab:8} のとおりである。}\label{p2:tab:2}\\
+\toprule
+\textrm{$|\operatorname{Aut} L|$} & \textrm{a} & \textrm{b} & \textrm{c} & \textrm{$|\operatorname{Aut} L|$} & \textrm{a} & \textrm{b} & \textrm{c} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{$|\operatorname{Aut} L|$} & \textrm{a} & \textrm{b} & \textrm{c} & \textrm{$|\operatorname{Aut} L|$} & \textrm{a} & \textrm{b} & \textrm{c} \\
+\midrule
+\endhead
+$4$ &  & $67\,284$ & $62\,468$ & $224$ & $1$ &  &  \\
+$6$ & $2\,308$ &  &  & $240$ & $3$ &  &  \\
+$8$ & $7\,055$ &  & $968$ & $256$ & $27$ &  &  \\
+$10$ & $6$ &  &  & $288$ & $19$ &  &  \\
+$12$ & $674$ &  &  & $320$ & $2$ &  &  \\
+$16$ & $1\,233$ &  & $55$ & $324$ & $1$ &  &  \\
+$18$ & $4$ &  &  & $384$ & $21$ &  &  \\
+$20$ & $13$ &  &  & $432$ & $2$ &  &  \\
+$24$ & $272$ &  &  & $480$ & $5$ &  &  \\
+$32$ & $284$ &  & $6$ & $512$ & $12$ &  &  \\
+$36$ & $17$ &  &  & $576$ & $3$ &  &  \\
+$40$ & $23$ &  &  & $672$ & $1$ &  &  \\
+$48$ & $163$ &  &  & $768$ & $10$ &  &  \\
+$54$ & $2$ &  &  & $800$ & $1$ &  &  \\
+$64$ & $110$ &  & $2$ & $864$ & $1$ &  &  \\
+$72$ & $17$ &  &  & $896$ & $1$ &  &  \\
+$80$ & $5$ &  &  & $960$ & $2$ &  &  \\
+$96$ & $39$ &  &  & $1\,024$ & $7$ &  &  \\
+$108$ & $2$ &  &  & $1\,152$ & $5$ &  &  \\
+$120$ & $8$ &  &  & $1\,440$ & $2$ &  &  \\
+$128$ & $61$ &  &  & $1\,536$ & $6$ &  &  \\
+$144$ & $11$ &  &  & $1\,728$ & $2$ &  &  \\
+$160$ & $3$ &  &  & $1\,920$ & $1$ &  &  \\
+$192$ & $23$ &  &  & $>2\,000$ & $74$ &  &  \\
+$216$ & $4$ &  &  &  &  &  &  \\
+\bottomrule
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{rrr>{\raggedright\arraybackslash\hspace{0pt}}p{0.561\linewidth}}
+\caption{部分 (a) の NTAL の $\operatorname{Aut} L$ の同型類：格子の個数、異なる群の個数、最も多い群（Small Groups Library \cite{BEO02} での識別子と格子の個数を添える）。格子が $100$ 個以上ある位数だけを示す。すべての NTAL の群はデータ \cite{Data} にある。}\label{p2:tab:3}\\
+\toprule
+\textrm{$|\operatorname{Aut} L|$} & \textrm{格子} & \textrm{群} & \textrm{最も多い群} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{$|\operatorname{Aut} L|$} & \textrm{格子} & \textrm{群} & \textrm{最も多い群} \\
+\midrule
+\endhead
+$6$ & $2\,308$ & $1$ & \texttt{[6,2]} \texttt{C6} \\
+$8$ & $7\,055$ & $3$ & \texttt{[8,2]} \texttt{C4 x C2} ($3\,737$) \\
+$12$ & $674$ & $4$ & \texttt{[12,4]} \texttt{D12} ($278$) \\
+$16$ & $1\,233$ & $12$ & \texttt{[16,3]} \texttt{(C4 x C2) : C2} ($283$) \\
+$24$ & $272$ & $12$ & \texttt{[24,5]} \texttt{C4 x S3} ($61$) \\
+$32$ & $284$ & $30$ & \texttt{[32,22]} \texttt{C2 x ((C4 x C2) : C2)} ($72$) \\
+$48$ & $163$ & $29$ & \texttt{[48,30]} \texttt{A4 : C4} ($25$) \\
+$64$ & $110$ & $48$ & \texttt{[64,60]} \texttt{(C2 x ((C4 x C2) : C2)) : C2} ($10$) \\
+\bottomrule
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{lr}
+\caption{$143\,329$ 個の NTAL にわたる $\operatorname{Aut} L$ の大まかな構造。}\label{p2:tab:4}\\
+\toprule
+\textrm{群の種別} & \textrm{格子} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{群の種別} & \textrm{格子} \\
+\midrule
+\endhead
+2群 & $139\,582$ \\
+可解、2群でない & $3\,702$ \\
+非可解 & $45$ \\
+\bottomrule
+\end{longtable}
+}
+
+$45$ 個の非可解群はすべて (a) に属する。表~\ref{p2:tab:7} はそれらの非可換単純切片を挙げる。これらの群はどれも非可換な主組成因子をちょうど1つ持ち、それは2個の格子を除いて単純である：\lbl{32.2073600.12.720.1} の $A_{6}^{2}$ と \lbl{32.1244160000.14.10800.1} の $A_{5}^{4}$ である。そのうち位数 $2\,000$ 以下の群は次のとおりである。位数 $120$ では $\operatorname{SL}(2,5)$（2個の格子）と $C_{2} \times A_{5}$、位数 $240$ では $A_{5}:C_{4}$ と $C_{4} \times A_{5}$、位数 $480$ では $C_{4} \times S_{5}$（2個の格子）、$C_{2} \times ( \operatorname{SL}(2,5):C_{2} )$、$A_{5} \times D_{8}$、$C_{2}^{2} \times S_{5}$、位数 $960$ では $A_{5}:( C_{4}:C_{4} )$ と $\operatorname{SL}(2,5):( C_{4} \times C_{2} )$、位数 $1\,440$ では $S_{3} \times ( A_{5}:C_{4} )$ と $C_{2} \times ( A_{6}:C_{2} )$、位数 $1\,920$ では $C_{2}^{4}:\operatorname{SL}(2,5)$ である。準単純群が群全体であることもある：\lbl{32.4896.10.8568.1} では $\Aut L\cong\operatorname{SL}(2,17)$ であり、これは $L_{2}(17)$ のその中心 $\langle - 1\rangle$ による非分裂拡大である（付録~\ref{app:notable}）。
+
+{\small
+\begin{longtable}{lr}
+\caption{$45$ 個の非可解群の主組成列に現れる非可換単純群 $T$：主組成因子 $T$ または $T^{k}$ を持つ格子の個数。単純群には、その位数と不変量によって名前を付ける（\S\ref{p2:sec:2.5}）。}\label{p2:tab:7}\\
+\toprule
+\textrm{$T$} & \textrm{格子} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{$T$} & \textrm{格子} \\
+\midrule
+\endhead
+$A_{5}$ & 23 \\
+$L_{2}(7)$, $A_{6}$ & 各6 \\
+$L_{2}(17)$ & 3 \\
+$U_{4}(2) \cong S_{4}(3)$ & 2 \\
+$L_{3}(4)$, $U_{3}(3)$, $L_{2}(31)$, $\Omega_{8}^{+}(2)$, $\Omega_{10}^{+}(2)$ & 各1 \\
+\bottomrule
+\end{longtable}
+}
+
+$67\,899$ 個の NTAL で、$-1$ が $\Aut L$ の唯一の中心的な対合である：(c) の $63\,499$ 個の格子すべてと、(a) の $12\,546$ 個の格子のうち $4\,400$ 個である。(b) では3つの対合はすべて中心的である。

@@ -1,0 +1,285 @@
+% source-sha256: 1cf1bac1fbedb2918df0ba9f9372409b67ed9e6ac9bf4eec1ba68974f7418c26
+% 付録 B の後半（第1論文から、書き直し）の日本語直訳。
+\subsection{定理~\ref{thm:nontrivial} の証明}\label{p1:sec:6}\label{p1:s6}
+
+\S\ref{p1:sec:4} の組を格子ごとにまとめる。\S\ref{p1:sec:6.1} では3つの集合を定義する。\S\ref{p1:sec:6.2} では補題~\ref{p1:Lemma:6.2}、すなわち項目がすべて自明である格子は $|\operatorname{Aut} L| = 4$ を持つことを証明する。\S\ref{p1:sec:6.3} では (a) の格子を同定し、それらが互いに異なることを証明する（補題~\ref{p1:Lemma:6.3}）。\S\ref{p1:sec:6.4} と \S\ref{p1:sec:6.5} では、(b) と (c) の群についての命題~\ref{p1:Proposition:6.4} と \ref{p1:Proposition:6.5} を証明する。\S\ref{p1:sec:6.6} では (a) の項目を取り除き（補題~\ref{p1:Lemma:6.6}）、両方の部分を数える。\S\ref{p1:sec:6.7} では分類した格子から合計を求め、それを整合性の検査から切り離し、\S\ref{p1:sec:6.8} では $|\operatorname{Aut} L|$ の分布を与える。
+
+\subsubsection{項目と3つの部分}\label{p1:sec:6.1}
+$L \in S$ を固定し、$G = \operatorname{Aut} L$ とおく。命題~\ref{p1:Proposition:3.1} は、分類に必要な構造を与える。次の\emph{項目}を使う。
+
+\begin{itemize}
+\item \emph{奇の項目}とは、奇素数位数の $h$ の共役類 $\lbrack h\rbrack$ である。
+\item \emph{対合の項目}とは、$\sigma \neq \pm 1$ に対する集合 $\{ \lbrack\sigma\rbrack,\lbrack - \sigma\rbrack \}$ である。$\sigma \sim - \sigma$ のときは1つの類である。
+\item 位数 $2^{a}$ の\emph{Hermite の項目}とは、$g^{2^{a - 1}} = - 1$ に対する集合 $\{ \lbrack g\rbrack,\lbrack - g\rbrack \}$ である。
+
+\end{itemize}
+位数4については、$U = C(g)$ とおき、$g$ が $- g$ と共役でないとき $f = 2$、共役であるとき $f = 1$ とおく。その Gauss の質量の重みは $f/|U|$ である。
+
+\S\ref{p1:sec:4.1} の貼り合わせの用語では、$d \neq 16$、または $d = 16$ かつ $F \nsim K$ である型 $(d,32 - d)$ の対合の項目は、1つの貼り合わせの類 $\lbrack\varphi\rbrack$ である（$\sigma$ から見た場合。$- \sigma$ から見ると、型 $(32 - d,d)$ の一覧における $\varphi^{- 1}$ の類である）。$d = 16$ かつ $F \cong K$ のときは、同じ一覧の中の類の対 $\{ \lbrack\varphi\rbrack,\left\lbrack \varphi^{- 1} \right\rbrack \}$ であり、これらが一致するのは、ちょうど $\sigma \sim - \sigma$ のときである。
+
+項目が\emph{自明}であるとは、$|C(\sigma)| = 4$ かつ $\sigma \nsim - \sigma$ である対合の項目であるか、または重み $1/2$ の位数4の Hermite の項目であることをいう。自明な対合の項目は $C(\sigma) = \{ \pm 1, \pm \sigma \}$ を持つ。それ以外の項目はすべて\emph{非自明}である。
+
+\begin{lemma}\label{p1:Lemma:6.1}
+位数4の Hermite の項目が重み $1/2$ を持つのは、$N_{G}( \langle g\rangle ) = \langle g\rangle$ のとき、かつそのときに限る。
+\end{lemma}
+
+\begin{proof}
+$\langle g\rangle \subseteq \operatorname{U}  \subseteq N_{g} ≔ N_{G}( \langle g\rangle )$ であり、$N_{g}/\operatorname{U}$ は $\operatorname{Aut} \langle g\rangle \cong C_{2}$ に埋め込まれる。$\left\lbrack N_{g}:\operatorname{U} \right\rbrack = 2$ となるのは、ちょうど $g$ が $g^{- 1} = - g$ と共役であるとき、すなわち $f = 1$ のときである。よって $f/|U| = 1/2$ であるのは、$f = 2$ かつ $|U| = 4$ のとき、かつそのときに限り、それは $N_{g} = \operatorname{U}  = \langle g\rangle$ のとき、かつそのときに限る。
+\end{proof}
+
+証明は $S$ の格子の3つの集合を別々に扱う。括弧内の記述は、結果としてそれらが持つ自己同型群である。
+
+\begin{itemize}
+\item[(a)] $L$ は奇の項目または非自明な対合の項目を持つ。すなわち、奇素数位数の元、または $|C(\sigma)| > 4$ もしくは $\sigma \sim - \sigma$ である対合 $\sigma \neq \pm 1$ を持つ。
+\item[(b)] $L$ は (a) に属さず、対合 $\sigma \neq \pm 1$ を持つ。命題~\ref{p1:Proposition:6.4} により $\operatorname{Aut} L \cong C_{2} \times C_{2}$ である。
+\item[(c)] $L$ は奇素数位数の元も $- 1$ 以外の対合も持たない。よって $\operatorname{Aut} L$ は $- 1$ を唯一の対合とする2群で、巡回群または一般四元数群である（命題~\ref{p1:Proposition:6.5}）。
+
+\end{itemize}
+これらの集合は定義により互いに素であり、命題~\ref{p1:Proposition:3.1} により $S$ を尽くす。奇の項目も対合の項目もなければ、群は $- 1$ を唯一の対合とする2群である。(c) では、$\operatorname{Aut} L$ が2群であるという条件が重要である。$C_{6}$ のような群は $- 1$ を唯一の対合とするが、位数3の元を含むので、その格子は (a) に属する。（一覧では、(a) の格子のうち $2759$ 個が $- 1$ を唯一の対合とし、そのうち $2308$ 個は $\operatorname{Aut} L \cong C_{6}$ である。残りは $C_{12}$, $\text{Dic}_{3}$, $\operatorname{SL}(2,3)$, $\operatorname{SL}(2,5)$, $\operatorname{SL}(2,17)$ のような群を持つ \calcref{C30}。）
+
+\subsubsection{自明な項目だけを持つ格子}\label{p1:sec:6.2}
+
+\begin{lemma}\label{p1:Lemma:6.2}
+$L \in S$ とし、$G = \operatorname{Aut} L$ とする。
+
+\begin{enumerate}[label=(\roman*)]
+\item $|G| = 4$ であるのは、$L$ のすべての項目が自明であるとき、かつそのときに限る。その場合、$L$ はちょうど1つの項目を持つ。
+\item $G$ が位数8以上の2群ならば、$L$ は自明な項目を持たない。
+\item $L$ は高々1つの自明な項目を持ち、1つ持つならば、$k$ を奇数として $|G| = 4k$ である。
+
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+有限 $p$ 群では、すべての真部分群がその正規化群に真に含まれることを使う。
+
+\emph{第1段階。} $P$ を $G$ の2部分群とする。(a) $\sigma \in P$ が $\neq \pm 1$ の対合で、$- 1 \in P$ かつ $H = \{ \pm 1, \pm \sigma \} \neq P$ ならば、$\sigma$ の項目は非自明である。実際、$y \in N_{P}(H) \smallsetminus H$ をとる。すると $y\sigma y^{- 1}$ は $H$ の $\pm 1$ 以外の対合なので、$\sigma$ または $- \sigma$ である。前者の場合 $y \in C(\sigma) \smallsetminus H$ であり $|C(\sigma)| > 4$、後者の場合 $\sigma \sim - \sigma$ である。(b) $g \in P$ が $g^{2} = - 1$ を満たし $\langle g\rangle \neq P$ ならば、$N_{G}( \langle g\rangle ) \supseteq N_{P}( \langle g\rangle ) \supsetneq \langle g\rangle$ なので、補題~\ref{p1:Lemma:6.1} により $g$ の項目は非自明である。
+
+\emph{(ii) の証明。} 位数が8以上で $- 1$ を含む $P = G$ に第1段階を適用する。対合の項目と位数4の Hermite の項目は非自明であり、奇の項目は現れず、残りの項目は定義により非自明である。
+
+\emph{(iii) の証明。} $\sigma$ が自明な対合の項目を与えるとき、$H = \{ \pm 1, \pm \sigma \}$ を含む $G$ の Sylow 2部分群を $P$ とする。第1段階 (a) により $P = H$ である。$g$ が自明な Hermite の項目を与えるとき、$\langle g\rangle$ を含む Sylow 2部分群を $P$ とする。第1段階 (b) により $P = \langle g\rangle$ である。どちらの場合も $|P| = 4$ なので、$k$ を奇数として $|G| = 4k$ である。$L$ が2つの自明な項目を持つとすると、対応する Sylow 2部分群 $P_{1},P_{2}$ は共役であり $uP_{1}u^{- 1} = P_{2}$ である。それらが $C_{2} \times C_{2}$ と $C_{4}$ であることはありえない。$P_{i} = \{ \pm 1, \pm \sigma_{i} \}$ ならば、$u\sigma_{1}u^{- 1}$ は $P_{2}$ の $\pm 1$ 以外の対合、したがって $\pm \sigma_{2}$ であり、2つの項目は一致する。$P_{i} = \langle g_{i}\rangle$ ならば $ug_{1}u^{- 1} \in \{ \pm g_{2} \}$ であり、やはり項目は一致する。
+
+\emph{(i) の証明。} $|G| = 4$ ならば、$G = \{ \pm 1, \pm \sigma \} \cong C_{2} \times C_{2}$ または $g^{2} = - 1$ で $G = \langle g\rangle \cong C_{4}$ である。前者の場合、項目は $\sigma$ の対合の項目だけである。$G$ は可換なので $C(\sigma) = G$ かつ $\sigma \nsim - \sigma$ であり、それは自明である。後者の場合、項目は $g$ の Hermite の項目だけであり、$N_{G}( \langle g\rangle ) = G = \langle g\rangle$ なので、補題~\ref{p1:Lemma:6.1} により自明である。逆に、$L$ のすべての項目が自明であるとする。命題~\ref{p1:Proposition:3.1} と $L \in S$ により、$L$ は項目を持つ。(iii) によりそれはちょうど1つであり、$k$ を奇数として $|G| = 4k$ である。$k > 1$ ならば、Cauchy の定理により $G$ は奇素数位数の元を含み、その奇の項目は非自明である。よって $|G| = 4$ である。
+\end{proof}
+
+この補題は、中心的な対合 $- 1$ を含む有限群についての主張である。\calcref{C21} は、位数190以下のそのような群すべてでこれを確認している。
+
+\subsubsection{(a) の格子}\label{p1:sec:6.3}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.800pt,y=-0.800pt,every node/.style={font=\tiny,align=center,inner sep=2pt}]
+\node[draw,minimum height=33.6pt,text width=76.8pt,anchor=north west] (rec) at (0.0,0.0) {成功した群全体の \\ 記録 $17\,736$ 個};
+\node[draw,minimum height=33.6pt,text width=76.8pt,anchor=north west] (ids) at (113.0,0.0) {$13\,396$ 個の類 \\ 厳密な識別子の共有};
+\node[draw,minimum height=33.6pt,text width=76.8pt,anchor=north west] (inv) at (226.0,0.0) {$12\,585$ 個の類 \\ + 逆の識別子 $8716$ 個};
+\node[draw,minimum height=33.6pt,text width=77.6pt,anchor=north west] (iso) at (339.0,0.0) {$12\,546$ 個の類 \\ + ラベルなしの記録66個の \\ 間の等長写像39個};
+\node[draw,minimum height=33.6pt,text width=105.6pt,anchor=north west] (exh) at (0.0,76.0) {\textbf{欠けているものはない} \\ 補題~\ref{p1:Lemma:6.3}(ii)：行は各一覧の \\ 重み全体を担う};
+\node[draw,minimum height=33.6pt,text width=108.8pt,anchor=north west] (ex) at (150.0,76.0) {厳密な型の識別子を \\ 持つ類 $12\,519$ 個：補題~\ref{p1:Lemma:6.3}(i) \\ により互いに異なる};
+\node[draw,minimum height=33.6pt,text width=105.6pt,anchor=north west] (un) at (304.0,76.0) {ラベルなしの格子27個： \\ 最小殻のプロファイルに \\ より互いに異なる};
+\node[draw,very thick,minimum height=33.6pt,text width=204.8pt,anchor=north west] (res) at (110.0,152.0) {(a): 互いに等長でない $12\,546$ 個の格子。 \\ (a) のすべての格子はそのどれかである};
+\draw[-{Stealth[length=4pt]},black!70] (100.0,21.0) -- (113.0,21.0);
+\draw[-{Stealth[length=4pt]},black!70] (213.0,21.0) -- (226.0,21.0);
+\draw[-{Stealth[length=4pt]},black!70] (326.0,21.0) -- (339.0,21.0);
+\draw[-{Stealth[length=4pt]},black!70] (369.3,42.0) -- (248.0,76.0);
+\draw[-{Stealth[length=4pt]},black!70] (399.6,42.0) -- (385.6,76.0);
+\draw[-{Stealth[length=4pt]},black!70] (349.1,42.0) -- (108.8,76.0);
+\draw[-{Stealth[length=4pt]},black!70] (68.0,118.0) -- (149.0,152.0);
+\draw[-{Stealth[length=4pt]},black!70] (220.0,118.0) -- (240.0,152.0);
+\draw[-{Stealth[length=4pt]},black!70] (372.0,118.0) -- (331.0,152.0);
+\end{tikzpicture}
+\caption{\S\ref{p1:sec:6.3} の記録から (a) の格子が得られる過程。上の行：記録は、肯定的な同定だけによって同定類にまとめられる。中の行：異なる類が異なる格子である理由（補題~\ref{p1:Lemma:6.3}(i) とプロファイル）と、欠けている格子がない理由（補題~\ref{p1:Lemma:6.3}(ii)）。}\label{p1:fig:3}
+\end{figure}
+
+(a) のすべての格子は非自明な対合の項目または奇の項目を持ち、そのような項目はどれも、\S\ref{p1:sec:4} の一覧の両側剰余類で、$|\operatorname{Stab}(\varphi)| > 4$ であるもの、$|\operatorname{Stab}(\varphi)| = 4$ かつ $\lbrack\varphi\rbrack = \left\lbrack \varphi^{- 1} \right\rbrack$ であるもの、または奇素数位数のものである。これらの一覧の項目から格子 $L_{\varphi}$ を構成する（加えて、付録~\ref{p1:sec:A} の27個の格子のうち26個からも、その公表された記述（符号、Hermite 構造、四元数構造）を出発点として構成する。残る1個、$|\operatorname{Aut} L| = 2^{10}3^{2}5 \cdot 7$ を持つ \cite{Neb98q} の $\left\lbrack 4.L_{3}(4).2^{2} \right\rbrack_{32,2}$ は、型 $(12,20)$ の項目から到達する）。bliss で $\operatorname{Aut} L$ を、GAP でその共役類と中心化群を計算し、$L$ のすべての項目をその重みとともに列挙する \calcref{C1}。構成した1つの格子についてのこの計算の結果、すなわち $|\operatorname{Aut} L|$、共役類と中心化群、および $L$ の項目の行とその識別子を\emph{記録}と呼び、計算が終了してこれらのデータを返したとき、その記録は\emph{成功した}という。構成した2つの格子は、項目を共有するとき（同じ一覧の同じ両側剰余類。$F \cong K$ のときは相手の類 $\left\lbrack \varphi^{- 1} \right\rbrack$ も含む）同一とみなす。計算された項目がどれも厳密な識別子を得なかった（奇の項目が位数5であるか、以下の厳密でない型の位数3である）66個の\emph{ラベルなし}の記録は、整数で検査した明示的な等長写像によって27個の格子にまとめた。これにより $12\,546$ 個の格子が得られる。そのそれぞれについて、次が成り立つ。
+
+\begin{itemize}
+\item 補助的な検査として、群のすべての元から計算した重みの合計は $1 - 2/|\operatorname{Aut} L|$ になる。
+\item \S\ref{p1:sec:4} の一覧の項目と対応させることができる計算された項目はどれも、同じ $|C|$ と、群全体の中で計算した同じ補助的な割り当ての個数 $e$ を持つ \cite{Aux}（不一致はない）。
+
+\end{itemize}
+$|\operatorname{Aut} L| > 10^{7}$ である10個の格子は、すべて明示的な等長写像によって既知の格子と、または互いに同定された。そのうち2個（$\text{BW}_{32}$ と1つの符号格子で、$|\operatorname{Aut} L| = 2^{31}3^{5}5^{2}7 \cdot 17 \cdot 31$ と $2^{31}3^{5}5^{2}7$ を持つ）の共役類は、忠実な置換表現の中ではなく、群の構造から得た（第~\ref{sec:groups} 節は、最小ベクトルの上で直接それらを計算し、対合と奇素数位数の元について、同じ中心化群の位数を持つ同じ類を見いだしている）。$E = O_{2}( \operatorname{Aut} L )$ とすると、$\operatorname{Aut} L$ の類は、$\operatorname{Aut} L/E$ の類と、そのそれぞれの代表 $tE$ について、$\operatorname{Aut} L/E$ における $tE$ の中心化群の逆像の共役による剰余類 $tE$ 上の軌道から得られる \calcref{C1}。
+
+この2つの格子については、群の位数も生成系も与えずに、その Gram 行列だけからも群全体を計算した \calcref{C22}。入力の Gram 行列は、この分類で既知の代表に使ったものとまったく同じである。符号格子の位数は $91\,321\,742\,131\,200$、$\text{BW}_{32}$ の位数は $48\,126\,558\,103\,142\,400$ である。それぞれは \S\ref{p1:sec:7.1} のアルゴリズムにより、最小の直線 $\pm x$ の軌道の大きさの2倍に $x$ の固定群の位数を掛けたものとして計算される。直線の像の候補はすべて検査されるので、これは群全体の位数である。共役類を計算した群 \calcref{C1} はこれらの位数を持つので、それらは自己同型群全体である。これらの群全体の計算は、上の構造による共役類の計算とは別のものである。この再実行は以前の群全体の計算と同じアルゴリズムを使っており、独立な数学的方法ではない。
+
+ラベルなしの記録の間の肯定的な同定は、39個のユニモジュラーな整数の等長写像として保存されている \calcref{C23}。それぞれは $T^{\mathsf{T}}G_{a}T = G_{b}$ と $|\det T| = 1$ を満たす。結果として得られるラベルなしの27個の格子は、次の不変量により互いに等長でない \calcref{C24}。$\overline{X} \subset L/2L$ を最小ベクトルの直線 $\pm x$ の像とする。$73\,440$ 個の像は互いに異なり、プログラムはこれを確認する。$v \neq 0$ に対し、$a + b = v$ となる異なる元の非順序対 $\{ a,b \} \subset \overline{X}$ の個数を $c(v)$ とし、各 $a \in \overline{X}$ に $j = 1,2,3$ に対する整数 $s_{j}(a) = \sum_{b \in \overline{X},b \neq a}{c(a + b)}^{j}$ を付ける。格子の等長写像は、$\overline{X}$ を $\overline{X}$ の上に移す $L/2L$ の線形同型を誘導するので、3つ組 $( s_{1},s_{2},s_{3} )(a)$ の多重集合は等長不変量であり、その中から最小の頻度、次に辞書式順序によって選んだ3つ組も等長不変量である。この3つ組を\emph{最小殻のプロファイル}と呼ぶ。27個の格子のプロファイルは互いに異なる。異なるプロファイルは等長でないことを証明する。等しいプロファイルから等長を推論することはしない。
+
+第二の独立な理由として、ラベルなしの記録は、その\emph{群全体のシグネチャ}によって他のすべての記録と区別される。これは、$\operatorname{Aut} L$ の位数と、$L$ の項目にわたる、その種類・型・中心化群の位数（Hermite の項目については $|U|$ と $f$ も）の多重集合を合わせたものである。これらの量は $\operatorname{Aut} L$ とその共役類で決まるので、等長不変量である。厳密な識別子を持つ記録で、ラベルなしの記録のシグネチャを持つものはない \calcref{C24}。$|\operatorname{Aut} L| > 10^{7}$ である10個の格子のうち、9個は付録~\ref{p1:sec:A} の格子であり、54個の明示的な等長写像がその記録をそれらと同定する。$|\operatorname{Aut} L| = 2^{17}3^{4}5$ を持つ10個目は付録~\ref{p1:sec:A} の格子ではなく、13個の明示的な等長写像がその記録を互いに同定する。67個すべてを整数で検査した \calcref{C24}。
+
+上の同定は肯定的なものである。2つの記録をまとめるのは、（以下で定義する）厳密な識別子を共有するとき、その項目が $F \cong K$ である1つの対合の項目の2つの類 $\lbrack\varphi\rbrack$, $\left\lbrack \varphi^{- 1} \right\rbrack$ であるとき（\S\ref{p1:sec:4.1.2}。このような逆の識別子は全部で $8716$ 個あり（$5005$ 個の非順序対で、そのうち $3711$ 個は両方向に記録されている。証明書はそのうち6個の逆向きも挙げている）、すべて再計算した \calcref{C24}）、または明示的な整数の等長写像によるときである \calcref{C23,C24}。得られる記録の類を\emph{同定類}と呼ぶ。段階を追うと、成功した $17\,736$ 個の群全体の記録は、厳密な識別子の共有によって $13\,396$ 個の類に、逆の識別子を加えると $12\,585$ 個に、66個のラベルなしの記録の間の39個の等長写像によって $12\,546$ 個に分かれる。$|\operatorname{Aut} L| > 10^{7}$ である10個の格子についての67個の等長写像は、これ以上類を結びつけず、識別子によってすでに行われた同定を確認する \calcref{C24,C25}。計算されたすべての項目が識別子を得るわけではないので、異なる同定類が異なる格子であることには別の議論が要る。
+
+項目の行の識別子が\emph{厳密}であるとは、それが \S\ref{p1:sec:4} の一覧における項目の類であることをいう。対合については、同定された成分と貼り合わせの標準形から計算する（\S\ref{p1:sec:7.2}）。位数が $10^{7}$ を超える群の中の型 $(8,24)$ の4つの行については、型 $(8,24)$ の標準キー（\S\ref{p1:sec:7.2}。その保存された接頭部分はただ1つの格子 $K$ と一致する）と中心化群の位数から補完した。奇素数位数については、成分を同定し、一覧の極値的な類のうちちょうど1つがそれらの成分とその $|\operatorname{Stab}(\varphi)|$ を持つときにだけ識別子を付ける。そうでなければ行は識別子を持たない。候補が1つであれば、一覧の完全性、成分の同定、および $|C(h)| = |\operatorname{Stab}(\varphi)|$ の正しさにより、それが項目の類である。成分の各組に対して順序付きの一覧が1つあるので、対合の行の識別子は、$\sigma$ と $- \sigma$ のどちらが項目を代表するかによらない。一覧の型（対合の型の成分の組、または型 $p - (z,f) - s$）が\emph{厳密}であるとは、成功したすべての群全体の記録において、その型のすべての行が厳密な識別子を持つことをいう。
+
+\begin{lemma}[相異性と網羅性]\label{p1:Lemma:6.3}
+成功した各記録が、その格子の自己同型群全体のすべての共役類を、型と中心化群の位数とともに挙げており、その識別子が上の定義の意味で厳密であると仮定する。
+
+\begin{enumerate}[label=(\roman*)]
+\item 同定類 $\mathcal{I}_{1}$ のある記録が、厳密な型 $T$ の行に識別子 $x$ を持つならば、$\mathcal{I}_{1}$ の格子は他のどの同定類の格子とも等長でない。
+\item $L_{1},\ldots,L_{t}$ を互いに等長でない格子で、各同定類に1つずつとったものとする。\S\ref{p1:sec:4.1}–\S\ref{p1:sec:4.2} の一覧 $\ell$（$p \geq 5$ では、同じ $p$ と $f$ を持つ型の一覧を合わせたもの）について、極値的な類 $X$ に重み $w(X) = 1/|\operatorname{Stab}(\varphi)|$ を与え、ある $L_{i}$ の、元 $h$ を持つ型 $\ell$ の行に、重み $1/|C(h)|$ を、ただし $\ell$ が $F \cong K$ である対合の一覧で $h \nsim - h$ のときは $2/|C(h)|$ を与える。$T_{0}(\ell)$ を $\ell$ の自明な類の集合（\S\ref{p1:sec:6.1}。奇素数位数の一覧は自明な類を持たないので空とする）で、$T_{0}(\ell)$ のどの類も、また $F \cong K$ のときはその相手 $\left\lbrack \varphi^{- 1} \right\rbrack$ も、どの $L_{i}$ の項目の類でもないものとする。すべての $\ell$ について、$L_{1},\ldots,L_{t}$ の型 $\ell$ の行の重みの合計が、$T_{0}(\ell)$ に属さない $\ell$ の極値的な類 $X$ にわたる $\sum w(X)$ であるならば、(a) のすべての格子は $L_{1},\ldots,L_{t}$ のどれかに等長である。
+
+\end{enumerate}
+\end{lemma}
+
+\emph{証明の方針。} (i) は項目を移送する。格子の等長写像は、厳密な識別子を持つ項目を同じ識別子を持つ項目に移し、識別子を共有する記録は1つの同定類に入れてある。(ii) は恒等式 \eqref{p1:eq:4.1} を逆向きに読む。記録の各行は項目、すなわち \S\ref{p1:sec:4} の一覧の1つの類であり、$F \cong K$ である対合の一覧では、2つでありうる類 $\lbrack\varphi\rbrack$ と $\left\lbrack \varphi^{- 1} \right\rbrack$ である。異なる行は互いに素な類の集合を与える。行がすでに一覧の重み全体（自明な類 $T_{0}(\ell)$ の分を除く）を占めていれば、残る類はないので、(a) の格子で欠けているものはありえない。
+
+\begin{proof}
+\emph{(i).} $\mathcal{I}_{1}$ を、その格子が $\mathcal{I}_{2}$ の格子と等長である同定類とし、$u$ を等長写像とする。それは $x$ の項目を、$\mathcal{I}_{2}$ の格子の、同じ型 $T$ で \S\ref{p1:sec:4} の一覧における同じ類の項目に移す。等長な組は同じ成分と同じ両側剰余類を持つからである（命題~\ref{p1:Proposition:4.1}）。$\mathcal{I}_{2}$ の記録はその群全体のすべての項目を挙げるので、この項目に対する行を持つ。奇素数位数の行は共役類で添字付けられるので、移送された類は独自の行を持つ。$T$ は厳密なので、その行はその類の識別子を持つ。それは $x$ であり、$F \cong K$ である対合の型では、$x$ または逆の類 $x'$ でありうる。$x$ を共有する記録は1つの同定類に属し、$x$ と $x'$ は逆の識別子で結ばれる。よって $\mathcal{I}_{2} = \mathcal{I}_{1}$ である。
+
+\emph{(ii).} 元 $h$ を持つ $L_{i}$ の型 $\ell$ の行は、極値的な組 $( L_{i},h )$ を与える。命題~\ref{p1:Proposition:4.1} と $\ell$ の完全性（\S\ref{p1:sec:4}）により、その同型類は $|\operatorname{Stab}(\varphi)| = |C(h)|$ を持つ $\ell$ の極値的な類 $X$ である。$F \cong K$ である対合の一覧では、行は項目 $\{ \lbrack h\rbrack,\lbrack - h\rbrack \}$ を表し、$\ell$ におけるその類 $\lbrack\varphi\rbrack$, $\left\lbrack \varphi^{- 1} \right\rbrack$ が一致するのは、ちょうど $h \sim - h$ のときである（\S\ref{p1:sec:6.1}）。どの場合も、行の重みはその項目の類の重みの合計である。異なる行は互いに素な類の集合を与える。1つの $L_{i}$ の2つの行は異なる項目であり、$( L_{i},h ) \cong ( L_{i},h' )$ となるのは $h'$ が $\operatorname{Aut} L_{i}$ において $h$ と共役であるときだけであり、異なる $L_{i}$ の行の格子は互いに等長でないからである。よって型 $\ell$ の行は、$L_{1},\ldots,L_{t}$ の項目の類である $\ell$ の類の集合 $A(\ell)$ の重みの合計を持ち、$A(\ell)$ は $T_{0}(\ell)$ と互いに素である。仮定により、$A(\ell)$ と、$T_{0}(\ell)$ に属さない極値的な類の集合は同じ重みの合計を持つ。すべての重みは正なので、両者は等しい。いま $L\in\mathrm{(a)}$ とする。それは奇の項目または非自明な対合の項目を持つ。この項目の類は、現れるすべての型（\S\ref{p1:sec:3.3}）を覆う \S\ref{p1:sec:4.1}–\S\ref{p1:sec:4.2} の一覧のどれかに属し、極値的である。またそれは自明でないので、$T_{0}(\ell)$ に属さない。よってそれはある $L_{i}$ の項目の類である。すなわち $\operatorname{Aut} L$ の元 $h$ と $\operatorname{Aut} L_{i}$ の元 $h_{i}$ に対し $(L,h) \cong ( L_{i},h_{i} )$ であり、したがって $L \cong L_{i}$ である。
+\end{proof}
+
+厳密な型は、対合のすべての一覧（いま述べた補完の後の型 $(8,24)$ を含む）と、型 $3 - (12,8) - 8$, $3 - (10,12) - 6$, $3 - (10,12) - 8$, $3 - (10,12) - 10$, $3 - (9,14) - 7$ である。型 $3 - (9,14) - 9$ と $3 - (8,16) - 8$ には、2個から12個の候補を持つ行がそれぞれ401個と50個ある。型 $3 - (13,6) - 5$, $3 - (6,20) - 6$, $3 - (16,0) - 0$ と、$p \geq 5$ のすべての型は、厳密な識別子を持たない。$12\,546$ 個の同定類のうち $12\,519$ 個は、厳密な型の行に識別子を持つ記録を含む \calcref{C25}。補題~\ref{p1:Lemma:6.3} により、そのそれぞれは他のすべての類と異なる。残る27個の類はちょうど上のラベルなしの格子であり、それらは最小殻のプロファイルにより互いに異なる。よって (a) の $12\,546$ 個の格子は互いに等長でない。補題~\ref{p1:Lemma:6.3}(ii) により、それらは (a) の全体である。すべての一覧について、各格子に1つずつ記録をとった $12\,546$ 個の格子の行の重みの合計は、一覧の極値的な類から、\S\ref{p1:sec:6.6} が (b) に割り当てる自明な類を除いたものの重みの合計に等しく、除いた類はどれも行の識別子ではない \calcref{C25}。これは83個の対合の一覧のそれぞれ、型 $(8,24)$、奇素数位数の型について成り立ち、保存された行から検査される（\S\ref{p1:sec:7.4}）。これは、行が識別子を持たない型と、その格子にすでに到達していたために処理されなかった項目も覆う。群全体のシグネチャは、ラベルなしの格子が他と異なることの第二の理由を与える。あいまいな行を単に無視することはできない。位数3のあいまいな行451個のうち297個では、ある候補が別の同定類に属するからである \calcref{C25}。
+
+\subsubsection{群が $C_2\times C_2$ である格子}\label{p1:sec:6.4}
+
+\begin{proposition}\label{p1:Proposition:6.4}
+格子 $L \in S$ が (b) に属するのは、自明な対合の項目を持ち、(a) に属さないとき、かつそのときに限る。このとき $\operatorname{Aut} L = \{ \pm 1, \pm \sigma \}$ であり、$L$ はちょうど1つの項目を持つ。
+\end{proposition}
+
+\begin{proof}
+$L\in\mathrm{(b)}$ ならば、それは対合 $\sigma \neq \pm 1$ を持ち、$L\notin\mathrm{(a)}$ なのでその項目は自明である。逆に、自明な対合の項目は $\neq \pm 1$ の対合を与える。補題~\ref{p1:Lemma:6.2}(iii) により、$k$ を奇数として $|\operatorname{Aut} L| = 4k$ である。$L\notin\mathrm{(a)}$ なので $\operatorname{Aut} L$ は奇素数位数の元を持たず、Cauchy の定理により $k = 1$ であり、補題~\ref{p1:Lemma:6.2}(i) が適用される。
+\end{proof}
+
+\subsubsection{巡回群または一般四元数群を持つ格子}\label{p1:sec:6.5}
+ちょうど1つの対合を持つ有限2群は、巡回群または一般四元数群 $Q_{2^{n}} = \langle x,y:x^{2^{n - 1}} = 1,y^{2} = x^{2^{n - 2}},yxy^{- 1} = x^{- 1}\rangle$, $n \geq 3$ である。実際、巡回的でない可換2群は $C_{2} \times C_{2}$ を、したがって3つの対合を含むので、このような群は巡回的でない可換部分群を持たない。そして巡回的でない可換部分群を持たない $p$ 群は、巡回群であるか、$p = 2$ のとき位数 $2^{n}$, $n \geq 3$ の一般四元数群である \cite[Thm 5.4.10 (ii)]{Gor80}。$L\in\mathrm{(c)}$ に対し、すべての元 $g \neq \pm 1$ は $g^{2^{a - 1}} = - 1$ となる2の冪の位数 $2^{a}$ を持つので、$L$ のすべての項目は Hermite の項目である。
+
+\begin{proposition}\label{p1:Proposition:6.5}
+$L \in S$ が位数4の Hermite の項目、$g^{2} = - 1$ を持ち、それが (a) の格子の項目でないとする。
+
+\begin{enumerate}[label=(\roman*)]
+\item $g \nsim - g$ ならば、$L\in\mathrm{(c)}$ であり、$\operatorname{Aut} L$ は巡回群で $|\operatorname{Aut} L| = |U|$ である。この項目は $L$ の位数4の唯一の Hermite の項目である。
+\item $g \sim - g$ ならば、$L\in\mathrm{(c)}$ であり $\operatorname{Aut} L \cong Q_{2^{n}}$ である。$L$ は位数4の Hermite の項目をちょうど3つ持ち、すべて $g \sim - g$ であって、$|U| = 4,4,2^{n - 1}$ である。
+
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+仮定により $L\notin\mathrm{(a)}$ であり、$C_{2} \times C_{2}$ は $g^{2} = - 1$ となる元を持たないので $L\notin\mathrm{(b)}$ である。よって $L\in\mathrm{(c)}$ であり、$G = \operatorname{Aut} L$ は巡回群または一般四元数群である。$G = C_{2^{n}}$ ならば、その位数4の元は $\pm g$ である。$G$ は可換なので、$g \nsim - g$ かつ $\operatorname{U}  = G$ である。$G = Q_{2^{n}}$ ならば、その位数4の元は、$y$ のもとで共役で、位数 $2^{n - 1}$ の中心化群 $\langle x\rangle$ を持つ $\pm x^{2^{n - 3}}$ と、元 $yx^{i}$ である。後者は2つの共役類（$i$ が偶数、$i$ が奇数）をなし、それぞれ $yx^{i} \mapsto - yx^{i} = yx^{i + 2^{n - 2}}$ で閉じており、中心化群は位数4の $\langle yx^{i}\rangle$ である。特に、$Q_{2^{n}}$ の位数4の元はすべてその $-1$ 倍と共役なので、$g \nsim - g$ ならば $G$ は巡回群でなければならない。どちらの場合も主張が従う。
+\end{proof}
+
+\subsubsection{集合 (a) の除去と、集合 (b)、(c)}\label{p1:sec:6.6}
+
+\begin{lemma}[除去]\label{p1:Lemma:6.6}
+$\mathcal{T}$ を、$|\operatorname{Stab}(\varphi)| = 4$ かつ $\lbrack\varphi\rbrack \neq \left\lbrack \varphi^{- 1} \right\rbrack$ である \S\ref{p1:sec:4.1} の一覧の極値的な類 $\lbrack\varphi\rbrack$ から作る集合とする。$F \nsim K$ ならば類 $\lbrack\varphi\rbrack$ をとり（この場合、逆は成分を入れ替えた一覧に属するので $\lbrack\varphi\rbrack \neq \left\lbrack \varphi^{- 1} \right\rbrack$ は自動的に成り立つ）、$F \cong K$ ならば対 $\{ \lbrack\varphi\rbrack,\left\lbrack \varphi^{- 1} \right\rbrack \}$ をとる。命題~\ref{p1:Proposition:4.1}(iii) と \S\ref{p1:sec:4.1.2} により、これらはちょうど自明な対合の項目である。また $\mathcal{G}$ を命題~\ref{p1:Proposition:4.6} の一覧とする。次を仮定する。
+
+\begin{enumerate}[label=(H\arabic*)]
+\item \S\ref{p1:sec:4.1}–\S\ref{p1:sec:4.2} の一覧と $\mathcal{G}$ は完全であり、$\mathcal{G}$ の類は等長と複素共役を除いて互いに異なり、各類 $X \in \mathcal{G}$ について位数 $|U(X)|$ と値 $f(X)$ は正しい。
+\item $L_{1},\ldots,L_{t}$ は (a) の互いに等長でない格子であり、(a) のすべての格子はそのどれかに等長である（\S\ref{p1:sec:6.3}、補題~\ref{p1:Lemma:6.3}(i) と (ii)）。
+\item 各 $i$ について、$L_{i}$ の自明な対合の項目は、もしあれば、$\mathcal{T}$ のその元と同定され、$L_{i}$ の位数4のすべての Hermite の項目は $\mathcal{G}$ におけるその類と同定されている。ここで項目とは群全体 $\operatorname{Aut} L_{i}$ の項目である。
+
+\end{enumerate}
+こうして同定された集合を $\mathcal{T}_{\text{gen }} \subset \mathcal{T}$ と $\mathcal{G}_{\text{gen }} \subset \mathcal{G}$ とする。このとき次が成り立つ。
+
+\begin{enumerate}[label=(\roman*)]
+\item $L \mapsto$（その唯一の項目）は (b) から $\mathcal{T} \smallsetminus \mathcal{T}_{\text{gen}}$ への全単射であり、これらの格子について $|\operatorname{Aut} L| = 4$ である。
+\item $L \mapsto$（その位数4の Hermite の項目）は、巡回群を持つ (c) の格子から $\{ X \in \mathcal{G} \smallsetminus \mathcal{G}_{\text{gen }}:f(X) = 2 \}$ への全単射であり、$|\operatorname{Aut} L| = |U(X)|$ である。
+\item 「基礎となる格子が同じ」という関係は $\{ X \in \mathcal{G} \smallsetminus \mathcal{G}_{\text{gen }}:f(X) = 1 \}$ を3つずつの集合に分割する。これらの集合は四元数群を持つ (c) の格子と全単射に対応し、最大の位数が $|U| = 2^{n - 1}$ である集合に対して群は $Q_{2^{n}}$ である。
+
+\end{enumerate}
+特に $S$ は、$\{ L_{1},\ldots,L_{t} \}$ と (i)–(iii) で記述された格子との非交和である。
+\end{lemma}
+
+\emph{証明の方針。} \S\ref{p1:sec:4} の一覧は、すべての格子の、すべての自明な対合の項目と位数4のすべての Hermite の項目を含む。(a) の格子に属する項目は \S\ref{p1:sec:6.3} の記録からわかる。残りの項目は (a) の外の格子に属し、有限群の結果は、そのような各格子がいくつの項目を持つかを述べる。$C_{2} \times C_{2}$（命題~\ref{p1:Proposition:6.4}）と巡回群では1つ、四元数群では3つである（命題~\ref{p1:Proposition:6.5}）。よって残りの項目を数えれば、これらの格子を数えたことになる。
+
+\begin{proof}
+\emph{(i).} $\tau \in \mathcal{T}$ とし、その基礎となる格子を $L$ とする。$L\in\mathrm{(a)}$ ならば、(H2) によりある $i$ について $L \cong L_{i}$ であり、$\tau$ は $L_{i}$ の自明な対合の項目である。補題~\ref{p1:Lemma:6.2}(iii) により $L_{i}$ はそれを高々1つしか持たないので、(H3) により $\tau \in \mathcal{T}_{\text{gen}}$ である。逆に、$\mathcal{T}_{\text{gen}}$ の元の基礎となる格子は $L_{i}\in\mathrm{(a)}$ である。よって $\mathcal{T} \smallsetminus \mathcal{T}_{\text{gen}}$ は (a) の外の格子の自明な対合の項目からなり、命題~\ref{p1:Proposition:6.4} によりこれらの格子は (b) に属する。命題~\ref{p1:Proposition:6.4} により、すべての $L\in\mathrm{(b)}$ は自明な対合の項目を持ち、(H1) の完全性によりそれは $\mathcal{T}$ に現れる。命題~\ref{p1:Proposition:4.1}(ii) と \S\ref{p1:sec:4.1.2} により、$\mathcal{T}$ の異なる元は異なる項目である。命題~\ref{p1:Proposition:6.4} により $L$ はちょうど1つの項目を持つので、$\mathcal{T} \smallsetminus \mathcal{T}_{\text{gen}}$ の異なる2つの元の格子は等長でない。
+
+\emph{(ii) と (iii).} $X \in \mathcal{G}$ を $(L, \pm g)$ の類とする。(i) と同様に、$X \in \mathcal{G}_{\text{gen}}$ であるのは $L\in\mathrm{(a)}$ のとき、かつそのときに限る。ここで、(H1) により $\mathcal{G}$ の類は互いに異なるので、(H3) の同定は $X$ そのものを与える。$L\notin\mathrm{(a)}$ ならば、命題~\ref{p1:Proposition:6.5} により $L\in\mathrm{(c)}$ である。\S\ref{p1:sec:2.4} により、$f(X) = 1$ であるのは、ちょうど $g$ が $\operatorname{Aut} L$ において $- g$ と共役であるときである。すべての $L\in\mathrm{(c)}$ が現れる。$\operatorname{Aut} L$ は（$L \in S$ なので）位数が2より大きい2群で、唯一の対合は $- 1$ だから、$g^{2} = - 1$ となる $g$ を含み、(H1) によりその類は $\mathcal{G}$ に属するからである。$f(X) = 2$ ならば、命題~\ref{p1:Proposition:6.5}(i) により、$X$ は $L$ の位数4の唯一の Hermite の項目であり、$|\operatorname{Aut} L| = |U(X)|$ である。これが (ii) を与える。$f(X) = 1$ ならば、命題~\ref{p1:Proposition:6.5}(ii) により、$L$ はそのような項目をちょうど3つ持ち、すべて $f = 1$ であり、それらのユニタリ群の位数は $4,4,2^{n - 1}$ で $\operatorname{Aut} L \cong Q_{2^{n}}$ である。異なる格子は互いに素な項目の集合を持つので、(iii) が得られる。最後の主張は、3つの部分の定義と命題~\ref{p1:Proposition:3.1} から従う。
+\end{proof}
+
+\S\ref{p1:sec:6.3} の計算が入るのは、仮定 (H2) と (H3) においてである。Hermite の項目については、(H3) はキーの不変性（補題~\ref{p1:Lemma:7.2}）と \S\ref{p1:sec:7.2} の共通のキー関数によって満たされる。$F \cong K$ である対合の項目については、$\lbrack\varphi\rbrack$, $\left\lbrack \varphi^{- 1} \right\rbrack$ の一方の識別子と、再計算した $8716$ 個の逆の識別子の表によって満たされる \calcref{C28,C24}。仮定 (H3) は\emph{群全体}の項目を要求する。ある $L_{i}$ の計算された一覧から項目が欠けていれば、その類は $\mathcal{T} \smallsetminus \mathcal{T}_{\text{gen}}$ または $\mathcal{G} \smallsetminus \mathcal{G}_{\text{gen}}$ に残り、$L_{i}$ は2回数えられることになる。誤った同定は、別の格子の類を取り除くことになる。補題~\ref{p1:Lemma:6.2}(iii) により、自明な対合の項目を持ちうるのは $|\operatorname{Aut} L_{i}| \equiv 4\:( \operatorname{mod}8 )$ である代表だけである。ここでは奇の項目も奇の項目の識別子も使わない。保存された群全体の記録では、対合のすべての型が \S\ref{p1:sec:6.3} の意味で厳密なので \calcref{C25}、すべての自明な対合の項目は厳密な組の識別子を持つ。自明な対合の項目を2つ持つ記録はなく、自明な対合の項目を持つ記録で群の位数が8を法として4と合同でないものはない。位数4のすべての Hermite の項目はキーを持ち、これら $16\,163$ 個の項目の $11\,545$ 個の異なるキーはすべて、同じ $|U|$ と $f$ で命題~\ref{p1:Proposition:4.6} の一覧に属する \calcref{C29}。識別子を型 $(8,24)$ の標準キーから補完した型 $(8,24)$ の4つの対合の項目（\S\S\ref{p1:sec:6.3}, \ref{p1:sec:7.2}）は、$|\operatorname{Aut} L| > 10^{7}$ である格子に属する。それらは非自明であり、いずれにせよ $\mathcal{T}_{\text{gen}}$ には入らない。これらの記録の検査は (H3) の照合の正しさを確認する。各記録が群全体のすべての共役類を挙げることは、表~\ref{p1:tab:10} の bliss と GAP についてのソフトウェアの仮定である。
+
+\textbf{2つの部分の数え上げ。} (a) の格子も自明な対合の項目を持ちうる。そのとき補題~\ref{p1:Lemma:6.2}(iii) により、$k > 1$ を奇数として $|\operatorname{Aut} L| = 4k$ なので、それは奇の項目を持ち、\S\ref{p1:sec:6.3} の計算はその自明な項目を項目の1つとして挙げる。こうして挙げられた両側剰余類は\emph{(a) に現れる}ということにする。よって補題~\ref{p1:Lemma:6.6}(i) により、(b) は、(a) に現れず $|\operatorname{Stab}(\varphi)| = 4$ かつ $\lbrack\varphi\rbrack \neq \left\lbrack \varphi^{- 1} \right\rbrack$ である両側剰余類と全単射に対応する。ただし $F \cong K$ のときは、1つの項目の2つの類 $\lbrack\varphi\rbrack$, $\left\lbrack \varphi^{- 1} \right\rbrack$ が1つの格子を与える。それらを数えると $67\,284$ になる \calcref{C26,C28}。例えば $s = 16$, $\delta = 1$ の組では、(a) に現れない $33\,006$ 個の類が $16\,503$ 個の格子を与える。
+
+$\mathcal{L}$ のすべての格子の位数4の Hermite の項目は、命題~\ref{p1:Proposition:4.6} の $76\,742$ 個の類である。(a) の格子の項目であるものを取り除くと $65\,197$ 個の類が残り、それらを補題~\ref{p1:Lemma:6.6}(ii)–(iii) が記述する。命題~\ref{p1:Proposition:6.5}(i) により、$g \nsim - g$ である $62\,650$ 個の類は巡回群を持つ (c) の格子であり、そのうち $62\,468$, $175$, $7$ 個で $|\operatorname{Aut} L| = |U| = 4,8,16$ である。$|U| = |C(g)|$ の値は命題~\ref{p1:Proposition:4.6} の列挙によるものである。$|U| = 4$ である $62\,468$ 個の類では標準形が離散的であり、これにより $\operatorname{U}  = \langle g\rangle$ となる。$|U| \geq 8$ である $182$ 個の類ではバックトラック探索によるもので、すべて bliss で確認した。残る $g \sim - g$ である $2547$ 個の類は、等長不変量の等しい $849$ 個の3つ組に分かれ、各3つ組が1つの格子であることは、整数で検査した2つの明示的な等長写像によって示した \calcref{C27,C28}。命題~\ref{p1:Proposition:6.5}(ii) により、3つ組の $|U|$ のパターン $(4,4,4)$, $(4,4,8)$, $(4,4,16)$, $(4,4,32)$ はそれぞれ $793$, $48$, $6$, $2$ 回現れ、位数 $8$, $16$, $32$, $64$ の四元数群を与える。保存された3つ組は、これら2547個の Gauss 格子の類の厳密な分割をなす。命題~\ref{p1:Proposition:6.5} は各四元数群の格子にちょうど3つの Gauss の項目を与え、命題~\ref{p1:Proposition:4.6} により項目は互いに異なるので、異なる3つ組が同じ整数格子を表すことはない。これで表~\ref{p1:tab:8} が証明される。
+
+{\small
+\begin{longtable}{lrrrl}
+\caption{(c) の格子（定理~\ref{thm:nontrivial}）。}\label{p1:tab:8}\\
+\toprule
+\textrm{$\operatorname{Aut} L$} & \textrm{格子} & \textrm{$1 - 2/|\operatorname{Aut} L|$} & \textrm{合計} & \textrm{位数4の項目} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{$\operatorname{Aut} L$} & \textrm{格子} & \textrm{$1 - 2/|\operatorname{Aut} L|$} & \textrm{合計} & \textrm{位数4の項目} \\
+\midrule
+\endhead
+$C_{4}$ & $62\,468$ & $1/2$ & $31\,234$ & 1 \\
+$C_{8}$ & $175$ & $3/4$ & $525/4$ & 1 \\
+$C_{16}$ & $7$ & $7/8$ & $49/8$ & 1 \\
+$Q_{8}$ & $793$ & $3/4$ & $2379/4$ & 3 \\
+$Q_{16}$ & $48$ & $7/8$ & $42$ & 3 \\
+$Q_{32}$ & $6$ & $15/16$ & $45/8$ & 3 \\
+$Q_{64}$ & $2$ & $31/32$ & $31/16$ & 3 \\
+\textbf{合計} & \textbf{$63\,499$} &  & \textbf{$512251/16$} &  \\
+\bottomrule
+\end{longtable}
+}
+
+\begin{example}[各種類の格子を1つずつ]
+
+\begin{itemize}
+\item \lbl{32.4.12.8.101} は (b) に属する。その唯一の項目は、成分の組 $\sqrt{2}( D_{8}^{2} )^{+}$, $\sqrt{2}( D_{8}^{2} )^{+}$（$s = 16$, $\delta = 1$、表~\ref{p1:tab:6} の最後の行）についての対合の項目である。この項目はその一覧の2つの類 $\lbrack\varphi\rbrack \neq \left\lbrack \varphi^{- 1} \right\rbrack$ からなり、どちらも $|\operatorname{Stab}(\varphi)| = 4$ を持ち、どちらも (a) に現れない。補題~\ref{p1:Lemma:6.6}(i) により、2つの類は $\operatorname{Aut} L = \{ \pm 1, \pm \sigma \}$ を持つ1つの格子を与える。それらは組 $(L,\sigma)$ と $(L, - \sigma)$ である。この格子は \eqref{p1:eq:5.1} に $1 - 2/4 = 1/2$ を寄与する。
+\item \lbl{32.4.14.5.291} は (c) に属し、$\operatorname{Aut} L \cong C_{4}$ である。その唯一の項目は、$f = 2$, $|U| = 4$ である命題~\ref{p1:Proposition:4.6} の1つの Gauss 格子の類である。補題~\ref{p1:Lemma:6.6}(ii) により $\operatorname{Aut} L = \langle g\rangle$ である。
+\item \lbl{32.8.12.22.7} は (c) に属し、$\operatorname{Aut} L \cong Q_{8}$ である。それは3つの Gauss 格子の類を持ち、それぞれ $f = 1$, $|U| = 4$ である。すなわち \S\ref{p1:sec:6.6} のパターン $(4,4,4)$ である。補題~\ref{p1:Lemma:6.6}(iii) により、それらは群 $Q_{8}$ を持つ1つの格子であり、3つの類はその位数4の3つの部分群である。
+
+\end{itemize}
+\end{example}
+
+\subsubsection{分類した格子からの合計}\label{p1:sec:6.7}
+
+\S\S\ref{p1:sec:6.3}--\ref{p1:sec:6.5} で完全であることを証明した3つの部分は、互いに素で $S$ を尽くす。したがって \eqref{p1:eq:5.1} の補正は、それらの代表にわたって $1 - 2/|\operatorname{Aut} L|$ を足し合わせて得られる。(b) の各格子は $1/2$ を寄与する（その群の位数は4である）。巡回群と四元数群の寄与には表~\ref{p1:tab:8} を使い、一般の部分には \S\ref{p1:sec:6.3} の群全体の位数を使う。
+
+集計 \calcref{C13} は、期待される合計を合格条件とせずに、分類された行から直接この補正を計算する。付録~\ref{app:count} はこれを使う。\cite{Aux} の13項の和（検算~\ref{K-aux}）は成分の一覧を共有するので、それとの一致は整合性の検査であり、完全性の独立な証明ではない。それは32次元の自己同型群全体を使わないので、表~\ref{p1:tab:7} の第10行と第11行を別の計算経路で検査するものである（\S\ref{p1:sec:5.2}）。共有する成分と貼り合わせの一覧を検査するものではない。
+
+一般の部分の計算では、分類された一般の部分のすべての行が、同じ群の位数を持つ、成功した元の群全体の記録に結びつけられている \calcref{C13}。その格子に他の項目からすでに到達していたために処理されなかった項目が、これらの格子の項目であることは、識別子を持たない型も含むすべての型について、補題~\ref{p1:Lemma:6.3}(ii) である。これらの由来の検査は、組の元の一覧が網羅的であることを確立するものではない。\S\ref{p1:sec:4} と補題~\ref{p1:Lemma:6.3} の完全性の議論はやはり必要である。
+
+\subsubsection{$|\operatorname{Aut} L|$ の分布}\label{p1:sec:6.8}
+表~\ref{p1:tab:9} は $\mathcal{L}$ における $|\operatorname{Aut} L|$ の分布を与える。(a) の $12\,546$ 個の格子については、bliss で計算した位数を挙げる（\S\ref{p1:sec:6.3}、表~\ref{p1:tab:10}）。(b) の $67\,284$ 個の格子は $|\operatorname{Aut} L| = 4$ を持ち、(c) のものは表~\ref{p1:tab:8} にあり、残りの $10\,900\,939$ 個の格子は $\operatorname{Aut} L = \{ \pm 1 \}$ である（系~\ref{cor:trivial}）。個数の列の和は、最初の行を除くと $|S| = 143329$、含めると $N$ であり、位数は \eqref{p1:eq:5.1} を分数の等式として満たす \calcref{C31,C30}。(a) では $104$ 個の異なる位数が現れる。最も多いのは $8$（$7055$ 個の格子）、$6$（$2308$ 個）、$16$（$1233$ 個）であり、最大は $|\operatorname{Aut} \text{ BW}_{32}|$ である。
+
+(a) の各格子の群も同定した \calcref{C30}。生成元が自己同型であることは整数で検査し、共役類は、その大きさの和が $|\operatorname{Aut} L|$ になることも含めて GAP で計算した。$|\operatorname{Aut} L| \leq 10^{7}$ のとき、すなわち (a) の10個を除くすべての格子について、群は次のように同定した。$12\,447$ 個の格子では GAP の Small Groups Library の番号によって同定し、異なる群は $365$ 個である。最も多いのは $C_{4} \times C_{2}$（$3737$ 個の格子）、$C_{2}^{3}$（$2495$ 個）、$C_{6}$（$2308$ 個）、$D_{8}$（$823$ 個）である。$80$ 個の格子では GAP の構造記述によって記述し（記述であり、同型の証明ではない）、残る9個では主組成列の位数だけによる。$12\,536$ 個の群のそれぞれについて表示も与えた。その関係式は生成元の上で検査し、有限表示群の位数を計算して $|\operatorname{Aut} L|$ に等しいことを確認した。位数が $10^{5}$ を超える9個の群では、同定の実行でこの位数を数えていなかった。そこで後から、次数の小さい置換表現における点の固定群の列に沿った剰余類の列挙により、固定群の Reidemeister–Schreier 表示を使って数えた \calcref{C30}。これらの同定は定理~\ref{thm:classification} と~\ref{thm:nontrivial} では使わない。
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{rrrrrrrr}
+\caption{与えられた $|\operatorname{Aut} L|$ を持つ $L \in \mathcal{L}$ の個数。列を上から下へ読む。(b) または (c) の格子が入るのは位数 $4,8,16,32,64$ だけである（表~\ref{p1:tab:8}）。2（$S$ の外の格子）を除く他の位数はすべて (a) の格子の位数である \calcref{C30}。}\label{p1:tab:9}\\
+\toprule
+$|\Aut L|$ & \textrm{格子} & $|\Aut L|$ & \textrm{格子} & $|\Aut L|$ & \textrm{格子} & $|\Aut L|$ & \textrm{格子} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+$|\Aut L|$ & \textrm{格子} & $|\Aut L|$ & \textrm{格子} & $|\Aut L|$ & \textrm{格子} & $|\Aut L|$ & \textrm{格子} \\
+\midrule
+\endhead
+$2$ & $10\,900\,939$ & $240$ & $3$ & $3072$ & $5$ & $62\,208$ & $1$ \\
+$4$ & $129\,752$ & $256$ & $27$ & $4032$ & $1$ & $65\,536$ & $1$ \\
+$6$ & $2308$ & $288$ & $19$ & $4096$ & $1$ & $196\,608$ & $2$ \\
+$8$ & $8023$ & $320$ & $2$ & $4608$ & $2$ & $207\,360$ & $1$ \\
+$10$ & $6$ & $324$ & $1$ & $4896$ & $1$ & $245\,760$ & $1$ \\
+$12$ & $674$ & $384$ & $21$ & $5184$ & $1$ & $262\,144$ & $1$ \\
+$16$ & $1288$ & $432$ & $2$ & $5760$ & $2$ & $294\,912$ & $1$ \\
+$18$ & $4$ & $480$ & $5$ & $6144$ & $2$ & $322\,560$ & $1$ \\
+$20$ & $13$ & $512$ & $12$ & $7680$ & $2$ & $368\,640$ & $1$ \\
+$24$ & $272$ & $576$ & $3$ & $8192$ & $1$ & $393\,216$ & $1$ \\
+$32$ & $290$ & $672$ & $1$ & $9216$ & $3$ & $589\,824$ & $1$ \\
+$36$ & $17$ & $768$ & $10$ & $10\,240$ & $1$ & $839\,808$ & $1$ \\
+$40$ & $23$ & $800$ & $1$ & $10\,368$ & $1$ & $1\,179\,648$ & $1$ \\
+$48$ & $163$ & $864$ & $1$ & $11\,520$ & $1$ & $1\,548\,288$ & $1$ \\
+$54$ & $2$ & $896$ & $1$ & $12\,288$ & $1$ & $2\,073\,600$ & $1$ \\
+$64$ & $112$ & $960$ & $2$ & $15\,360$ & $1$ & $26\,542\,080$ & $1$ \\
+$72$ & $17$ & $1024$ & $7$ & $16\,128$ & $1$ & $44\,040\,192$ & $1$ \\
+$80$ & $5$ & $1152$ & $5$ & $16\,384$ & $1$ & $53\,084\,160$ & $1$ \\
+$96$ & $39$ & $1440$ & $2$ & $17\,280$ & $1$ & $74\,317\,824$ & $1$ \\
+$108$ & $2$ & $1536$ & $6$ & $18\,432$ & $1$ & $975\,175\,680$ & $1$ \\
+$120$ & $8$ & $1728$ & $2$ & $19\,584$ & $1$ & $1\,244\,160\,000$ & $1$ \\
+$128$ & $61$ & $1920$ & $1$ & $20\,736$ & $1$ & $1\,509\,949\,440$ & $1$ \\
+$144$ & $11$ & $2016$ & $1$ & $23\,328$ & $1$ & $16\,911\,433\,728$ & $1$ \\
+$160$ & $3$ & $2048$ & $5$ & $24\,000$ & $1$ & $91\,321\,742\,131\,200$ & $1$ \\
+$192$ & $23$ & $2304$ & $2$ & $27\,648$ & $2$ & $48\,126\,558\,103\,142\,400$ & $1$ \\
+$216$ & $4$ & $2592$ & $1$ & $51\,840$ & $1$ &  &  \\
+$224$ & $1$ & $2880$ & $1$ & $58\,752$ & $1$ &  &  \\
+\bottomrule
+\end{longtable}
+}
+

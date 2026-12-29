@@ -1,0 +1,81 @@
+% Appendix text (edit by hand).
+\subsection{Four gluings of one lattice of rank 16}\label{p2:sec:5}\label{p2:s5}
+
+We show that the four ways of gluing two copies of one lattice $F_{16}$ of rank 16 to an extremal lattice of dimension 32 differ only by an orbit of $\operatorname{Sp}(6,2)$ on the 240 cosets $O(q)/\overline{G}$ (Theorem~\ref{p2:Theorem:5.1}), and that this explains their four automorphism groups at once. Two of the four are code lattices, one is a Hurwitz lattice, and the fourth we have not found in the literature.
+
+Let $F_{16}$ be the component of rank 16 with $(s,\delta) = (10,1)$ \S\ref{p1:sec:4.1.3}, Table~\ref{p1:tab:6}; it is the only class of $\mathcal{M}(16)$ with these invariants. (The letters $F,K$ of \S\ref{p1:sec:4} denote the two components of a pair; $F_{16}$ is the name of one particular lattice.) The lattice $F_{16}$ has rank 16, discriminant group $2^{10}$ and minimum 4, and $|\operatorname{Aut} F_{16}| = 743\,178\,240 = 2^{9} \cdot 1\,451\,520$, in agreement with Table~\ref{p1:tab:6}. We determine the structure of $\operatorname{Aut} F_{16}$ \calcref{A5}. $O_{2}( \operatorname{Aut} F_{16} )$ is extraspecial of order $2^{9}$ and type $+$, and the quotient is isomorphic to $\operatorname{Sp}(6,2)$: GAP's \texttt{IsomorphismGroups} returned an isomorphism onto $\operatorname{Sp}(6,2)$, which we checked to be a bijective homomorphism. Hence $\operatorname{Aut} F_{16} = 2_{+}^{1 + 8}.\operatorname{Sp}(6,2)$. Among the pairs of components of type $(16,16)$ in \S\ref{p1:sec:4.1.3} there is exactly one with $F \cong K \cong F_{16}$. Its gluings form exactly four double cosets, all extremal; the list is complete because the masses add up to the right side of \eqref{p1:eq:4.1} \calcref{C4}.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1pt,y=-1pt,every node/.style={font=\tiny,align=center}]
+\def\u{1.45}% points per unit (240 points in 348pt)
+\node[anchor=north west,text width=348pt,align=left,font=\scriptsize] at (0,0) {the 240 points $O(q)/\overline{G}$, where $\overline{G}=\operatorname{Aut}F_{16}/\{\pm1\}$; the subgroup $2^{8}$ of $\overline{G}$ acts trivially, and $\operatorname{Sp}(6,2)$ has four orbits (drawn to scale)};
+\fill[black!80] (0,24) rectangle (1*\u,38);
+\fill[blue!35] (1*\u,24) rectangle (57*\u,38);
+\fill[green!30] (57*\u,24) rectangle (120*\u,38);
+\fill[orange!35] (120*\u,24) rectangle (240*\u,38);
+\foreach \m/\i in {0.5/0,29/1,88.5/2,180/3} {\draw[black!60] (\m*\u,38) -- (41+88*\i,62);}
+\foreach \l/\st/\lab/\prev/\c [count=\i from 0] in {
+  1/{$\operatorname{Sp}(6,2)$}/{32.91321742131200.32.135.1}/{code lattice}/1\,486\,356\,480,
+  56/{$U_{4}(2)$}/{32.53084160.20.432.1}/{not in the literature read}/26\,542\,080,
+  63/{$2^{5}:S_{6}$}/{32.1509949440.32.1.1}/{code lattice}/23\,592\,960,
+  120/{$G_{2}(2)$}/{32.74317824.16.810.1}/{Hurwitz lattice}/12\,386\,304} {
+  \node[draw,black!60,text=black,anchor=north west,text width=76pt,minimum height=74pt] at (88*\i,62)
+    {\textbf{orbit length} $\ell=\l$\\ point stabilizer \st\\ \expandafter\lbl\expandafter{\lab}\\ (\prev)\\ $|C(\sigma)|=2|\operatorname{Aut}F_{16}|/\ell$\\ $=\c$};
+}
+\end{tikzpicture}}
+\caption{Theorem~\ref{p2:Theorem:5.1} in a picture. Each orbit of $\operatorname{Sp}(6,2)$ on the 240 points is one double coset of gluings of $F_{16}$ with itself, that is, one extremal lattice $L=F_{16}\oplus_{\varphi}F_{16}$ with an involution $\sigma$ such that $L^{\sigma}\cong F_{16}$. A short orbit means a large centralizer: $|C(\sigma)|=2|\operatorname{Aut}F_{16}|/\ell$, and the image of $C(\sigma)$ in $\operatorname{Sp}(6,2)$ is the stabilizer of a point of the orbit. The four values of $1/|C(\sigma)|$ add up to the right side of \eqref{p1:eq:4.1} because the orbit lengths add up to 240.}\label{p2:fig:1}
+\end{figure}
+
+\begin{theorem}\label{p2:Theorem:5.1}
+Let $\overline{G} = \operatorname{Aut} F_{16}/\{ \pm 1 \} \cong 2^{8}.\operatorname{Sp}(6,2)$, acting on the discriminant form $q$ of $F_{16}$. Then $\left\lbrack O(q):\overline{G} \right\rbrack = 240$, the normal subgroup $2^{8}$ acts trivially on $O(q)/\overline{G}$ (with $\overline{G}$ acting by left multiplication), and $\operatorname{Sp}(6,2)$ has four orbits on these 240 points, of lengths $\ell = 1,56,63,120$. The four extremal lattices $L = F_{16} \oplus_{\varphi}F_{16}$ correspond to the four orbits, and for the involution $\sigma$ with $L^{\sigma} \cong F_{16}$,
+
+\[
+|C(\sigma)| = 2|\operatorname{Aut} F_{16}|/\ell.
+\]
+
+The image of $C(\sigma)$ in $\operatorname{Sp}(6,2)$ is the stabilizer of a point of the orbit: $\operatorname{Sp}(6,2)$, $U_{4}(2)$, $2^{5}:S_{6}$, $G_{2}(2)$.
+\end{theorem}
+
+\emph{Strategy of the proof.} We turn the double cosets of Proposition~\ref{p1:Proposition:4.1}(ii) for the pair $( F_{16},F_{16} )$ into the orbits of a group on 240 points, the cosets of $\overline{G}$ in $O(q)$. Up to a kernel of order 4, the centralizer $C(\sigma)$ is the stabilizer of a point, which gives $|C(\sigma)| = 2|\operatorname{Aut} F_{16}|/\ell$. The list of \S\ref{p1:sec:4.1} has four double cosets, and their centralizers give orbit lengths that add up to 240, so these are all the orbits. Finally, the normal subgroup $2^{8}$ fixes a point of each orbit, hence every point, so the action is one of $\operatorname{Sp}(6,2)$.
+
+\begin{proof}
+We use the notation of Proposition~\ref{p1:Proposition:4.1} with $h = \sigma$, $F \cong K \cong F_{16}$, and $G_{F} = \operatorname{Aut} F$, $G_{K} = \operatorname{Aut} K$. The kernel of $\operatorname{Aut} F_{16} \rightarrow O(q)$ is $\{ \pm 1\}$ \calcref{C4} (pair \texttt{16-16-s10d1} of the certificate \texttt{involution-gluing-masses.json}), so ${\overline{G}}_{F} \cong \operatorname{Aut} F_{16}/\{ \pm 1\} = \overline{G}$, of order $371\,589\,120$, and likewise for $K$. Since $|O(q)| = 89\,181\,388\,800$ \calcref{C4} (recorded for the same pair in that certificate), we get $\left\lbrack O(q):\overline{G} \right\rbrack = 240$.
+
+\emph{Double cosets as orbits.} Fix $\varphi_{0} \in \operatorname{Iso}( q_{F}, - q_{K} )$. Then $\varphi \mapsto \psi = \varphi_{0}^{- 1}\varphi$ is a bijection $\operatorname{Iso}( q_{F}, - q_{K} ) \rightarrow O( q_{F} )$, and $\overline{v}\varphi{\overline{u}}^{- 1}$ corresponds to $( \varphi_{0}^{- 1}\overline{v}\varphi_{0} )\psi{\overline{u}}^{- 1}$. So the double cosets of Proposition~\ref{p1:Proposition:4.1}(ii) correspond to the double cosets $\mathcal{H}\backslash O(q)/\overline{G}$ with $\mathcal{H} = \varphi_{0}^{- 1}{\overline{G}}_{K}\varphi_{0}$, a subgroup of $O(q)$ of order $|\overline{G}|$. These in turn correspond to the orbits of $\mathcal{H}$ on the 240 cosets $O(q)/\overline{G}$. The stabilizer of $\psi\overline{G}$ in $\mathcal{H}$ is $\mathcal{H} \cap \psi\overline{G}\psi^{- 1}$, of order $|\mathcal{H}|/\ell$, where $\ell$ is the length of its orbit.
+
+\emph{The stabilizer of $\varphi$.} By Proposition~\ref{p1:Proposition:4.1}(iii), $C(\sigma) \cong \operatorname{Stab}(\varphi)$. The map $\operatorname{Stab}(\varphi) \rightarrow {\overline{G}}_{F}$, $(u,v) \mapsto \overline{u}$, has kernel $\{ \pm 1\} \times \{ \pm 1\}$ of order 4. Indeed, $\overline{u} = 1$ forces $\overline{v} = 1$, and the kernels of $\operatorname{Aut} F \rightarrow {\overline{G}}_{F}$ and $\operatorname{Aut} K \rightarrow {\overline{G}}_{K}$ are $\{ \pm 1\}$. Its image is $\{\overline{u} \in \overline{G}:\varphi\overline{u}\varphi^{- 1} \in {\overline{G}}_{K}\}$. Since $\varphi\overline{u}\varphi^{- 1} = \varphi_{0}( \psi\overline{u}\psi^{- 1} )\varphi_{0}^{- 1}$, the condition is $\psi\overline{u}\psi^{- 1} \in \mathcal{H}$, so the image is $\overline{G} \cap \psi^{- 1}\mathcal{H}\psi = \psi^{- 1}( \mathcal{H} \cap \psi\overline{G}\psi^{- 1} )\psi$, the stabilizer above conjugated by $\psi$. In particular it has order $|\mathcal{H}|/\ell$. Hence
+
+\[
+|C(\sigma)| = 4|\mathcal{H}|/\ell = 4|\overline{G}|/\ell = 2|\operatorname{Aut} F_{16}|/\ell.
+\]
+
+\emph{The four orbits.} By \calcref{C4} the double cosets are exactly the four classes of Table~\ref{p2:tab:8}. Their values of $|C(\sigma)|$ give $\ell = 1,56,63,120$, with sum 240, so these are all the orbits. The orbit of length 1 is that of \lbl{32.91321742131200.32.135.1}; if $\psi_{1}$ corresponds to it, then $\mathcal{H} \subseteq \psi_{1}\overline{G}\psi_{1}^{- 1}$, and since the two groups have the same order, $\mathcal{H} = \psi_{1}\overline{G}\psi_{1}^{- 1}$. Replacing $\varphi_{0}$ by $\varphi_{0}\psi_{1}$ we may assume $\mathcal{H} = \overline{G}$, so the orbits are those of $\overline{G}$ on $O(q)/\overline{G}$, and the orbit of $\varphi$ is that of $\psi\overline{G}$. For each $\varphi$ the image of $C(\sigma)$ in $\overline{G}$ is then $\overline{G} \cap \psi^{- 1}\overline{G}\psi$, the stabilizer of the point $\psi^{- 1}\overline{G}$ (not of $\psi\overline{G}$). It has index $\ell$ in $\overline{G}$, so the orbit of $\psi^{- 1}\overline{G}$ also has length $\ell$; since the four lengths $1,56,63,120$ are distinct, it is the orbit of $\psi\overline{G}$. So the image of $C(\sigma)$ in $\overline{G}$ is the stabilizer of a point of the orbit of $\varphi$. Next, $O_{2}( \overline{G} ) = 2^{8}$ is normal in $\overline{G}$. It is the image of $O_{2}( \operatorname{Aut} F ) = 2_{+}^{1 + 8}$, which contains $- 1$, because this image is a normal 2-subgroup of order $2^{8}$ and the quotient $\operatorname{Sp}(6,2)$ is simple. It lies in the stabilizer of a point of each of the four orbits: for \lbl{32.91321742131200.32.135.1} the stabilizer is all of $\overline{G}$, and for the other three lattices the image of $C(\sigma)$ in $\operatorname{Aut} F$ contains $O_{2}( \operatorname{Aut} F )$ \calcref{A5}, so the image of $C(\sigma)$ in $\overline{G}$, a point stabilizer of the orbit by the above, contains $2^{8}$. If a normal subgroup $N$ of $\overline{G}$ fixes a point $x$, then $N = gNg^{- 1}$ fixes $gx$ for every $g \in \overline{G}$. So $2^{8}$ fixes every point of the four orbits, that is, all 240 points; it acts trivially and the action factors through $\overline{G}/2^{8} \cong \operatorname{Sp}(6,2)$. Since $2^{8}$ lies in every point stabilizer, the stabilizer of a point in $\operatorname{Sp}(6,2)$ is the image of its stabilizer in $\overline{G}$, so the image of $C(\sigma)$ in $\operatorname{Sp}(6,2)$ is the stabilizer of a point of the orbit of $\varphi$, as stated. These images were identified by explicit isomorphisms \calcref{A5} as $\operatorname{Sp}(6,2)$, $U_{4}(2)$, $2^{5}:S_{6}$ and $G_{2}(2)$, of indices $1,56,63,120$.
+
+As a check, $\sum 1/|C(\sigma)| = \sum\ell/( 4|\overline{G}| ) = 240/1\,486\,356\,480$, which equals the right side $|O(q)|/|\operatorname{Aut} F_{16}|^{2}$ of \eqref{p1:eq:4.1}.
+\end{proof}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.27\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.2\linewidth}r>{\raggedright\arraybackslash\hspace{0pt}}p{0.17\linewidth}r}
+\caption{The four gluings of two copies of $F_{16}$.}\label{p2:tab:8}\\
+\toprule
+\textrm{lattice} & \textrm{in the literature} & \textrm{$|C(\sigma)|$} & \textrm{image in $\operatorname{Sp}(6,2)$} & \textrm{$\ell$} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{lattice} & \textrm{in the literature} & \textrm{$|C(\sigma)|$} & \textrm{image in $\operatorname{Sp}(6,2)$} & \textrm{$\ell$} \\
+\midrule
+\endhead
+\lbl{32.91321742131200.32.135.1} & code lattice \cite{KV89} & $1\,486\,356\,480$ & $\operatorname{Sp}(6,2)$ & 1 \\
+\lbl{32.53084160.20.432.1} & --- & $26\,542\,080$ & $U_{4}(2) \cong \text{ PSp}(4,3)$ & 56 \\
+\lbl{32.1509949440.32.1.1} & code lattice \cite{KV89}, \cite{KN93} & $23\,592\,960$ & $2^{5}:S_{6}$ & 63 \\
+\lbl{32.74317824.16.810.1} & Hurwitz \cite{BN97} & $12\,386\,304$ & $G_{2}(2)$ & 120 \\
+\bottomrule
+\end{longtable}
+}
+
+\textbf{The fourth lattice.} For $L$ = \lbl{32.53084160.20.432.1} the class of $\sigma$ is $\{\sigma, - \sigma\}$, so $|G:C(\sigma)| = 2$, and the elements outside $C(\sigma)$ interchange $F$ and $K$. The group is $G = O_{2}(G).\text{ GO}_{6}^{- (2)}$. Here $F^{\ast}(G) = O_{2}(G)$ has order $2^{10}$, centre of order 4 and Frattini subgroup of order 2, and $G/O_{2}(G)$ is isomorphic to the full orthogonal group $\text{GO}_{6}^{- (2)} \cong W( E_{6} )$ of order $51\,840$ (explicit isomorphism \calcref{A6}). Its chief factors are $2,\operatorname{U}_{4}(2),2^{8},2,2$ from the top, and $G/O_{2}(G)$ acts faithfully and absolutely irreducibly on the factor $2^{8}$. The presentation is proved by the radical-plus-quotient case of Lemma~\ref{p2:Lemma:2.3}. The minimal vectors form five orbits, of lengths $1\,728$, $2\,304$, $34\,560$, $34\,560$ and $73\,728$.
+
+\textbf{Remark.} The stabilizers $2^{5}:S_{6}$ (index 63) and $U_{3}(3):2 = G_{2}(2)$ (index 120) are maximal subgroups of $\operatorname{Sp}(6,2) = S_{6}(2)$. The stabilizer $U_{4}(2)$ is the derived group, of index 2, of the maximal subgroup $U_{4}(2):2 \cong W( E_{6} )$ of index 28 \cite[$S_{6}(2)$]{ATLAS}; we also checked the list of maximal subgroups against the GAP character table library \calcref{A16}. The 240 points are the cosets $O(q)/\overline{G}$. They should not be confused with the action of $\operatorname{Sp}(6,2)$ on the 240 cosets of $U_{3}(3)$, which is imprimitive.
+

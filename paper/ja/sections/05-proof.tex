@@ -1,0 +1,144 @@
+% source-sha256: 11abb3594a5452b67b170df4e29c60a4684df6c0316c0f790fe9e9529a1d4988
+% 第5節の日本語直訳（英語版 sections/05-proof.tex と同じ版から）。
+\section{分類の証明}\label{sec:correctness}
+
+$X$ を \cite{Data} の一覧、すなわち $11\,044\,268$ 個の Gram 行列 $G_L\in\mathrm{M}_{32}(\Z)$ とする。$X$ の項目と、形式 $G_L$ を持つ格子 $\Z^{32}$ の両方を $L$ と書く。定理~\ref{thm:classification} の証明は $X$ を質量公式と比較する。自明でない自己同型を持つ格子の分類（第~\ref{sec:nontrivial} 節）は使うが、$X$ の他の項目がどのように見つかったか（第~\ref{sec:method} 節）は使わない。
+
+\subsection{質量による完全性}
+
+32次元偶ユニモジュラー格子の種 $\mathrm{II}_{32}$ の格子が極値的であるのは、ノルム~$2$ のベクトルを持たないとき、かつそのときに限るので、$\Lext$ の類は $\mathrm{II}_{32}$ のルートを持たない類である。その質量
+\begin{equation}\label{p1:eq:2.1}
+m=\sum_{[L]}\frac{1}{|\Aut L|}=\frac{1310037331282023326658917}{238863431761920000}
+\end{equation}
+（和は $\Lext$ の同型類 $[L]$ にわたる）は、King がルート系にわたる包除によって計算した \cite[Table~1]{Kin03}。我々は独自の実装で再計算した \calcref{C14}。
+
+\begin{lemma}[質量による完全性]\label{lem:mass}\lean{Extremal32.list\_complete\_of\_mass}{証明済み}
+$X$ を種 $\mathcal{K}$ の互いに等長でない格子の有限集合とし、$\mathcal{K}'\subseteq\mathcal{K}$ を等長で閉じた類の集合で、質量 $m'=\sum_{L\in\mathcal{K}'}1/|\Aut L|$ を持つものとする。$X\subseteq\mathcal{K}'$ かつ $\sum_{L\in X}1/|\Aut L|=m'$ ならば、$X$ は $\mathcal{K}'$ のすべての類を代表する。
+\end{lemma}
+
+\begin{proof}
+$X$ で代表されない $\mathcal{K}'$ の類があれば、$m'-\sum_{L\in X}1/|\Aut L|=0$ に正の項を加えることになる。
+\end{proof}
+
+\subsection{指紋}\label{sec:fingerprint}
+
+$(a_k)$ を $L$ のフレームの分布とする（第~\ref{sec:frames} 節）。$F_0=\sum_k a_k$ と $F_1=\sum_k k\,a_k$ は $\Lext$ のすべての格子で同じなので（補題~\ref{lem:Fj}）、$a_0$ と $a_1$ は $k\ge2$ の $a_k$ から決まる。$L$ の\emph{指紋}とは、ASCII テキスト \texttt{[[1,}$a_2$\texttt{],[3,}$a_3$\texttt{],[6,}$a_4$\texttt{],}\dots\texttt{]} の SHA-256 ハッシュ \cite{FIPS180} の先頭 $128$ ビット（$16$ 進で $32$ 桁）である。これは $a_k>0$ となる $k\ge2$ についての組 $\bigl[\binom k2,a_k\bigr]$ を $k$ の増える順に並べたリストで、整数は10進、空白なしで書く。
+
+\begin{lemma}\label{lem:fp-invariant}
+フレームの分布と指紋は等長不変量である。すなわち $L\cong L'$ ならば、それらは $L$ と $L'$ で等しい。
+\end{lemma}
+
+\begin{proof}
+$u\colon L\to L'$ を等長写像とする。$u(2L)=2L'$ なので、$u$ は全単射 $\bar u\colon L/2L\to L'/2L'$ を誘導し、$c$ のノルム~$8$ のベクトルを $\bar u(c)$ のノルム8のベクトルへ、$v\mapsto -v$ と両立する形で全単射に写す。よってすべての $c$ について $k(\bar u(c))=k(c)$ であり、すべての $k$ について $a_k(L)=a_k(L')$ である。指紋はフレームの分布の関数である。
+\end{proof}
+
+特に、指紋の異なる2つの格子は等長でない。$\Lext$ の上では逆も成り立つ（命題~\ref{prop:fp-complete}）。ただし注意として、以下の証明はそれを使わない。逆は完全な一覧からしか分からない（注意~\ref{rem:fp-surprise}）ので、使えば論証が循環する。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.9\linewidth,height=5.4cm,ymode=log,xmin=0,xmax=33,ymin=1e2,ymax=3e9,
+  xtick={1,4,8,12,16,20,24,28,32},xlabel={frame size $k$},ylabel={$a_k(L)$},
+  tick label style={font=\footnotesize},label style={font=\footnotesize},
+  axis x line*=bottom,axis y line*=left,ymajorgrids,grid style={black!12},
+  legend style={font=\footnotesize,draw=none,at={(0.98,0.97)},anchor=north east},legend cell align=left]
+\addplot[only marks,mark=*,mark size=1.8pt,black!75] coordinates {(1,749125496) (2,419660751) (3,169894576) (4,55177794) (5,15127400) (6,3581110) (7,741504) (8,132269) (9,19856) (10,2299) (11,224)};
+\addplot[only marks,mark=diamond*,mark size=3pt,black!40] coordinates {(2,1165639680) (8,11383200) (32,2295)};
+\legend{{$L_{11}=\lbl{32.2.11.224.1}$, $\Aut L_{11}=\{\pm1\}$},{$\mathrm{BW}_{32}$}}
+\end{axis}
+\end{tikzpicture}
+\caption{2つの格子のフレームの分布：$L_{11}$（付録~\ref{app:fano} の格子）と、Barnes--Wall 格子 $\mathrm{BW}_{32}$（フレームの大きさは $2$、$8$、$32$ だけ）。指紋はこの列のハッシュである。どちらの列も補題~\ref{lem:Fj} の恒等式を満たす。たとえば $\sum_k k\,a_k=2\,422\,418\,400$。}\label{fig:frame-distributions}
+\end{figure}
+
+
+\begin{remark}\label{rem:fp-surprise}
+先験的には、フレームの分布はただの不変量であり、それが類を区別すると期待する理由はない。それは補題~\ref{lem:Fj} の4つの一次の恒等式に縛られた短い整数のベクトルであり、異なる剰余類のフレームが互いにどう配置されているかを無視している。それにもかかわらず、$11\,044\,268$ 個の類で $11\,044\,268$ 個の異なる値をとり、したがって $\Lext$ 上の完全不変量であることは、我々にとって驚きであった。これは完成した一覧についての観察であり、概念的な証明を持つ定理ではない。分類が完成して初めて述べることができ、我々はその理由を知らない（第~\ref{sec:structure} 節）。これに対し、\S\ref{p1:sec:7.2} の正準形のような正準形の単射性は構成によって成り立つ。指紋を探索に選んだのは計算が速いからであって、単射であると期待したからではない。
+\end{remark}
+
+\subsection{4つの事実}
+
+定理~\ref{thm:classification} の証明は、$X$ についての4つの事実からなる。それぞれ厳密な算術による計算で確認する。
+
+\begin{enumerate}[label=(V\arabic*)]
+\item\label{F1} \emph{極値性。} 各 $G_L$ は整数成分で対称、対角は偶数、$\det G_L=1$、$G_L$ は正定値であり、$L$ はノルム~$2$ 以下の非零ベクトルを持たない。これらはすべて、厳密な整数で判定する。分数を使わない消去 \cite{Bar68} で、$G_L$ の $32$ 個の首座小行列式 $\Delta_1,\dots,\Delta_{32}$ を整数として得る。$G_L$ が正定値であるのは、それらがすべて正であるとき、かつそのときに限る（Sylvester の判定法）。また $\Delta_{32}=\det G_L$ は~$1$ でなければならない。この消去は、$U_{ii}=\Delta_i$ である整数の上三角行列 $U$ も与え、$y=Ux$、$\Delta_0=1$ とすると $x^{\mathsf T}G_Lx=\sum_i y_i^2/(\Delta_{i-1}\Delta_i)$ である。次に、整数での Fincke--Pohst の列挙 \cite{FP85} で、$x^{\mathsf T}G_Lx\le2$ となる $x\ne0$ をすべて探す。列挙は $x_{32},x_{31},\dots,x_1$ をこの順に決める。$E_i=\Delta_{i-1}\sum_{j\ge i}y_j^2/(\Delta_{j-1}\Delta_j)$ とおくと、これは $x_i,\dots,x_{32}$ だけによる整数で、$E_{33}=0$、$\Delta_iE_i=y_i^2+\Delta_{i-1}E_{i+1}$、$E_1=x^{\mathsf T}G_Lx$ である。$x_{i+1},\dots,x_{32}$ を決めたとき、試すべき $x_i$ の値はちょうど
+\[y_i^2\le\Delta_{i-1}\,(2\Delta_i-E_{i+1}),\qquad y_i=\Delta_ix_i+\sum_{j>i}U_{ij}x_j\]
+を満たすものである。これは部分和 $E_i/\Delta_{i-1}$ が~$2$ 以下であるという条件だからである。ある $x\ne0$ で列挙が $x_1$ まで達すれば、その項目は不合格である。これは検証キットの検査~1 である。$X$ のすべての項目について、列挙の C 版で実行した。C 版は $64$ ビット整数を使い、すべての積でオーバーフローを検査し、起きた場合はその項目を任意の大きさの整数を使う Python 版に渡す。C 版は、$x_i$ の区間の両端の最初の推定値を浮動小数点で求め、その後、上の整数の不等式が内側で成り立ち外側で成り立たなくなるまで両端を動かすので、どの判定も丸めに依らない。$11\,044\,268$ 項目すべてが通る（\cite{CR} の実行 \texttt{kit-full-1}。検査~0--4 を含むキットの実行全体は $4$ コアで $3.9$ 時間）。
+\item\label{F2} \emph{相異性。} $X$ の項目の $11\,044\,268$ 個の指紋は互いに異なる。補題~\ref{lem:fp-invariant} により、$X$ の項目は互いに等長でない。各項目の指紋は、探索の走査プログラム（第~\ref{sec:method} 節）がその Gram 行列から一度だけ計算したものである。独立なプログラムですべての項目を再計算すると約 $1.8\times10^5$ コア時間かかるので、代わりに標本についてフレームの分布を再計算した：$100\,000$ 項目の標本について Gram 行列からフレームの分布を再計算し、不一致はなかった（\ref{K-fp}）。したがって \ref{F2} は走査プログラムの正しさに依拠する。\ref{K-fp} の再計算は探索の走査プログラムを使った。それは、記録された分布がその走査プログラムの結果と異なる項目の割合を上から評価し、個々の実行や記録の誤りを検出する。方法そのものの誤りは、独立に書いたプログラムで再計算した \ref{K-fp} の第2の標本に現れるはずである。
+\item\label{F3} \emph{自己同型群。} 一覧 $X$ は定理~\ref{thm:nontrivial} の $S$ の $143\,329$ 個の格子を、そこで決定された位数 $|\Aut L|$ とともに含む。$S$ の項目は分類から作った。各類の代表の Gram 行列を $G$、位数を $|\Aut L|$、生成元を $g$ とすると、項目は、LLL 簡約で得たユニモジュラー行列 $U$ による Gram 行列 $U^{\mathsf T}GU$、同じ位数、生成元 $U^{-1}gU$、および分類のデータベース \cite{D} での格子のラベルを持つ。このことを、完成した一覧の上で、そのラベルをキーとして後から検査した。$|\Aut L|>2$ の項目のラベルと $S$ の格子のラベルは一対一に対応し、位数は等しく、項目の Gram 行列と生成元は、$\det U=\pm1$ の整数行列 $U$ によって代表から得られるものである。これらは $143\,329$ 項目すべてで成り立つ（\cite{Code} の \texttt{paper/tools/s\_rows\_check.py}）。位数そのものは定理~\ref{thm:nontrivial} から来る。検証キットはそれを一方の側から検査する。$2<|\Aut L|\le10^6$ の $143\,316$ 項目については、記載した生成元が記載した位数以上の群を生成することを、残る $13$ 項目については、生成元が自己同型であることを検査する。位数がそれより大きくないことは、すべての自己同型についての主張であり、証明はそれを定理~\ref{thm:nontrivial} に依拠する。他のすべての項目は、$S$ のすべての格子の指紋と異なる指紋を持つので、補題~\ref{lem:fp-invariant} により $S$ のどの格子とも等長でない。定理~\ref{thm:nontrivial} により、その自己同型群は $\{\pm1\}$ である。したがって定理~\ref{thm:classification} は、一覧 $S$ と位数 $|\Aut L|$ を通じて定理~\ref{thm:nontrivial} に依存する。
+\item\label{F4} \emph{質量。} 有理数として $\sum_{L\in X}1/|\Aut L|=m$ である。\ref{F3} により、この和は $\sum_{L\in S}1/|\Aut L|+\tfrac12\,(|X|-|S|)$ であり、$X$ の行に記録された位数から検証キットで厳密に評価する。実行 \texttt{kit-full-1} では和は \eqref{p1:eq:2.1} の分数にちょうど等しく、$m-\sum_{L\in X}1/|\Aut L|=0$ である。
+\end{enumerate}
+
+\begin{proof}[定理~\ref{thm:classification} の証明]
+\ref{F1} により、$X$ のすべての項目は32次元の極値偶ユニモジュラー格子なので、$X$ は $\Lext$ の類の集合である。\ref{F2} により項目は互いに等長でなく、\ref{F3} により位数 $|\Aut L|$ は分かっている。\ref{F4} により、補題~\ref{lem:mass} が $\mathcal{K}'$ を $\Lext$ の類の集合、$m'=m$ として適用できる。よって $X$ は $\Lext$ のすべての類をちょうど1回ずつ代表し、$N=|X|=11\,044\,268$ である。
+\end{proof}
+
+\begin{remark}\label{rem:count}
+個数 $N$ は独立な検査ではない。\ref{F3} のもとで、\ref{F4} の等式は $|X|=|S|+2\bigl(m-\sum_{L\in S}1/|\Aut L|\bigr)$ となるので、$S$ が分かれば項目の数は質量によって決まる。それは $11\,044\,268$ であり、$\Aut L=\{\pm1\}$ の格子の数は $10\,900\,939$ である（系~\ref{cor:trivial}）。個数を超えて、一覧はこれらの類のそれぞれを具体的に示す。
+\end{remark}
+
+\begin{remark}
+質量の検査は指紋プログラムの誤りも防ぐが、それは部分的である。等長な2つの項目が異なる指紋を持ったとすると、\ref{F4} の和は1つの類を2回数える。それでも和が $m$ に等しくなりうるのは、ちょうど同じ重みの合計を持つ類が $X$ から欠けている場合だけである。この誤りは指紋プログラムの正しさによってのみ排除される。方法については補題~\ref{lem:walsh}、実装については参照プログラムとの比較である（第~\ref{sec:checks} 節）。一方、等長でない2つの格子が同じ指紋を持つことは証明に影響しない。\ref{F2} により $X$ のどの2項目もそのような組ではなく、$X$ の外の格子は指紋が何であれ \ref{F4} により排除される。
+\end{remark}
+
+\begin{remark}\label{rem:aut-direction}
+補題~\ref{lem:mass} は真の位数 $|\Aut L|$ を必要とする。証明が使うのは一方向の不等式である：記載した位数が真の位数より小さければ、\ref{F4} の記載した和は真の和を超え、その超過分が欠けた類を隠しうる。したがって証明に必要なのは、すべての項目について記載した位数が真の位数以上であることであり、TAL についてはこれは $\Aut L\subseteq\{\pm1\}$ である。\ref{F3} はこれを定理~\ref{thm:nontrivial} から得る：指紋が $S$ のどの格子の指紋とも異なる項目は $S$ に属さない。注意として、$10\,900\,939$ 個の TAL の群は Gram 行列から計算していない。定理~\ref{thm:nontrivial} がそれを決めるので、証明にはその計算が要らないからである。定理~\ref{thm:nontrivial} を使わずに TAL の群に関わる検査が2つある：命題~\ref{prop:fano-aut} は第~\ref{sec:no-large-frames} 節の格子について $\Aut L_{11}=\{\pm1\}$ を証明し、\ref{K-autcert} は TAL の一様な標本について $\Aut L=\{\pm1\}$ を証明書で確認する。
+\end{remark}
+
+\subsection{依存関係}\label{sec:dependencies}
+
+図~\ref{fig:dependencies} は、個数の2つの証明がその入力からどのように組み立てられるかを示し、表~\ref{tab:dependencies} は、第一の証明の各入力について、実行した独立な検査と仮定として残るものを挙げる。
+
+\begin{figure}[ht]
+\centering\small
+\begin{tikzpicture}[x=1cm,y=1cm,box/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,text width=2.8cm},
+  inp/.style={box,fill=black!6},res/.style={box,very thick},arr/.style={-{Stealth[length=2mm]}}]
+\node[inp] (X) at (0,0) {the list $X$\\ (Gram matrices)};
+\node[inp] (B) at (4.5,0) {Theorem~\ref{thm:nontrivial}\\ (Section~\ref{sec:nontrivial}, Appendices~\ref{app:nontrivial}--\ref{p1:sec:D})};
+\node[inp] (m) at (8.7,0) {King's mass $m$\\ \cite{Kin03}, recomputed};
+\node[box] (F1) at (-0.9,-2.1) {\ref{F1} extremality\\ (exact integer check)};
+\node[box] (F2) at (2.2,-2.1) {\ref{F2} distinct\\ fingerprints (Lemma~\ref{lem:walsh})};
+\node[box] (F3) at (3.4,-4.2) {\ref{F3} $|\Aut L|$ for every entry};
+\node[box] (F4) at (3.4,-6.1) {\ref{F4} $\sum 1/|\Aut L|=m$};
+\node[res] (A) at (0,-8) {Theorem~\ref{thm:classification}: $X$ is complete, $N=|X|$\\ (Lemma~\ref{lem:mass})};
+\node[res] (N2) at (8,-6.1) {second proof of $N$\\ (Appendix~\ref{app:count})};
+\draw[arr] (X) -- (F1);
+\draw[arr] (X) -- (F2);
+\draw[arr] (F2) -- (F3);
+\draw[arr] (B) -- (F3);
+\draw[arr] (F3) -- (F4);
+\draw[arr] (m) -- (F4);
+\draw[arr] (F4) -- (A);
+\draw[arr] (F1) -- (A);
+\draw[arr] (F2) -- (A);
+\draw[arr] (B) -- (N2);
+\draw[arr] (m) -- (N2);
+\end{tikzpicture}
+\caption{個数の2つの証明。網掛けの箱は入力である。一覧 $X$ は \ref{F1} と \ref{F2} で検査する。定理~\ref{thm:nontrivial} と King の質量は両方の証明が使い、それ以外に共有するものはない。太い箱は結論である。第一の証明はすべての類を示し、第二の証明は個数だけを与える。定理~\ref{thm:nontrivial} 自体の入力は表~\ref{p1:tab:10} にある。}\label{fig:dependencies}
+\end{figure}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hspace{0pt}}p{0.2\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.36\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.36\linewidth}@{}}
+\caption{定理~\ref{thm:classification} の証明が依存するもの。}\label{tab:dependencies}\\
+\toprule
+入力 & 独立な検査 & 仮定 \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+入力 & 独立な検査 & 仮定 \\
+\midrule
+\endhead
+King の質量 $m$ & 独自の包除による再計算 \calcref{C14} & $\mathrm{II}_{32}$ の質量公式と、両方の計算が使うルート系の質量 \\\addlinespace
+\ref{F1} 極値性 & 検証キットの厳密な整数検査（Sylvester の判定法、整数での Fincke--Pohst）。探索では各格子を PARI（\texttt{matdet}, \texttt{qfminim}）で検査していた & 整数の消去と列挙の実装の正しさ \\\addlinespace
+\ref{F2} 指紋 & $100\,000$ 項目の標本と、独立なプログラムで第2の標本 $29\,665$ 項目について Gram 行列からフレームの分布を再計算し（不一致なし）、すべての行が補題~\ref{lem:Fj} の恒等式を満たし、補空間の類ごと、Gram 行列のファイルごとに選んだ格子について参照プログラムで指紋を再計算する（\ref{K-fp}）。異なるプログラムからの同じ指紋の項目は、フレームの分布全体で一致する & 補題~\ref{lem:walsh}、および走査プログラムがすべての項目でフレームの分布を正しく計算したこと。2つの標本はこれを検査するが、証明はしない \\\addlinespace
+\ref{F3} 自己同型群 & $S$ の項目については、\ref{F3} に述べた分類との照合。定理~\ref{thm:nontrivial} については、付録~\ref{sec:computations} の検査と、$S$ の格子の群と共役類から計算した2つの質量の恒等式：$\sum_{L}|\{g\in\Aut L:g^2=-1\}|/|\Aut L|=M_2$（定理~\ref{p1:Theorem:4.5}）、および奇素数位数の元の $19$ 型と対合の $9$ 型のそれぞれについて、$\sum_L|\{h\in\Aut L\text{ of that type}\}|/|\Aut L|$ がその型の貼り合わせ類の質量に等しいこと。すべて厳密に成り立つ（\ref{K-m2}、\ref{K-types}） & 定理~\ref{thm:nontrivial}（表~\ref{p1:tab:10} に挙げた仮定のもとで）。$S$ の外の項目の群は直接には計算していない \\\addlinespace
+\ref{F4} 厳密な和 & 注意~\ref{rem:count} の恒等式（整合性の検査であり、独立な検査ではない） & 厳密な有理数算術（Python の \texttt{fractions}） \\
+\bottomrule
+\end{longtable}
+}
+
+証明に要らない追加の検査は第~\ref{sec:checks} 節にまとめた。
+
+\subsection{個数の第二の証明}
+
+個数 $N=11\,044\,268$ には、自己同型群が自明な格子の一覧を使わない第二の証明がある。$S$ の分類（定理~\ref{thm:nontrivial}）と King の質量から従う。その証明は付録~\ref{app:count} で与える。2つの証明が共有するのは定理~\ref{thm:nontrivial} と $m$ の値だけである。

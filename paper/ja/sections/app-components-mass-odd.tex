@@ -1,0 +1,472 @@
+% source-sha256: 54a1ee2155586df5c803d55036e246f764097a618f0a8984c9f834b5647c3f87
+% 付録 E（第1論文から、書き直し）の日本語直訳。
+\section{奇素数位数の元に対するルートを持たない格子の質量}\label{p1:sec:D}\label{p1:appD}
+
+\S\ref{p1:sec:4.2} と付録~\ref{p1:sec:B.4} で使ったルートを持たない格子の質量の値を証明する。\S\ref{p1:sec:D.1} では、与えられた型の Hermite 格子 $Z$ が1つの種をなすことを示し、その質量を復習する。\S\ref{p1:sec:D.2} では、\eqref{p1:eq:4.2} からユニモジュラーな Hermite 格子のルートを持たない格子の質量を導く。\S\ref{p1:sec:D.3} では、付録~\ref{p1:sec:C} の方法で、ルート格子 $A_{p - 1}$ と $E_{8}$ にわたる包除によって、${\mathbb{Z}}\left\lbrack \zeta_{p} \right\rbrack$, $p = 5,7,17$ 上の種 $(z,s)$ のルートを持たない格子の質量を計算する。\S\ref{p1:sec:D.4} では、$p = 3$ に対する種 $(20,6)$ と $p = 5$ に対する種 $(16,4)$ の $\mathbb{Z}$-格子、および種 $(13,5)$ の Eisenstein 格子を扱う。
+
+全体を通して、$p$ は奇素数、${\mathbb{K}} = {\mathbb{Q}}(\zeta_{p})$、${\mathbb{K}}^{+}$ はその実部分体、$\mathcal{O} = {\mathbb{Z}}\left\lbrack \zeta_{p} \right\rbrack$, $\mathcal{O}^{+} = \mathcal{O} \cap {\mathbb{K}}^{+}$, $\varpi = 1 - \zeta_{p}$, $\nu = \varpi\overline{\varpi}$ とする。\emph{型 $(z,s)$ の $\mathcal{O}$-格子}とは、階数 $z$ のねじれのない $\mathcal{O}$-加群 $Z$ で、トレース形式 $(x,y) = \operatorname{Tr}_{{\mathbb{K}}/{\mathbb{Q}}}H(x,y)$ が整である正定値 Hermite 形式を持ち、$Z^{\#}/Z \cong {\mathbb{F}}_{p}^{s}$ であって、$\zeta_{p}$ が $Z^{\#}/Z$ に自明に作用するものをいう。補題~\ref{p1:Lemma:4.4} のスケールを変えた形式 $\widetilde{H} = \nu^{(p - 3)/2}H$ を使い、この付録では $h$ と書く。よって $Z^{\ast} = \varpi Z^{\#}$ かつ $Z^{\ast} \subset Z \subset \varpi^{- 1}Z^{\ast}$ である。
+
+\subsection{種とその質量}\label{p1:sec:D.1}
+
+\begin{proposition}\label{p1:Proposition:D.1}
+型 $(z,s)$ の $\mathcal{O}$-格子は高々1つの種をなし、そのトレース形式は偶である。ここで $0 \leq s \leq z$ である。$Z^{\ast} = \varpi Z^{\#} \subset Z$ から $\left\lbrack Z^{\#}:Z \right\rbrack \leq \left\lbrack Z^{\#}:\varpi Z^{\#} \right\rbrack = p^{z}$ が従うからである。種が存在するのは、$z \equiv s\:( \operatorname{mod}2 )$ であり、かつ $s > 0$ または $( - 1/p)^{z/2} = 1$ であるとき、かつそのときに限る。$s = z$ に対し、形式 $h\operatorname{mod}\varpi$ を持つ2次空間 $U/\varpi U$ の判別式は平方なので、偶数の $z$ に対し、それが双曲的であるのは $( - 1/p)^{z/2} = 1$ のとき、かつそのときに限る。
+\end{proposition}
+
+\begin{proof}
+\emph{偶であること。} ${\mathbb{K}}/{\mathbb{K}}^{+}$ の共役差積は $\varpi\mathcal{O}$ なので、${\mathbb{K}}^{+}/{\mathbb{Q}}$ の共役差積は $\varpi^{p - 3}\mathcal{O} \cap \mathcal{O}^{+}$ である。$x \in Z$ に対し $h(x,x) \in {\mathbb{K}}^{+} \cap \varpi^{- 1}\mathcal{O} = \mathcal{O}^{+}$ なので（${\mathbb{K}}^{+}$ の元の $\varpi$ 進付値は偶数である）、$H(x,x) = \nu^{- (p - 3)/2}h(x,x)$ は ${\mathbb{K}}^{+}/{\mathbb{Q}}$ の逆共役差積に属し、$(x,x) = 2\operatorname{Tr}_{{\mathbb{K}}^{+}/{\mathbb{Q}}}H(x,x) \in 2{\mathbb{Z}}$ である。
+
+\emph{$\varpi$ 以外の素点。} そこでは $Z_{v} = Z_{v}^{\ast}$ である。$v$ が ${\mathbb{K}}/{\mathbb{K}}^{+}$ で分解するならば、ユニモジュラーな Hermite 格子は、$h$ が単位行列になる基底を持つ。$v$ が惰性的で、剰余体の拡大が ${\mathbb{F}}_{q^{2}}/{\mathbb{F}}_{q}$ であるならば、$h(x,x)$ は $v$ を法として恒等的に0ではない（そうでなければ、すべての $x,y$ に対し $h(x,y) + \overline{h(x,y)} \equiv 0$ であり、$y$ を $cy$ に置き換えると $h \equiv 0$ となる）ので、ある $h(x,x)$ は単数であり、$\langle h(x,x)\rangle$ が分離し、拡大が不分岐なので $\mathcal{O}_{v}^{+}$ のすべての単数はノルムである。したがって $Z_{v} \cong \langle 1,\ldots,1\rangle$ である。
+
+\emph{素点 $\varpi$。} $\Lambda = Z_{\varpi}$ とする。$\Lambda/\Lambda^{\ast}$ 上の形式 $a(x,y) = \varpi h(x,y)\operatorname{mod}\varpi$ は非退化で交代なので（補題~\ref{p1:Lemma:4.4}）、$z - s = 2m$ である。$h(x,y) = \varpi^{- 1}$ である $x,y$ をとる。このとき $\mathcal{O}x + \mathcal{O}y$ は、$\varpi^{- 1}$ とユニモジュラー行列の積を Gram 行列に持ち、直交直和因子である。Hensel の補題（$r$ についてのノルムの微分は $\varpi$ を法として $- 2$ である）によって選んだ $r \in \mathcal{O}_{\varpi}^{+}$ で $x$ を $x + r\varpi y$ に置き換えると $h(x,x) = 0$ となり、同様に $h(y,y) = 0$ となる。よって $\Lambda = R \perp P^{m}$ である。ここで $P$ は Gram 行列 $\begin{pmatrix}
+0 & \varpi^{- 1} \\
+{\overline{\varpi}}^{- 1} & 0
+\end{pmatrix}$ を持つ平面であり、$R$ は階数 $s$ のユニモジュラー格子である。$R/\varpi R$ の上の形式 $h\operatorname{mod}\varpi$ は ${\mathbb{F}}_{p}$ 上の非退化な対称形式である。それは対角化でき、$\langle u\rangle$ は $u\operatorname{mod}\varpi$ の平方類だけに依存し（$\equiv 1\operatorname{mod}\varpi$ である単数はノルムである）、$\langle u,v\rangle \cong \langle 1,uv\rangle$ である。よって $R \cong \langle 1,\ldots,1,d\rangle$ であり、$\Lambda$ は $z$, $s$ と $\chi_{\varpi}(d)$ で決まる。ここで $\chi_{\varpi}$ は ${\mathbb{K}}_{\varpi}/{\mathbb{K}}_{\varpi}^{+}$ の単数の上のノルム剰余記号であり、$\chi_{\varpi}(u) = ( u\operatorname{mod}\varpi/p )$ である。
+
+\emph{積公式。} $\delta = \det h \in {\mathbb{K}}^{+}$ とする。実素点では $\delta > 0$ はノルムであり、有限素点 $v \neq \varpi$ では、上により $\chi_{v}(\delta) = 1$ である。積公式により $\chi_{\varpi}(\delta) = 1$ である。$\det P = - \nu^{- 1}$ であり $\nu$ はノルムなので $\chi_{\varpi}( \det P ) = \chi_{\varpi}( - 1) = ( - 1/p)$、したがって $\chi_{\varpi}(d) = ( - 1/p)^{m}$ である。$s > 0$ ならば、これで $\Lambda$ が決まる。$s = 0$ ならば、$( - 1/p)^{z/2} = 1$ が必要である。よってすべての完備化は $(z,s)$ で決まり、そのような2つの格子は1つの種に属する。（それらの空間は等長である。いたるところ局所的に等長なので、その行列式はすべての素点で局所的なノルムを法として一致し、したがって巡回拡大 ${\mathbb{K}}/{\mathbb{K}}^{+}$ に対する Hasse のノルム定理により大域的なノルムを法として一致し、\cite[Thm 2.2(i)]{Shi08} が適用できる。）逆に、条件が成り立つならば、行列式の局所的なノルム類は積公式を満たす。よって大域類体論により（${\mathbb{K}}^{+}$ の元のノルム剰余記号は、ほとんどすべてで1に等しければ、積公式だけを条件として、すべての素点で指定できる）、これらの局所的な類を持つ総正な $\delta \in {\mathbb{K}}^{+}$ が存在する。\cite[Thm 2.2(ii)]{Shi08} は、行列式の類が $\delta$ である正定値 Hermite 空間を与え、その中に指定した完備化を持つ格子が存在する。$s = z$ に対しては $m = 0$ かつ $\chi_{\varpi}(d) = 1$ なので、$U/\varpi U$ の判別式は平方である。
+\end{proof}
+
+\cite[§3.3.2]{Jur15} の標準質量は
+
+\begin{equation}\label{p1:eq:D.1}
+\text{std}_{z} = 2^{1 - zr}\prod_{j = 1}^{z}|L( 1 - j,\chi^{j} )| \cdot \begin{cases}
+1 & ( z\text{ は偶数} ) \\
+2^{- 1} & ( z\text{ は奇数} )
+\end{cases},\quad r = \frac{p - 1}{2}
+\end{equation}
+
+である。ここで $\chi$ は ${\mathbb{K}}/{\mathbb{K}}^{+}$ の2次指標、$\chi^{j}$ は偶数の $j$ に対し自明な指標、$L( 1 - j,\chi^{j} )$ は ${\mathbb{K}}^{+}$ の $L$-関数である。\cite[Satz 3.3.15]{Jur15} により、それは \cite[§3.3.1]{Jur15} の種 $G_{z}^{\mathbb{K}}$ の質量である。その分岐する素点での局所的な形は、偶数の $z$ に対して双曲的であり、奇数の $z$ に対して双曲的なものと階数1の直和因子1つの和である。我々の記号では、これは型 $( z,z\operatorname{mod}2 )$ の種である（その種が存在するとき）。
+
+ほかの $s$ に対しては組を数える。$U$ を型 $(z,z)$、$Z$ を型 $(z,s)$, $z - s = 2m$ とする。このとき、$U \subset Z$ かつ $Z^{\ast} \subset U$ となるのは、$W = \varpi Z/\varpi U$ が2次空間 $U/\varpi U$ の $m$ 次元の全等方的部分空間であるとき、かつそのときに限る。実際、$h( \varpi^{- 1}u,\varpi^{- 1}u' ) = h(u,u')/\nu$ が $\varpi^{- 1}\mathcal{O}$ に属するのは $h(u,u') \equiv 0\operatorname{mod}\varpi$ のとき、かつそのときに限り、そのとき $Z^{\ast} = \{ x \in U:h(x,u) \in \varpi\mathcal{O}\text{ for all }u \in W \}$ は $U$ の中で指数 $p^{m}$ を持つので、$\left\lbrack Z:Z^{\ast} \right\rbrack = p^{2m}$ であり、$Z$ は型 $(z,s)$ を持つ。逆に、すべての $Z$ はそのような $U$ を $\prod_{i = 1}^{m}( p^{i} + 1 )$ 個含み、$Z/Z^{\ast}$ の各 Lagrange 部分空間に1つずつ対応する（補題~\ref{p1:Lemma:4.4}）。命題~\ref{p1:Proposition:D.1} により、これらの $Z$ はすべて1つの種に属する。よって、$U/\varpi U$ の $m$ 次元の全等方的部分空間の個数を $I(z,m)$ とすると、これは $z$, $m$ と、命題~\ref{p1:Proposition:D.1} で与えられる $U/\varpi U$ の型だけに依存し、
+
+\begin{equation}\label{p1:eq:D.2}
+\operatorname{mass}(z,s) \cdot \prod_{i = 1}^{m}( p^{i} + 1 ) = \operatorname{mass}(z,z) \cdot I(z,m)
+\end{equation}
+
+となる。${\mathbb{F}}_{p}$ 上の次元 $n$ の非退化な2次空間に対し、$n = 2k + 1$ ならば $I(n,m) = \prod_{i = 0}^{m - 1}( p^{2(k - i)} - 1 )/( p^{i + 1} - 1 )$ であり、$n = 2k$ で空間の型が $\varepsilon = \pm 1$ ならば $I(n,m) = \prod_{i = 0}^{m - 1}( p^{k - i} - \varepsilon )( p^{k - i - 1} + \varepsilon )/( p^{i + 1} - 1 )$ である。\eqref{p1:eq:D.2} で $s = z\operatorname{mod}2$ とすると、種 $( z,z\operatorname{mod}2 )$ が存在するとき、すなわち $z \equiv 2\:( \operatorname{mod}4 )$ かつ $p \equiv 3\:( \operatorname{mod}4 )$ でない限り、\eqref{p1:eq:D.1} から $\operatorname{mass}(z,z)$ が得られ、次に \eqref{p1:eq:D.2} がすべての $\operatorname{mass}(z,s)$ を与える。$p = 5,17,31$ に対しては、これで必要なすべての種が扱える。$p = 7$ に対し、必要な種は $(4,4)$ だけであり（表~\ref{p1:tab:D1}）、\eqref{p1:eq:D.1}–\eqref{p1:eq:D.2} は $z = 1,3,4$ に対し $\operatorname{mass}(z,s)$ を与える。しかし $z = 3,4$ に対する三角の系 \eqref{p1:eq:D.3} は $\operatorname{mass}^{\varnothing}(2)$ を必要とし、$z = 2$ に対する \eqref{p1:eq:D.3} はそれを $\operatorname{mass}(2,2)$ からとる。また $(4,4)$ に対する \eqref{p1:eq:D.5} は、$A_{6}^{2}$ の補空間に $\operatorname{mass}(2,2)$ を使う。種 $(2,0)$ は空である。種 $(2,2)$ を直接決定する。そのトレース格子は偶で、階数12、行列式 $7^{2}$ である。ルートを持たないものは最小値が4以上であり、したがって中心密度が少なくとも $7^{- 1} \approx 0.143$ となるが、これは次元12での \cite[Table 3]{CE03} の上界 $0.06279$ より大きい。よって型 $(2,2)$ のすべての $U$ はルートを持ち、\eqref{p1:eq:4.2} により、$k \geq 1$ と、型 $(2 - k,2 - k)$ のルートを持たない $U'$ に対し $U = A_{6}^{k} \perp U'$ である。$k = 1$ ならば、$U'$ のトレース格子は偶で、階数6、行列式7、最小値4以上なので、その中心密度は少なくとも $7^{- 1/2} \approx 0.378$ であり、次元6での \cite[Table 3]{CE03} の上界 $0.08084$ より大きい。したがって $k = 2$ であり、種 $(2,2)$ は $A_{6}^{2}$ だけからなり、\eqref{p1:eq:4.2} により $\operatorname{mass}(2,2) = 1/( (2 \cdot 7)^{2} \cdot 2! ) = 1/392$ である。計算 \calcref{C2,C9} は、偶数の $z$ に対する $\operatorname{mass}(z,z)$ を閉じた形 $2^{- zr}\prod_{j = 1}^{z}|L( 1 - j,\chi^{j} )| \cdot ( p^{z/2} + ( \frac{- 1}{p} )^{z/2} )$ からとる。$p \geq 5$ に対しては、それは、我々が使う場合で種 $(z,0)$ が存在するものすべてにおいて \eqref{p1:eq:D.1}–\eqref{p1:eq:D.2} と一致し、$p = 7$, $z = 2$ に対しては、いま証明した値 $1/392$ を与える。$p = 3$ で $z \equiv 2\:( \operatorname{mod}4 )$ のときは、代わりに \S\ref{p1:sec:D.4} の定理~\ref{p1:Theorem:D.5} を使う。これは、極大格子の質量 \cite{GHY01} から、Eisenstein 整数環上のすべての種の質量を計算する。$z = 6$ と $z = 10$ に対し、それは $\operatorname{mass}(z,z) = 13/235146240$ と $8899/31345665638400$ を与える。独立な検査として、これらの値は ${\mathbb{Z}}\left\lbrack \zeta_{3} \right\rbrack$ 上のユニモジュラーな Hermite 格子に対する \cite[Thm 5.6]{HK89} の質量公式（\cite[§3.7.1]{Jur15} にも引用されている）と一致する。また、Feit の分類を再現する \cite[Table 4.8]{Jur15} では、ルートを持たない類は、$z = 6$ に対してちょうど1個、すなわち Coxeter–Todd 格子であり、$z = 10$ に対してちょうど2個である。これは \eqref{p1:eq:D.3} の予測どおりである（その表の質量の列の $N = 2$ と $N = 11$ の誤植は、$z = 6,10$ には関係しない）。
+
+\subsection{ルートを持たないユニモジュラー格子}\label{p1:sec:D.2}
+
+\eqref{p1:eq:4.2} により、型 $(z,z)$ のすべての $U$ は、型 $(z - k,z - k)$ のルートを持たない $U'$ により一意に $A_{p - 1}^{k} \perp U'$ と書け、逆に、そのような和はすべて型 $(z,z)$ であり、したがって種に属する。$|U(U)| = (2p)^{k}k!|U(U')|$ なので、種にわたって和をとると
+
+\begin{equation}\label{p1:eq:D.3}
+\operatorname{mass}(z,z) = \sum_{k = 0}^{z}\frac{\operatorname{mass}^{\varnothing}(z - k)}{(2p)^{k}k!}
+\end{equation}
+
+となる。ここで $\operatorname{mass}^{\varnothing}(n)$ は、型 $(n,n)$ のルートを持たない $U'$ にわたる $1/|U(U')|$ の和である（$\operatorname{mass}^{\varnothing}(0) = 1$）。この三角の系は、\S\ref{p1:sec:D.1} の質量から $\operatorname{mass}^{\varnothing}(z)$ を与える \calcref{C2}。とくに、命題~\ref{p1:Proposition:3.3} の理由~(iii)で使った階数に対しては $\operatorname{mass}^{\varnothing}(z) = 0$ であり、$p = 31$, $z = 1$ に対しては $\operatorname{mass}(1,1) = 9/62$ かつ $\operatorname{mass}^{\varnothing}(1) = 9/62 - 1/62 = 4/31$ である。
+
+\subsection{$p = 5,7,17$ に対するルートを持たない格子の質量}\label{p1:sec:D.3}
+
+$Z$ を $z(p - 1) \leq 32$ である型 $(z,s)$ の $\mathcal{O}$-格子とし、$p \geq 5$ とする。$Z$ のルート（トレース形式のノルムが2のベクトル）はルート格子を張り、$\zeta_{p}$ はその上に固定ベクトルなしに作用する。
+
+\begin{lemma}\label{p1:Lemma:D.2}
+このルート格子の既約成分は、$A_{p - 1}$（$\mathcal{O}$ 上の階数1）と、$p = 5$ のときだけ $E_{8}$（階数2）である。
+\end{lemma}
+
+\begin{proof}
+$\zeta_{p}$ が $p$ 個の成分を巡回的に置換したとすると、ルートの軌道の和は0でない固定ベクトルになる。よって各成分 $C$ は保たれ、$\zeta_{p}|_{C}$ は固定ベクトルを持たない位数 $p$ の自己同型である。その特性多項式は $\Phi_{p}$ の冪なので、$p - 1$ は $C$ の階数 $n$ を割り切る。$C = A_{n}$ に対しては $\operatorname{Aut} C = S_{n + 1} \times \{ \pm 1 \}$ であり、位数 $p$ の元は置換であって、$A_{n}$ の中のその固定空間の次元は、その巡回置換の個数より1だけ小さいので、それは1つの $p$-巡回置換であり、$n = p - 1$ である。$C = D_{n}$ に対しては、位数 $p$ の元は符号付き置換であり（$|\operatorname{Aut} D_{4}| = 2^{7}3^{2}$ は位数 $p \geq 5$ の元を持たない）、共役をとると、その $p$-巡回置換の上で符号がすべて $+$ になり、巡回置換の座標の和を固定する。$E_{6}$ に対しては、$p - 1~|~6$ から $p = 7$ となるが、$7$ は $|\operatorname{Aut} E_{6}|$ を割り切らない。$E_{7}$ に対しては $p - 1~|~7$ は不可能である。$E_{8}$ に対しては、$p - 1~|~8$ から $p = 5$ となり、そのような元は存在する（特性多項式 $\Phi_{5}^{2}$）。
+\end{proof}
+
+$A = A_{p - 1}$ の上では、すべてのルートが $A$ を $\mathcal{O}$-加群として生成するので、そのルート部分格子は $0$ と $A$ であり、命題~\ref{p1:Proposition:C.2} の記号で $c(A) = - 1$ である。また $|U(A)| = 2p$ である。特性多項式が $\Phi_{5}^{2}$ である位数5の元を持つ $E_{8}$ では、ルートで生成される $\mathcal{O}$-部分加群は、$0$、12個の $A_{4}$、6個の $A_{4}^{2}$（$E_{8}$ の中の $A_{4}$ の直交補空間は再び $A_{4}$ である）、および $E_{8}$ なので、$c( E_{8} ) = - (1 - 12 + 6) = 5$ かつ $|U( E_{8} )| = 600$ である。命題~\ref{p1:Proposition:C.2} の証明は $\mathcal{O}$ 上でそのまま適用でき、次を与える。
+
+\begin{equation}\label{p1:eq:D.4}
+\operatorname{mass}^{\varnothing}(z,s) = \sum_{a,b}( - 1)^{a}5^{b}\frac{A( A^{a}E_{8}^{b} )}{(2p)^{a}a! \cdot 600^{b}b!},
+\end{equation}
+
+ここで、種 $(z,s)$ にわたって $A(T) = \sum_{Z}r(T,Z)/|U(Z)|$ であり、$r(T,Z)$ は $\mathcal{O}$-線形な等長埋め込み $T \rightarrow Z$ の個数であり、$p = 5$ でない限り $b = 0$ である。
+
+\textbf{$A(T)$ の計算。} 埋め込み $\iota:T \rightarrow Z$ は $T \otimes {\mathbb{Q}}$ に延長され、$\iota^{- 1}(Z)$ は、$D(T) = {\mathbb{F}}_{p}^{a}$ の等方的な部分空間 $C$ で与えられる $T$ の上格子 $T_{C}$ である \cite[Prop. 1.4.1]{Nik79}（$\mathcal{O}$ は $\mathcal{O}/\varpi = {\mathbb{F}}_{p}$ を通して $D(T)$ に作用するので、すべての部分空間は $\mathcal{O}$-安定である）。よって $A(T) = \sum_{C}A_{\text{prim }}( T_{C} )$ であり、$A_{\text{prim}}$ は原始的な埋め込みを数える。階数 $n$ で $D(T') = {\mathbb{F}}_{p}^{s'}$ である原始的な $T' \subset Z$ に対し、補空間 $Y = T'^{\perp}$ は型 $(z - n,s - s' + 2k)$ の $\mathcal{O}$-格子であり（$p = 3$ に対して \S\ref{p1:sec:D.4.4} で与える論法による。それはすべての奇数の $p$ に適用できる）、$Z$ は、$k$ 次元の部分空間 $\mathcal{H} \subset D(T')$ から $D(Y)$ の部分空間の上への反等長写像 $\gamma$ に沿った $T' \perp Y$ の貼り合わせである \cite[§1.5, Prop. 1.5.1]{Nik79}。逆に、そのような貼り合わせはすべて型 $(z,s)$ であり、したがって種に属する（命題~\ref{p1:Proposition:D.1}）。データ $( \mathcal{H},\gamma,Y )$ を、命題~\ref{p1:Proposition:4.1} と同様に $1/|U(Y)|$ の重みで数えると、
+
+\begin{multline}\label{p1:eq:D.5}
+A_{\text{prim }}(T') = \sum_{\mathcal{H}}\frac{\text{emb}( \mathcal{H},D(T') ) \cdot \text{ emb}( \mathcal{H}^{-},D( Y_{\mathcal{H}} ) )}{|O( \mathcal{H} )|}\\ \cdot \operatorname{mass}( z - n,s - s' + 2\dim\mathcal{H} )
+\end{multline}
+
+となる。ここで $\mathcal{H}$ は ${\mathbb{F}}_{p}$ 上の（退化してもよい）2次空間の等長型をわたり、$\text{emb}( \mathcal{H},D )$ は $\mathcal{H}$ の $D$ への等長埋め込みの個数で、Witt の定理によって計算する。$\mathcal{H}^{-}$ は $\mathcal{H}$ の形式の符号を変えたものであり、$D( Y_{\mathcal{H}} )$ は $Y$ の種の判別形式で、命題~\ref{p1:Proposition:D.1} によって決まる。\S\ref{p1:sec:D.1} の質量により、これはすべての $\operatorname{mass}^{\varnothing}(z,s)$ を厳密な算術で与える \calcref{C9}。
+
+{\small
+\begin{longtable}{lrrl}
+\caption{\S\ref{p1:sec:4.2} と付録~\ref{p1:sec:B.4} で使う、 ${\mathbb{Z}}\left\lbrack \zeta_{p} \right\rbrack$上の種 $(z,s)$ のルートを持たない格子の質量 \calcref{C9,C2}。}\label{p1:tab:D1}\\
+\toprule
+\textrm{$p$, $(z,s)$} & \textrm{$\operatorname{mass}^{\varnothing}(z,s)$} & \textrm{近似値} & \textrm{使う型} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{$p$, $(z,s)$} & \textrm{$\operatorname{mass}^{\varnothing}(z,s)$} & \textrm{近似値} & \textrm{使う型} \\
+\midrule
+\endhead
+5, $(4,4)$ & $1/72000$ & $1.39 \times 10^{- 5}$ & $5 - (4,16) - 4$ \\
+5, $(5,5)$ & $1/150000$ & $6.67 \times 10^{- 6}$ & $5 - (5,12) - 5$ \\
+5, $(6,6)$ & $191/7200000$ & $2.65 \times 10^{- 5}$ & $5 - (6,8) - 6$ \\
+5, $(6,4)$ & $4567/1440000$ & $3.17 \times 10^{- 3}$ & $5 - (6,8) - 4$ \\
+5, $(7,7)$ & $10358729/11340000000$ & $9.13 \times 10^{- 4}$ & $5 - (7,4) - 3$ （第1段階） \\
+5, $(7,5)$ & $16927/28800$ & $0.588$ & $5 - (7,4) - 3$ （第2段階） \\
+5, $(7,3)$ & $799867/1440000$ & $0.5555$ & $5 - (7,4) - 3$ \\
+5, $(8,0)$ & $168947/138240000$ & $1.22 \times 10^{- 3}$ & $5 - (8,0) - 0$ \\
+7, $(4,4)$ & $439/395136$ & $1.11 \times 10^{- 3}$ & $7 - (4,8) - 4$ \\
+17, $(2,0)$ & $1/12$ & $0.0833$ & $17 - (2,0) - 0$ \\
+31, $(1,1)$ & $4/31$ & $0.129$ & $31 - (1,2) - 1$ \\
+\bottomrule
+\end{longtable}
+}
+
+\textbf{検査。} $p = 5$, $(2,0)$ と $(4,0)$ に対し、\eqref{p1:eq:D.4} は、$E_{8}$ と $E_{8}^{2}$ が唯一の格子であり、質量が $1/600$ と $1/720000 = 1/( 600^{2} \cdot 2 )$ であることを与える。$s = z$ に対し、\eqref{p1:eq:D.4} は \eqref{p1:eq:D.3} と一致する。3つの値を Leech 格子 $\Lambda$ と比較する。$g^{p} = 1$ で固定ベクトルを持たない元 $g \in \operatorname{Co}_{0}$ により、$\Lambda$ は型 $( 24/(p - 1),0 )$ のルートを持たない格子になり、$\Lambda$ は階数24のルートを持たない唯一の偶ユニモジュラー格子なので、種はほかにルートを持たない格子を含まない。よってルートを持たない格子の質量は、GAP の $2.\operatorname{Co}_{1}$ の指標表から読み取った、共役を除くそのような $g$ の重み付きの個数 $\#\{ \text{such }g\text{ up to conjugacy, weighted} \} = \sum 1/|C_{\operatorname{Co}_{0}}(g)|$ である。値 $1/6048000$（$p = 5$, $(6,0)$）、$1/35280$（$p = 7$, $(4,0)$）、$1/312$（$p = 13$, $(2,0)$）は \eqref{p1:eq:D.4} と一致する \calcref{C9}。最後に、$17 - (2,0) - 0$ に対し、値 $1/12$ は、トレース格子が \cite[Satz 3.6.9]{Jur15} の4個の格子である6個の Hermite 格子の類にわたる $1/|U(Z)|$ の和である（\S\ref{p1:sec:4.2}）。
+
+\subsection{$p = 3$ の場合と $F$ の種}\label{p1:sec:D.4}
+
+$p = 3$ に対しては、$\mathcal{O} = {\mathbb{Z}}\lbrack\omega\rbrack$ 上のルート格子は $D_{4}$ を含み、その判別群は2-部分を持つので、$Z$ のルート部分格子の直交補空間は \S\ref{p1:sec:D.1} の種から外れ、2進のレベルを持つようになる。\S\ref{p1:sec:D.4.1} ではこれらの種 $(N,s,b)$ を記述し、\S\ref{p1:sec:D.4.2} では、\cite{GHY01} の極大格子を基準として、その質量の閉じた公式（定理~\ref{p1:Theorem:D.5}）を証明する。とくにそれは、種 $(z,0)$ が空である $z = 6,10$ に対し、種 $(z,z)$ の質量を与える。\S\ref{p1:sec:D.4.3} では ${\mathbb{Z}}\lbrack\omega\rbrack$ 上のルート格子を挙げ、\S\ref{p1:sec:D.4.4} では \S\ref{p1:sec:D.3} と同様にルートを持たない格子の質量を計算する。\S\ref{p1:sec:D.4.5} では $(13,5)$ に対する値と検査を与える。\S\ref{p1:sec:D.4.6} では、$p = 3$ に対する種 $(20,6)$ と $p = 5$ に対する種 $(16,4)$ の $\mathbb{Z}$-格子 $F$ を、ルート格子にわたる同じ包除によって扱う。補空間の質量は Siegel の質量公式で与えられる。そこでの新しい点は局所的な公式（定理~\ref{p1:Theorem:D.10}）であり、$F$ がユニモジュラーである素数での補空間の局所因子を、$F/pF$ の上の数え上げによって表す。
+
+\S\ref{p1:sec:D.4.1}–\S\ref{p1:sec:D.4.5} を通して、$p = 3$, $\omega = \zeta_{3}$ として $\mathcal{O} = {\mathbb{Z}}\lbrack\omega\rbrack$, $\varpi = 1 - \omega$, $\chi = \chi_{- 3}$ とする。$p = 3$ に対し、補題~\ref{p1:Lemma:4.4} の形式 $\widetilde{H}$ は $H$ であり、以下では $h$ と書く。また $Z^{\#} = \{ x:h(x,Z) \subset \varpi^{- 1}\mathcal{O} \}$ である。素数2は ${\mathbb{Q}}(\omega)$ で惰性的であり、$\mathcal{O}/2 = {\mathbb{F}}_{4}$ である。\emph{ルート}とは、トレース形式のノルムが2のベクトル、すなわち $h(x,x) = 1$ であるベクトルをいう。
+
+\subsubsection{2進のレベルを持つ種}\label{p1:sec:D.4.1}
+
+\emph{型 $(N,s,b)$ の $\mathcal{O}$-格子}とは、階数 $N$ の自由 $\mathcal{O}$-加群 $\Lambda$ で、$h(\Lambda,\Lambda) \subset \varpi^{- 1}\mathcal{O}$ である正定値 Hermite 形式 $h$ を持ち、$\Lambda^{\#} = \{ y:h(y,\Lambda) \subset \varpi^{- 1}\mathcal{O} \}$ として、次を満たすものをいう。
+
+\begin{itemize}
+\item 3において：$\varpi\Lambda_{3}^{\#} \subset \Lambda_{3}$ かつ $\Lambda_{3}^{\#}/\Lambda_{3} \cong {\mathbb{F}}_{3}^{s}$；
+\item 2において：$2\Lambda_{2}^{\#} \subset \Lambda_{2}$ かつ $\Lambda_{2}^{\#}/\Lambda_{2} \cong {\mathbb{F}}_{4}^{b}$；
+\item ほかのすべての有限素点において $\Lambda_{v}^{\#} = \Lambda_{v}$。
+
+\end{itemize}
+型 $(N,s,0)$ は \S\ref{p1:sec:D.1} の型 $(N,s)$ である。そこと同様に、トレース形式は偶である。$D_{2}(\Lambda) = \Lambda_{2}^{\#}/\Lambda_{2}$ の上で、形式 $\beta_{2}(x,y) = 2h(x,y)\operatorname{mod}2\mathcal{O}_{2}$ は ${\mathbb{F}}_{4}$ 上の非退化な Hermite 形式である（$\beta_{2}( x,\Lambda_{2}^{\#} ) = 0$ は $h( x,\Lambda_{2}^{\#} ) \subset \mathcal{O}_{2}$、すなわち $x \in \Lambda_{2}$ を意味する）。$D_{3}(\Lambda) = \Lambda_{3}^{\#}/\Lambda_{3}$ の上で、形式 $\beta_{3}(x,y) = 3h(x,y)\operatorname{mod}\varpi$ は ${\mathbb{F}}_{3}$ 上の非退化な対称形式である。トレース形式は $(x,y) = 2\text{ Re }h(x,y)$ なので、トレース格子の判別形式は $q(x) = 2h(x,x)\operatorname{mod}2{\mathbb{Z}}$ であり、$\beta_{3}(x,x) = (3/2)q(x)\operatorname{mod}3$ は \S\ref{p1:sec:B.1.1} の約束での値 $Q(x)$ である（表~\ref{p1:tab:3}）。
+
+\begin{lemma}\label{p1:Lemma:D.3}
+$\Lambda$ を、Hermite 形式を持つ $\mathcal{O}_{2} = {\mathbb{Z}}_{2}\lbrack\omega\rbrack$ 上の格子で、$2\Lambda^{\#} \subset \Lambda \subset \Lambda^{\#}$ かつ $\Lambda^{\#}/\Lambda \cong {\mathbb{F}}_{4}^{b}$ であるものとする。このとき $\Lambda \cong \langle 1\rangle^{N - b} \perp \langle 2\rangle^{b}$ である。
+\end{lemma}
+
+\begin{proof}
+$W_{2} = \Lambda/2\Lambda^{\#}$ の上で、形式 $h\operatorname{mod}2$ は ${\mathbb{F}}_{4}$ 上の非退化な Hermite 形式である。$W_{2} \neq 0$ ならば、ある $h(x,x)$ は単数である。そうでなければ、すべての $x,y$ に対し $h(x,y) + h(y,x) \equiv 0$ であり、$y$ を $\omega y$ に置き換えると $h \equiv 0$ となるからである。${\mathbb{Q}}_{2}(\omega)/{\mathbb{Q}}_{2}$ は不分岐なので、${\mathbb{Z}}_{2}$ のすべての単数は単数のノルムであり、よって $\langle 1\rangle$ が分離する。$W_{2} = 0$ のときは $\Lambda = 2\Lambda^{\#}$ であり、$h/2$ は $\Lambda$ の上でユニモジュラーである。同じ論法が $\langle 2\rangle^{b}$ を与える。
+\end{proof}
+
+\begin{proposition}\label{p1:Proposition:D.4}
+型 $(N,s,b)$ の $\mathcal{O}$-格子は高々1つの種をなす。種が存在するのは、$0 \leq s \leq N$, $N \equiv s\:( \operatorname{mod}2 )$, $0 \leq b \leq N$ であり、かつ $s > 0$ または $( - 1)^{N/2 + b} = 1$ であるとき、かつそのときに限る。$m = (N - s)/2$ と書く。$D_{3}(\Lambda)$ の上の形式 $\beta_{3}$ の行列式は、平方を法として $( - 1)^{m + b}$ である。偶数の $s$ に対し、その型（双曲的ならば $+ 1$、次元2の非等方的な部分を持てば $- 1$）は $\tau = ( - 1)^{N/2 + b}$ である。
+\end{proposition}
+
+\begin{proof}
+3において、命題~\ref{p1:Proposition:D.1} の証明は $\Lambda_{3} \cong R \perp P^{m}$ を与える。$R \cong \langle 1,\ldots,1,d\rangle$ は階数 $s$ のユニモジュラー格子で、$N$, $s$ と $\chi_{\varpi}(d)$ で決まる。$R/\varpi R$ の上の形式 $h\operatorname{mod}\varpi$ は $\beta_{3}$ と等長である（$x \in R$ を $x/\varpi \in R^{\#}$ に送る。このとき $3h(x/\varpi,y/\varpi) = h(x,y)$ である）。2において、補題~\ref{p1:Lemma:D.3} により $\Lambda_{2}$ は $b$ で決まる。ほかの素点では $\Lambda_{v}$ はユニモジュラーなので、一意である（命題~\ref{p1:Proposition:D.1} の証明）。積公式のために $\delta = \det h$ とする。2において $\delta \in 2^{b}{\mathbb{Z}}_{2}^{\times}$ であり、${\mathbb{Q}}_{2}(\omega)$ は不分岐なので、ノルムは付値が偶数の元であり、よって $\chi_{2}(\delta) = ( - 1)^{b}$ である。ほかの素点 $v \neq 3$ は1を寄与し、3においては、命題~\ref{p1:Proposition:D.1} の証明と同様に $\chi_{\varpi}(\delta) = \chi_{\varpi}(d) \cdot ( - 1/3)^{m}$ である。したがって $\chi_{\varpi}(d) = ( - 1)^{m + b}$ であり、これは平方を法とする $\beta_{3}$ の行列式である。$s = 2l$ に対し $\tau = ( - 1)^{l}\det\beta_{3} = ( - 1)^{l + m + b} = ( - 1)^{N/2 + b}$ である。$s = 0$ に対し、これは条件 $( - 1)^{N/2 + b} = 1$ である。種の一意性と存在は、\cite[Thm 2.2]{Shi08} により、命題~\ref{p1:Proposition:D.1} と同様に従う。
+\end{proof}
+
+\subsubsection{種 $(N,s,b)$ の質量}\label{p1:sec:D.4.2}
+
+$m \geq 0$ に対し $u_{m} = \prod_{i = 1}^{m}( 2^{i} - ( - 1)^{i} )$ および $g_{m} = \prod_{i = 1}^{m}( 9^{i} - 1 )$ とする。次のようにおく。
+
+\begin{gather*}
+\lambda_{2}(N,b) = \frac{u_{N}}{u_{N - b}u_{b}},\quad\lambda_{3}(N,s) = \frac{2g_{\left\lfloor {N/2} \right\rfloor}}{g_{m}o_{s}},\\ o_{0} = 1,\quad o_{2l + 1} = 2g_{l},\quad o_{2l} = 2( 3^{l} - \tau )g_{l - 1}\quad(l \geq 1),
+\end{gather*}
+
+ここで $m = (N - s)/2$ であり、$\tau$ は命題~\ref{p1:Proposition:D.4} のとおりである。$|U_{b}( {\mathbb{F}}_{4} )| = 2^{b(b - 1)/2}u_{b}$ であり、$o_{s}$ は $( D_{3},\beta_{3} )$ の直交群の位数をその3の冪で割ったものである。
+
+\begin{theorem}\label{p1:Theorem:D.5}
+$N \geq 1$ とする。型 $(N,s,b)$ の種が存在するならば、その質量は
+
+\begin{equation}\label{p1:eq:D.6}
+\operatorname{mass}(N,s,b) = 2^{- N}\prod_{j = 1}^{N}|L( 1 - j,\chi^{j} )| \cdot \lambda_{3}(N,s) \cdot \lambda_{2}(N,b)
+\end{equation}
+
+である。
+\end{theorem}
+
+階数0では、代わりに $\operatorname{mass}(0,0,0) = 1$、すなわち零格子の質量とし、存在しない型には質量0を与える。空の積の式 \eqref{p1:eq:D.6} は階数0には適用しない。これらの約束は、\eqref{p1:eq:D.9} の階数0の補空間にも適用する。
+
+$b = 0$ かつ $s = N\operatorname{mod}2$ に対し、これは \eqref{p1:eq:D.1} である。$s = 0$ に対し $\lambda_{3} = 2$、$s = 1$ に対し $\lambda_{3} = 1$ だからである。定理~\ref{p1:Theorem:D.5} は、存在する正の階数のすべての型 $(N,s,b)$ を扱い、$z \equiv 2\:( \operatorname{mod}4 )$ である種 $(z,z)$ も含む。そこでは、$s = 2$, $\tau = - 1$ の極大格子を基準とする。たとえば $\operatorname{mass}(6,6,0) = 13/235146240$ および $\operatorname{mass}(10,10,0) = 8899/31345665638400$ である。真の質量なので、$b = 0$ に対する \eqref{p1:eq:D.6} の値は \eqref{p1:eq:D.2} を満たす。
+
+証明は2段階からなる。極大格子を含む $b \leq 1$ かつ $s \leq 2$ の種は \cite{GHY01} で与えられる。ほかの種には、指数3の格子の対（補題~\ref{p1:Lemma:D.6}）と指数4の格子の対（補題~\ref{p1:Lemma:D.7}）を数えることによって、それらから到達する。
+
+\textbf{極大格子。} \cite{GHY01} は、$h(x,x) \in {\mathbb{Z}}$ である格子の中で極大な格子の種の質量を計算する（$k = {\mathbb{Q}}$, $d = 1$, 絶対階数 $N$ に対し）。
+
+\begin{equation}\label{p1:eq:D.7}
+\text{Mass}(\Lambda) = 2^{- N}|L(M)| \cdot \tau(G) \cdot \prod_{v \in S}\lambda_{v},\quad L(M) = \prod_{j = 1}^{N}L( 1 - j,\chi^{j} ),\quad\tau(G) = 2,
+\end{equation}
+
+\cite[(2.12), Prop. 2.13, (4.2), (4.3), Prop. 4.4, 4.5]{GHY01} による。ここで $\lambda_{v} = q^{- N( {\overline{H}}^{0} )}|{\overline{H}}^{0}( {\mathbb{F}}_{q} )|/q^{- N( \overline{G} )}|\overline{G}({\mathbb{F}}_{q})|$ であり、$S$ は、固定群の還元 $\overline{G}$ が準分裂モデルのものと異なる素点の集合である。質量は正であるが、$N \equiv 2\:( \operatorname{mod}4 )$ に対して $L(M) < 0$ なので、$L$-値の積は絶対値で読む。必要な局所因子は \cite[Tables 1, 2]{GHY01} のものである。
+
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llll}
+\caption{極大格子と \cite{GHY01} でのその局所因子。最後の列は \eqref{p1:eq:D.6} の因子 $\lambda_{3}(N,s)$, $\lambda_{2}(N,b)$である。}\label{p1:tab:D2}\\
+\toprule
+\textrm{局所的な型} & \textrm{$\overline{G}$} & \textrm{\cite{GHY01} の $\lambda_{v}$} & \textrm{\eqref{p1:eq:D.6} の因子} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{局所的な型} & \textrm{$\overline{G}$} & \textrm{\cite{GHY01} の $\lambda_{v}$} & \textrm{\eqref{p1:eq:D.6} の因子} \\
+\midrule
+\endhead
+$p = 2$, $b = 0$ & $U_{N}$ & $1$ ($2 \notin S$) & $\lambda_{2}(N,0) = 1$ \\
+$p = 2$, $b = 1$, $N$ は奇数 & $U_{N - 1} \times \operatorname{U}_{1}$ & $( 2^{N} + 1 )/3$ & $\lambda_{2}(N,1)$ \\
+$p = 2$, $b = 1$, $N$ は偶数 & $U_{N - 1} \times \operatorname{U}_{1}$ & $( 2^{N} - 1 )/3$ & $\lambda_{2}(N,1)$ \\
+$p = 3$, $N$ は奇数, $s = 1$ & ${\mathbb{Z}}/2 \times \operatorname{Sp}_{N - 1}$ & $1/2$ & $\lambda_{3} = 2 \cdot 1/2 = 1$ \\
+$p = 3$, $N$ は偶数, $s = 0$, $\tau = + 1$ & $\operatorname{Sp}_{N}$ & $1$ ($3 \notin S$) & $\lambda_{3} = 2$ \\
+$p = 3$, $N$ は偶数, $s = 2$, $\tau = - 1$ & $\operatorname{Sp}_{N - 2} \times O_{2}^{-}$ & $( 3^{N} - 1 )/8$ & $\lambda_{3} = ( 3^{N} - 1 )/4$ \\
+\bottomrule
+\end{longtable}
+}
+
+$\lambda_{3}$ の中の因子2は $\tau(G)$ である。これらの格子を我々の型と同定するには、補題~\ref{p1:Lemma:D.3} と命題~\ref{p1:Proposition:D.4} により、数値の不変量を比較すれば十分である。\cite[(3.2)]{GHY01} の格子 $\Delta = A_{E}e \oplus \mathfrak{D}^{- 1}f$ は、3では（$f$ を $- f$ に置き換えると）平面 $P$ であり、2ではユニモジュラーである。$\alpha = - 1$ の3での格子 $A_{D}$ は、形式 $\langle 1,1\rangle$ を持つ $\mathcal{O} \oplus \mathcal{O}z$ である。$N( x_{1} )$ と $N( x_{2} )$ の単数の部分は $1\operatorname{mod}3$ なので、その和は分母を打ち消さない。$R/\varpi R$ は非等方的なので、$s = 2$, $\tau = - 1$ である。$\alpha = 2$ の2では、それは形式 $\langle 1, - 2\rangle \cong \langle 1,2\rangle$ を持つ $\mathcal{O}_{2} \oplus \mathcal{O}_{2}z$ なので、$b = 1$ である。逆に、$b \geq 2$（$\langle 2,2\rangle$ はユニモジュラー格子に含まれる）、$s \geq 3$、または $s = 2$, $\tau = + 1$（$D_{3}$ の等方ベクトルが上格子を与える）である格子は極大でない。\cite{GHY01} が扱うのは、これらの端の頂点だけである（p. 102）。表~\ref{p1:tab:D2} の各行で、最後の列は \eqref{p1:eq:D.6} の対応する因子に等しい。よって \eqref{p1:eq:D.6} は、$b_{0} \in \{ 0,1 \}$ で、$s_{0} = 1$（$N$ は奇数）、$s_{0} = 0$（$N$ は偶数、$\tau = + 1$）、$s_{0} = 2$（$N$ は偶数、$\tau = - 1$）である種 $( N,s_{0},b_{0} )$ に対して成り立つ。
+
+${\mathbb{F}}_{3}$ 上の次元 $n$ の（$n = 2l$ ならば型 $\tau$ の）非退化な2次空間に対し、$I_{O}(n)$ をその等方的な直線の個数とする。それは、奇数の $n$ に対し $( 3^{n - 1} - 1 )/2$、$n = 2l$ に対し $( 3^{l} - \tau )( 3^{l - 1} + \tau )/2$ である。${\mathbb{F}}_{4}$ 上の次元 $n$ の非退化な Hermite 空間に対し、$I_{\operatorname{U} }(n) = ( 2^{n} - ( - 1)^{n} )( 2^{n - 1} - ( - 1)^{n - 1} )/3$ をその等方的な直線の個数とする。
+
+\begin{lemma}\label{p1:Lemma:D.6}
+$N - s \geq 2$ ならば $\operatorname{mass}(N,s + 2,b) \cdot I_{O}(s + 2) = \operatorname{mass}(N,s,b) \cdot ( 3^{N - s} - 1 )/2$ である。ここで $I_{O}(s + 2)$ は型 $(N,s + 2,b)$ の形式に対してとる。
+\end{lemma}
+
+\begin{proof}
+$\Lambda$ が型 $(N,s,b)$、$\Lambda'$ が型 $(N,s + 2,b)$ である指数3の $\mathcal{O}$-格子の対 $\Lambda' \subset \Lambda$ を、$1/|U(\Lambda)|$ および $1/|U(\Lambda')|$ の重みで数える。軌道と固定群の関係により、2つの重み付きの個数は等しい。変わるのは3での完備化だけである。
+
+\emph{部分格子。} 指数3の部分格子は、$\Lambda/\varpi\Lambda$ 上の0でない線形形式 $f$ の核である。$\Lambda'$ が $\varpi\Lambda'^{\#} \subset \Lambda'$ を満たすならば $\varpi\Lambda^{\#} \subset \varpi\Lambda'^{\#} \subset \Lambda'$ なので、$f$ は $\varpi\Lambda^{\#}/\varpi\Lambda$ の上で消え、$W = \Lambda/\varpi\Lambda^{\#}$ 上の形式である。逆に、そのような $f$ に対し、$W$ 上の $a$ の非退化性（補題~\ref{p1:Lemma:4.4}）により、$v \in \Lambda \smallsetminus \varpi\Lambda^{\#}$ による $f = a( \cdot ,v)$ と $\Lambda' = \{ x \in \Lambda:h(x,v) \in \mathcal{O} \}$ が得られる。このとき $v/\varpi \in \Lambda'^{\#} \smallsetminus \Lambda^{\#}$ であり、指数を比較すると $\Lambda'^{\#} = \Lambda^{\#} + {\mathbb{Z}}_{3}v/\varpi$ となり、$h(v,v) \in {\mathbb{Z}}_{3}$ なので $\varpi\Lambda'^{\#} = \varpi\Lambda^{\#} + {\mathbb{Z}}_{3}v \subset \Lambda'$ である。よって $D_{3}(\Lambda') \cong {\mathbb{F}}_{3}^{s + 2}$ である。形式 $f$ は $W$ の超平面に対応し、その個数は $( 3^{N - s} - 1 )/2$ である。
+
+\emph{上格子。} $\Lambda' \subset \Lambda$ ならば $\Lambda \subset \Lambda^{\#} \subset \Lambda'^{\#}$ であり、$I = \Lambda/\Lambda'$ は $D' = D_{3}(\Lambda')$ の直線である。$x \in \Lambda'^{\#}$ に対し、$(\omega - 1)x \in \varpi\Lambda'^{\#} \subset \Lambda'$ なので $\Lambda' + {\mathbb{Z}}_{3}x$ は $\mathcal{O}$-加群であり、それが整であるのは $h(x,x) \in {\mathbb{Z}}_{3}$、すなわち $\beta_{3}(x,x) = 0$ のとき、かつそのときに限る。このとき $\varpi\Lambda^{\#} \subset \Lambda$ は自動的に成り立ち、$D_{3}(\Lambda) = I^{\perp}/I$ の次元は $s$ である。よって上格子は $D'$ の等方的な直線に対応する。
+
+\emph{型。} $D' \cong D_{3}(\Lambda) \perp$（双曲平面）なので、偶数の $s$ に対し型 $\tau$ は変わらない。$b$ も変わらない。命題~\ref{p1:Proposition:D.4} により、得られる格子は種 $(N,s,b)$ と $(N,s + 2,b)$ に属する。
+\end{proof}
+
+\begin{lemma}\label{p1:Lemma:D.7}
+$N - b \geq 2$ ならば $\operatorname{mass}(N,s,b + 2) \cdot I_{\operatorname{U} }(b + 2) = \operatorname{mass}(N,s,b) \cdot I_{\operatorname{U} }(N - b)$ である。
+\end{lemma}
+
+\begin{proof}
+補題~\ref{p1:Lemma:D.6} と同様に、2での指数4の対を数える。指数4の部分格子 $\Lambda'$ は、$W_{2} = \Lambda/2\Lambda^{\#}$ 上の形式 $f = h( \cdot ,v)\operatorname{mod}2$（$v \in \Lambda \smallsetminus 2\Lambda^{\#}$）の核である。条件 $2\Lambda'^{\#} = 2\Lambda^{\#} + \mathcal{O}_{2}v \subset \Lambda'$ が成り立つのは、$h(v,v) \in 2{\mathbb{Z}}_{2}$、すなわち $v$ の直線が $W_{2}$ で等方的であるとき、かつそのときに限る。$W_{2}$ の次元は $N - b$ なので、そのような直線は $I_{\operatorname{U} }(N - b)$ 個ある。$2\Lambda^{\#} \subset \Lambda$ である $\Lambda'$ の指数4の上格子は、次元 $b + 2$ の $D_{2}(\Lambda')$ の等方的な直線に対応する。補題~\ref{p1:Lemma:D.3} と命題~\ref{p1:Proposition:D.4} により、これらの格子は述べた種に属する。Hermite 空間が同じなので、$s$ と $\tau$ は変わらない。
+\end{proof}
+
+\begin{proof}
+（定理~\ref{p1:Theorem:D.5} の証明）\eqref{p1:eq:D.6} の右辺は、補題~\ref{p1:Lemma:D.6} と \ref{p1:Lemma:D.7} の関係を満たす。$\lambda_{3}(N,s + 2)/\lambda_{3}(N,s) = ( g_{m}o_{s} )/( g_{m - 1}o_{s + 2} )$ であり、ここで $g_{m}/g_{m - 1} = 9^{m} - 1 = 3^{N - s} - 1$ であって、$o_{s + 2}/o_{s}$ は、$s = 2l + 1$ に対し $9^{l + 1} - 1$、$s = 2l \geq 2$ に対し $( 3^{l + 1} - \tau )( 3^{l} + \tau )$、$s = 0$（$\tau = + 1$）に対し $4$ に等しく、いずれの場合も $2I_{O}(s + 2)$ である。また $\lambda_{2}(N,b + 2)/\lambda_{2}(N,b) = u_{N - b}u_{b}/( u_{N - b - 2}u_{b + 2} ) = I_{\operatorname{U} }(N - b)/I_{\operatorname{U} }(b + 2)$ である。それは極大格子と一致する（表~\ref{p1:tab:D2}）。存在するすべての種には、これらの1つから到達する。$b_{0} = b\operatorname{mod}2$ である $( N,s_{0},b_{0} )$ から、補題~\ref{p1:Lemma:D.6} により、$N - s$ が偶数であるすべての $s \leq N$ に到達する（各段階は $N - s \geq 2$ を必要とし、$s = 2$, $\tau = + 1$ の場合は $s = 0$ から $I_{O}(2) = 2$ による1段階である。$s = 0$, $\tau = - 1$ の場合は空であり、$\tau = - 1$ に対し $I_{O}(2) = 0$ であることと整合する）。次に補題~\ref{p1:Lemma:D.7} により、$b \equiv b_{0}$ であるすべての $b \leq N$ に到達する（各段階は $N - b \geq 2$ を必要とする）。$n \geq 3$ に対し $I_{O}(n) > 0$、$n \geq 2$ に対し $I_{\operatorname{U} }(n) > 0$ なので、各段階で移る先の種は空でない。種 $( N,s_{0},b_{0} )$ 自身は空でない。$b_{0} = 0$ に対し $c = 1$、$b_{0} = 1$ に対し $c = 2$ とした $V = \langle 1\rangle^{N - 1} \perp \langle c\rangle$ の中で、すべての素点で極大な格子をとればよい。
+\end{proof}
+
+\subsubsection{${\mathbb{Z}}\lbrack\omega\rbrack$ 上のルート格子}\label{p1:sec:D.4.3}
+
+\begin{lemma}\label{p1:Lemma:D.8}
+$\mathcal{O}$-格子のルート格子の既約成分は $A_{2}$, $D_{4}$, $E_{6}$, $E_{8}$ であり、それぞれ一意な $\mathcal{O}$-構造を持ち、そのデータは表~\ref{p1:tab:D3} のとおりである。
+\end{lemma}
+
+\begin{proof}
+ルート $r$ に対し $(r,\omega r) = \operatorname{Tr} \overline{\omega} = - 1$ なので、$r$ と $\omega r$ は同じ成分に属し、$\omega$ は各成分 $Y$ を保ち、固定ベクトルなしに作用する（$1 + \omega + \omega^{2} = 0$）。$A_{n}$, $n \geq 2$ に対しては $\operatorname{Aut} Y = W \times \{ \pm 1 \}$ であり、位数3の元は $S_{n + 1}$ の置換で、その固定空間の次元は巡回置換の個数より1だけ小さい。よってそれは1つの3-巡回置換であり、$n = 2$ である。$A_{1}$, $E_{7}$、および $n$ が奇数の $D_{n}$ は、階数が奇数である。$D_{n}$, $n \geq 5$ に対しては $\operatorname{Aut} Y = W( B_{n} )$ であり、位数3の元は、巡回置換の符号の積が $+ 1$ である符号付き置換なので、各巡回置換の上でベクトルを固定する。残る4個の格子は $\mathcal{O}$-構造を持つ（明示的には、$h(x,y) = \frac{1}{3}\sum x_{i}\overline{y_{i}}$ を持つ $E_{8} = \{ x \in \mathcal{O}^{4}:x\operatorname{mod}\varpi \in \text{ tetracode} \}$ の中で）。そのような構造はそれぞれ、表~\ref{p1:tab:D3} の型の $\mathcal{O}$-格子であり、定理~\ref{p1:Theorem:D.5} により、これらの種の質量は $1/6$, $1/72$, $1/1296$, $1/155520$ である。これらは、ユニタリ群の位数が $6$, $72$, $1296$, $155\,520$ である与えられた構造に対する $1/|U(Y)|$ に等しい。$A_{2}$ に対し、ユニタリ群は、位数12の二面体群の中での位数3の回転の中心化群である。$D_{4}$ と $E_{6}$ に対しては、位数を $\operatorname{Aut} Y = W(F_{4})$ と $W(E_{6}) \times \{ \pm 1\}$ の列挙によって検査した。それぞれの中で、固定点のない位数3の元は1つの共役類をなす。$E_{8}$ に対しては、240個のルートは Witting 多胞体の頂点であり \cite[pp.~132--135]{Cox74}、その対称群は位数 $155\,520$ の鏡映群 $G_{32} \cong C_{3} \times \operatorname{Sp}_{4}(3)$ である \cite{ST54}。$E_{8}$ のユニタリ群はルートを保つので $G_{32}$ に含まれ、逆に $G_{32}$ は、ルートの張る格子を保つ、ルートについての位数3の鏡映で生成されるので、2つの群は等しい。よって各種は1つの類からなり、構造は一意である。
+\end{proof}
+
+{\small
+\begin{longtable}{lrrlr>{\raggedright\arraybackslash\hspace{0pt}}p{0.336\linewidth}}
+\caption{ ${\mathbb{Z}}\lbrack\omega\rbrack$上の既約ルート格子と、その（$\mathcal{O}$-加群としての）ルート部分格子。明示的なルートから数えた \calcref{C16}。}\label{p1:tab:D3}\\
+\toprule
+\textrm{$Y$} & \textrm{階数} & \textrm{$|U(Y)|$} & \textrm{型 $(N,s,b)$} & \textrm{$c(Y)$} & \textrm{ルート部分格子} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{$Y$} & \textrm{階数} & \textrm{$|U(Y)|$} & \textrm{型 $(N,s,b)$} & \textrm{$c(Y)$} & \textrm{ルート部分格子} \\
+\midrule
+\endhead
+$A_{2}$ & 1 & 6 & $(1,1,0)$ & $- 1$ & $\varnothing$: 1, $A_{2}$: 1 \\
+$D_{4}$ & 2 & 72 & $(2,0,1)$ & $3$ & $\varnothing$: 1, $A_{2}$: 4, $D_{4}$: 1 \\
+$E_{6}$ & 3 & 1296 & $(3,1,0)$ & $- 24$ & $\varnothing$: 1, $A_{2}$: 12, $A_{2}^{2}$: 12, $D_{4}$: 9, $A_{2}^{3}$: 4, $E_{6}$: 1 \\
+$E_{8}$ & 4 & $155\,520$ & $(4,0,0)$ & $324$ & $\varnothing$: 1, $A_{2}$: 40, $A_{2}^{2}$: 240, $D_{4}$: 90, $A_{2}^{3}$: 160, $D_{4}A_{2}$: 360, $E_{6}$: 40, $A_{2}^{4}$: 40, $E_{6}A_{2}$: 40, $D_{4}^{2}$: 45, $E_{8}$: 1 \\
+\bottomrule
+\end{longtable}
+}
+
+判別加群は、$\beta_{3} = \langle 1\rangle$ を持つ $D_{3}( A_{2} ) \cong {\mathbb{F}}_{3}$、$\beta_{3} = \langle - 1\rangle$ を持つ $D_{3}( E_{6} ) \cong {\mathbb{F}}_{3}$、および $D_{2}( D_{4} ) \cong {\mathbb{F}}_{4}$ である。よって $T = A_{2}^{a}D_{4}^{b}E_{6}^{c}E_{8}^{d}$ に対し、$D_{3}(T)$ は次元 $a + c$ と行列式 $( - 1)^{c}$ を持ち、$D_{2}(T) \cong {\mathbb{F}}_{4}^{b}$ である。命題~\ref{p1:Proposition:C.2} の証明は $\mathcal{O}$ 上でそのまま適用でき、次を与える。
+
+\begin{equation}\label{p1:eq:D.8}
+\operatorname{mass}^{\varnothing}(z,s) = \sum_{a,b,c,d}\frac{( - 1)^{a}3^{b}( - 24)^{c}324^{d}}{6^{a}a! \cdot 72^{b}b! \cdot 1296^{c}c! \cdot 155520^{d}d!}A( A_{2}^{a}D_{4}^{b}E_{6}^{c}E_{8}^{d} ),
+\end{equation}
+
+和は $a + 2b + 3c + 4d \leq z$ にわたる（$z = 13$ に対し194項）。ここで、種 $(z,s)$ にわたって $A(T) = \sum_{Z}r(T,Z)/|U(Z)|$ である。
+
+\subsubsection{項 $A(T)$}\label{p1:sec:D.4.4}
+
+\S\ref{p1:sec:D.3} と同様に $A(T) = \sum_{C}A_{\text{prim }}( T_{C} )$ であるが、ここでは $C = C_{2} \oplus C_{3}$ であり、$C_{3}$ は $( D_{3}(T),\beta_{3} )$ の全特異な部分空間、$C_{2}$ は $( D_{2}(T),\beta_{2} )$ の全等方的な部分空間である。どちらも自動的に $\mathcal{O}$-安定であり、そのような $C$ はすべて整な上格子を与える。階数 $n$ で $D_{3}(T') \cong {\mathbb{F}}_{3}^{s'}$ かつ $D_{2}(T') \cong {\mathbb{F}}_{4}^{b'}$ である原始的な $T' \subset Z$ に対し、$Y = T'^{\perp}$ とする。このとき次が成り立つ。
+
+\begin{itemize}
+\item $D_{3}(Y)$ は $\varpi$ で零化される。$y \in Y^{\#}$ に対し $v \in T'^{\#}$ により $w = y + v \in Z^{\#}$ を選ぶ。このとき $\varpi w \in Z$ かつ $\varpi v \in T' \subset Z$ なので $\varpi y \in Z \cap {\mathbb{Q}}Y = Y$ である；
+\item 2において $Z_{2}$ はユニモジュラーなので、$Z$ は $D_{2}(T')$ の全体から $D_{2}(Y)$ の全体の上への反等長写像に沿って貼り合わされ、3で貼り合わされる部分空間 $\mathcal{H} \subset D_{3}(T')$ に対し、$Y$ は型 $( z - n,s - s' + 2\dim\mathcal{H},b' )$ を持つ；
+\item 逆に、そのような貼り合わせはすべて型 $(z,s,0)$ の $\mathcal{O}$-格子であり（$\omega \equiv 1\operatorname{mod}\varpi$ かつ $\mathcal{O}/2 = {\mathbb{F}}_{4}$ なので、${\mathbb{F}}_{3}$-空間と ${\mathbb{F}}_{4}$-空間の部分空間は $\mathcal{O}$-安定である）、したがって種に属する。
+
+\end{itemize}
+反等長写像 $D_{2}(T') \rightarrow D_{2}(Y)$ は $U( D_{2}(T') ) \cong \operatorname{U}_{b'}( {\mathbb{F}}_{4} )$ のもとでのトーサーをなす。\eqref{p1:eq:D.5} と同様に数えると
+
+\begin{multline}\label{p1:eq:D.9}
+A_{\text{prim }}(T') = |U_{b'}( {\mathbb{F}}_{4} )|\sum_{\mathcal{H}}\frac{\text{emb}( \mathcal{H},D_{3}(T') ) \cdot \text{ emb}( \mathcal{H}^{-},D_{3}( Y_{\mathcal{H}} ) )}{|O( \mathcal{H} )|}\\ \cdot \operatorname{mass}( z - n,s - s' + 2\dim\mathcal{H},b' )
+\end{multline}
+
+となる。質量は定理~\ref{p1:Theorem:D.5} のものであり、$D_{3}( Y_{\mathcal{H}} )$ はその種の形式である（命題~\ref{p1:Proposition:D.4}）。$D_{3}(T)$ の全特異な部分空間の個数、$D_{2}(T)$ の全等方的な部分空間の個数、および \eqref{p1:eq:D.9} の中の埋め込みの個数は、Witt の定理と、有限の直交群とユニタリ群の位数で与えられる。すべての項は厳密な有理数である \calcref{C16}。
+
+\subsubsection{種 $(13,5)$ と検査}\label{p1:sec:D.4.5}
+
+\begin{theorem}\label{p1:Theorem:D.9}
+$\operatorname{mass}^{\varnothing}(13,5) = 27547211/6635520 \approx 4.1515$ である。
+\end{theorem}
+
+種 $(13,5)$ の質量は $\operatorname{mass}(13,5,0) \approx 6.9221$ なので、ルートを持たない部分はその $0.59974$ である。194個のルートの型のうち、51個が0でない質量を持ち（与えられたルート系を持つ類の質量は、すべてのルート系にわたる \eqref{p1:eq:D.8} の三角の反転によって $A(T)$ から得られる）、負のものはない \calcref{C16}。付録~\ref{p1:sec:B.4} に挙げた型 $(13,5)$ の105個の類は互いに等長でなく、それらにわたる $1/|U(Z)|$ の和は定理~\ref{p1:Theorem:D.9} の値に等しい \calcref{C16}。命題~\ref{p1:Proposition:4.6} と同様に、これは一覧が完全であることを示す。型 $3 - (13,6) - 5$ に対しては、この成分の質量が貼り合わせの組の質量も決める。$F = \sqrt{3}E_{6}^{\#}$ であり、$\operatorname{Aut} F$ は $O( q_{F} )$ の上への全射だからである。
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.460\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.460\linewidth}}
+\caption{\eqref{p1:eq:D.6}–\eqref{p1:eq:D.9} の厳密な算術による検査 \calcref{C16}。これらは整合性の検査であり、値は上の証明に依拠する。}\label{p1:tab:D4}\\
+\toprule
+\textrm{検査} & \textrm{結果} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{検査} & \textrm{結果} \\
+\midrule
+\endhead
+$b = 0$ の \eqref{p1:eq:D.6} と \eqref{p1:eq:D.1}–\eqref{p1:eq:D.2} の比較、$N \leq 20$ & 等しい \\
+$\operatorname{mass}^{\varnothing}(z,z)$を \eqref{p1:eq:D.8} によるものと \eqref{p1:eq:D.3} によるもので比較、$z \leq 16$ & 等しい （$z = 6$ に対し $1/39191040$、$z = 10$ に対し $109/451480780800$） \\
+$A(T)$ と、次の格子の中の直接の数え上げとの比較： $A_{2}$, $A_{2}^{2}$, $A_{2}^{3}$, $E_{6}$, $E_{6}A_{2}$, $E_{8}$ & 44個の値が等しい \\
+$(9,5)$, $(9,7)$, $(10,6)$, $(10,8)$, $(11,9)$, $(12,8)$, $(12,10)$, $(13,13)$：付録~\ref{p1:sec:B.4} の完全な一覧にわたる和 & 等しい（たとえば $65919403483/2612138803200$、$(12,8)$ に対するもので、51個の類） \\
+$(12,0)$：0でない質量を持つ5個のルート系 & $\varnothing$: $1/|6.\text{Suz}|$; $E_{8}^{3}$, $E_{6}^{4}$, $D_{4}^{6}$, $A_{2}^{12}$: 格子 $E_{8}^{3}$, $E_{6}^{4}$, $D_{4}^{6}$, $A_{2}^{12}$ の $1/|U|$ \\
+$(16,0)$：ルートを持たない格子の質量 $373348469/360972288000$ & \cite[Table 4]{Hen13} の11個の格子にわたる和に等しい \\
+与えられたルート系を持つ類の質量、$z \leq 16$ であるすべての $(z,s)$ & 負のものはない \\
+\bottomrule
+\end{longtable}
+}
+
+$(12,0)$ に対し、ルートを持たない唯一の格子は、固定ベクトルを持たない位数3の自己同型 $g$ を持つ Leech 格子である。$2.\operatorname{Co}_{1}$ の中で、これらは1つの類 $3a$（24次元の表現での指標の値は $- 12$）をなし、中心化群の位数は $2690072985600 = 6|\text{Suz}|$ であり（GAP の指標表のライブラリ）、\eqref{p1:eq:D.8} はちょうど $1/2690072985600$ を与える。\eqref{p1:eq:D.8} を使わない、種 $(13,5)$ の2-近傍上のランダムウォークは、ルートを持たないものの割合として、$0.59974$ に対し $0.5975 \pm 0.0047$ を与える。これは統計的な検査にすぎない。
+
+\subsubsection{$p$-初等的な $\mathbb{Z}$-格子 $F$}\label{p1:sec:D.4.6}
+
+$p_{0} \in \{ 3,5 \}$ とし、$F$ を $F^{\#}/F \cong {\mathbb{F}}_{p_{0}}^{s}$ である階数 $d$ の偶 $\mathbb{Z}$-格子とする。これらの格子は1つの種をなす \cite[Cor. 1.9.4]{Nik79}。必要なのは、$( p_{0};d,s ) = (3;20,6)$ と $(5;16,4)$ に対するルートを持たない格子の質量 $\mu_{F}^{\varnothing}(d,s) = \sum_{\min F \geq 4}1/|\operatorname{Aut} F|$ である。
+
+\textbf{包除。} $ADE$ 型のルート格子にわたる King の包除 \cite[Prop. 1]{Kin03}（$\mathbb{Z}$ 上の命題~\ref{p1:Proposition:C.2}）の係数 $c$ により、
+
+\begin{equation}\label{p1:eq:D.10}
+\mu_{F}^{\varnothing}(d,s) = \sum_{T}c(T)\frac{A(T)}{|\operatorname{Aut} T|},\quad A(T) = \sum_{F}\frac{r(T,F)}{|\operatorname{Aut} F|}
+\end{equation}
+
+となる。和は（$d = 20$ に対し）階数が高々20の $10\,632$ 個のルート格子 $T$ にわたる。前と同様に、$T$ の判別形式の等方的な部分群 $C$ にわたって $A(T) = \sum_{C}A_{\text{prim }}( T_{C} )$ である。補空間 $Y$ の階数が $N = d - \operatorname{rank} T'$ である原始的な $T' \subset F$ に対し、$F$ は $T' \perp Y$ から貼り合わされる \cite[§1.5, Prop. 1.5.1]{Nik79}。素数 $p \neq p_{0}$ では $F_{p}$ はユニモジュラーなので、$p$ での貼り合わせは $D_{p}(T')$ の全体から $D_{p}(Y)$ の全体の上への反等長写像であり、$Y_{p}$ は $T'_{p}$ で決まる \cite[Cor. 1.9.3]{Nik79}。$p_{0}$ では、貼り合わせは \eqref{p1:eq:D.5} と同様に部分群 $\mathcal{H} \subset D_{p_{0}}(T')$ に沿う。\cite[(2), (3)]{CS88} の形の Siegel の質量公式により、$Y$ の種の質量は $c_{\infty}(N)\prod_{p}2m_{p}(Y)$ である。ここで $c_{\infty}(N) = 2\pi^{- N(N + 1)/4}\prod_{j = 1}^{N}\Gamma(j/2)$ であり、$m_{p}$ は $Y_{p}$ だけに依存する。貼り合わせのデータも局所因子も局所的なので、$C$ と $Y$ の種にわたる和は素数にわたって分解する。Hasse–Minkowski の定理と Witt の簡約により有理的な補空間が大域的に存在するので、局所的なデータの各選択は1つの大域的な種から来る。
+
+\begin{equation}\label{p1:eq:D.11}
+A(T) = c_{\infty}(N)\prod_{p}\Psi_{p}(T),\quad\Psi_{p}(T) = \sum_{C_{p}}\sum_{( \mathcal{H},\gamma )\text{ at }p}2m_{p}( Y_{C_{p},\mathcal{H}} ),
+\end{equation}
+
+ここで、$p \notin S = \{ 2,p_{0} \} \cup \{ p~|~\det T \}$ に対しては、$Y_{p}$ がユニモジュラーである $C_{p} = 0$ が唯一の項であり、これらの因子と $c_{\infty}(N)$ との積は \cite[(6)–(8)]{CS88} の標準質量である（そこでは $\zeta_{D}$ で書かれている。我々は原始的な $L( s,\chi_{D_{0}} )$ を使い、$S$ での因子を除く。これは同じ値を与える）。$N = 1$ に対しては、\cite[(2)]{CS88} の先頭の2は1に置き換えられ \cite[§6]{CS88}、$N = 0$ は上格子によって直接数える。
+
+$p = p_{0}$ では、$Y_{p}$ はスケールが $1$, $p$、および（$T$ が成分 $A_{8}$ または $A_{17}$ を持つとき）$p^{2}$ の成分の Jordan 和なので、$\Psi_{p}$ は \cite[(3), (5), Table 2]{CS88} から計算する。$p \neq p_{0}$ では、$p = 2$ で \cite[Table 1]{CS88} の type I と bound の成分を伴う $Y_{p}$ の Jordan 分解を、次の局所的な公式によって避ける。
+
+\begin{theorem}\label{p1:Theorem:D.10}
+$L_{p}$ を階数 $d$ のユニモジュラー ${\mathbb{Z}}_{p}$-格子（$p = 2$ ならば偶）、$T' \subset L_{p}$ を階数 $n$ の原始的な部分格子で、直交補空間 $Y$ の階数が $N \geq 1$ であるものとし、$v = v_{p}( \det T' )$ とする。$m_{p}$ を \cite[§12]{CS88} のとおりとすると、
+
+\begin{equation}\label{p1:eq:D.12}
+2m_{p}(Y) \cdot |O( D_{p}(T') )| = p^{v(N - 1)/2} \cdot 2m_{p}( L_{p} ) \cdot \alpha_{\text{prim }}( T',L_{p} )
+\end{equation}
+
+である。ここで $Q(x) = (x,x)/2$ とし、
+
+\begin{multline*}
+\alpha_{\text{prim }}( T',L_{p} ) = \varepsilon_{p} \cdot p^{- ( dn - n(n + 1)/2 )}\\ \cdot \#\{ \text{等長な単射 }(T'/pT',Q) \rightarrow ( L_{p}/pL_{p},Q ) \}
+\end{multline*}
+
+であり、奇数の $p$ に対し $\varepsilon_{p} = 1$、$p = 2$ に対し $\varepsilon_{p} = 2^{n}$ である。
+\end{theorem}
+
+\emph{証明の方針。} \eqref{p1:eq:D.12} の両辺は局所的な体積である。$T'$ の $L_{p}$ への原始的な埋め込みは、$O( L_{p} )$ の有限個の軌道をなし、$O(Y)$ の像を法とする各反等長写像 $D_{p}(T') \rightarrow D_{p}(Y)$ に1つずつ対応する。原始的な埋め込みの集合の体積を、これらの軌道によるものと、$p$ を法とする解を数えてそれらを持ち上げるものとの2通りに計算すると、\eqref{p1:eq:D.12} が得られる。
+
+\begin{proof}
+\emph{測度。} 大きさ $k$ の対称行列 $S$ に対し、$\omega_{S} = dX/dS$ を $X \mapsto X^{t}SX$ のファイバーで与えられる $O(S)$ 上の測度とし、$dS$ は $\text{vol}( \operatorname{Sym}_{k}( {\mathbb{Z}}_{p} ) ) = 1$ によって正規化する。密度の定義により $\text{vol}_{\omega_{S}}O(\Lambda) = \alpha_{p}(\Lambda)$ であり、\cite[§12]{CS88} は $m_{p}(\Lambda) = p^{v_{p}( \det\Lambda )(k + 1)/2}/\alpha_{p}(\Lambda)$ と定義する。$S' = C^{t}SC$ ならば $dS' = |\det C|^{k + 1}dS$ なので、$\omega^{0} = |\det S|^{(k + 1)/2}\omega_{S}$ は基底によらず、$m_{p}(\Lambda) = 1/\text{ vol}_{\omega^{0}}O(\Lambda)$ である。
+
+\emph{分解。} $X = \{ A:A^{t}SA = S_{T'} \}$, $\omega_{X} = dA/dS_{T'}$, $G_{Y} = O( Y \otimes {\mathbb{Q}}_{p} )$ とする。$S_{0} = S_{T'} \perp S_{Y}$ に適合した基底で $g = (A,B)$ と書く。$A = (I,0)^{t}$ の近くで、$B = ( B_{1},B_{2} )^{t}$ とすると $A^{t}S_{0}B = S_{T'}B_{1}$ なので、$d(A^{t}S_{0}B) = |\det S_{T'}|^{N}dB_{1}$ かつ $\omega_{S_{0}} = \omega_{X,S_{0}} \land |\det S_{T'}|^{- N}\omega_{S_{Y}}$ である。$L_{p}$ の基底に戻ると、$|\det C| = |\det S_{T'}| = |\det S_{Y}|$（$L_{p}$ はユニモジュラーで $T'$ は原始的だからである）により $S_{0} = C^{t}SC$, $\omega_{S} = |\det C|^{d + 1}\omega_{S_{0}}$, $\omega_{X,S} = |\det C|^{n}\omega_{X,S_{0}}$ である。因子を集めると $\omega_{O(L)}^{0} = |\det S_{T'}|^{(1 - N)/2}\omega_{X} \land \omega_{G_{Y}}^{0}$ となる。
+
+\emph{軌道。} $X_{\text{prim }} \subset X$ を原始的な埋め込みとする。それぞれの補空間は $Y$ と等長である。階数、行列式の類、判別形式が同じであり、それらが $p$ 進の（$p = 2$ ならば偶の）格子を決めるからである \cite[Cor. 1.9.3]{Nik79}。$X_{\text{prim}}$ の上の $O( L_{p} )$-軌道は、$O(Y)$ の像を法とする反等長写像 $D_{p}(T') \rightarrow D_{p}(Y)$ の類に対応し、埋め込みの固定群は $O(Y) \rightarrow O( D_{p}(Y) )$ の核である。したがって
+
+\begin{multline*}
+\text{vol}_{\omega_{X}}( X_{\text{prim}} ) = |\det S_{T'}|^{(N - 1)/2}|O( D_{p}(T') )|\frac{\text{vol}^{0}O( L_{p} )}{\text{vol}^{0}O(Y)}\\ = p^{- v(N - 1)/2}|O( D_{p}(T') )|\frac{m_{p}(Y)}{m_{p}( L_{p} )}
+\end{multline*}
+
+である。左辺は原始密度である。
+
+\emph{持ち上げ。} 奇数の $p$ に対し、$A$ が原始的で $S$ がユニモジュラーならば、$B \mapsto A^{t}SB + B^{t}SA$ はすべての対称行列の上への全射であり、Hensel の補題が $p$ を法とする個数を与える。$p = 2$ に対しては、像は偶対称行列の集合 $\operatorname{Sym}^{e}$ であり、$dS$ に関するその体積は $2^{- n}$ である。代わりに $\text{vol}( \operatorname{Sym}^{e} ) = 1$ として測ると $2^{n}$ 倍になる。その正規化では、解は $2^{r}$ を法として（対角成分は $2^{r + 1}$ を法として）数えられる。$r = 1$ に対し、それらはちょうど $Q$ を保つ単射であり、$B \mapsto A^{t}SB + B^{t}SA$ は $\operatorname{Sym}^{e}$ の上への全射なので、それぞれはすべてのレベルで同じ因子 $2^{dn - n(n + 1)/2}$ だけ持ち上がる。
+\end{proof}
+
+階数 $d$ のユニモジュラー ${\mathbb{Z}}_{p}$-格子 $L_{p}$（$p = 2$ ならば偶）に対し、$d$ が偶数のとき $\varepsilon = ( ( - 1)^{d/2}\det L_{p}/p )$（Kronecker 記号）とおく。$p = 2$ に対し $\varepsilon = 1$ となるのは、ちょうど $L_{2}$ が双曲平面の直交和であるときである。次のようにおく。
+
+\[
+\hat{s}(p,d,\varepsilon) = \prod_{i = 1}^{\left\lceil {d/2} \right\rceil - 1}( 1 - p^{- 2i} )^{- 1} \cdot \begin{cases}
+( 1 - \varepsilon p^{- d/2} )^{- 1} & ( d\text{ は偶数} ) \\
+1 & ( d\text{ は奇数} )
+\end{cases}
+\]
+
+このとき、奇数の $p$ に対し、$\dim\text{ GO}_{d} = d(d - 1)/2$ として $\hat{s}(p,d,\varepsilon) = 2p^{\dim\text{ GO}_{d}}/|\text{GO}_{d}^{\varepsilon}( {\mathbb{F}}_{p} )|$ である。これは \cite[(6)–(8)]{CS88} の標準 $p$-質量の2倍である。形式的には、$n = d$ に対し（すなわち $T' = L_{p}$ で、仮定 $N \geq 1$ の範囲外）、公式は奇数の $p$ に対し $2m_{p}( L_{p} ) = \hat{s}(p,d,\varepsilon)$、$p = 2$ に対し $\hat{s}(2,d,\varepsilon)/2^{d}$ を与える。また $N = 1$ に対しては $2m_{p}( \langle a\rangle ) = 1$（$p$ は奇数）または $1/2$（$p = 2$）であり、\cite[§6]{CS88} と一致する。等長な単射の個数は、Witt の定理により、$T'/pT'$ の根基とその非退化な部分の型によって与えられる。$p = 2$ に対し、不変量は、根基の次元、$Q$ がその上で消えるかどうか、そして消えるならば非退化な部分の Arf 不変量である。
+
+\textbf{$p = 2$ での $C$ にわたる和。} \S\ref{p1:sec:C.6} と同様に、\eqref{p1:eq:D.12} に入る不変量による等方的な部分群 $C_{2} \subset D_{2}(T)$ の分布は、$T$ の既約成分を1つずつ加えることによって計算する。$D_{2}(T) = E \perp C_{\text{cyc}}$ と書く。ここで $E$ は2-初等的であり、$C_{\text{cyc}}$ は巡回的なブロック ${\mathbb{Z}}/2^{e}$, $e = 2,3,4$ の和で、それぞれ $q = u/2^{e}$（$u$ は奇数で、$2^{e + 1}$ を法とする）を持つ。2-初等的な部分は $(\rho,\delta,\operatorname{Br})$ によって記録する。$\rho = \dim_{{\mathbb{F}}_{2}}E$ であり、$\delta$ は \S\ref{p1:sec:2.3} のとおり、$\operatorname{Br} \in {\mathbb{Z}}/8{\mathbb{Z}}$ は直交和について加法的なその Brown 不変量である。$\langle 1/2\rangle$, $\langle 3/2\rangle$, 双曲平面 $q(x,y) = xy$, 非等方的な平面 $q(x,y) = x^{2} + xy + y^{2}$ に対し $\operatorname{Br} = 1,7,0,4$ である。$\delta = 0$ に対し、$\operatorname{Br} \in \{ 0,4 \}$ は2次空間の型（$+ 1$ または $- 1$）である。$\delta = 1$ に対し、$a + b = \rho$ かつ $a - b \equiv \operatorname{Br}$（mod 8）により $E \cong \langle 1/2\rangle^{a} \perp \langle 3/2\rangle^{b}$ である。$E$ の等方的な部分群は閉じた形で数えられる（$\delta = 0$：2次空間の全特異な部分空間；$\delta = 1$：$q$ が整である部分空間 $D_{0}$ と特性ベクトル $c$ によって分ける）。次に、新しいブロックの部分群からの写像のグラフの上の動的計画法によって、巡回的なブロックを1つずつ加え、像をブロックの自己同型の軌道によって数える。プログラムの状態は、剰余形式 $C^{\perp}/C$ の対 $( (\rho,\delta,\operatorname{Br}),C_{\text{cyc}} )$ であり、整数の重みは $\log_{2}|C|$ で添字付けられる。最後に、$p = 2$ での \eqref{p1:eq:D.12} に入るのは、$T' = T_{C}$ の3つの不変量だけである。すなわち、$D_{2}(T')$ の生成元の個数 $\rho'$（$(T'/2T',Q)$ の根基の次元）、$\delta' = \delta$（$Q$ がその根基の上で消えるかどうか）、そして $\delta' = 0$ ならば非退化な部分の型 $\eta = ( (w/2) )s_{E}\prod\varepsilon(b)$ である。ここで $w$ は $\det T$ の奇数の部分、$s_{E} = \pm 1$ は $E$ の型、巡回的なブロックに対し $\varepsilon(b) = ( (u/2) )$、双曲平面または非等方的な平面に対し $\pm 1$ であり、$( ( \cdot /2) )$ は Kronecker 記号である。プログラムは、42個の小さい判別形式と、現れる $|D_{2}| \leq 2^{9}$ の515個の形式について、総当たりの列挙と一致する \calcref{C17}。
+
+% --- integer2-orbits.typ から
+
+\textbf{2進の有限の遷移。} 原始的な閉包にわたる和は、\S\ref{p1:sec:C.6} と同じグラフの分解を、ここでは ${\mathbb{Z}}_{2}$ 上の有限2次加群に対して使う。加える巡回的な因子に対し、その実際の部分群と、先行する商の中での固定した生成元のすべての可能な像を列挙する。零化の関係と、2次形式の値の打ち消しを要求する。等方的なグラフについて簡約すると次の商が得られる。付値が最小の座標を置き換えると、上格子の基底が得られる。実際の等長写像の軌道は、これらすべての条件と剰余形式を保つので、その大きさとともに使ってよい。等しい因子の繰り返しは、対応する多項係数の重複度を持つ。
+
+初等的な部分には、軌道についての別の正当化が必要である。$\delta = 0$ に対しては、${\mathbb{F}}_{2}$ 上の非退化な2次空間に Witt の定理を使う。$\delta = 1$ に対しては、次のように対角化する。
+
+\[
+E = \langle 1/2\rangle^{a} \perp \langle 3/2\rangle^{b}.
+\]
+
+基底 $u,v$, $b(u,v) = 1/2$ を持つ整数値の二元の平面を吸収するために、ノルム $1/2$ の直交するベクトル $c$ をとる。3つのベクトル $c + u,c + v,c + u + v$ は直交基底である。そのノルムは、双曲平面に対しては $1/2,1/2,3/2$、もう一方の平面に対しては $3/2,3/2,3/2$ である。$q(c) = 3/2$ の場合は符号が逆になる。同じ符号の4つの座標の上で、$J$ のすべての成分を1として、${\mathbb{F}}_{2}$ 上の行列 $I + J$ は4つの符号をすべて反転する。よって、次元と8を法とする Brown 不変量 $a - b$ が、必要な対角の代表を決める。
+
+$B = 2b$ とおく。対角座標では、それは標準的な内積である。次のものは実際の等長写像である。係数の等しい座標の置換；$q(w) = 1$ に対する $x \mapsto x + B(x,w)w$；そして、2つの正の座標と2つの負の座標の上の $(I + J)P$。ここで $P$ は正の対と負の対を入れ替える。最後の変換については、4つの座標のノルムの分子の和が8であり、各列は反対の符号の基底ベクトルの補集合である。よってその列はもとのノルムを持ち、$B$ に関して互いに直交する。
+
+係数の等しい座標の置換を法として、ベクトルはその2つのサポートの大きさ $(i,j)$ で表される。サポート $(r,s)$ と重なり $(u,v)$ を持つトランスベクションは、$u + v$ が奇数のとき、次のように作用する。
+
+\[
+(i,j) \mapsto (i + r - 2u,j + s - 2v),\quad r + 3s \equiv 2\:( \operatorname{mod}4 ).
+\]
+
+可能な重なりはすべて含める。4つの座標の等長写像については、移る先は、偶数の重なりに対し $(i - u + v,j - v + u)$、奇数の重なりに対し $(i - u + 2 - v,j - v + 2 - u)$ である。これらのサポートの対の上の有限グラフは、零と特性ベクトル $(a,b)$ を分けた後、固定した各ノルムに対し、すべての $1 \leq a + b \leq 20$ とすべての $a,b$ について連結である \calcref{C18}。各サポートの対は $\binom{a}{i}\binom{b}{j}$ 個のベクトルを表す。その結果、そのような各類は1つの軌道であり、これらの大きさが、有限の遷移で使う圧縮を正当化する。次元0の場合は明らかである。20という上界は、ここでのルートの入力とその剰余の生成元の個数を覆う。任意の次元についての主張は必要ない。
+
+\textbf{3進の外側の和。} 位数9の因子が1つで、$3 \nmid a$ として $A = \langle v\rangle \perp W$, $q(v) = 2a/9$ のとき、すべての等方的な部分群は3で零化される。位数9の元は3を法として単数のノルムの分子を持ち、初等的な部分はそれを打ち消すことができないからである。$K = \langle 3v\rangle$ とおく。等方的な部分群が $K$ を含むならば、それは $K$ と $W$ の等方的な部分空間 $U$ の和であり、その簡約は位数9の因子を除く。それが $K$ と自明に交わるならば、それは写像 $U \rightarrow K$ のグラフであって、$3^{\dim U}$ 通りの選択があり、簡約は、$W$ の Witt 簡約とともに位数9の因子を残す。位数9の因子が2つ以上のときは、コードは実際の有限部分群とその直交商を列挙する。原始的な閉包にわたるこの外側の和は、以下の原始的な貼り合わせの数え上げとは別のものである。
+
+% --- exponent9.typ から
+
+\textbf{${\mathbb{Z}}/9$ を伴う $p = 3$ での和：簡約。} $A = D_{3}(T')$, $B = D_{3}(Y)$ とし、$C \subset A \perp B$ を原始的な貼り合わせの等方的なグラフとする。原始性は $C \cap A = C \cap B = 0$ を意味し、全体の判別群が3-初等的であるのは、ちょうど $3C^{\perp} \subset C$ のときである。以下ではより一般に奇素数 $p$ を使う。
+
+射影 $C^{\perp} \rightarrow A$ は全射である。任意の $a \in A$ によって $B$ の中の貼り合わせの部分群の上に指定される指標は $B$ に延長され、非退化性により、それは $B$ の元との対で表される。もう一方の射影についても同じことが成り立つ。次に、初等的であるという条件により、$pA$ と $pB$ は貼り合わせの部分群に含まれ、同一視される。この論法は $B$ の指数の上界を仮定しない。$A$ の指数が高々 $p^{2}$ ならば、得られる同型 $pA \cong pB$ は、$B$ の指数も高々 $p^{2}$ であることを証明する。
+
+$pA$ の上に、別の2次形式 ${\widetilde{Q}}_{A}(px) = ( p^{2}/2 )q_{A}(x)$ を $p$ を法として定義する。$x$ を $A\lbrack p\rbrack$ の元だけ変えると、この値は $p$ の倍数だけ変わるので、これは矛盾なく定義される。それは $p^{2}$ の構成要素の上で非退化である。これは $q_{A}$ の制限ではなく、もとの $q_{A}$ が $A/pA$ に降りるとは限らない。${\widetilde{Q}}_{B}$ を同様に定義する。
+
+貼り合わせの制限 $\varphi_{0}:pA \rightarrow pB$ は、これらの新しい形式に対する反等長写像である。これを見るために、各 $a$ に対し $(a,b) \in C^{\perp}$ を選ぶ。このとき $pb = \varphi_{0}(pa)$ であり、$( px,\varphi_{0}(px) ) \in C$ との直交性に $p$ を掛けると、極形式についての反等長写像の等式が得られる。$p$ は奇数なので、これは2次形式も決める。$I = \text{graph}( \varphi_{0} )$ とおく。正しい簡約は $E = I^{\perp}/I$ である。それは $p$-初等的である。$I$ との直交性と非退化性により、すべての $(a,b) \in I^{\perp}$ に対して $pb = \varphi_{0}(pa)$ となるからである。
+
+さらなる貼り合わせは、$E$ の等方的な部分空間 $J = C/I$ に対応する。原始性は、$J$ が $A\lbrack p\rbrack$ と $B\lbrack p\rbrack$ の像のそれぞれと自明に交わることを要求することによって保たれる。これらの像は $E$ に単射的に入るが、互いに交わることがある。
+
+\textbf{2つの構成要素。} 全体の判別式が $3^{6}$ である階数20では、残る位数9の構成要素が2つあるためには、もとのルート格子に $A_{8}^{2}$ が必要である。$A = ({\mathbb{Z}}/9)^{2} \perp {\mathbb{F}}_{3}^{w}$ ならば、その階数 $n$ は少なくとも $16 + 2w$ である。余分な3-初等的な構成要素はそれぞれ少なくとも2つのルートの次元を必要とし、位数9の2つの構成要素を保つ飽和は $w$ を増やすことができないからである。$N = 20 - n$ および $B = ({\mathbb{Z}}/9)^{2} \perp {\mathbb{F}}_{3}^{b}$ とおく。$h = \dim J$ ならば、位数から
+
+\[
+6 = (4 + w) + (4 + b) - 2(2 + h),\quad b = 2 - w + 2h
+\]
+
+となる。$B$ の生成元の最小個数 $2 + b$ は高々 $N \leq 4 - 2w$ である。よって $w + 2h \leq 0$ であり、$w = h = 0$, $b = 2$, $N = 4$ となる。0でない $J$ は不可能である。$A_{8}$ に対しては $q(x) = 8/9$ なので、3を法として ${\widetilde{Q}}_{A}(3x) = 1$ である。2つの構成要素は、${\mathbb{F}}_{3}$ 上の非等方的な二元形式 $x_{1}^{2} + x_{2}^{2}$ を与える。その直交群の位数は $2(3 + 1) = 8$ であり、反対の形式が存在するとき、8個の反等長写像のグラフを与える。よって、実装が除外する余分な分岐は、この適用では起こりえない。
+
+\textbf{1つの構成要素。} $q(v) = 2a/9$ かつ $q(y) = - 2a/9$ として $A = \langle v\rangle \perp W$, $B = \langle y\rangle \perp V$ と書き、$w = \dim W$, $b = \dim V$ とおく。$\text{Anti}(W,V;h)$ を、退化した部分空間も含めて、$W$ の $h$ 次元の部分空間から $V$ への反等長写像のグラフの個数とする。
+
+$C$ が位数9の元を持たないならば、$3A$ の上のグラフには2通りの選択がある。どちらに対しても、$E$ は、$e = \left\lbrack (3v,0) \right\rbrack$, $f = \left\lbrack (v, \pm y) \right\rbrack$ による双曲平面 $\langle e,f\rangle$ と $W \perp V$ の和である。部分空間 $J$ は $f$ 成分を持たず、$W \perp V$ の中の反等長写像のグラフから $\langle e\rangle$ への線形写像のグラフである。$h = \dim(C/I)$ に対し、そのような写像は $3^{h}$ 個ある。この分岐の重複度は $2 \cdot 3^{h}\text{ Anti}(W,V;h)$ であり、$|C| = 3^{1 + h}$ なので、$b = s - 2 - w + 2h$ である。
+
+$C$ が位数9の元を持つならば、$G$ を、$q(v') + q(y') = 0$ であるそのような元の対 $(v',y')$ すべての個数とする。その巡回的なグラフ $C_{1}$ はそれぞれ6個の生成元を持つので、$G/6$ 通りの選択がある。非退化な巡回的な因子は分離し、その補空間は $W,V$ と等長である。ここでは $h = \dim(C/C_{1})$ とおく。これは $\dim(C/I)$ より1だけ小さい。残りの貼り合わせは $\text{Anti}(W,V;h)$ を寄与する。最終的な各 $C \cong {\mathbb{Z}}/9 \times ({\mathbb{Z}}/3)^{h}$ は、位数9の巡回部分群 $C_{1}$ を $3^{h}$ 個含むので、重複度は $(G/6)\text{Anti}(W,V;h)/3^{h}$ である。ここで $|C| = 3^{2 + h}$ であり、$b = s - w + 2h$ である。
+
+初等的な形式の約束 $3q$ で、$\delta_{W},\delta_{V}$ を行列式の指標、$\varphi$ を全体の判別式の指標とする。Witt 簡約により、第1の分岐では $\delta_{V} = \varphi\delta_{W} \cdot ( - 1)^{h + 1}$、第2の分岐では $\delta_{V} = \varphi\delta_{W} \cdot ( - 1)^{h}$ である。これらが、\calcref{C17} で使う2つの局所的な分岐と重複度である。係数は、有限のグラフの選択と、述べた2つの重複した数え上げから生じるのであって、$A/3A$ の上の形式から生じるのではない。原始的な閉包にわたる外側の和と局所的な質量の因子は、上で定めた別の操作のままである。
+
+\begin{theorem}\label{p1:Theorem:D.11}
+$p_{0} = 3$ に対し $\mu_{F}^{\varnothing}(20,6) = 3275143/7464960 \approx 0.43874$ であり、$p_{0} = 5$ に対し $\mu_{F}^{\varnothing}(16,4) = 1/288000$ である。
+\end{theorem}
+
+第1の場合、$10\,632$ 個のルートの型のうち811個が0でない質量を持ち、負のものはない。第2の場合は329個である \calcref{C17}。付録~\ref{p1:sec:B.4} に挙げた種 $(20,6)$ の24個の類 $F$ は、互いに等長でなく、ルートを持たず、それらにわたる $1/|\operatorname{Aut} F|$ の和は定理~\ref{p1:Theorem:D.11} の値に等しい。よって一覧は完全である。$(16,4)$, $p_{0} = 5$ に対しては、この値は $|\operatorname{Aut} F| = 288000$ である1つの格子（$\Lambda'_{32}$ の、フレームシェイプ $5^{4}1^{12}$ の元、すなわち型 $5 - (4,16) - 4$ の元の固定格子。表~\ref{p1:tab:A1}）によって達せられ、したがってそれがこの種のルートを持たない唯一の格子である。
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.507\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.413\linewidth}}
+\caption{\eqref{p1:eq:D.10}–\eqref{p1:eq:D.12} の検査 \calcref{C17}。これらは整合性の検査であり、値は上の証明に依拠する。}\label{p1:tab:D5}\\
+\toprule
+\textrm{検査} & \textrm{結果} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{検査} & \textrm{結果} \\
+\midrule
+\endhead
+$2m_{p}$ と \cite[Table 2]{CS88} の比較（$p = 3,5,7$, $n \leq 5$）、および標準質量と \cite[Tables 3, 6]{CS88} の比較 & 等しい \\
+$E_{8}^{3}$ の40個の放物型部分格子に対する、\eqref{p1:eq:D.12} と \cite{CS88} の局所因子の Sage の実装との比較（2での type I と bound の成分を含む） & 等しい \\
+$p_{0} = 3$：ルート系ごとの質量と、次の種の完全な一覧との比較： $(12,6)$, $(12,8)$, $(12,10)$, $(14,7)$, $(14,9)$, $(16,8)$。ルートを持つ類もすべて含む & すべてのルート系について等しい（たとえば $\mu_{F}^{\varnothing}(16,8) = 59/1036800$、79個のルート系） \\
+$p_{0} = 3$：$(8,0)$ と $(16,0)$ & $\mu_{F}^{\varnothing} = 0$ ($E_{8}$; $E_{8}^{2}$, $D_{16}^{+}$) \\
+$p_{0} = 5$：ルート系ごとの質量と、階数が24より小さい種の完全な一覧との、$p_{0} = 3$ と同様の比較；階数24では、ルートを持たない格子の質量と、直接計算した値との比較 & 等しい \\
+\bottomrule
+\end{longtable}
+}
+
+\begin{remark}[$F^{\#}$ のノルム $2/3$ のベクトル]
+型 $3 - (6,20) - 6$ に対し、極値的な貼り合わせには、$F^{\#}$ がノルム $2/3$ のベクトルを持たないことが必要である（補題~\ref{p1:Lemma:4.3}）。ルートを持たない $F$ と、ノルム $2/3$ の $v \in F^{\#}$ に対し、$r = 3v \in F$ は $(r,F) = 3{\mathbb{Z}}$ であるノルム6の原始ベクトルであり、$(F, \pm v) \leftrightarrow Y = r^{\perp}$ は、判別形式 $\langle 1/2\rangle \perp q'$ を持つ階数19・行列式 $2 \cdot 3^{5}$ の偶格子の種 $\mathcal{K}_{19}$ のルートを持たない格子の上への全単射である。ここで $q'$ は、$D(F) \cong {\mathbb{F}}_{3}^{6}$ の中のノルム $2/3$ のベクトルの直交補空間への $q_{F}$ の制限である（Witt の定理により矛盾なく定義される）。実際、$\lbrack F:{\mathbb{Z}}r \perp Y\rbrack = 2$ で、$q = 3/2$ である $r/2$ に沿って貼り合わされ、3では直和因子 ${\mathbb{Z}}_{3}r$ が分離する。種は判別形式で決まる \cite[Cor. 1.9.4]{Nik79}。さらに $|\operatorname{Aut}(F, \pm v)| = 2|\operatorname{Aut} Y|$ であり、因子2は $r$ についての鏡映である。$(r,F) = 3{\mathbb{Z}}$ かつ $(r,r) = 6$ なので、それは $\operatorname{Aut} F$ に属する。同じ方法が $\mu^{\varnothing}( \mathcal{K}_{19} ) = 1/648$ を与える \calcref{C17} ので、そのようなベクトルを持つ格子 $F$ の全重みは $\sum n(F)/|\operatorname{Aut} F| = 1/1296$ である。ここで $n(F)$ は、$F^{\#}$ のノルム $2/3$ のベクトルの対 $\pm v$ の個数である。一覧の中では、ちょうど2個の類がそのようなベクトルを持ち、それぞれ1つの対 $\pm v$ と $|\operatorname{Aut} F| = 2592$ を持つ。これが $1/1296$ を説明する。これは検査である。一覧は定理~\ref{p1:Theorem:D.11} により完全である。
+\end{remark}
+

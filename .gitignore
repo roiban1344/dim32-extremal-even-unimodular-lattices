@@ -1,0 +1,11 @@
+__pycache__/
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.pdf
+paper/build/fig/
+paper/author-submission.tex
+paper/hexagon.zip
+paper/build/japdf/

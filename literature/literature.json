@@ -1,0 +1,3766 @@
+{
+ "meaning": "Lattices of the literature matched with the full list; see README.md",
+ "summary": {
+  "full_list": {
+   "rows": 11044268
+  },
+  "sources": 22,
+  "occurrences": 173,
+  "lattices": 105,
+  "lattices_aut_gt_2": 40,
+  "lattices_aut_2": 65,
+  "not_in_full_list": 0
+ },
+ "sources": [
+  {
+   "source": "KV89",
+   "citation": "H. Koch, B. B. Venkov, Über ganzzahlige unimodulare euklidische Gitter, J. reine angew. Math. 398 (1989) 144-168",
+   "locus": "Satz 10, §2.2-2.3, Tabelle 2",
+   "read": "read",
+   "object": "the extremal lattices of neighbour defect 0: the code lattices of the five doubly even self-dual codes of length 32 and minimum weight 8",
+   "claimed": 5,
+   "rows": 5,
+   "identified": 5,
+   "lattices": 5,
+   "status": "all identified"
+  },
+  {
+   "source": "KV91",
+   "citation": "H. Koch, B. B. Venkov, Über gerade unimodulare Gitter der Dimension 32, III, Math. Nachr. 152 (1991) 191-213",
+   "locus": "",
+   "read": "not obtained",
+   "object": "rank 32, continuation of KV89",
+   "claimed": "",
+   "rows": 1,
+   "identified": 0,
+   "lattices": 0,
+   "status": "not obtained"
+  },
+  {
+   "source": "KN93",
+   "citation": "H. Koch, G. Nebe, Extremal even unimodular lattices of rank 32 and related codes, Math. Nachr. 161 (1993) 309-319",
+   "locus": "Thm 1, Table 1",
+   "read": "read",
+   "object": "the twelve codes of Table 1: the ten extremal lattices of neighbour defect 8 and two of neighbour defect 0",
+   "claimed": 12,
+   "rows": 12,
+   "identified": 12,
+   "lattices": 12,
+   "status": "all identified"
+  },
+  {
+   "source": "BN97",
+   "citation": "C. Bachoc, G. Nebe, Classification of two genera of 32-dimensional lattices of rank 8 over the Hurwitz order, Experiment. Math. 6 (1997) 151-162",
+   "locus": "Thm 5.1, Rem. 5.2, Table 4",
+   "read": "read",
+   "object": "the extremal lattices with a structure over the Hurwitz order",
+   "claimed": 3,
+   "rows": 3,
+   "identified": 3,
+   "lattices": 3,
+   "status": "all identified"
+  },
+  {
+   "source": "Neb98q",
+   "citation": "G. Nebe, Finite quaternionic matrix groups, Represent. Theory 2 (1998) 106-223",
+   "locus": "§21, Thm 21.1",
+   "read": "read",
+   "object": "rational irreducible maximal finite subgroups of GL_32(Q) with an invariant even unimodular lattice of minimum 4",
+   "claimed": 4,
+   "rows": 4,
+   "identified": 4,
+   "lattices": 4,
+   "status": "all identified"
+  },
+  {
+   "source": "NS",
+   "citation": "G. Nebe, N. J. A. Sloane, A Catalogue of Lattices, https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/",
+   "locus": "the 25 extremal pages of dimension 32",
+   "read": "read",
+   "object": "Gram matrices of extremal lattices of rank 32 (25 pages, 19 lattices)",
+   "claimed": 19,
+   "rows": 19,
+   "identified": 19,
+   "lattices": 19,
+   "status": "all identified"
+  },
+  {
+   "source": "BB92",
+   "citation": "C. Bachoc, C. Batut, Étude algorithmique de réseaux construits avec la forme trace, Experiment. Math. 1 (1992) 183-190",
+   "locus": "§2, m = 51",
+   "read": "read",
+   "object": "a unimodular trace form lattice over Z[zeta_51], given by the first row of its Gram matrix",
+   "claimed": 1,
+   "rows": 1,
+   "identified": 1,
+   "lattices": 1,
+   "status": "all identified"
+  },
+  {
+   "source": "Hen13",
+   "citation": "A. Henn, M. Hentschel, A. Krieg, G. Nebe, On the classification of lattices over Q(sqrt(-3)) which are even unimodular Z-lattices of rank 32, Int. J. Math. Math. Sci. 2013, Art. 837080 (author version 2013-01-22)",
+   "locus": "Thm 1, Table 4 rows 70-80, Rem. 3(a)",
+   "read": "read",
+   "object": "the extremal lattices with an automorphism of order 3 without fixed vectors",
+   "claimed": 11,
+   "rows": 11,
+   "identified": 11,
+   "lattices": 11,
+   "status": "all identified"
+  },
+  {
+   "source": "Jur15",
+   "citation": "M. Jürgens, Nicht-Existenz und Konstruktion extremaler Gitter, Dissertation, TU Dortmund 2015",
+   "locus": "Satz 3.6.9 and the table before it",
+   "read": "read",
+   "object": "the extremal lattices from the genus of Hermitian Z[zeta_17]-lattices of rank 2",
+   "claimed": 4,
+   "rows": 4,
+   "identified": 4,
+   "lattices": 4,
+   "status": "all identified"
+  },
+  {
+   "source": "Que81",
+   "citation": "H.-G. Quebbemann, Zur Klassifikation unimodularer Gitter mit Isometrie von Primzahlordnung, J. reine angew. Math. 326 (1981) 158-170",
+   "locus": "Beispiel (3.10) 3)",
+   "read": "read",
+   "object": "the extremal even unimodular lattices of rank 32 with an automorphism of order 31",
+   "claimed": 2,
+   "rows": 2,
+   "identified": 2,
+   "lattices": 2,
+   "status": "all identified"
+  },
+  {
+   "source": "Que92",
+   "citation": "H.-G. Quebbemann, Unimodular lattices with isometries of large prime order II, Math. Nachr. 156 (1992) 219-224",
+   "locus": "(quoted in Jur15, §3.6)",
+   "read": "via",
+   "object": "the extremal even unimodular lattices of rank 32 with a structure over Z[zeta_68] (an automorphism with characteristic polynomial Phi_68)",
+   "claimed": 3,
+   "rows": 3,
+   "identified": 3,
+   "lattices": 3,
+   "status": "all identified"
+  },
+  {
+   "source": "Cou95",
+   "citation": "R. Coulangeon, Réseaux unimodulaires quaternioniens en dimension <= 32, Acta Arith. 70 (1995) 9-24; with G. Nebe, Golden lattices, arXiv:1203.2755, §3.4",
+   "locus": "Cou95 §1; Neb13 §3.4",
+   "read": "read",
+   "object": "the two irreducible extremal lattices of rank 32 over the icosian ring, Lambda_1 and Lambda_2",
+   "claimed": 2,
+   "rows": 2,
+   "identified": 2,
+   "lattices": 2,
+   "status": "all identified"
+  },
+  {
+   "source": "Che13",
+   "citation": "H. Chen, arXiv:1306.1432v8",
+   "locus": "§§12-13",
+   "read": "read",
+   "object": "four extremal lattices proposed as possibly new",
+   "claimed": 4,
+   "rows": 4,
+   "identified": 4,
+   "lattices": 3,
+   "status": "all identified"
+  },
+  {
+   "source": "Har11",
+   "citation": "M. Harada, On the residue codes of extremal Type II Z4-codes of lengths 32 and 40, arXiv:1104.3925 (author version 2011-05-17)",
+   "locus": "Prop. 3.1, Fig. 1, §3.3, Prop. 3.7",
+   "read": "read",
+   "object": "Construction A4 lattices of extremal Type II Z4-codes: C32,7..C32,15 (Fig. 1), D32,1..D32,80 (§3.3, z4-32.txt), and the unique code with residue code RM(1,5) (Prop. 3.7)",
+   "claimed": 90,
+   "rows": 90,
+   "identified": 90,
+   "lattices": 82,
+   "status": "all identified"
+  },
+  {
+   "source": "BCDYY25",
+   "citation": "P. Boyvalenkov, D. Cherkashin, P. Dragnev, D. Yorgov, V. Yorgov, On T-avoiding spherical codes and designs in R^32, arXiv:2512.23092",
+   "locus": "§3.3",
+   "read": "read",
+   "object": "seven orders |Aut L| of the 19 extremal lattices of rank 32 in the Magma database",
+   "claimed": "",
+   "rows": 1,
+   "identified": 0,
+   "lattices": 0,
+   "status": "agrees (orders only)"
+  },
+  {
+   "source": "GH99",
+   "citation": "P. Gaborit, M. Harada, Construction of extremal Type II codes over Z4, Des. Codes Cryptogr. 16 (1999) 257-269",
+   "locus": "",
+   "read": "not obtained",
+   "object": "extremal Type II Z4-codes of length 32 (with Har98 and PSQ97: 57 codes known in 2011 [Har11, §3.1])",
+   "claimed": "",
+   "rows": 1,
+   "identified": 0,
+   "lattices": 0,
+   "status": "not obtained"
+  },
+  {
+   "source": "PSQ97",
+   "citation": "V. Pless, P. Solé, Z. Qian, Cyclic self-dual Z4-codes, Finite Fields Appl. 3 (1997) 48-69",
+   "locus": "",
+   "read": "not obtained",
+   "object": "the extended cyclic codes C~31,2 and C~31,3 (residue codes of dimension 11)",
+   "claimed": 2,
+   "rows": 1,
+   "identified": 0,
+   "lattices": 0,
+   "status": "not obtained"
+  },
+  {
+   "source": "BSBM97",
+   "citation": "A. Bonnecaze, P. Solé, C. Bachoc, B. Mourrain, Type II codes over Z4, IEEE Trans. Inform. Theory 43 (1997) 969-976",
+   "locus": "",
+   "read": "via",
+   "object": "the code C5,1 with residue code RM(1,5)",
+   "claimed": 1,
+   "rows": 1,
+   "identified": 1,
+   "lattices": 1,
+   "status": "all identified"
+  },
+  {
+   "source": "BR96",
+   "citation": "M. Blaschke-Requate, Dissertation, Universität Bielefeld 1996 (quoted by Scharlau-Schulze-Pillot, Extremal lattices, 2013 revision, p. 17)",
+   "locus": "",
+   "read": "not obtained",
+   "object": "seven pairwise non-isometric extremal lattices of neighbour defect 12",
+   "claimed": 7,
+   "rows": 1,
+   "identified": 0,
+   "lattices": 0,
+   "status": "not obtained"
+  },
+  {
+   "source": "OO",
+   "citation": "M. Oura, M. Ozeki, Kanazawa University repository hdl 2297/44886",
+   "locus": "",
+   "read": "read",
+   "object": "the Siegel theta series of degree 4 separates the five code lattices of KV89",
+   "claimed": 5,
+   "rows": 5,
+   "identified": 5,
+   "lattices": 5,
+   "status": "lattices identified, invariant not recomputed"
+  },
+  {
+   "source": "Oze86",
+   "citation": "M. Ozeki, On even unimodular positive definite quadratic lattices of rank 32, Math. Z. 191 (1986) 283-291",
+   "locus": "Problem 3",
+   "read": "read",
+   "object": "asks for all classes of rank 32 without roots and their automorphism groups",
+   "claimed": "",
+   "rows": 1,
+   "identified": 0,
+   "lattices": 0,
+   "status": "agrees (aggregate)"
+  },
+  {
+   "source": "Kin03",
+   "citation": "O. King, A mass formula for unimodular lattices with no roots, Math. Comp. 72 (2003) 839-863",
+   "locus": "Table 1, empty root system",
+   "read": "read",
+   "object": "the mass of the rootless even unimodular lattices of rank 32",
+   "claimed": "",
+   "rows": 1,
+   "identified": 0,
+   "lattices": 0,
+   "status": "agrees (aggregate)"
+  }
+ ],
+ "occurrences": [
+  {
+   "source": "KV89",
+   "locus": "Satz 10",
+   "object": "code lattice of the code QR",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: [NS] KV32QR mapped onto the lattice by an integral isometry",
+   "fingerprint": "d9806536d3d109e5d09ba4e828a15783",
+   "label_v2": "32.975175680.1",
+   "status": "identified"
+  },
+  {
+   "source": "KV89",
+   "locus": "Satz 10",
+   "object": "code lattice of the code RM = RM(2,5)",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: [NS] BW32 mapped onto the lattice by an integral isometry",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "KV89",
+   "locus": "Satz 10",
+   "object": "code lattice of the code G",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: [NS] KV32G mapped onto the lattice by an integral isometry",
+   "fingerprint": "22ec504dde5d9fbd6a4855240094f3a8",
+   "label_v2": "32.1509949440.1",
+   "status": "identified"
+  },
+  {
+   "source": "KV89",
+   "locus": "Satz 10",
+   "object": "code lattice of the code U",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: [NS] KV32U mapped onto the lattice by an integral isometry",
+   "fingerprint": "aa4efc4d3091465a4fc58729412b6d00",
+   "label_v2": "32.16911433728.1",
+   "status": "identified"
+  },
+  {
+   "source": "KV89",
+   "locus": "Satz 10",
+   "object": "code lattice of the code F",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: [NS] KV32F mapped onto the lattice by an integral isometry",
+   "fingerprint": "69507436221826c6276e725a0a706b60",
+   "label_v2": "32.91321742131200.1",
+   "status": "identified"
+  },
+  {
+   "source": "KN93",
+   "locus": "Table 1",
+   "object": "lattice S1",
+   "method": "code",
+   "evidence": "first paper, App. A, Table A1: the code of Table 1 matched by canonical forms; also [NS] KV32U (isometry)",
+   "fingerprint": "aa4efc4d3091465a4fc58729412b6d00",
+   "label_v2": "32.16911433728.1",
+   "status": "identified"
+  },
+  {
+   "source": "KN93",
+   "locus": "Table 1",
+   "object": "lattice S2",
+   "method": "code",
+   "evidence": "first paper, App. A, Table A1: the code of Table 1 matched by canonical forms; also [NS] KV32G (isometry)",
+   "fingerprint": "22ec504dde5d9fbd6a4855240094f3a8",
+   "label_v2": "32.1509949440.1",
+   "status": "identified"
+  },
+  {
+   "source": "KN93",
+   "locus": "Table 1",
+   "object": "lattice S3",
+   "method": "code",
+   "evidence": "first paper, App. A, Table A1: the code of Table 1 matched by canonical forms; also [NS] KV32S3 (isometry)",
+   "fingerprint": "038fc721673d435e9f7bcab9ebed2dfd",
+   "label_v2": "32.26542080.1",
+   "status": "identified"
+  },
+  {
+   "source": "KN93",
+   "locus": "Table 1",
+   "object": "lattice C1",
+   "method": "code",
+   "evidence": "first paper, App. A, Table A1: the code of Table 1 matched by canonical forms; also [NS] KV32C1 (isometry); the printed word c corrected in two coordinates",
+   "fingerprint": "1d34356323550b95618ce5b1d1c16d24",
+   "label_v2": "32.44040192.1",
+   "status": "identified"
+  },
+  {
+   "source": "KN93",
+   "locus": "Table 1",
+   "object": "lattice C2",
+   "method": "code",
+   "evidence": "first paper, App. A, Table A1: the code of Table 1 matched by canonical forms; also [NS] KV32C2 (isometry)",
+   "fingerprint": "18eb91410447f92ea0ce72d79c0bae8f",
+   "label_v2": "32.393216.1",
+   "status": "identified"
+  },
+  {
+   "source": "KN93",
+   "locus": "Table 1",
+   "object": "lattice C3",
+   "method": "code",
+   "evidence": "first paper, App. A, Table A1: the code of Table 1 matched by canonical forms; also [NS] KV32C3 (isometry)",
+   "fingerprint": "04243ad4093dfa8e34b6b95ffa5173b4",
+   "label_v2": "32.262144.1",
+   "status": "identified"
+  },
+  {
+   "source": "KN93",
+   "locus": "Table 1",
+   "object": "lattice C4",
+   "method": "code",
+   "evidence": "first paper, App. A, Table A1: the code of Table 1 matched by canonical forms; also [NS] KV32C4 (isometry)",
+   "fingerprint": "2615a366d94983ed892bd70cabe14376",
+   "label_v2": "32.196608.2",
+   "status": "identified"
+  },
+  {
+   "source": "KN93",
+   "locus": "Table 1",
+   "object": "lattice C5",
+   "method": "code",
+   "evidence": "first paper, App. A, Table A1: the code of Table 1 matched by canonical forms; also [NS] KV32C5 (isometry); the printed word c corrected in two coordinates",
+   "fingerprint": "c0affc559f5858bf3e879d4338a98670",
+   "label_v2": "32.16384.1",
+   "status": "identified"
+  },
+  {
+   "source": "KN93",
+   "locus": "Table 1",
+   "object": "lattice G1",
+   "method": "code",
+   "evidence": "first paper, App. A, Table A1: the code of Table 1 matched by canonical forms; also [NS] KV32G1 (isometry)",
+   "fingerprint": "99c61501f2405569e859f742d15c68b8",
+   "label_v2": "32.245760.1",
+   "status": "identified"
+  },
+  {
+   "source": "KN93",
+   "locus": "Table 1",
+   "object": "lattice G2",
+   "method": "code",
+   "evidence": "first paper, App. A, Table A1: the code of Table 1 matched by canonical forms; also [NS] KV32G2 (isometry)",
+   "fingerprint": "559caffc4f82100bf444b16f76e4f8a1",
+   "label_v2": "32.12288.1",
+   "status": "identified"
+  },
+  {
+   "source": "KN93",
+   "locus": "Table 1",
+   "object": "lattice G3",
+   "method": "code",
+   "evidence": "first paper, App. A, Table A1: the code of Table 1 matched by canonical forms; also [NS] KV32G3 (isometry)",
+   "fingerprint": "ab5e934f429a25ff1442dc739f167b70",
+   "label_v2": "32.294912.1",
+   "status": "identified"
+  },
+  {
+   "source": "KN93",
+   "locus": "Table 1",
+   "object": "lattice G4",
+   "method": "code",
+   "evidence": "first paper, App. A, Table A1: the code of Table 1 matched by canonical forms; also [NS] KV32G4 (isometry)",
+   "fingerprint": "bb00fd73c569aa6ade1c8d6b6f34a1d1",
+   "label_v2": "32.589824.1",
+   "status": "identified"
+  },
+  {
+   "source": "Hen13",
+   "locus": "Table 4, row 70",
+   "object": "row 70",
+   "method": "classification",
+   "evidence": "first paper, App. A, Table A1: both lists of type 3-(16,0)-0 are complete and the eleven |U| agree value by value",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "Hen13",
+   "locus": "Table 4, row 71",
+   "object": "row 71",
+   "method": "classification",
+   "evidence": "first paper, App. A, Table A1: both lists of type 3-(16,0)-0 are complete and the eleven |U| agree value by value",
+   "fingerprint": "50c50b1b09c33a6f5d9cb0ccd62d9c3f",
+   "label_v2": "32.1244160000.1",
+   "status": "identified"
+  },
+  {
+   "source": "Hen13",
+   "locus": "Table 4, row 72",
+   "object": "row 72",
+   "method": "classification",
+   "evidence": "first paper, App. A, Table A1: both lists of type 3-(16,0)-0 are complete and the eleven |U| agree value by value",
+   "fingerprint": "98f34760036a6b7115127c42617390e8",
+   "label_v2": "32.74317824.1",
+   "status": "identified"
+  },
+  {
+   "source": "Hen13",
+   "locus": "Table 4, row 73",
+   "object": "row 73",
+   "method": "classification",
+   "evidence": "first paper, App. A, Table A1: both lists of type 3-(16,0)-0 are complete and the eleven |U| agree value by value",
+   "fingerprint": "038fc721673d435e9f7bcab9ebed2dfd",
+   "label_v2": "32.26542080.1",
+   "status": "identified"
+  },
+  {
+   "source": "Hen13",
+   "locus": "Table 4, row 74",
+   "object": "row 74",
+   "method": "classification",
+   "evidence": "first paper, App. A, Table A1: both lists of type 3-(16,0)-0 are complete and the eleven |U| agree value by value",
+   "fingerprint": "aeac7d576fde1128b872bccc97c92208",
+   "label_v2": "32.1548288.1",
+   "status": "identified"
+  },
+  {
+   "source": "Hen13",
+   "locus": "Table 4, row 75",
+   "object": "row 75",
+   "method": "classification",
+   "evidence": "first paper, App. A, Table A1: both lists of type 3-(16,0)-0 are complete and the eleven |U| agree value by value",
+   "fingerprint": "4970cae9a39917c4d032b9be7d0f68b9",
+   "label_v2": "32.58752.1",
+   "status": "identified"
+  },
+  {
+   "source": "Hen13",
+   "locus": "Table 4, row 76",
+   "object": "row 76",
+   "method": "classification",
+   "evidence": "first paper, App. A, Table A1: both lists of type 3-(16,0)-0 are complete and the eleven |U| agree value by value",
+   "fingerprint": "567c3105a939f908dcd88295994d3538",
+   "label_v2": "32.20736.1",
+   "status": "identified"
+  },
+  {
+   "source": "Hen13",
+   "locus": "Table 4, row 77",
+   "object": "row 77",
+   "method": "classification",
+   "evidence": "first paper, App. A, Table A1: both lists of type 3-(16,0)-0 are complete and the eleven |U| agree value by value",
+   "fingerprint": "6ec4b0b21171d58787b68580d2d03ab6",
+   "label_v2": "32.16128.1",
+   "status": "identified"
+  },
+  {
+   "source": "Hen13",
+   "locus": "Table 4, row 78",
+   "object": "row 78",
+   "method": "classification",
+   "evidence": "first paper, App. A, Table A1: both lists of type 3-(16,0)-0 are complete and the eleven |U| agree value by value",
+   "fingerprint": "880c1484539545945c3570016ccb7346",
+   "label_v2": "32.11520.1",
+   "status": "identified"
+  },
+  {
+   "source": "Hen13",
+   "locus": "Table 4, row 79",
+   "object": "row 79",
+   "method": "classification",
+   "evidence": "first paper, App. A, Table A1: both lists of type 3-(16,0)-0 are complete and the eleven |U| agree value by value",
+   "fingerprint": "e095802fec63f089a23147cc823138b6",
+   "label_v2": "32.9216.2",
+   "status": "identified"
+  },
+  {
+   "source": "Hen13",
+   "locus": "Table 4, row 80",
+   "object": "row 80",
+   "method": "classification",
+   "evidence": "first paper, App. A, Table A1: both lists of type 3-(16,0)-0 are complete and the eleven |U| agree value by value",
+   "fingerprint": "579d34dadb80e63bc2fad58087ca7f5f",
+   "label_v2": "32.5184.1",
+   "status": "identified"
+  },
+  {
+   "source": "BN97",
+   "locus": "Thm 5.1",
+   "object": "Lambda_32",
+   "method": "classification",
+   "evidence": "first paper, App. A, Table A1",
+   "fingerprint": "98f34760036a6b7115127c42617390e8",
+   "label_v2": "32.74317824.1",
+   "status": "identified"
+  },
+  {
+   "source": "BN97",
+   "locus": "Thm 5.1",
+   "object": "Lambda'_32",
+   "method": "classification",
+   "evidence": "first paper, App. A, Table A1",
+   "fingerprint": "50c50b1b09c33a6f5d9cb0ccd62d9c3f",
+   "label_v2": "32.1244160000.1",
+   "status": "identified"
+  },
+  {
+   "source": "BN97",
+   "locus": "Thm 5.1",
+   "object": "Lambda''_32 = BW32",
+   "method": "invariants",
+   "evidence": "first paper, App. A, Table A1",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "Neb98q",
+   "locus": "§21, Thm 21.1",
+   "object": "lattice of the group of [NS] page dim32f1",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: via the [NS] page dim32f1",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "Neb98q",
+   "locus": "§21, Thm 21.1",
+   "object": "lattice of the group of [NS] page dim32f3",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: via the [NS] page dim32f3",
+   "fingerprint": "50c50b1b09c33a6f5d9cb0ccd62d9c3f",
+   "label_v2": "32.1244160000.1",
+   "status": "identified"
+  },
+  {
+   "source": "Neb98q",
+   "locus": "§21, Thm 21.1",
+   "object": "lattice of the group of [NS] page dim32f5",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: via the [NS] page dim32f5",
+   "fingerprint": "14eacbde99d877b7edd0c8a05b9a360c",
+   "label_v2": "32.322560.1",
+   "status": "identified"
+  },
+  {
+   "source": "Neb98q",
+   "locus": "§21, Thm 21.1",
+   "object": "lattice of the group of [NS] page dim32f6",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: via the [NS] page dim32f6",
+   "fingerprint": "4970cae9a39917c4d032b9be7d0f68b9",
+   "label_v2": "32.58752.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page BW32",
+   "object": "page BW32",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page KV32F",
+   "object": "page KV32F",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
+   "fingerprint": "69507436221826c6276e725a0a706b60",
+   "label_v2": "32.91321742131200.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page KV32U",
+   "object": "page KV32U",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
+   "fingerprint": "aa4efc4d3091465a4fc58729412b6d00",
+   "label_v2": "32.16911433728.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page KV32G",
+   "object": "page KV32G",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
+   "fingerprint": "22ec504dde5d9fbd6a4855240094f3a8",
+   "label_v2": "32.1509949440.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page BN32q",
+   "object": "page BN32q",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
+   "fingerprint": "50c50b1b09c33a6f5d9cb0ccd62d9c3f",
+   "label_v2": "32.1244160000.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page KV32QR",
+   "object": "page KV32QR",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
+   "fingerprint": "d9806536d3d109e5d09ba4e828a15783",
+   "label_v2": "32.975175680.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page BN32p",
+   "object": "page BN32p",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
+   "fingerprint": "98f34760036a6b7115127c42617390e8",
+   "label_v2": "32.74317824.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page KV32C1",
+   "object": "page KV32C1",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
+   "fingerprint": "1d34356323550b95618ce5b1d1c16d24",
+   "label_v2": "32.44040192.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page KV32S3",
+   "object": "page KV32S3",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
+   "fingerprint": "038fc721673d435e9f7bcab9ebed2dfd",
+   "label_v2": "32.26542080.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page KV32G4",
+   "object": "page KV32G4",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
+   "fingerprint": "bb00fd73c569aa6ade1c8d6b6f34a1d1",
+   "label_v2": "32.589824.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page KV32C2",
+   "object": "page KV32C2",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
+   "fingerprint": "18eb91410447f92ea0ce72d79c0bae8f",
+   "label_v2": "32.393216.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page dim32f5",
+   "object": "page dim32f5",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
+   "fingerprint": "14eacbde99d877b7edd0c8a05b9a360c",
+   "label_v2": "32.322560.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page KV32G3",
+   "object": "page KV32G3",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
+   "fingerprint": "ab5e934f429a25ff1442dc739f167b70",
+   "label_v2": "32.294912.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page KV32C3",
+   "object": "page KV32C3",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
+   "fingerprint": "04243ad4093dfa8e34b6b95ffa5173b4",
+   "label_v2": "32.262144.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page KV32G1",
+   "object": "page KV32G1",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
+   "fingerprint": "99c61501f2405569e859f742d15c68b8",
+   "label_v2": "32.245760.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page KV32C4",
+   "object": "page KV32C4",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
+   "fingerprint": "2615a366d94983ed892bd70cabe14376",
+   "label_v2": "32.196608.2",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page L_32.2",
+   "object": "page L_32.2",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
+   "fingerprint": "4970cae9a39917c4d032b9be7d0f68b9",
+   "label_v2": "32.58752.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page KV32C5",
+   "object": "page KV32C5",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
+   "fingerprint": "c0affc559f5858bf3e879d4338a98670",
+   "label_v2": "32.16384.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page KV32G2",
+   "object": "page KV32G2",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
+   "fingerprint": "559caffc4f82100bf444b16f76e4f8a1",
+   "label_v2": "32.12288.1",
+   "status": "identified"
+  },
+  {
+   "source": "BB92",
+   "locus": "§2, m = 51",
+   "object": "trace form lattice over Z[zeta_51]",
+   "method": "isometry",
+   "evidence": "first paper, App. A, Table A1: isometric to L_3 of Jur15 (calc. C33)",
+   "fingerprint": "4970cae9a39917c4d032b9be7d0f68b9",
+   "label_v2": "32.58752.1",
+   "status": "identified"
+  },
+  {
+   "source": "Jur15",
+   "locus": "Satz 3.6.9",
+   "object": "L_1",
+   "method": "classification",
+   "evidence": "first paper, App. A, Table A1: complete lists of type 17-(2,0)-0 on both sides, |Aut L| = |O(L_i)| distinct",
+   "fingerprint": "1e8267a781ecddda0ff8ad89a58d2b40",
+   "label_v2": "32.4896.1",
+   "status": "identified"
+  },
+  {
+   "source": "Jur15",
+   "locus": "Satz 3.6.9",
+   "object": "L_2",
+   "method": "classification",
+   "evidence": "first paper, App. A, Table A1: complete lists of type 17-(2,0)-0 on both sides, |Aut L| = |O(L_i)| distinct",
+   "fingerprint": "69a9b3fd195d9f1d2145221805093005",
+   "label_v2": "32.19584.1",
+   "status": "identified"
+  },
+  {
+   "source": "Jur15",
+   "locus": "Satz 3.6.9",
+   "object": "L_3",
+   "method": "classification",
+   "evidence": "first paper, App. A, Table A1: complete lists of type 17-(2,0)-0 on both sides, |Aut L| = |O(L_i)| distinct",
+   "fingerprint": "4970cae9a39917c4d032b9be7d0f68b9",
+   "label_v2": "32.58752.1",
+   "status": "identified"
+  },
+  {
+   "source": "Jur15",
+   "locus": "Satz 3.6.9",
+   "object": "L_4",
+   "method": "classification",
+   "evidence": "first paper, App. A, Table A1: complete lists of type 17-(2,0)-0 on both sides, |Aut L| = |O(L_i)| distinct",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "Que81",
+   "locus": "Beispiel (3.10) 3)",
+   "object": "extremal lattice with an automorphism of order 31 (1 of 2)",
+   "method": "count",
+   "evidence": "the full list has exactly two lattices with 31 | |Aut L|; the source has exactly two",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "Que81",
+   "locus": "Beispiel (3.10) 3)",
+   "object": "extremal lattice with an automorphism of order 31 (2 of 2)",
+   "method": "count",
+   "evidence": "the full list has exactly two lattices with 31 | |Aut L|; the source has exactly two",
+   "fingerprint": "d9806536d3d109e5d09ba4e828a15783",
+   "label_v2": "32.975175680.1",
+   "status": "identified"
+  },
+  {
+   "source": "Que92",
+   "locus": "via Jur15 §3.6",
+   "object": "extremal lattice with a Z[zeta_68]-structure",
+   "method": "group",
+   "evidence": "Aut L has elements with g^34 = -1 and characteristic polynomial Phi_68 (576 in 32.19584.1, 1728 in 32.58752.1; scripts/order68.py); 32.4896.1 (Aut L = SL(2,17)) has none; a lattice with such g has 17 | |Aut L|, and only four lattices of the list have that",
+   "fingerprint": "69a9b3fd195d9f1d2145221805093005",
+   "label_v2": "32.19584.1",
+   "status": "identified"
+  },
+  {
+   "source": "Que92",
+   "locus": "via Jur15 §3.6",
+   "object": "extremal lattice with a Z[zeta_68]-structure",
+   "method": "group",
+   "evidence": "Aut L has elements with g^34 = -1 and characteristic polynomial Phi_68 (576 in 32.19584.1, 1728 in 32.58752.1; scripts/order68.py); 32.4896.1 (Aut L = SL(2,17)) has none; a lattice with such g has 17 | |Aut L|, and only four lattices of the list have that",
+   "fingerprint": "4970cae9a39917c4d032b9be7d0f68b9",
+   "label_v2": "32.58752.1",
+   "status": "identified"
+  },
+  {
+   "source": "Que92",
+   "locus": "via Jur15 §3.6",
+   "object": "extremal lattice with a Z[zeta_68]-structure",
+   "method": "group",
+   "evidence": "Aut BW32 has an element g with g^34 = -1 and characteristic polynomial Phi_68 (found among random products of the generators of the row; scripts/bw68.py checks Phi_68(g) = 0 as h = -g^2, h^17 = 1, 1 + h + ... + h^16 = 0). With the two above and none in 32.4896.1, these are the three lattices of the source (read through Jur15)",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "Cou95",
+   "locus": "Cou95 §1; Neb13 §3.4",
+   "object": "Lambda_1, Aut_Z[theta] = (⊗^4 SL_2(5)):S_4",
+   "method": "classification",
+   "evidence": "a unit h of order 5 of the icosian ring gives type 5-(8,0)-0; |C(h)| in Aut_Z[theta] is 12,960,000 and divides |U(Z)| only for Z_1, a structure of 32.1244160000.1, in the complete list of type 5-(8,0)-0 (scripts/icosian.py)",
+   "fingerprint": "50c50b1b09c33a6f5d9cb0ccd62d9c3f",
+   "label_v2": "32.1244160000.1",
+   "status": "identified"
+  },
+  {
+   "source": "Cou95",
+   "locus": "Cou95 §1; Neb13 §3.4",
+   "object": "Lambda_2, Aut_Z[theta] = SL_2(5) ⊗ 2^{1+6}_-.O_6^-(2)",
+   "method": "classification",
+   "evidence": "as for Lambda_1: |C(h)| = 10 * 2^7 * 25920 / 2 = 16,588,800 (O_6^-(2) the simple group of order 25920, ATLAS notation) divides |U(Z)| only for Z_7, a structure of BW32 (|U(Z_7)| = 16,588,800 exactly). With the full orthogonal group of order 51840 no Z would fit, contradicting the complete list, so this reading of the notation is forced (scripts/icosian.py)",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "Che13",
+   "locus": "§§12-13",
+   "object": "Chen_1",
+   "method": "fingerprint",
+   "evidence": "an integral isometry; the fingerprint of chen_1 (computed here) is that row",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "Che13",
+   "locus": "§§12-13",
+   "object": "Chen_2",
+   "method": "fingerprint",
+   "evidence": "an integral isometry; the fingerprint of chen_2 (computed here) is that row",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "Che13",
+   "locus": "§§12-13",
+   "object": "Chen_3",
+   "method": "fingerprint",
+   "evidence": "an integral isometry; the fingerprint of chen_3 (computed here) is that row",
+   "fingerprint": "98f34760036a6b7115127c42617390e8",
+   "label_v2": "32.74317824.1",
+   "status": "identified"
+  },
+  {
+   "source": "Che13",
+   "locus": "§§12-13",
+   "object": "Chen_4",
+   "method": "fingerprint",
+   "evidence": "an integral isometry; the fingerprint of chen_4 (computed here) is that row",
+   "fingerprint": "aeac7d576fde1128b872bccc97c92208",
+   "label_v2": "32.1548288.1",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "Prop. 3.7",
+   "object": "the extremal Type II Z4-code with residue code RM(1,5)",
+   "method": "fingerprint",
+   "evidence": "an integral isometry; fingerprint computed here",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "BSBM97",
+   "locus": "(via Har11 §3.1)",
+   "object": "C5,1, residue code RM(1,5)",
+   "method": "count",
+   "evidence": "Har11 Prop. 3.7: the extremal Type II Z4-code of length 32 with residue code RM(1,5) is unique up to equivalence",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "Fig. 1",
+   "object": "C32,7 (residue code of dimension 7)",
+   "method": "fingerprint",
+   "evidence": "matrix A read from Fig. 1 (scripts/harada_fig1.py), lattice (1/2){x : x mod 4 in C}; fingerprint computed here",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "Fig. 1",
+   "object": "C32,8 (residue code of dimension 8)",
+   "method": "fingerprint",
+   "evidence": "matrix A read from Fig. 1 (scripts/harada_fig1.py), lattice (1/2){x : x mod 4 in C}; fingerprint computed here",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "Fig. 1",
+   "object": "C32,9 (residue code of dimension 9)",
+   "method": "fingerprint",
+   "evidence": "matrix A read from Fig. 1 (scripts/harada_fig1.py), lattice (1/2){x : x mod 4 in C}; fingerprint computed here",
+   "fingerprint": "aa4efc4d3091465a4fc58729412b6d00",
+   "label_v2": "32.16911433728.1",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "Fig. 1",
+   "object": "C32,10 (residue code of dimension 10)",
+   "method": "fingerprint",
+   "evidence": "matrix A read from Fig. 1 (scripts/harada_fig1.py), lattice (1/2){x : x mod 4 in C}; fingerprint computed here",
+   "fingerprint": "22ec504dde5d9fbd6a4855240094f3a8",
+   "label_v2": "32.1509949440.1",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "Fig. 1",
+   "object": "C32,11 (residue code of dimension 11)",
+   "method": "fingerprint",
+   "evidence": "matrix A read from Fig. 1 (scripts/harada_fig1.py), lattice (1/2){x : x mod 4 in C}; fingerprint computed here",
+   "fingerprint": "aa4efc4d3091465a4fc58729412b6d00",
+   "label_v2": "32.16911433728.1",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "Fig. 1",
+   "object": "C32,12 (residue code of dimension 12)",
+   "method": "fingerprint",
+   "evidence": "matrix A read from Fig. 1 (scripts/harada_fig1.py), lattice (1/2){x : x mod 4 in C}; fingerprint computed here",
+   "fingerprint": "aa4efc4d3091465a4fc58729412b6d00",
+   "label_v2": "32.16911433728.1",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "Fig. 1",
+   "object": "C32,13 (residue code of dimension 13)",
+   "method": "fingerprint",
+   "evidence": "matrix A read from Fig. 1 (scripts/harada_fig1.py), lattice (1/2){x : x mod 4 in C}; fingerprint computed here",
+   "fingerprint": "d9806536d3d109e5d09ba4e828a15783",
+   "label_v2": "32.975175680.1",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "Fig. 1",
+   "object": "C32,14 (residue code of dimension 14)",
+   "method": "fingerprint",
+   "evidence": "matrix A read from Fig. 1 (scripts/harada_fig1.py), lattice (1/2){x : x mod 4 in C}; fingerprint computed here",
+   "fingerprint": "d9806536d3d109e5d09ba4e828a15783",
+   "label_v2": "32.975175680.1",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "Fig. 1",
+   "object": "C32,15 (residue code of dimension 15)",
+   "method": "fingerprint",
+   "evidence": "matrix A read from Fig. 1 (scripts/harada_fig1.py), lattice (1/2){x : x mod 4 in C}; fingerprint computed here",
+   "fingerprint": "22ec504dde5d9fbd6a4855240094f3a8",
+   "label_v2": "32.1509949440.1",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,1",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "d9806536d3d109e5d09ba4e828a15783",
+   "label_v2": "32.975175680.1",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,2",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "aa4efc4d3091465a4fc58729412b6d00",
+   "label_v2": "32.16911433728.1",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,3",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "ad1f2b7f58541549eeabfae9e185c366",
+   "label_v2": "32.128.60",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,4",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "bab890701c2171d0a9d929d5c751eec8",
+   "label_v2": "32.16.1070",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,5",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "d31bef455a1ef4fc9a9bb419b684f601",
+   "label_v2": "32.128.61",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,6",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "14fe6fcf579ac72c66bb5152f3a882c5",
+   "label_v2": "32.64.78",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,7",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "557d5ee6152e4994ea0fbbd999e1f028",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,8",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "a811ae28d37091c19d1f09efe6e41003",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,9",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "d8246b680f38f8d47da18804d06315d2",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,10",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "3e7306bf24a5dc5fff9c822a8684300b",
+   "label_v2": "32.8.5656",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,11",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "cf3fb3c53a30cbfa02f51e3b3e66d897",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,12",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "ae5c41163381c15692f327a44d4fcc15",
+   "label_v2": "32.4.74463",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,13",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "bf21516c05134b3f8207d8224c4bbe07",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,14",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "bb52d886bcb45f1448b72a16568b0055",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,15",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "30d1c56eeef5e63a26f8b9f23b7cf871",
+   "label_v2": "32.4.123811",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,16",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "1859b21d6c8ad28551ed391927ef4f10",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,17",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "f673b85053bbba0aa5855bb9b5d8a480",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,18",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "aecbee5090002204b9ddb4f77e118ac5",
+   "label_v2": "32.4.67561",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,19",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "459c5b4cca354e0f793e860daab5028f",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,20",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "3fab575e59591df631ecdf6350a0d8a6",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,21",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "6791da61e1a30717e169ccbb6aa27889",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,22",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "e361c0c0026c2b04631730c57a17456f",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,23",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "9b7917ad0657d67f79a9d4de380b8e23",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,24",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "3feec0bf3448235c438d4481c2dc7def",
+   "label_v2": "32.512.12",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,25",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "06f7d0ef1809c984b470bb6b9e067027",
+   "label_v2": "32.4.65483",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,26",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "30acfa35a77c61df015a4a97cbb543ee",
+   "label_v2": "32.8.526",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,27",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "08279fca8787213f9242b3936d7240d1",
+   "label_v2": "32.4.69967",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,28",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "b191d86437ec882b45968a59bfbb9dc7",
+   "label_v2": "32.4.66404",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,29",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "30bc846d6658809c294d54efc532023f",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,30",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "c307c5e1ec91082836762bfe8cea652e",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,31",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "48a9ab1bb756c68104239502e3c61b6f",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,32",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "d7b9718fa037d28fb63f8000db82a1a9",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,33",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "6d8afd1b40e71e5c33d6b17dfd5c44bd",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,34",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "597c18fd097fd7b9d6fd52bfc3e446ac",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,35",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "3fa5b793433aebd1ed9af9fa47bab5e7",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,36",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "0ca217fadda9609cdc8bb3a7daf98645",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,37",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "ea50d4df589496b1a49f087879c44c51",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,38",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "2fd9b4f37c4c3bdb84c3054900bd7fbe",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,39",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "01216e379b23ebf98842be8f62330542",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,40",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "5fd2e1dce53efd130a652d0d2828f26c",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,41",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "e61041d70f6fa760ee21b5d88e17b852",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,42",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "38ee53c300ca81896c26a879f6e6d902",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,43",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "16bdf8b4205222dd83aa90729f2306f4",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,44",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "ae3c3fe6aca29f0984e52cb6b52201be",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,45",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "9f68007def071ea1dc86dd11294f484c",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,46",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "2cb75be1cdaff24553a96de20d8169e6",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,47",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "ae03a65ae07deda9eff7ee21dc9dfe00",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,48",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "02900ad9eb210f9c30bb376842c8bf18",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,49",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "44a031fe5619fd2c2f2517bc8c40b129",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,50",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "715bad41f673320ca5d8500ba240c20e",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,51",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "2a55b2f0dd7f5561140db92528fe5ff0",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,52",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "7fe80e974a291df176bef3bd099549c2",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,53",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "82438be5727eecf5659ee106bc9888a9",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,54",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "2b7eea860cee16952252d6e018f954d1",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,55",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "2dac635fcf03cbb0ce076f0a9f10607d",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,56",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "35ff75962d8d76f50687a49824829139",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,57",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "acf0c68a327419e0c7b39fcb30667a10",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,58",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "30605c2ccc3b9865f589edfe48c41d1d",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,59",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "786db7ee4c77a99b7e788a51b63dfcc5",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,60",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "1c0900b0bcc34c7ceacefbe5a5987f0a",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,61",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "215c3e7118cc3b259a31315451feea9a",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,62",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "cf8a25bfe566e8729449877be9bec3e1",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,63",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "c1c3322fb027c592f2f9facf82fc0806",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,64",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "047727598c54d2979f703c5238e4d0f2",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,65",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "0f7effa31d8bfd845a76c10c5ed6ab69",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,66",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "bf19b57635ee24b50f7d03d071e8e02d",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,67",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "26ea162ba3d5a5bb0c569a1010e56401",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,68",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "65aa7367157d46038c5de6dc23f68469",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,69",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "71f25ed43d2c46f6f5c0280eeef3a3e3",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,70",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "b4899ffd1c5866c0e86efb842db35c51",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,71",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "68f2f4583aaeb01e31ef4388fc5ed7ca",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,72",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "cd5aa2df6fd0d584c9eb37f7b9ee1a5f",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,73",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "5b53fee4cb9503d7f5b2d2beaedff43f",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,74",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "f931782ff2433db94a596e5f8d192b44",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,75",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "9a5b518f15704ada2bc729ebf1c227e2",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,76",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "398890f9f38c25bf031ac77bb2a2d380",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,77",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "0e11d7f6a83ee1f7f28b79f5131dc333",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,78",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "27eebb3cfcfc7dfe60f055b8039bab42",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,79",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "683b7600e8a959b021a6d38e432f7f8f",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "Har11",
+   "locus": "§3.3, z4-32.txt",
+   "object": "D32,80",
+   "method": "fingerprint",
+   "evidence": "generator matrix [I16 | M_i] from z4-32.txt (author's page, not redistributed); fingerprint computed here",
+   "fingerprint": "f0e2e83f8fdf2eb01fe3fb125989a73e",
+   "label_v2": "",
+   "status": "identified"
+  },
+  {
+   "source": "BCDYY25",
+   "locus": "§3.3",
+   "object": "seven orders |Aut L| of the Magma database",
+   "method": "invariants",
+   "evidence": "first paper, App. A, Table A1: the orders are those of the five code lattices, Lambda'_32 and G_2 of KN93; the source does not say which order belongs to which code",
+   "status": "aggregate",
+   "fingerprint": "",
+   "label_v2": ""
+  },
+  {
+   "source": "OO",
+   "locus": "",
+   "object": "code lattice of QR",
+   "method": "invariants",
+   "evidence": "the five lattices are those of KV89; the degree-4 theta coefficients were not recomputed",
+   "fingerprint": "d9806536d3d109e5d09ba4e828a15783",
+   "label_v2": "32.975175680.1",
+   "status": "identified"
+  },
+  {
+   "source": "OO",
+   "locus": "",
+   "object": "code lattice of RM",
+   "method": "invariants",
+   "evidence": "the five lattices are those of KV89; the degree-4 theta coefficients were not recomputed",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "OO",
+   "locus": "",
+   "object": "code lattice of G",
+   "method": "invariants",
+   "evidence": "the five lattices are those of KV89; the degree-4 theta coefficients were not recomputed",
+   "fingerprint": "22ec504dde5d9fbd6a4855240094f3a8",
+   "label_v2": "32.1509949440.1",
+   "status": "identified"
+  },
+  {
+   "source": "OO",
+   "locus": "",
+   "object": "code lattice of U",
+   "method": "invariants",
+   "evidence": "the five lattices are those of KV89; the degree-4 theta coefficients were not recomputed",
+   "fingerprint": "aa4efc4d3091465a4fc58729412b6d00",
+   "label_v2": "32.16911433728.1",
+   "status": "identified"
+  },
+  {
+   "source": "OO",
+   "locus": "",
+   "object": "code lattice of F",
+   "method": "invariants",
+   "evidence": "the five lattices are those of KV89; the degree-4 theta coefficients were not recomputed",
+   "fingerprint": "69507436221826c6276e725a0a706b60",
+   "label_v2": "32.91321742131200.1",
+   "status": "identified"
+  },
+  {
+   "source": "BR96",
+   "locus": "",
+   "object": "seven extremal lattices of neighbour defect 12",
+   "method": "none",
+   "evidence": "source not obtained (no copy online). By Proposition 7.2(v) of the paper the neighbour defect is 32 - k_max, so the list has 62 lattices of neighbour defect 12 (k_max = 20); which seven the source means cannot be decided without it",
+   "status": "not identified",
+   "fingerprint": "",
+   "label_v2": ""
+  },
+  {
+   "source": "GH99",
+   "locus": "",
+   "object": "extremal Type II Z4-codes of length 32",
+   "method": "none",
+   "evidence": "source not obtained (Springer, no open copy found)",
+   "status": "not identified",
+   "fingerprint": "",
+   "label_v2": ""
+  },
+  {
+   "source": "PSQ97",
+   "locus": "",
+   "object": "C~31,2 and C~31,3",
+   "method": "none",
+   "evidence": "source not obtained",
+   "status": "not identified",
+   "fingerprint": "",
+   "label_v2": ""
+  },
+  {
+   "source": "KV91",
+   "locus": "",
+   "object": "",
+   "method": "none",
+   "evidence": "source not obtained (MPIM preprint server down until about 2027-01-03)",
+   "status": "not identified",
+   "fingerprint": "",
+   "label_v2": ""
+  },
+  {
+   "source": "Kin03",
+   "locus": "Table 1",
+   "object": "rootless mass of rank 32",
+   "method": "invariants",
+   "evidence": "aggregate: the sum of 1/|Aut L| over the 11,044,268 rows equals the mass exactly (final check of 2026-12-27)",
+   "status": "aggregate",
+   "fingerprint": "",
+   "label_v2": ""
+  },
+  {
+   "source": "Oze86",
+   "locus": "Problem 3",
+   "object": "all rootless classes of rank 32 and their groups",
+   "method": "invariants",
+   "evidence": "aggregate: answered by the full list",
+   "status": "aggregate",
+   "fingerprint": "",
+   "label_v2": ""
+  }
+ ],
+ "lattices": [
+  {
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "aut_order": 48126558103142400,
+   "k_max": 32,
+   "a_kmax": 2295,
+   "sources": [
+    "KV89",
+    "Hen13",
+    "BN97",
+    "Neb98q",
+    "NS",
+    "Jur15",
+    "Que81",
+    "Que92",
+    "Cou95",
+    "Che13",
+    "Har11",
+    "BSBM97",
+    "OO"
+   ],
+   "objects": [
+    "KV89: code lattice of the code RM = RM(2,5)",
+    "Hen13: row 70",
+    "BN97: Lambda''_32 = BW32",
+    "Neb98q: lattice of the group of [NS] page dim32f1",
+    "NS: page BW32",
+    "Jur15: L_4",
+    "Que81: extremal lattice with an automorphism of order 31 (1 of 2)",
+    "Que92: extremal lattice with a Z[zeta_68]-structure",
+    "Cou95: Lambda_2, Aut_Z[theta] = SL_2(5) ⊗ 2^{1+6}_-.O_6^-(2)",
+    "Che13: Chen_1",
+    "Che13: Chen_2",
+    "Har11: the extremal Type II Z4-code with residue code RM(1,5)",
+    "BSBM97: C5,1, residue code RM(1,5)",
+    "Har11: C32,7 (residue code of dimension 7)",
+    "Har11: C32,8 (residue code of dimension 8)",
+    "OO: code lattice of RM"
+   ],
+   "names": [
+    "BW32",
+    "Lambda''32",
+    "Lambda2 (Cou95)"
+   ],
+   "label_prefix": "32.48126558103142400.32.2295"
+  },
+  {
+   "fingerprint": "69507436221826c6276e725a0a706b60",
+   "label_v2": "32.91321742131200.1",
+   "aut_order": 91321742131200,
+   "k_max": 32,
+   "a_kmax": 135,
+   "sources": [
+    "KV89",
+    "NS",
+    "OO"
+   ],
+   "objects": [
+    "KV89: code lattice of the code F",
+    "NS: page KV32F",
+    "OO: code lattice of F"
+   ],
+   "names": [
+    "code lattice of F (KV89)",
+    "KV32F"
+   ],
+   "label_prefix": "32.91321742131200.32.135"
+  },
+  {
+   "fingerprint": "aa4efc4d3091465a4fc58729412b6d00",
+   "label_v2": "32.16911433728.1",
+   "aut_order": 16911433728,
+   "k_max": 32,
+   "a_kmax": 3,
+   "sources": [
+    "KV89",
+    "KN93",
+    "NS",
+    "Har11",
+    "OO"
+   ],
+   "objects": [
+    "KV89: code lattice of the code U",
+    "KN93: lattice S1",
+    "NS: page KV32U",
+    "Har11: C32,9 (residue code of dimension 9)",
+    "Har11: C32,11 (residue code of dimension 11)",
+    "Har11: C32,12 (residue code of dimension 12)",
+    "Har11: D32,2",
+    "OO: code lattice of U"
+   ],
+   "names": [
+    "S1 (KN93)",
+    "code lattice of U (KV89)",
+    "KV32U"
+   ],
+   "label_prefix": "32.16911433728.32.3"
+  },
+  {
+   "fingerprint": "22ec504dde5d9fbd6a4855240094f3a8",
+   "label_v2": "32.1509949440.1",
+   "aut_order": 1509949440,
+   "k_max": 32,
+   "a_kmax": 1,
+   "sources": [
+    "KV89",
+    "KN93",
+    "NS",
+    "Har11",
+    "OO"
+   ],
+   "objects": [
+    "KV89: code lattice of the code G",
+    "KN93: lattice S2",
+    "NS: page KV32G",
+    "Har11: C32,10 (residue code of dimension 10)",
+    "Har11: C32,15 (residue code of dimension 15)",
+    "OO: code lattice of G"
+   ],
+   "names": [
+    "S2 (KN93)",
+    "code lattice of G (KV89)",
+    "KV32G"
+   ],
+   "label_prefix": "32.1509949440.32.1"
+  },
+  {
+   "fingerprint": "50c50b1b09c33a6f5d9cb0ccd62d9c3f",
+   "label_v2": "32.1244160000.1",
+   "aut_order": 1244160000,
+   "k_max": 14,
+   "a_kmax": 10800,
+   "sources": [
+    "Hen13",
+    "BN97",
+    "Neb98q",
+    "NS",
+    "Cou95"
+   ],
+   "objects": [
+    "Hen13: row 71",
+    "BN97: Lambda'_32",
+    "Neb98q: lattice of the group of [NS] page dim32f3",
+    "NS: page BN32q",
+    "Cou95: Lambda_1, Aut_Z[theta] = (⊗^4 SL_2(5)):S_4"
+   ],
+   "names": [
+    "Lambda'32",
+    "Lambda1 (Cou95)"
+   ],
+   "label_prefix": "32.1244160000.14.10800"
+  },
+  {
+   "fingerprint": "d9806536d3d109e5d09ba4e828a15783",
+   "label_v2": "32.975175680.1",
+   "aut_order": 975175680,
+   "k_max": 32,
+   "a_kmax": 1,
+   "sources": [
+    "KV89",
+    "NS",
+    "Que81",
+    "Har11",
+    "OO"
+   ],
+   "objects": [
+    "KV89: code lattice of the code QR",
+    "NS: page KV32QR",
+    "Que81: extremal lattice with an automorphism of order 31 (2 of 2)",
+    "Har11: C32,13 (residue code of dimension 13)",
+    "Har11: C32,14 (residue code of dimension 14)",
+    "Har11: D32,1",
+    "OO: code lattice of QR"
+   ],
+   "names": [
+    "QR32",
+    "code lattice of QR (KV89)"
+   ],
+   "label_prefix": "32.975175680.32.1"
+  },
+  {
+   "fingerprint": "98f34760036a6b7115127c42617390e8",
+   "label_v2": "32.74317824.1",
+   "aut_order": 74317824,
+   "k_max": 16,
+   "a_kmax": 810,
+   "sources": [
+    "Hen13",
+    "BN97",
+    "NS",
+    "Che13"
+   ],
+   "objects": [
+    "Hen13: row 72",
+    "BN97: Lambda_32",
+    "NS: page BN32p",
+    "Che13: Chen_3"
+   ],
+   "names": [
+    "Lambda32"
+   ],
+   "label_prefix": "32.74317824.16.810"
+  },
+  {
+   "fingerprint": "1d34356323550b95618ce5b1d1c16d24",
+   "label_v2": "32.44040192.1",
+   "aut_order": 44040192,
+   "k_max": 24,
+   "a_kmax": 28,
+   "sources": [
+    "KN93",
+    "NS"
+   ],
+   "objects": [
+    "KN93: lattice C1",
+    "NS: page KV32C1"
+   ],
+   "names": [
+    "C1 (KN93)"
+   ],
+   "label_prefix": "32.44040192.24.28"
+  },
+  {
+   "fingerprint": "038fc721673d435e9f7bcab9ebed2dfd",
+   "label_v2": "32.26542080.1",
+   "aut_order": 26542080,
+   "k_max": 24,
+   "a_kmax": 3,
+   "sources": [
+    "KN93",
+    "Hen13",
+    "NS"
+   ],
+   "objects": [
+    "KN93: lattice S3",
+    "Hen13: row 73",
+    "NS: page KV32S3"
+   ],
+   "names": [
+    "S3 (KN93)"
+   ],
+   "label_prefix": "32.26542080.24.3"
+  },
+  {
+   "fingerprint": "aeac7d576fde1128b872bccc97c92208",
+   "label_v2": "32.1548288.1",
+   "aut_order": 1548288,
+   "k_max": 20,
+   "a_kmax": 84,
+   "sources": [
+    "Hen13",
+    "Che13"
+   ],
+   "objects": [
+    "Hen13: row 74",
+    "Che13: Chen_4"
+   ],
+   "names": [
+    "Hen13 no. 74"
+   ],
+   "label_prefix": "32.1548288.20.84"
+  },
+  {
+   "fingerprint": "bb00fd73c569aa6ade1c8d6b6f34a1d1",
+   "label_v2": "32.589824.1",
+   "aut_order": 589824,
+   "k_max": 24,
+   "a_kmax": 3,
+   "sources": [
+    "KN93",
+    "NS"
+   ],
+   "objects": [
+    "KN93: lattice G4",
+    "NS: page KV32G4"
+   ],
+   "names": [
+    "G4 (KN93)"
+   ],
+   "label_prefix": "32.589824.24.3"
+  },
+  {
+   "fingerprint": "18eb91410447f92ea0ce72d79c0bae8f",
+   "label_v2": "32.393216.1",
+   "aut_order": 393216,
+   "k_max": 24,
+   "a_kmax": 3,
+   "sources": [
+    "KN93",
+    "NS"
+   ],
+   "objects": [
+    "KN93: lattice C2",
+    "NS: page KV32C2"
+   ],
+   "names": [
+    "C2 (KN93)"
+   ],
+   "label_prefix": "32.393216.24.3"
+  },
+  {
+   "fingerprint": "14eacbde99d877b7edd0c8a05b9a360c",
+   "label_v2": "32.322560.1",
+   "aut_order": 322560,
+   "k_max": 12,
+   "a_kmax": 336,
+   "sources": [
+    "Neb98q",
+    "NS"
+   ],
+   "objects": [
+    "Neb98q: lattice of the group of [NS] page dim32f5",
+    "NS: page dim32f5"
+   ],
+   "names": [
+    "[4.L3(4).2^2]_(32,2) (Neb98q)"
+   ],
+   "label_prefix": "32.322560.12.336"
+  },
+  {
+   "fingerprint": "ab5e934f429a25ff1442dc739f167b70",
+   "label_v2": "32.294912.1",
+   "aut_order": 294912,
+   "k_max": 24,
+   "a_kmax": 1,
+   "sources": [
+    "KN93",
+    "NS"
+   ],
+   "objects": [
+    "KN93: lattice G3",
+    "NS: page KV32G3"
+   ],
+   "names": [
+    "G3 (KN93)"
+   ],
+   "label_prefix": "32.294912.24.1"
+  },
+  {
+   "fingerprint": "04243ad4093dfa8e34b6b95ffa5173b4",
+   "label_v2": "32.262144.1",
+   "aut_order": 262144,
+   "k_max": 24,
+   "a_kmax": 2,
+   "sources": [
+    "KN93",
+    "NS"
+   ],
+   "objects": [
+    "KN93: lattice C3",
+    "NS: page KV32C3"
+   ],
+   "names": [
+    "C3 (KN93)"
+   ],
+   "label_prefix": "32.262144.24.2"
+  },
+  {
+   "fingerprint": "99c61501f2405569e859f742d15c68b8",
+   "label_v2": "32.245760.1",
+   "aut_order": 245760,
+   "k_max": 24,
+   "a_kmax": 1,
+   "sources": [
+    "KN93",
+    "NS"
+   ],
+   "objects": [
+    "KN93: lattice G1",
+    "NS: page KV32G1"
+   ],
+   "names": [
+    "G1 (KN93)"
+   ],
+   "label_prefix": "32.245760.24.1"
+  },
+  {
+   "fingerprint": "2615a366d94983ed892bd70cabe14376",
+   "label_v2": "32.196608.2",
+   "aut_order": 196608,
+   "k_max": 24,
+   "a_kmax": 1,
+   "sources": [
+    "KN93",
+    "NS"
+   ],
+   "objects": [
+    "KN93: lattice C4",
+    "NS: page KV32C4"
+   ],
+   "names": [
+    "C4 (KN93)"
+   ],
+   "label_prefix": "32.196608.24.1"
+  },
+  {
+   "fingerprint": "4970cae9a39917c4d032b9be7d0f68b9",
+   "label_v2": "32.58752.1",
+   "aut_order": 58752,
+   "k_max": 10,
+   "a_kmax": 7344,
+   "sources": [
+    "Hen13",
+    "Neb98q",
+    "NS",
+    "BB92",
+    "Jur15",
+    "Que92"
+   ],
+   "objects": [
+    "Hen13: row 75",
+    "Neb98q: lattice of the group of [NS] page dim32f6",
+    "NS: page L_32.2",
+    "BB92: trace form lattice over Z[zeta_51]",
+    "Jur15: L_3",
+    "Que92: extremal lattice with a Z[zeta_68]-structure"
+   ],
+   "names": [
+    "L3 (Jur15)",
+    "Hen13 no. 75"
+   ],
+   "label_prefix": "32.58752.10.7344"
+  },
+  {
+   "fingerprint": "567c3105a939f908dcd88295994d3538",
+   "label_v2": "32.20736.1",
+   "aut_order": 20736,
+   "k_max": 16,
+   "a_kmax": 18,
+   "sources": [
+    "Hen13"
+   ],
+   "objects": [
+    "Hen13: row 76"
+   ],
+   "names": [
+    "Hen13 no. 76"
+   ],
+   "label_prefix": "32.20736.16.18"
+  },
+  {
+   "fingerprint": "69a9b3fd195d9f1d2145221805093005",
+   "label_v2": "32.19584.1",
+   "aut_order": 19584,
+   "k_max": 10,
+   "a_kmax": 7344,
+   "sources": [
+    "Jur15",
+    "Que92"
+   ],
+   "objects": [
+    "Jur15: L_2",
+    "Que92: extremal lattice with a Z[zeta_68]-structure"
+   ],
+   "names": [
+    "L2 (Jur15)"
+   ],
+   "label_prefix": "32.19584.10.7344"
+  },
+  {
+   "fingerprint": "c0affc559f5858bf3e879d4338a98670",
+   "label_v2": "32.16384.1",
+   "aut_order": 16384,
+   "k_max": 24,
+   "a_kmax": 1,
+   "sources": [
+    "KN93",
+    "NS"
+   ],
+   "objects": [
+    "KN93: lattice C5",
+    "NS: page KV32C5"
+   ],
+   "names": [
+    "C5 (KN93)"
+   ],
+   "label_prefix": "32.16384.24.1"
+  },
+  {
+   "fingerprint": "6ec4b0b21171d58787b68580d2d03ab6",
+   "label_v2": "32.16128.1",
+   "aut_order": 16128,
+   "k_max": 16,
+   "a_kmax": 42,
+   "sources": [
+    "Hen13"
+   ],
+   "objects": [
+    "Hen13: row 77"
+   ],
+   "names": [
+    "Hen13 no. 77"
+   ],
+   "label_prefix": "32.16128.16.42"
+  },
+  {
+   "fingerprint": "559caffc4f82100bf444b16f76e4f8a1",
+   "label_v2": "32.12288.1",
+   "aut_order": 12288,
+   "k_max": 24,
+   "a_kmax": 1,
+   "sources": [
+    "KN93",
+    "NS"
+   ],
+   "objects": [
+    "KN93: lattice G2",
+    "NS: page KV32G2"
+   ],
+   "names": [
+    "G2 (KN93)"
+   ],
+   "label_prefix": "32.12288.24.1"
+  },
+  {
+   "fingerprint": "880c1484539545945c3570016ccb7346",
+   "label_v2": "32.11520.1",
+   "aut_order": 11520,
+   "k_max": 14,
+   "a_kmax": 180,
+   "sources": [
+    "Hen13"
+   ],
+   "objects": [
+    "Hen13: row 78"
+   ],
+   "names": [
+    "Hen13 no. 78"
+   ],
+   "label_prefix": "32.11520.14.180"
+  },
+  {
+   "fingerprint": "e095802fec63f089a23147cc823138b6",
+   "label_v2": "32.9216.2",
+   "aut_order": 9216,
+   "k_max": 14,
+   "a_kmax": 96,
+   "sources": [
+    "Hen13"
+   ],
+   "objects": [
+    "Hen13: row 79"
+   ],
+   "names": [
+    "Hen13 no. 79"
+   ],
+   "label_prefix": "32.9216.14.96"
+  },
+  {
+   "fingerprint": "579d34dadb80e63bc2fad58087ca7f5f",
+   "label_v2": "32.5184.1",
+   "aut_order": 5184,
+   "k_max": 14,
+   "a_kmax": 108,
+   "sources": [
+    "Hen13"
+   ],
+   "objects": [
+    "Hen13: row 80"
+   ],
+   "names": [
+    "Hen13 no. 80"
+   ],
+   "label_prefix": "32.5184.14.108"
+  },
+  {
+   "fingerprint": "1e8267a781ecddda0ff8ad89a58d2b40",
+   "label_v2": "32.4896.1",
+   "aut_order": 4896,
+   "k_max": 10,
+   "a_kmax": 8568,
+   "sources": [
+    "Jur15"
+   ],
+   "objects": [
+    "Jur15: L_1"
+   ],
+   "names": [
+    "L1 (Jur15)"
+   ],
+   "label_prefix": "32.4896.10.8568"
+  },
+  {
+   "fingerprint": "3feec0bf3448235c438d4481c2dc7def",
+   "label_v2": "32.512.12",
+   "aut_order": 512,
+   "k_max": 20,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,24"
+   ],
+   "names": [],
+   "label_prefix": "32.512.20.1"
+  },
+  {
+   "fingerprint": "ad1f2b7f58541549eeabfae9e185c366",
+   "label_v2": "32.128.60",
+   "aut_order": 128,
+   "k_max": 20,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,3"
+   ],
+   "names": [],
+   "label_prefix": "32.128.20.1"
+  },
+  {
+   "fingerprint": "d31bef455a1ef4fc9a9bb419b684f601",
+   "label_v2": "32.128.61",
+   "aut_order": 128,
+   "k_max": 20,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,5"
+   ],
+   "names": [],
+   "label_prefix": "32.128.20.1"
+  },
+  {
+   "fingerprint": "14fe6fcf579ac72c66bb5152f3a882c5",
+   "label_v2": "32.64.78",
+   "aut_order": 64,
+   "k_max": 18,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,6"
+   ],
+   "names": [],
+   "label_prefix": "32.64.18.1"
+  },
+  {
+   "fingerprint": "bab890701c2171d0a9d929d5c751eec8",
+   "label_v2": "32.16.1070",
+   "aut_order": 16,
+   "k_max": 18,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,4"
+   ],
+   "names": [],
+   "label_prefix": "32.16.18.1"
+  },
+  {
+   "fingerprint": "30acfa35a77c61df015a4a97cbb543ee",
+   "label_v2": "32.8.526",
+   "aut_order": 8,
+   "k_max": 15,
+   "a_kmax": 2,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,26"
+   ],
+   "names": [],
+   "label_prefix": "32.8.15.2"
+  },
+  {
+   "fingerprint": "3e7306bf24a5dc5fff9c822a8684300b",
+   "label_v2": "32.8.5656",
+   "aut_order": 8,
+   "k_max": 17,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,10"
+   ],
+   "names": [],
+   "label_prefix": "32.8.17.1"
+  },
+  {
+   "fingerprint": "30d1c56eeef5e63a26f8b9f23b7cf871",
+   "label_v2": "32.4.123811",
+   "aut_order": 4,
+   "k_max": 15,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,15"
+   ],
+   "names": [],
+   "label_prefix": "32.4.15.1"
+  },
+  {
+   "fingerprint": "ae5c41163381c15692f327a44d4fcc15",
+   "label_v2": "32.4.74463",
+   "aut_order": 4,
+   "k_max": 15,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,12"
+   ],
+   "names": [],
+   "label_prefix": "32.4.15.1"
+  },
+  {
+   "fingerprint": "b191d86437ec882b45968a59bfbb9dc7",
+   "label_v2": "32.4.66404",
+   "aut_order": 4,
+   "k_max": 15,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,28"
+   ],
+   "names": [],
+   "label_prefix": "32.4.15.1"
+  },
+  {
+   "fingerprint": "08279fca8787213f9242b3936d7240d1",
+   "label_v2": "32.4.69967",
+   "aut_order": 4,
+   "k_max": 15,
+   "a_kmax": 5,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,27"
+   ],
+   "names": [],
+   "label_prefix": "32.4.15.5"
+  },
+  {
+   "fingerprint": "06f7d0ef1809c984b470bb6b9e067027",
+   "label_v2": "32.4.65483",
+   "aut_order": 4,
+   "k_max": 16,
+   "a_kmax": 2,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,25"
+   ],
+   "names": [],
+   "label_prefix": "32.4.16.2"
+  },
+  {
+   "fingerprint": "aecbee5090002204b9ddb4f77e118ac5",
+   "label_v2": "32.4.67561",
+   "aut_order": 4,
+   "k_max": 16,
+   "a_kmax": 2,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,18"
+   ],
+   "names": [],
+   "label_prefix": "32.4.16.2"
+  },
+  {
+   "fingerprint": "e61041d70f6fa760ee21b5d88e17b852",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 12,
+   "a_kmax": 11,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,41"
+   ],
+   "names": [],
+   "label_prefix": "32.2.12.11"
+  },
+  {
+   "fingerprint": "bf19b57635ee24b50f7d03d071e8e02d",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 12,
+   "a_kmax": 12,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,66"
+   ],
+   "names": [],
+   "label_prefix": "32.2.12.12"
+  },
+  {
+   "fingerprint": "f931782ff2433db94a596e5f8d192b44",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 12,
+   "a_kmax": 15,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,74"
+   ],
+   "names": [],
+   "label_prefix": "32.2.12.15"
+  },
+  {
+   "fingerprint": "215c3e7118cc3b259a31315451feea9a",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 12,
+   "a_kmax": 21,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,61"
+   ],
+   "names": [],
+   "label_prefix": "32.2.12.21"
+  },
+  {
+   "fingerprint": "c307c5e1ec91082836762bfe8cea652e",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 12,
+   "a_kmax": 21,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,30"
+   ],
+   "names": [],
+   "label_prefix": "32.2.12.21"
+  },
+  {
+   "fingerprint": "44a031fe5619fd2c2f2517bc8c40b129",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 12,
+   "a_kmax": 22,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,49"
+   ],
+   "names": [],
+   "label_prefix": "32.2.12.22"
+  },
+  {
+   "fingerprint": "9b7917ad0657d67f79a9d4de380b8e23",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 12,
+   "a_kmax": 23,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,23"
+   ],
+   "names": [],
+   "label_prefix": "32.2.12.23"
+  },
+  {
+   "fingerprint": "cf8a25bfe566e8729449877be9bec3e1",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 12,
+   "a_kmax": 35,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,62"
+   ],
+   "names": [],
+   "label_prefix": "32.2.12.35"
+  },
+  {
+   "fingerprint": "f0e2e83f8fdf2eb01fe3fb125989a73e",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 12,
+   "a_kmax": 37,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,80"
+   ],
+   "names": [],
+   "label_prefix": "32.2.12.37"
+  },
+  {
+   "fingerprint": "2dac635fcf03cbb0ce076f0a9f10607d",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,55"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.1"
+  },
+  {
+   "fingerprint": "459c5b4cca354e0f793e860daab5028f",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,19"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.1"
+  },
+  {
+   "fingerprint": "48a9ab1bb756c68104239502e3c61b6f",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,31"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.1"
+  },
+  {
+   "fingerprint": "71f25ed43d2c46f6f5c0280eeef3a3e3",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,69"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.1"
+  },
+  {
+   "fingerprint": "82438be5727eecf5659ee106bc9888a9",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,53"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.1"
+  },
+  {
+   "fingerprint": "9f68007def071ea1dc86dd11294f484c",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,45"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.1"
+  },
+  {
+   "fingerprint": "02900ad9eb210f9c30bb376842c8bf18",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 2,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,48"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.2"
+  },
+  {
+   "fingerprint": "0ca217fadda9609cdc8bb3a7daf98645",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 2,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,36"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.2"
+  },
+  {
+   "fingerprint": "0f7effa31d8bfd845a76c10c5ed6ab69",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 2,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,65"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.2"
+  },
+  {
+   "fingerprint": "26ea162ba3d5a5bb0c569a1010e56401",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 2,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,67"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.2"
+  },
+  {
+   "fingerprint": "27eebb3cfcfc7dfe60f055b8039bab42",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 2,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,78"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.2"
+  },
+  {
+   "fingerprint": "7fe80e974a291df176bef3bd099549c2",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 2,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,52"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.2"
+  },
+  {
+   "fingerprint": "1859b21d6c8ad28551ed391927ef4f10",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 3,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,16"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.3"
+  },
+  {
+   "fingerprint": "2b7eea860cee16952252d6e018f954d1",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 3,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,54"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.3"
+  },
+  {
+   "fingerprint": "3fab575e59591df631ecdf6350a0d8a6",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 3,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,20"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.3"
+  },
+  {
+   "fingerprint": "5b53fee4cb9503d7f5b2d2beaedff43f",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 3,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,73"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.3"
+  },
+  {
+   "fingerprint": "e361c0c0026c2b04631730c57a17456f",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 3,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,22"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.3"
+  },
+  {
+   "fingerprint": "65aa7367157d46038c5de6dc23f68469",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 4,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,68"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.4"
+  },
+  {
+   "fingerprint": "6791da61e1a30717e169ccbb6aa27889",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 4,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,21"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.4"
+  },
+  {
+   "fingerprint": "ae3c3fe6aca29f0984e52cb6b52201be",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 4,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,44"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.4"
+  },
+  {
+   "fingerprint": "bb52d886bcb45f1448b72a16568b0055",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 4,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,14"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.4"
+  },
+  {
+   "fingerprint": "2a55b2f0dd7f5561140db92528fe5ff0",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 5,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,51"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.5"
+  },
+  {
+   "fingerprint": "2cb75be1cdaff24553a96de20d8169e6",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 5,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,46"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.5"
+  },
+  {
+   "fingerprint": "597c18fd097fd7b9d6fd52bfc3e446ac",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 5,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,34"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.5"
+  },
+  {
+   "fingerprint": "30605c2ccc3b9865f589edfe48c41d1d",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 6,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,58"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.6"
+  },
+  {
+   "fingerprint": "ea50d4df589496b1a49f087879c44c51",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 6,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,37"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.6"
+  },
+  {
+   "fingerprint": "16bdf8b4205222dd83aa90729f2306f4",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 7,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,43"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.7"
+  },
+  {
+   "fingerprint": "01216e379b23ebf98842be8f62330542",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 8,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,39"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.8"
+  },
+  {
+   "fingerprint": "68f2f4583aaeb01e31ef4388fc5ed7ca",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 8,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,71"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.8"
+  },
+  {
+   "fingerprint": "786db7ee4c77a99b7e788a51b63dfcc5",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 8,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,59"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.8"
+  },
+  {
+   "fingerprint": "b4899ffd1c5866c0e86efb842db35c51",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 8,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,70"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.8"
+  },
+  {
+   "fingerprint": "38ee53c300ca81896c26a879f6e6d902",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 9,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,42"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.9"
+  },
+  {
+   "fingerprint": "c1c3322fb027c592f2f9facf82fc0806",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 13,
+   "a_kmax": 14,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,63"
+   ],
+   "names": [],
+   "label_prefix": "32.2.13.14"
+  },
+  {
+   "fingerprint": "047727598c54d2979f703c5238e4d0f2",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 14,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,64"
+   ],
+   "names": [],
+   "label_prefix": "32.2.14.1"
+  },
+  {
+   "fingerprint": "0e11d7f6a83ee1f7f28b79f5131dc333",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 14,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,77"
+   ],
+   "names": [],
+   "label_prefix": "32.2.14.1"
+  },
+  {
+   "fingerprint": "2fd9b4f37c4c3bdb84c3054900bd7fbe",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 14,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,38"
+   ],
+   "names": [],
+   "label_prefix": "32.2.14.1"
+  },
+  {
+   "fingerprint": "35ff75962d8d76f50687a49824829139",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 14,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,56"
+   ],
+   "names": [],
+   "label_prefix": "32.2.14.1"
+  },
+  {
+   "fingerprint": "3fa5b793433aebd1ed9af9fa47bab5e7",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 14,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,35"
+   ],
+   "names": [],
+   "label_prefix": "32.2.14.1"
+  },
+  {
+   "fingerprint": "715bad41f673320ca5d8500ba240c20e",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 14,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,50"
+   ],
+   "names": [],
+   "label_prefix": "32.2.14.1"
+  },
+  {
+   "fingerprint": "9a5b518f15704ada2bc729ebf1c227e2",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 14,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,75"
+   ],
+   "names": [],
+   "label_prefix": "32.2.14.1"
+  },
+  {
+   "fingerprint": "acf0c68a327419e0c7b39fcb30667a10",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 14,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,57"
+   ],
+   "names": [],
+   "label_prefix": "32.2.14.1"
+  },
+  {
+   "fingerprint": "ae03a65ae07deda9eff7ee21dc9dfe00",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 14,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,47"
+   ],
+   "names": [],
+   "label_prefix": "32.2.14.1"
+  },
+  {
+   "fingerprint": "d7b9718fa037d28fb63f8000db82a1a9",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 14,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,32"
+   ],
+   "names": [],
+   "label_prefix": "32.2.14.1"
+  },
+  {
+   "fingerprint": "1c0900b0bcc34c7ceacefbe5a5987f0a",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 14,
+   "a_kmax": 2,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,60"
+   ],
+   "names": [],
+   "label_prefix": "32.2.14.2"
+  },
+  {
+   "fingerprint": "30bc846d6658809c294d54efc532023f",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 14,
+   "a_kmax": 2,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,29"
+   ],
+   "names": [],
+   "label_prefix": "32.2.14.2"
+  },
+  {
+   "fingerprint": "5fd2e1dce53efd130a652d0d2828f26c",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 14,
+   "a_kmax": 2,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,40"
+   ],
+   "names": [],
+   "label_prefix": "32.2.14.2"
+  },
+  {
+   "fingerprint": "6d8afd1b40e71e5c33d6b17dfd5c44bd",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 14,
+   "a_kmax": 2,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,33"
+   ],
+   "names": [],
+   "label_prefix": "32.2.14.2"
+  },
+  {
+   "fingerprint": "cd5aa2df6fd0d584c9eb37f7b9ee1a5f",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 14,
+   "a_kmax": 2,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,72"
+   ],
+   "names": [],
+   "label_prefix": "32.2.14.2"
+  },
+  {
+   "fingerprint": "cf3fb3c53a30cbfa02f51e3b3e66d897",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 14,
+   "a_kmax": 2,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,11"
+   ],
+   "names": [],
+   "label_prefix": "32.2.14.2"
+  },
+  {
+   "fingerprint": "398890f9f38c25bf031ac77bb2a2d380",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 14,
+   "a_kmax": 3,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,76"
+   ],
+   "names": [],
+   "label_prefix": "32.2.14.3"
+  },
+  {
+   "fingerprint": "683b7600e8a959b021a6d38e432f7f8f",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 15,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,79"
+   ],
+   "names": [],
+   "label_prefix": "32.2.15.1"
+  },
+  {
+   "fingerprint": "a811ae28d37091c19d1f09efe6e41003",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 15,
+   "a_kmax": 2,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,8"
+   ],
+   "names": [],
+   "label_prefix": "32.2.15.2"
+  },
+  {
+   "fingerprint": "f673b85053bbba0aa5855bb9b5d8a480",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 15,
+   "a_kmax": 3,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,17"
+   ],
+   "names": [],
+   "label_prefix": "32.2.15.3"
+  },
+  {
+   "fingerprint": "557d5ee6152e4994ea0fbbd999e1f028",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 16,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,7"
+   ],
+   "names": [],
+   "label_prefix": "32.2.16.1"
+  },
+  {
+   "fingerprint": "d8246b680f38f8d47da18804d06315d2",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 16,
+   "a_kmax": 1,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,9"
+   ],
+   "names": [],
+   "label_prefix": "32.2.16.1"
+  },
+  {
+   "fingerprint": "bf21516c05134b3f8207d8224c4bbe07",
+   "label_v2": "",
+   "aut_order": 2,
+   "k_max": 16,
+   "a_kmax": 2,
+   "sources": [
+    "Har11"
+   ],
+   "objects": [
+    "Har11: D32,13"
+   ],
+   "names": [],
+   "label_prefix": "32.2.16.2"
+  }
+ ]
+}

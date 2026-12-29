@@ -1,0 +1,83 @@
+% source-sha256: c7536c3764e9ab530cb9d5c2fd007a79022522077a05f8a4867eae34bf172481
+\input{sections/02a-lattices}
+
+\subsection{Cosets of $L/2L$ and frames}\label{sec:frames}
+
+Let $L$ be an extremal even unimodular lattice of dimension~32. For a coset $c\in L/2L$ let $k(c)$ be the number of lines $\pm v$ with $v\in c$ and $(v,v)=8$.
+
+\begin{lemma}\label{lem:same-coset}\lean{Extremal32.norm8\_same\_coset\_orth}{proved}
+Let $c\in L/2L$ and let $v,w\in c$ be vectors of norm~$8$. Then $w=\pm v$ or $(v,w)=0$. If $w\ne\pm v$, the vectors $(v+w)/2$ and $(v-w)/2$ of $L$ have norm~$4$.
+\end{lemma}
+
+\begin{proof}
+Since $v\equiv w\pmod{2L}$, both $y=(v+w)/2$ and $z=(v-w)/2$ lie in $L$, and $(y,y)+(z,z)=\bigl((v,v)+(w,w)\bigr)/2=8$. The norms of $L$ are $0$ or at least $4$, so either one of $y,z$ is $0$, that is $w=\pm v$, or both have norm $4$; then $(v,w)=(y,y)-(z,z)=0$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1,>={Stealth[length=2mm]},font=\small]
+\coordinate (o) at (0,0); \coordinate (v) at (2.6,0); \coordinate (w) at (0,2.6);
+\draw[->,thick] (o) -- (v) node[below right] {$v$};
+\draw[->,thick] (o) -- (w) node[above left] {$w$};
+\draw[->,black!55] (o) -- (1.3,1.3) node[above right] {$y=\tfrac{v+w}2$};
+\draw[->,black!55] (o) -- (1.3,-1.3) node[below right] {$z=\tfrac{v-w}2$};
+\draw[dashed,black!40] (v) -- (w);
+\draw (0.25,0) -- (0.25,0.25) -- (0,0.25);
+\node[align=left,anchor=west,font=\footnotesize] at (3.6,0.9) {$v\equiv w\pmod{2L}$, $(v,v)=(w,w)=8$\\[2pt] $y,z\in L$, $(y,y)+(z,z)=8$, so $(y,y)=(z,z)=4$\\[2pt] $(v,w)=(y,y)-(z,z)=0$};
+\end{tikzpicture}
+\caption{Lemma~\ref{lem:same-coset}: two norm-$8$ vectors $v\neq\pm w$ in one coset of $L/2L$ are orthogonal, because $y$ and $z$ lie in $L$ and $L$ has minimum~$4$.}\label{fig:same-coset}
+\end{figure}
+
+Hence the norm-8 vectors of $c$ form $k(c)$ pairwise orthogonal lines $\pm v_1,\dots,\pm v_{k(c)}$. In coordinates $v_i=2\sqrt2\,e_i$ they span $2\sqrt2\,\mathbb{Z}^{k}$; together with the vectors $(v_i\pm v_j)/2=\sqrt2(e_i\pm e_j)$ of norm~$4$ they generate a sublattice of $L$ isometric to $\sqrt2D_{k}$ ($k\ge2$). The same argument shows that the cosets $0$ and $x+2L$ with $(x,x)=4$ contain no vector of norm~$8$, and that a coset contains at most one line of norm~$4$ or of norm~$6$.
+
+A \emph{frame of size $k$} of $L$ is the set of the $k$ lines of norm~$8$ of a coset $c$ with $k(c)=k$, and we write $k_{\max}$ for the largest size of a frame of $L$. The \emph{frame distribution} of $L$ is $a_k=|\{c\in L/2L:k(c)=k\}|$.
+
+\begin{lemma}\label{lem:frame-sizes}
+If $k(c)>0$, then $32-k(c)\in\{0,8,12\}\cup\{14,15,\dots,32\}$. Hence $k(c)\in\{0,1,\dots,18,20,24,32\}$.
+\end{lemma}
+
+\begin{proof}
+Let $v_1,\dots,v_k$ represent the norm-8 lines of $c$ (Lemma~\ref{lem:same-coset}). Put $M=\{x\in L:(x,v_1)\in2\mathbb{Z}\}$, of index~$2$ in $L$, and $L'=M+\mathbb{Z}\,v_1/2$. As $(v_1/2,M)\subset\mathbb{Z}$, $(v_1/2,v_1/2)=2$ and $v_1\in M$, $L'$ is even, $[L':M]=2$ and $\det L'=1$. A vector of $L'\smallsetminus M$ is $u=m+v_1/2$ with $2u\in c$, so the roots of $L'$ are the halves of the norm-8 vectors of $c$; conversely $v_i=v_1+2x$ with $(v_1,x)=-(x,x)$ even, so $u_i=v_i/2\in L'$. The roots of $L'$ are therefore exactly $\pm u_1,\dots,\pm u_k$, pairwise orthogonal.
+
+The form $(x,y)\bmod2$ on $L'/2L'$ is non-degenerate and alternating, and the images of the $u_i$ span a totally isotropic subspace; let $T\supset2L'$ be the preimage of a maximal totally isotropic subspace containing them. Then $\det T=2^{32}$, and $\Lambda=2^{-1/2}T$ is an integral unimodular lattice containing the $k$ orthogonal vectors $u_i/\sqrt2$ of norm~$1$. So $\Lambda=\mathbb{Z}^k\perp J$ with $J$ integral unimodular of rank $32-k$. A vector of norm~$1$ in $J$ would give a root $\sqrt2\,y\in L'$ orthogonal to all $u_i$, which does not exist. By \cite[Table~16.7]{SPLAG}, an integral unimodular lattice without vectors of norm~$1$ has rank $0$, $8$, $12$ or at least $14$.
+\end{proof}
+
+The reader should note which values are missing: the lemma forbids exactly $k(c)\in\{19,21,22,23,\allowbreak 25,26,\dots,31\}$, and its proof does not use the classification. Every value that it does not forbid actually occurs. This is an observation on the list: for each $k\in\{1,\dots,18,20,24,32\}$ some row of $X$ has $a_k>0$, already among the NTALs, and for $k\ge10$ the value occurs as $k_{\max}$ (Proposition~\ref{prop:kmax}(iii) and Figure~\ref{fig:kmax}). So the lemma is sharp, and the gaps in the frame distributions come from the lemma, not from the data.
+
+The frame distribution satisfies four linear identities that do not depend on $L$. They are a natural consequence of the design property of the shells; the frame distribution carries information about $L$ only through the terms that these identities leave free. The spherical $7$-design property is due to Venkov \cite{Ven01}, and the extremal theta series is unique \cite[Ch.~7]{SPLAG}.
+
+\begin{lemma}\label{lem:Fj}
+For $j\ge0$ put $F_j=\sum_{c\in L/2L}\binom{k(c)}{j}$. For every $L\in\Lext$,
+\[
+(F_0,F_1,F_2,F_3)=(2^{32},\ 2\,422\,418\,400,\ 1\,485\,507\,600,\ 648\,842\,400).
+\]
+\end{lemma}
+
+\begin{proof}
+The theta series of $L$ is the extremal form $E_4^4-960E_4\Delta$, so $L$ has $146\,880$ vectors of norm~$4$ and $4\,844\,836\,800$ of norm~$8$; and every shell of $L$ is a spherical $7$-design \cite{Ven01}. We use the design property in the following form. If $X$ is a spherical $t$-design of vectors of norm $r$ in $\mathbb{R}^n$ and $u_1,\dots,u_{2s}$ are vectors with $2s\le t$, then
+\begin{equation}\label{eq:design}
+\sum_{x\in X}(x,u_1)\cdots(x,u_{2s})=\frac{|X|\,r^s}{n(n+2)\cdots(n+2s-2)}\sum_{\pi}\prod_{\{a,b\}\in\pi}(u_a,u_b),
+\end{equation}
+where $\pi$ runs over the $1\cdot3\cdots(2s-1)$ partitions of $\{1,\dots,2s\}$ into pairs; for $u_1=\dots=u_{2s}=v$ the right side is $|X|\,1\cdot3\cdots(2s-1)\,r^s(v,v)^s/(n(n+2)\cdots(n+2s-2))$. Here $n=32$, and $X$ is the set of the $146\,880$ minimal vectors, with $r=4$.
+
+Fix a minimal vector $x$ and let $N_j$ be the number of minimal vectors $y$ with $(x,y)=\pm j$. Then $j\in\{0,1,2,4\}$, since $(x,y)=\pm3$ would give a vector $x\mp y$ of norm~$2$, and $N_4=2$. By \eqref{eq:design} with $s=1,2$,
+\[
+N_1+4N_2+2\cdot16=73\,440,\qquad N_1+16N_2+2\cdot256=103\,680,
+\]
+so $N_2=2\,480$, $N_1=63\,488$ and $N_0=146\,880-2-N_1-N_2=80\,910$.
+
+$F_0=2^{32}$ is the number of cosets, and $F_1$ is the number of norm-8 lines. For $F_2$: by Lemma~\ref{lem:same-coset}, an ordered pair $(v,w)$ of norm-8 vectors in one coset with $w\ne\pm v$ gives the ordered pair $(y,z)=((v+w)/2,(v-w)/2)$ of orthogonal minimal vectors, and conversely $(y,z)\mapsto(y+z,y-z)$; each unordered pair of lines comes from $8$ ordered pairs $(v,w)$. So $F_2=146\,880\cdot N_0/8$.
+
+For $F_3$: call a triple of minimal lines with representatives $x+y+z=0$ an $A_2$-triple. The representatives then have $(x,y)=(y,z)=(z,x)=-2$, and there are $73\,440\cdot(N_2/2)/6=15\,177\,600$ such triples. Fix one. For a minimal line $\pm w$ outside it, the numbers $(x,w),(y,w),(z,w)$ add up to $0$ and lie in $\{0,\pm1,\pm2\}$, so their absolute values are, up to order, $(2,2,0)$, $(2,1,1)$, $(1,1,0)$ or $(0,0,0)$; let $M_{220},M_{211},M_{110},M_{000}$ be the numbers of lines of each type. Apply \eqref{eq:design} to the lines, that is, halve the sums over $X$. With $s=3$ and $(u_1,\dots,u_6)=(x,x,y,y,z,z)$ the sum over the pairings is $96$, so $\sum_{\pm w}(x,w)^2(y,w)^2(z,w)^2=\frac12\cdot146\,880\cdot4^3\cdot96/(32\cdot34\cdot36)=11\,520$; the three lines of the triple contribute $16\cdot4\cdot4$ each, and among the other types only $(2,1,1)$ contributes, $4$ each. So $4M_{211}=11\,520-768$ and $M_{211}=2\,688$. With $s=1$ and $s=2$, summed over $x$, $y$ and $z$, the lines outside the triple give
+\begin{gather*}
+8M_{220}+6M_{211}+2M_{110}=3\cdot36\,720-3\cdot24,\\ 32M_{220}+18M_{211}+2M_{110}=3\cdot51\,840-3\cdot288,
+\end{gather*}
+so $M_{220}=513$ (and $M_{110}=44\,928$).
+
+Now let $w$ have type $(2,2,0)$, say $(z,w)=0$ and $(x,w)=2$ after changing the signs of the representatives. Then $a=w+z$, $b=w-z$ and $d=2x+z-w$ are three orthogonal norm-8 vectors, and $a-b=2z$, $a-d=2(w-x)$ lie in $2L$, so they lie in one coset. Conversely, let $\pm a,\pm b,\pm d$ be three norm-8 lines in one coset. By Lemma~\ref{lem:same-coset} they are orthogonal, and $w=(a+b)/2$, $z=(a-b)/2$, $x=(b+d)/2$ and $y=-(a+d)/2$ are minimal vectors of $L$ with $x+y+z=0$, $(z,w)=0$ and $(x,w)=2$, which recover $a$, $b$, $d$ by the formulas above. A triple of lines arises in this way from exactly $12$ pairs ($A_2$-triple, $w$): $3$ choices of the line $\pm d$, then $2$ choices of which of the two lines $\pm(a+b)/2$, $\pm(a-b)/2$ is $\pm w$, and $2$ signs of $d$, which change the line $\pm x$. So $F_3=15\,177\,600\cdot M_{220}/12$.
+\end{proof}
+
+\subsection{Summary of notation}\label{sec:notation}
+Table~\ref{p1:tab:2} collects the notation used in more than one section.
+
+\input{sections/02b-notation}

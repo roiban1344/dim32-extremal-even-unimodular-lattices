@@ -1,0 +1,102 @@
+% source-sha256: cbb6ab6c7bf9a7e501c33a0415481c0ae65ce532b8b781a9244d86bed1078d77
+% 第7節の日本語直訳（英語版 sections/07-structure.tex と同じ版から）。
+\section{一覧の構造}\label{sec:structure}
+この節の数と、図~\ref{fig:aut-orders}、\ref{fig:frame-distributions}、\ref{fig:kmax} のデータは、\cite{Code} のスクリプト \texttt{paper/\allowbreak tools/\allowbreak structure\_stats.py} が \cite{Data} の行から読み取る。4コアで約1分かかる。
+
+\subsection{フレームの分布は完全不変量である}
+\begin{proposition}\label{prop:fp-complete}
+同じフレームの分布を持つ32次元の2つの極値偶ユニモジュラー格子は等長である。
+\end{proposition}
+
+\begin{proof}
+定理~\ref{thm:classification} により、そのような格子はどれも $X$ の項目に等長であり、\ref{F2} により $X$ の項目は互いに異なる指紋、したがって互いに異なるフレームの分布を持つ。
+\end{proof}
+
+これは注意~\ref{rem:fp-surprise} の観察である。全数によってのみ証明され、指紋プログラムの正しさに依拠する（第~\ref{sec:dependencies} 節）。これは余裕をもって成り立つのではない。2つの格子 \lbl{32.19584.10.7344.1} と \lbl{32.58752.10.7344.1} は $k\ge9$ のすべてで同じ $a_k$ を持ち（$a_9=29\,376$、$a_{10}=7\,344$、$k\ge11$ では $a_k=0$）、$a_8$（$127\,908$ と $137\,088$）とそれより小さい大きさでだけ区別される。フレームの分布がなぜすべての類を区別するのかは分かっていない。
+
+\subsection{最大のフレーム}\label{sec:kmax}
+$\Lext$ のすべての格子は $k_{\max}\ge10$ を持ち、この下界は達成される。
+
+\begin{proposition}\label{prop:kmax}
+\begin{enumerate}[label=(\roman*)]
+\item $k_{\max}=10$ の類はちょうど5個である。その自己同型群の位数は $216$、$1728$、$4896$、$19\,584$、$58\,752$ であり、最後の3つは位数 $17$ の元を持つ（位数 $4896$ の群は $\mathrm{SL}_2(\F_{17})$ である）。
+\item $k_{\max}=11$ の類はちょうど $72$ 個である：$71$ 個の NTAL と、1個の TAL、すなわち第~\ref{sec:no-large-frames} 節と付録~\ref{app:fano} の格子 $L_{11}$ である。
+\item 他のすべての類は $k_{\max}\ge12$ を持つ。NTAL の中で $k_{\max}$ がとる値はちょうど $10$--$18$、$20$、$24$、$32$ であり、これは補題~\ref{lem:frame-sizes} が許す $10$ 以上のすべての値であり、補題が禁じる値 $19$、$21$--$23$、$25$--$31$ は現れない。TAL の中では、$k_{\max}$ はちょうど $11$--$16$ の値をとる。類の個数は次のとおりである。
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+$k_{\max}$ & NTAL & TAL\\
+\midrule
+10 & 5 & ---\\
+11 & 71 & 1\\
+12 & 33\,809 & 1\,755\,862\\
+13 & 55\,213 & 7\,384\,749\\
+14 & 36\,090 & 1\,622\,481\\
+15 & 11\,060 & 131\,329\\
+16 & 5\,637 & 6\,517\\
+17 & 1\,050 & ---\\
+18 & 317 & ---\\
+20 & 62 & ---\\
+24 & 10 & ---\\
+32 & 5 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+\item $k_{\max}\ge17$ のすべての NTAL（$1\,444$ 個の類）は $-1$ 以外の対合を持つ。
+\item すべての $L\in\Lext$ について、$L$ の近傍欠損（第~\ref{sec:history} 節）は $32-k_{\max}$ である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i)--(iv) は $X$ の行から読み取る：フレームの分布から $k_{\max}$ が、群から位数と対合が分かる。NTAL については $S$ の $143\,329$ 行である。TAL については他の $10\,900\,939$ 行であり、そのすべてを読んだ。
+
+(v) は一覧を使わない。$L$ の偶 $2$-近傍は補題~\ref{lem:neighbours} の格子 $N_c$ であり、$N_c$ のルートは、ノルム~$8$ の $v\in c$ による $v/2$ である。これらは $k(c)$ 個の組 $\pm v/2$ で、補題~\ref{lem:same-coset} により互いに直交するので、$N_c$ のルート系は階数 $k(c)$ の $k(c)A_1$ である。これらの階数の最大値は $k_{\max}$ である。
+\end{proof}
+
+TAL が1つの例外を除いて $k_{\max}\ge12$ を持つことは、データの偶然ではない：第~\ref{sec:pipeline} 節の列挙は大きさ $12$ または $13$ の飽和したフレームから格子を作り、質量は補完に残る格子が1個だけであることを示した。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.95\linewidth,height=5.6cm,ymode=log,log origin=infty,
+  xmin=9.3,xmax=32.7,ymin=0.5,ymax=3e7,xtick={10,...,32},
+  xlabel={$k_{\max}(L)$},ylabel={number of classes},
+  tick label style={font=\footnotesize},label style={font=\footnotesize},
+  axis x line*=bottom,axis y line*=left,ymajorgrids,grid style={black!12},
+  legend style={font=\footnotesize,draw=none,at={(0.98,0.97)},anchor=north east},legend cell align=left,
+  ybar,bar width=3.4pt]
+\addplot[fill=black!70,draw=none] coordinates {(11,1) (12,1755862) (13,7384749) (14,1622481) (15,131329) (16,6517)};
+\addplot[fill=black!25,draw=none] coordinates {(10,5) (11,71) (12,33809) (13,55213) (14,36090) (15,11060) (16,5637) (17,1050) (18,317) (20,62) (24,10) (32,5)};
+\legend{TALs,NTALs}
+\end{axis}
+\begin{axis}[width=0.95\linewidth,height=5.6cm,xmin=9.3,xmax=32.7,ymin=0,ymax=1,axis lines=none]
+\addplot[only marks,mark=x,mark size=2.6pt,black] coordinates {(19,0.06) (21,0.06) (22,0.06) (23,0.06) (25,0.06) (26,0.06) (27,0.06) (28,0.06) (29,0.06) (30,0.06) (31,0.06)};
+\end{axis}
+\end{tikzpicture}
+\caption{$11\,044\,268$ 個の類にわたる最大フレームの大きさ $k_{\max}(L)$（対数目盛、個数は命題~\ref{prop:kmax}）。×は、どの類もとらない値を示す：$19$、$21$--$23$、$25$--$31$ は、分類を使わない補題~\ref{lem:frame-sizes} により除かれる。$10$ 以上で補題が許す値はすべて現れる。}\label{fig:kmax}
+\end{figure}
+
+表は2種類の格子の間のはっきりした違いを示す。TAL は $k_{\max}=13$ に集中し（その $68\%$）、$k_{\max}\ge17$ のものはない。(iv) により、大きさ $17$ 以上のフレームは $-1$ 以外の対合を強いる。NTAL は全範囲に広がり、その分布は上にずれている：$k_{\max}\ge14$ であるのは NTAL の $38\%$、TAL の $16\%$ である。
+
+何が予想どおりで、何がそうでないか。大きなフレームが多いことは、数え上げの自然な帰結である：格子は $2^{32}$ 個の剰余類の中に約 $2.4\times10^9$ 本のノルム $8$ の直線を持つ（補題~\ref{lem:Fj}）。値 $k_{\max}=32$ と $24$ も予想どおりである：$k_{\max}=32$ の5個の類は \cite{KV89} の近傍欠損~$0$ の5個の符号格子であり、$k_{\max}=24$ の10個は \cite{KN93} の近傍欠損~$8$ の10個の格子である。これは指紋で同定した（付録~\ref{app:literature}）。これは (v) の $k_{\max}=32$ と $24$ の場合であり、格子の個数は \cite{KV89,KN93} のものと一致する。予想しにくいのは小さい方の端である。大きさ $10$ より大きいフレームを持たない格子が5個あり、そのうち3個は位数 $17$ の元を持つ。$17$ は一覧全体で4つの群の位数しか割らない素数である（命題~\ref{prop:primes}）。したがって、大きなフレームが最も少ない5個の格子はランダムな格子ではなく、大きな群を持つ格子である。これは $k_{\max}=11$ には及ばない：$k_{\max}=11$ の $71$ 個の NTAL の群の位数は $4$ から $324$ で、最も多いのは $6$（$22$ 個の格子）である。$k_{\max}$ がとらない値があることを強調しておく：値 $19$、$21$、$22$、$23$、$25$--$31$ は決して現れない。これはちょうど、補題~\ref{lem:frame-sizes} が除く $18$ より大きい値であり、その証明はノルム~$1$ のベクトルを持たない階数 $13$ 以下の整ユニモジュラー格子だけを使い、一覧は使わない。逆に、補題が許す $10$ 以上の値はすべて実際に現れる（図~\ref{fig:kmax}）。したがって補題は最良であり、現れない値は補題で説明される。
+
+\subsection{$|\Aut L|$ を割る素数}\label{sec:primes}
+\begin{proposition}\label{prop:primes}
+ある $L\in\Lext$ について $|\Aut L|$ を割る素数はちょうど $2,3,5,7,17,31$ である。位数 $p$ の元を持つ類の個数は
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$p$ & 2 & 3 & 5 & 7 & 17 & 31\\
+\midrule
+類 & $11\,044\,268$ & $3\,691$ & $97$ & $13$ & $4$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+である。位数 $17$ の元を持つ4つの類は、$\mathrm{BW}_{32}$ と、命題~\ref{prop:kmax}(i) の $|\Aut L|=4896$、$19\,584$、$58\,752$ の3つの類である。位数 $31$ の元を持つ2つの類は $|\Aut L|=48\,126\,558\,103\,142\,400$（$\mathrm{BW}_{32}$）と $975\,175\,680$ を持つ。
+\end{proposition}
+
+\begin{proof}
+すべての $L$ について $-1\in\Aut L$ である。奇素数位数 $p$ の元があれば $L$ は NTAL なので、残りの個数は $S$ の群から読み取る（定理~\ref{thm:nontrivial}）。他の素数が現れないことは命題~\ref{prop:odd-pairs} である。
+\end{proof}
+
+NTAL は類の $1.3\%$ だが、質量 $m$ の $0.62\%$ にすぎない：その群は $\{\pm1\}$ より大きいので、それぞれの重みが小さい。これは予想どおりの向きである。割合がこれほど小さいことも予想どおりである：Bannai は、質量で数えると、大きな次元のユニモジュラー格子のほとんどすべてが $\Aut L=\{\pm1\}$ を持つことを示した \cite{Ban90}。次元 $32$ の極値格子では、この割合はすでに $0.9938$ である。

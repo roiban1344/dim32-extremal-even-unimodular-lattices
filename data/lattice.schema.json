@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Extremal even unimodular lattice of dimension 32",
+  "description": "One line of a lattices*.jsonl file: one isometry class L. See data/README.md for the definitions. JSON Schema covers the form of a row; check_rows.py covers the mathematics.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "label",
+    "number",
+    "aut_order",
+    "two_rank",
+    "element_types",
+    "k_max",
+    "a",
+    "fingerprint",
+    "source",
+    "names",
+    "literature",
+    "gram_lower"
+  ],
+  "properties": {
+    "label": {
+      "description": "32.<|Aut L|>.<k_max>.<a_{k_max}>.<i>. Unique.",
+      "type": "string",
+      "pattern": "^32\\.[1-9][0-9]*\\.[1-9][0-9]*\\.[1-9][0-9]*\\.[1-9][0-9]*$"
+    },
+    "number": {
+      "description": "Position of L in the full list, counted from 1. The list is sorted by (|Aut L|, k_max, a_{k_max}, ..., a_2), compared as integers from left to right, smaller first. Unique.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 11044268
+    },
+    "aut_order": {
+      "description": "|Aut L|, exact. It exceeds 2^53 for one lattice (BW32), so read it as an arbitrary-precision integer. 2 exactly when Aut L = {+-1}; then label_v2, small_group_id and generators are absent.",
+      "type": "integer",
+      "minimum": 2,
+      "multipleOf": 2
+    },
+    "two_rank": {
+      "description": "2-rank of Aut L: the largest r such that Aut L has a subgroup isomorphic to (C2)^r. 1 exactly when -1 is the only involution.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32
+    },
+    "element_types": {
+      "description": "Which of three kinds of elements Aut L contains, in this order: odd-prime (an element of odd prime order), involution (an involution other than +-1), square-minus-1 (an element g with g^2 = -1). Empty for Aut L = {+-1}.",
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 3,
+      "items": {
+        "enum": [
+          "odd-prime",
+          "involution",
+          "square-minus-1"
+        ]
+      }
+    },
+    "k_max": {
+      "description": "Largest k with a_k > 0.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32
+    },
+    "a": {
+      "description": "Frame distribution [a_1, ..., a_{k_max}]: a_k is the number of classes of L/2L that contain exactly k pairs +-v of vectors of norm 8. The Siegel theta coefficients F_j = sum_k C(k, j) a_k (paper, Section 4) are computed from it and are not a field.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "fingerprint": {
+      "description": "First 32 hexadecimal digits of the SHA-256 of a canonical text of (a_2, ..., a_{k_max}).",
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "source": {
+      "description": "The first of database-v2, walk, cleanup, frame-13, frame-12 (in this order) that found L; the Gram matrix of this row is taken from its output. See data/README.md, Source.",
+      "enum": [
+        "frame-13",
+        "frame-12",
+        "walk",
+        "cleanup",
+        "database-v2"
+      ]
+    },
+    "names": {
+      "description": "Names of L that are used without a reference, such as BW32; empty if none. Designations in one paper (C5 in [KN93], no. 80 in [Hen13]) are in literature.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^\"{}\\\\]*$"
+      }
+    },
+    "literature": {
+      "description": "Where L occurs in the literature: one entry per source and object, '<source>: <object as named there>', for example 'KN93: lattice S1'. The keys of the sources are those of literature/sources.csv; empty if L occurs in none of them.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9]+: .+$"
+      }
+    },
+    "gram_lower": {
+      "description": "Lower triangle of an LLL-reduced Gram matrix G, row by row: G[1,1], G[2,1], G[2,2], G[3,1], ..., G[32,32].",
+      "type": "array",
+      "minItems": 528,
+      "maxItems": 528,
+      "items": {
+        "type": "integer"
+      }
+    },
+    "label_v2": {
+      "description": "Label 32.<|Aut L|>.<i> of the earlier database, version 2.",
+      "type": "string",
+      "pattern": "^32\\.[1-9][0-9]*\\.[1-9][0-9]*$"
+    },
+    "small_group_id": {
+      "description": "[order, number] of Aut L in the Small Groups Library of GAP. Absent if not identified there.",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "group_name": {
+      "description": "A name of the isomorphism type of Aut L (GAP's StructureDescription, or the description recorded in the earlier database). A name, not a proof of isomorphism; absent where none was computed.",
+      "type": "string",
+      "minLength": 1
+    },
+    "generators": {
+      "description": "Generators of Aut L in the basis of gram_lower: 32 x 32 integer matrices g, as lists of rows, acting on columns, g^T G g = G.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "minItems": 32,
+        "maxItems": 32,
+        "items": {
+          "type": "array",
+          "minItems": 32,
+          "maxItems": 32,
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "aut_order": {
+        "const": 2
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "two_rank": {
+        "const": 1
+      },
+      "element_types": {
+        "maxItems": 0
+      },
+      "label_v2": false,
+      "small_group_id": false,
+      "group_name": false,
+      "generators": false
+    },
+    "required": [
+      "two_rank"
+    ]
+  },
+  "else": {
+    "required": [
+      "label_v2",
+      "generators"
+    ],
+    "properties": {
+      "source": {
+        "const": "database-v2"
+      },
+      "element_types": {
+        "minItems": 1
+      }
+    }
+  }
+}

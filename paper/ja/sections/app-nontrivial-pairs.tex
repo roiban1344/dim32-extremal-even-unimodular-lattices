@@ -1,0 +1,224 @@
+% source-sha256: 255b7b4efcebf344943211d889215f8c1d9af0bc271e5a28c496bb15e8a514d2
+% 付録 B の前半（第1論文から、書き直し）の日本語直訳。
+\subsection{格子と自己同型の組の完全な一覧}\label{p1:sec:4}\label{p1:s4}
+
+対合と奇素数位数について成分と貼り合わせを列挙し（\S\S\ref{p1:sec:4.1}--\ref{p1:sec:4.2}）、Gauss の組を列挙する（\S\ref{p1:sec:4.3}）。各候補が有効で、挙げた類が互いに異なり、その重みが正しければ、完全性は全数の還元または正の項からなる厳密な質量の恒等式から従う。その後、\S\ref{p1:sec:6} で基礎となる整数格子を同定する。
+
+\subsubsection{素数位数の組と対合}\label{p1:sec:4.1}
+\paragraph{素数位数の貼り合わせ}\label{p1:sec:4.1.1}
+
+$h$, $F$, $Z$, $G_Z$, $\overline{G}_F$, $\overline{G}_Z$ は \S\ref{sec:gluing} のとおりとし、$G_{F} = \operatorname{Aut} F$ とおく。$p = 2$ のときは $K = Z = L^{- h}$ と書く。格子 $L$ は、
+
+\[
+L = L_{\varphi} = \{ x + y:x \in F^{\#},y \in Z^{\#},\varphi(x + F) = y + Z \}
+\]
+
+という、射影から誘導され $q_{Z} \circ \varphi = - q_{F}$ を満たす同型 $\varphi:F^{\#}/F \rightarrow Z^{\#}/Z$ に沿った貼り合わせである。
+
+\begin{proposition}\label{p1:Proposition:4.1}
+$F$ と $( Z,h|_{Z} )$ を等長を除いて固定する。$q_{Z} \circ \varphi = - q_{F}$ となる同型 $\varphi$ の集合を $\operatorname{Iso}( q_{F}, - q_{Z} )$ とする。
+
+\begin{enumerate}[label=(\roman*)]
+\item すべての $\varphi \in \operatorname{Iso}( q_{F}, - q_{Z} )$ に対し、$L_{\varphi}$ は偶ユニモジュラー格子であり、$\operatorname{id}_{F} \perp h|_{Z}$ は、固定格子が $F$ である $L_{\varphi}$ の位数 $p$ の自己同型 $h_{\varphi}$ に拡張される。
+\item $\varphi \mapsto ( L_{\varphi},h_{\varphi} )$ は、両側剰余類
+\[
+{\overline{G}}_{Z}\backslash\operatorname{Iso}( q_{F}, - q_{Z} )/{\overline{G}}_{F}
+\]
+と、これらの $F$ と $( Z,h|_{Z} )$ を持つ組 $(L,h)$ の同型類との間の全単射を誘導する。ここで $L$ は32次元のすべての偶ユニモジュラー格子を動く。
+\item 固定群 $\operatorname{Stab}(\varphi) = \{ (u,v) \in G_{F} \times G_{Z}:\overline{v}\varphi{\overline{u}}^{- 1} = \varphi \}$ は $C( h_{\varphi} )$ に同型である。
+\item したがって
+
+\end{enumerate}
+
+\begin{equation}\label{p1:eq:4.1}
+\sum_{\lbrack\varphi\rbrack}\frac{1}{|\operatorname{Stab}(\varphi)|} = \frac{|\operatorname{Iso}( q_{F}, - q_{Z} )|}{|G_{F}||G_{Z}|}.
+\end{equation}
+
+\end{proposition}
+
+\begin{proof}
+(i) $\varphi$ は判別形式の反等長写像なので、$L_{\varphi}$ は偶ユニモジュラーである \cite[Prop. 1.4.1, 1.6.1]{Nik79}。元 $h|_{Z}$ は $Z^{\#}/Z$ に自明に作用する。$p = 2$ のときは $Z^{\#}/Z$ が2-初等だから、奇数の $p$ のときは $(1 - h)Z^{\#} \subset Z$ だからである \cite[proof of Lemma 4.2]{Neb13b}。よって $\operatorname{id}_{F} \perp h|_{Z}$ は $L_{\varphi}$ を保つ。(ii) と (iii)：$h_{\varphi}$, $h_{\varphi'}$ と可換な等長写像 $L_{\varphi} \rightarrow L_{\varphi'}$ は $F$ を $F$ に、$Z$ を $Z$ に移すので、$\overline{v}\varphi{\overline{u}}^{- 1} = \varphi'$ となる組 $(u,v) \in G_{F} \times G_{Z}$ であり、逆も成り立つ。$\varphi = \varphi'$ とすれば (iii) を得る。(iv) は、$\operatorname{Iso}( q_{F}, - q_{Z} )$ への $G_{F} \times G_{Z}$ の作用についての軌道・固定群の公式である。
+\end{proof}
+
+$\operatorname{Iso}( q_{F}, - q_{Z} )$ が空でないとき $|\operatorname{Iso}( q_{F}, - q_{Z} )| = |O( q_{F} )|$ である。一覧を完全にするのは恒等式 \eqref{p1:eq:4.1} である。右辺は $|O( q_{F} )|$, $|G_{F}|$, $|G_{Z}|$ だけから計算され、左辺のすべての項は正なので、左辺が右辺に等しい両側剰余類の一覧はすべての両側剰余類を含む。$L \in \mathcal{L}$ であるすべての組 $(L,h)$ は最小値4以上の成分 $F$ と $Z$ から生じる。そこで、関係する種に属する最小値4以上のすべての成分を列挙し、成分の各組についてすべての両側剰余類を列挙し、\eqref{p1:eq:4.1} によって一覧の完全性を証明し、それから $L_{\varphi}$ がノルム2のベクトルを持たない両側剰余類を残す。成分の各一覧の完全性は、付録~\ref{p1:sec:B} で証明する。対合については、問題のすべての格子に到達することが証明できる列挙により（型 $(8,24)$ では恒等式 \eqref{p1:eq:B.1} と定理~\ref{p1:Theorem:B.3} を合わせて）、奇素数位数の元については、種またはそのルートを持たない部分の質量との厳密な等式による。
+
+\begin{example}[階数16の貼り合わせ]
+この例は、命題~\ref{p1:Proposition:4.1} と恒等式 \eqref{p1:eq:4.1} を、最も小さいなじみ深い場合に示すものである。$L = E_{8} \perp E_{8}$ とし、$\sigma$ は2つの直和因子を入れ替える、すなわち $(x,y)\sigma = (y,x)$ とする。このとき $F = L^{\sigma} = \{ (x,x) \}$ と $K = L^{- \sigma} = \{ (x, - x) \}$（$x \in E_{8}$）はともに $\sqrt{2}E_{8}$ に等長である。それらの双対は $F^{\#} = \{ (x,x)/2 \}$ と $K^{\#} = \{ (x, - x)/2 \}$ なので、$D(F) \cong D(K) \cong E_{8}/2E_{8}$ である。貼り合わせ $\varphi$ は $(x,x)/2 + F$ を $(x, - x)/2 + K$ へ送り、$(x,x)/2 + (x, - x)/2 = (x,0)$ なので、$L_{\varphi}$ は再び $E_{8} \perp E_{8}$ である。
+
+これら2つの成分の貼り合わせはほかに存在しない。命題~\ref{p1:Proposition:4.1} の議論は任意の階数で成り立ち、\eqref{p1:eq:4.1} の右辺は $|O( q_{F} )|/|\operatorname{Aut} F|^{2}$ である。ここで $|\operatorname{Aut} F| = |W( E_{8} )| = 696729600$、$|O( q_{F} )| = |\text{GO}_{8}^{+}(2)| = |W( E_{8} )|/2$ である（補題~\ref{p1:Lemma:2.1} の後の例）。よって右辺は $1/( 2|W( E_{8} )| )$ である。左辺では、$C(\sigma)$ は $w \in W( E_{8} )$ である組 $(w,w)$ と、それらと $\sigma$ との積からなるので、$|C(\sigma)| = 2|W( E_{8} )|$ である。この1つの項がすでに右辺に等しく、すべての項は正である。よって、階数16の偶ユニモジュラー格子で、固定格子とその補空間がともに $\sqrt{2}E_{8}$ である対合を持つものは $E_{8} \perp E_{8}$ である。例えば $D_{16}^{+}$ はそのような対合を持たない。同じ仕組み、すなわち $W( E_{8} ) \rightarrow O( q_{F} )$ が全射であることが、型 $(8,24)$ の各格子 $K$ に対してちょうど1つの両側剰余類を与える（\S\ref{p1:sec:4.1.3}）。
+\end{example}
+
+\paragraph{向き}\label{p1:sec:4.1.2}
+
+対合 $\sigma$ と $- \sigma$ は同じ整数格子を与える。$F \nsim K$ ならば、逆の貼り合わせは成分を入れ替えた一覧に属するので、2つの向きの一方で十分である。$F \cong K$ ならば、逆をとる操作は同じ一覧の中で $\lbrack\varphi\rbrack$ を $\left\lbrack \varphi^{- 1} \right\rbrack$ へ送る。これらの類が一致するのは、ちょうど $\sigma$ が $- \sigma$ と共役であるときである。\S\ref{p1:sec:6.1} ではこの関係を使って対合の項目を定義する。この同定には、元の割り当てを数える必要はない。
+
+\paragraph{5つの型}\label{p1:sec:4.1.3}
+
+$\sigma \neq \pm 1$ を $L \in \mathcal{L}$ の型 $(d,32 - d)$, $d \leq 16$ の対合とする（\S\ref{p1:sec:4.1.2}）。成分 $F = L^{\sigma}$ と $K = L^{- \sigma}$ は偶、2-初等（$2F^{\#} \subset F$）で、最小値は4以上であり、その判別形式は互いに反等長である。よって同じ不変量 $s$（$F^{\#}/F \cong {\mathbb{F}}_{2}^{s}$）と $\delta$（$q_{F}(x) = (x,x)\operatorname{mod}2{\mathbb{Z}}$ が整数値をとるなら $\delta = 0$、そうでなければ $\delta = 1$）を持つ。付録~\ref{p1:sec:B.2} に、現れる階数のこのような格子をすべて挙げる（表~\ref{p1:tab:B2}）。$d \leq 15$ では $F$ はちょうど1つあり、$U$ をユニモジュラーとして $\sqrt{2}U$ の形である。表~\ref{p1:tab:5} に各型の成分を示す。
+
+\textbf{極値性。} 命題~\ref{p1:Proposition:3.2} の証明により、$F$ は、$U$ がユニモジュラーで $\min U \geq 2$ である $\sqrt{2}U$ を含む。よって $F^{\#} \subset U/\sqrt{2}$ であり、$F^{\#}$ の零でないベクトルはすべてノルム1以上を持つ。$K$ についても同様である。$L_{\varphi}$ の $F \perp K$ に入らないベクトルは $x \in F^{\#} \smallsetminus F$、$y \in K^{\#} \smallsetminus K$ による $x + y$ であり、それがノルム2を持てば $(x,x) = (y,y) = 1$ である。$F \perp K$ のベクトルのノルムは0または4以上である。よって\emph{$L_{\varphi}$ が極値的であるのは、$a$ と $\varphi(a)$ の両方がノルム1のベクトルを含むような類 $a \in F^{\#}/F$ がないとき、かつそのときに限る。} これは $\varphi$ の両側剰余類だけで決まり、$F^{\#}/F$ と $K^{\#}/K$ のノルム1の類の一覧から判定される。
+
+\textbf{貼り合わせ。} 成分の各組 $(F,K)$ について、命題~\ref{p1:Proposition:4.1}(ii) の両側剰余類を列挙した。それには ${\overline{G}}_{K} \times {\overline{G}}_{F}$ のもとでの $\varphi$ の標準形を計算し（\S\ref{p1:sec:7.2}）、$F^{\#}/F$ の $q_{F}(v) \equiv 1$ となる元による鏡映 $x \mapsto x + 2b(x,v)v$ と $\varphi$ を合成すること、およびランダムウォークによって新しい類を生成した。ランダムウォークの中には、既知の固定群の与えられた元を保つものも含まれる \calcref{C4}。
+
+類がどのように見つかったかは問題にならない。型 $(15,17)$, $(14,18)$, $(12,20)$, $(16,16)$ の成分の83個の組のそれぞれについて、挙げた類にわたる $1/|\operatorname{Stab}(\varphi)|$ の和は、以下で計算する \eqref{p1:eq:4.1} の右辺の値と分数として等しい。ここで、一覧は空でないので $|\operatorname{Iso}( q_{F}, - q_{K} )| = |O( q_{F} )|$ である。$|O( q_{F} )|$ の値は $R( q_{F} )$ として計算した。ここで $R(q) = n(q)R( q|_{H^{\perp}} )$ であり、$n(q)$ は $q(x) = q(y) = 0$ かつ $b(x,y) = 1/2$ となる順序対 $(x,y)$ の個数、$H = \langle x,y\rangle$ はそのような1つの対に対するものである。階数が3以下の群上の形式と、そのような対を持たない形式については、$R(q) = |O(q)|$ を全数で数える。$O(q)$ における $(x,y)$ の固定群は、$H^{\perp}$ への制限によって $O( q|_{H^{\perp}} )$ に同型であり、その軌道は高々 $n(q)$ 個の元を持つ。よって $|O(q)| \leq n(q)|O( q|_{H^{\perp}} )|$ であり、群の階数についての帰納法により、$O(q)$ がこれらの対に推移的に作用するかどうかによらず $R(q) \geq |O(q)|$ である。1つの種の格子は等長な判別形式を持つので \cite[Cor. 1.9.4]{Nik79}、これは各種について1回計算した。挙げた類は互いに異なるので、その和は \eqref{p1:eq:4.1} の真の右辺以下であり、真の右辺は $R( q_{F} )$ で計算した右辺以下である。両端が等しいので、一覧は完全であり $R( q_{F} ) = |O( q_{F} )|$ である。$R$ のプログラムとは独立に、記録されたすべての値は補題~\ref{p1:Lemma:2.1}(ii) の閉じた公式に等しい。\S\ref{p1:sec:7.4} の検査は、$F$ の階数とその Gram 行列の不変量 $s$, $\delta$ からこの公式を再計算する。よって \eqref{p1:eq:4.1} の右辺は真の値である。\emph{要するに}、$R(q)$ は $q(x) = q(y) = 0$ かつ $b(x,y) = 1/2$ となる対 $(x,y)$ を数え、その直交補空間について再帰する。これは $|O(q)|$ の、したがって \eqref{p1:eq:4.1} の右辺の上界を与え、一方、挙げた類にわたる和は真の右辺の下界である。両者が一致すれば、一覧と値の両方が保証される。補題~\ref{p1:Lemma:2.1}(ii) の閉じた公式はその値を独立に確認する。類の個数と極値的な類の個数は表~\ref{p1:tab:5} と \ref{p1:tab:6} にある。
+
+\textbf{型 $(15,17)$。} $F = \sqrt{2}A_{15}^{+}$ である。ここで $A_{15}^{+}$ は、ノルム1のベクトルを持たない階数15のユニモジュラー格子であり \cite[Table 16.7]{SPLAG}、$K$ は $s = 15$、$\delta = 1$、最小値4以上の階数17のただ1つの格子である。類は $82\,086$ 個あり、そのうち $20\,502$ 個が極値的である。型 $(17,15)$ には独自の一覧は要らない。\S\ref{p1:sec:4.1.2} により、その組 $(L, - \sigma)$ はこの一覧の類の逆の貼り合わせ $\left\lbrack \varphi^{- 1} \right\rbrack$ であり、表~\ref{p1:tab:5} は両方の向きについて $M$ を数えている。
+
+\textbf{型 $(14,18)$。} $F = \sqrt{2}( E_{7}^{2} )^{+}$ であり、$K$ は $s = 14$、$\delta = 1$ の階数18の5個の格子のどれかである。類は $54\,649$ 個あり、そのうち $16\,590$ 個が極値的である。
+
+\textbf{型 $(12,20)$。} $F = \sqrt{2}D_{12}^{+}$ であり、$K$ は $s = 12$、$\delta = 1$、最小値4以上の階数20の66個の格子のどれかである \calcref{C5}。類は $27\,434$ 個あり、そのうち $13\,798$ 個が極値的である。
+
+\textbf{型 $(16,16)$。} 階数16の成分は10個ある。$s \in \{ 8,10,12,14 \}$ である $(s,\delta)$ のうち $(8,1)$ を除くそれぞれに1個ずつと、$s = 16$ のもの3個、すなわち $\sqrt{2}E_{8}^{2}$ と $\sqrt{2}D_{16}^{+}$（$\delta = 0$）、$\sqrt{2}( D_{8}^{2} )^{+}$（$\delta = 1$）である。$(s,\delta)$ が等しい成分から、表~\ref{p1:tab:6} の11個の組が得られる。そのうち10個では $F \cong K$ であり、$(L,\sigma)$ と $(L, - \sigma)$ はともに一覧にある（\S\ref{p1:sec:4.1.2}）。組 $( \sqrt{2}E_{8}^{2},\sqrt{2}D_{16}^{+} )$ については、両方の向きの質量はこの一覧を2回数える。$s = 16$, $\delta = 1$ の組だけで、極値的な組だけを残す前に $222\,208$ 個の類を持つ。
+
+\textbf{型 $(8,24)$。} ここでは貼り合わせは自明であり、作業は $K$ の一覧にある。可能な $F$ は $\sqrt{2}E_{8}$ だけであり（付録~\ref{p1:sec:B.2}）、$\operatorname{Aut} F = W( E_{8} )$、$q_{F}$ は $E_{8}/2E_{8}$ 上の二次形式 $x \mapsto (x,x)/2\operatorname{mod}2$ である。$W( E_{8} ) \rightarrow O( q_{F} ) = \text{ GO}_{8}^{+}(2)$ が全射で核が $\{ \pm 1 \}$ であることはよく知られている。命題~\ref{p1:Proposition:4.1} により、${\overline{G}}_{F} = O( q_{F} )$ は $\operatorname{Iso}( q_{F}, - q_{K} )$ に単純推移的に作用するので、各 $K$ に対して両側剰余類はちょうど1つある。またすべての $v \in \operatorname{Aut} K$ に対し、$(u,v) \in \operatorname{Stab}(\varphi)$ となる $u \in W( E_{8} )$ がちょうど2つあるので、$|C(\sigma)| = 2|\operatorname{Aut} K|$ である。よって型 $(8,24)$ の組 $(L,\sigma)$ は格子 $K$ に対応し、$\sigma$ と $- \sigma$ について数えた $M$ への寄与は $\sum_{K}1/|\operatorname{Aut} K|$ である。命題~\ref{p1:Proposition:B.2} により、$L$ が極値的であるのは $\min K \geq 4$ かつ $\min K^{\#} \geq 2$ のとき、かつそのときに限る。そのような $K$ はちょうど $14\,482$ 個あり（定理~\ref{p1:Theorem:B.3} と \S\ref{p1:sec:B.3}）、
+
+\[
+\sum_{K}\frac{1}{|\operatorname{Aut} K|} = \frac{4770461726538527}{792723456000} \approx 6017.813
+\]
+
+である \calcref{C6}。
+
+{\small
+\begin{longtable}{l>{\raggedright\arraybackslash\hspace{0pt}}p{0.180\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.197\linewidth}rr>{\raggedright\arraybackslash\hspace{0pt}}p{0.123\linewidth}}
+\caption{対合の組：成分、貼り合わせの類、極値的な類、および極値的な類にわたる、両方の向きを含む質量 $M = \sum 1/|\operatorname{Stab}(\varphi)|$。型 $(8,24)$ では極値格子を与える格子 $K$ だけを挙げるので、その類はすべて極値的である。型 $(16,16)$ の成分の詳細は表~\ref{p1:tab:6} にある \calcref{C4,C5,C6,C7}。}\label{p1:tab:5}\\
+\toprule
+\textrm{型} & \textrm{$F$} & \textrm{$K$} & \textrm{類} & \textrm{極値的} & \textrm{$M$（近似）} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{型} & \textrm{$F$} & \textrm{$K$} & \textrm{類} & \textrm{極値的} & \textrm{$M$（近似）} \\
+\midrule
+\endhead
+$(15,17)$ & $\sqrt{2}A_{15}^{+}$；1個、$s = 15$, $\delta = 1$ & 1個の類、$s = 15$, $\delta = 1$ & $82\,086$ & $20\,502$ & $9664.170$ \\
+$(14,18)$ & $\sqrt{2}( E_{7}^{2} )^{+}$；1個、$s = 14$, $\delta = 1$ & 5個の類、$s = 14$, $\delta = 1$ & $54\,649$ & $16\,590$ & $6876.012$ \\
+$(12,20)$ & $\sqrt{2}D_{12}^{+}$；1個、$s = 12$, $\delta = 1$ & 66個の類、$s = 12$, $\delta = 1$ & $27\,434$ & $13\,798$ & $5507.962$ \\
+$(8,24)$ & $\sqrt{2}E_{8}$；1個、$s = 8$, $\delta = 0$ & $14\,482$ 個の格子、$s = 8$ & $14\,482$ & $14\,482$ & $6017.813$ \\
+$(16,16)$ & 10個の類、$8 \leq s \leq 16$ & 同じ & $233\,544$ & $46\,805$ & $9883.635$ \\
+\bottomrule
+\end{longtable}
+}
+
+{\small
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{longtable}{l>{\raggedright\arraybackslash\hspace{0pt}}p{0.11\linewidth}rrrrr}
+\caption{型 $(16,16)$ の成分の11個の組。$F \nsim K$ と記したもの以外の各組では $F \cong K$ であり、$F \nsim K$ の組の $M$ は両方の向きについて数えている。$M$ は極値的な類の厳密な質量である。$F\nsim K$ の組の位数 $|\operatorname{Aut} F|$ は隣の行のものである。「$\#4$」は $|\operatorname{Stab}(\varphi)| = 4$ となる極値的な類の個数である。成分の列のダッシュは、$F$ の種が最小値4以上の格子をちょうど1つ含み、$F \cong K$ がその格子であることを表す。}\label{p1:tab:6}\\
+\toprule
+\textrm{$s$, $\delta$} & \textrm{成分} & \textrm{$|\operatorname{Aut} F|$} & \textrm{類} & \textrm{極値的} & \textrm{$\#4$} & \textrm{$M$} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{$s$, $\delta$} & \textrm{成分} & \textrm{$|\operatorname{Aut} F|$} & \textrm{類} & \textrm{極値的} & \textrm{$\#4$} & \textrm{$M$} \\
+\midrule
+\endhead
+8, 0 & — & $89\,181\,388\,800$ & 2 & 2 & 0 & $\tfrac{1}{22830435532800}$ \\
+10, 0 & — & $21\,139\,292\,160$ & 9 & 4 & 0 & $\tfrac{255}{3758096384}$ \\
+10, 1 & — & $743\,178\,240$ & 4 & 4 & 0 & $\tfrac{1}{6193152}$ \\
+12, 0 & — & $195\,689\,447\,424$ & 122 & 33 & 0 & $\tfrac{7139633}{7247757312}$ \\
+12, 1 & — & $754\,974\,720$ & 72 & 33 & 0 & $\tfrac{16750411}{251658240}$ \\
+14, 0 & — & $53\,271\,016\,243\,200$ & 1461 & 135 & 0 & $\tfrac{151662361}{469762048}$ \\
+14, 1 & — & $32\,614\,907\,904$ & 6108 & 1702 & 667 & $\tfrac{11480973667}{50331648}$ \\
+16, 0 & $\sqrt{2}E_{8}^{2}$, $\sqrt{2}E_{8}^{2}$ & $970\,864\,271\,032\,320\,000$ & 1337 & 81 & 0 & $\tfrac{5800534177}{13212057600}$ \\
+16, 0 & $\sqrt{2}E_{8}^{2}$, $\sqrt{2}D_{16}^{+}$ ($F \nsim K$) & --- & 1080 & 51 & 0 & $2 \cdot \tfrac{3198263}{5160960}$ \\
+16, 0 & $\sqrt{2}D_{16}^{+}$, $\sqrt{2}D_{16}^{+}$ & $685\,597\,979\,049\,984\,000$ & 1141 & 74 & 0 & $\tfrac{925264055}{1056964608}$ \\
+16, 1 & $\sqrt{2}( D_{8}^{2} )^{+}$, $\sqrt{2}( D_{8}^{2} )^{+}$ & $53\,271\,016\,243\,200$ & $222\,208$ & $44\,686$ & $34\,940$ & $\tfrac{8502033728743}{880803840}$ \\
+\bottomrule
+\end{longtable}
+}
+
+\subsubsection{奇素数位数の元}\label{p1:sec:4.2}
+$h$ が奇素数位数 $p$、型 $p - (z,f) - s$ を持つとして、\S\ref{p1:sec:3.3} と \S\ref{p1:sec:4.1.1} の記法を使う。
+
+\begin{lemma}\label{p1:Lemma:4.2}
+$\min Z \geq 4$ ならば $\min Z^{\#} \geq 2(p - 1)/p$ である。
+\end{lemma}
+
+\begin{proof}
+$0 \neq y \in Z^{\#}$、$\beta = (y,y)$ とする。$1 \leq i < p$ に対し $( 1 - h^{i} )y \in Z$ は零でないので \cite[proof of Lemma 4.2]{Neb13b}、そのノルムは4以上である。$\sum_{i = 0}^{p - 1}yh^{i} = 0$ なので $\sum_{i = 1}^{p - 1}( y,yh^{i} ) = - \beta$ であり、$4(p - 1) \leq \sum_{i = 1}^{p - 1}( y - yh^{i},y - yh^{i} ) = 2(p - 1)\beta + 2\beta = 2p\beta$ である。
+\end{proof}
+
+\begin{lemma}\label{p1:Lemma:4.3}
+$\min F \geq 4$ かつ $\min Z \geq 4$ とする。このとき $L_{\varphi}$ がノルム2のベクトルを持つのは、ノルム $2/p$ のベクトルを含む $a \in F^{\#}/F$ と、ノルム $2 - 2/p$ のベクトルを含む $b \in Z^{\#}/Z$ で、$\varphi(a) = b$ となるものがあるとき、かつそのときに限る。
+\end{lemma}
+
+\begin{proof}
+ノルム2のベクトルは、$x \in F^{\#}$, $y \in Z^{\#}$, $(x,x) + (y,y) = 2$ となる $x + y$ である。最小値についての仮定により、どちらも0でない。$F^{\#}/F$ の指数は $p$ なので $px \in F$ であり、よって $p(x,x) = (px,x) \in {\mathbb{Z}}$ かつ $p^{2}(x,x) = (px,px) \in 2{\mathbb{Z}}$ である。$p$ は奇数なので $p(x,x)$ は偶数であり $(x,x) \in (2/p){\mathbb{Z}}$、また補題~\ref{p1:Lemma:4.2} により $(y,y) \geq 2 - 2/p$ である。よって $(x,x) = 2/p$ かつ $(y,y) = 2 - 2/p$ である。逆に、$x \in a$ がノルム $2/p$ を、$y \in b$ がノルム $2 - 2/p$ を持てば、$x + y \in L_{\varphi}$ はノルム2を持つ。
+\end{proof}
+
+特に、$F^{\#}$ がノルム $2/p$ のベクトルを持たないか、$Z^{\#}$ がノルム $2 - 2/p$ のベクトルを持たなければ、すべての貼り合わせは極値的である。
+
+\begin{lemma}\label{p1:Lemma:4.4}
+$\varpi = 1 - \zeta_{p}$ とする。$Z$ 上に、${\mathbb{Z}}\left\lbrack \zeta_{p} \right\rbrack$ 上の Hermite 形式 $\widetilde{H}$ で、トレース $( \cdot , \cdot )$ を持つものをスケール変換した形式であって、次を満たすものがある。$Z^{\ast} ≔ \{ x:\widetilde{H}(x,Z) \subset {\mathbb{Z}}\left\lbrack \zeta_{p} \right\rbrack \}$ は $\varpi Z^{\#}$ に等しく、$Z^{\ast} \subset Z \subset \varpi^{- 1}Z^{\ast}$ であり、$Z/Z^{\ast}$ は ${\mathbb{F}}_{p}$ 上の非退化交代形式を持つ。よって $z - s$ は偶数であり、極大等方部分空間に対応する $Z^{\ast} \subset U \subset Z$ となる格子 $U$ は $\widetilde{H}$ についてユニモジュラーで、階数は $z$、$Z$ における指数は $p^{(z - s)/2}$ である。
+\end{lemma}
+
+\begin{proof}
+${\mathbb{K}} = {\mathbb{Q}}(\zeta_{p})$ とし、$\mathcal{O} = {\mathbb{Z}}\left\lbrack \zeta_{p} \right\rbrack$ とする。その上に $h$ は $\zeta_{p}$ として作用する。${\mathbb{K}}^{+}$ をその実部分体とする。${\mathbb{K}}/{\mathbb{Q}}$ の共役差積は $\mathfrak{D} = \varpi^{p - 2}\mathcal{O}$ であり、$\zeta_{p} \equiv 1\:( \operatorname{mod}\varpi )$ なので、複素共役は $\mathcal{O}/\varpi = {\mathbb{F}}_{p}$ に自明に作用する。$H$ を $(x,y) = \operatorname{Tr}_{{\mathbb{K}}/{\mathbb{Q}}}H(x,y)$ となる Hermite 形式とする。したがって $Z^{\#} = \{ x:H(x,Z) \subset \mathfrak{D}^{- 1} \}$ である。$\nu = \varpi\overline{\varpi}$ とおく。これは $\nu\mathcal{O} = \varpi^{2}\mathcal{O}$ となる ${\mathbb{K}}^{+}$ の総正な元である。$\beta = \nu^{(p - 3)/2}$ とおくと $\beta\mathcal{O} = \varpi^{p - 3}\mathcal{O}$ である。$\widetilde{H} = \beta H$ とおくと、$\beta$ は実なので、これも Hermite である。このとき $\widetilde{H}(x,Z) \subset \mathcal{O}$ であるのは $H(x,Z) \subset \varpi\mathfrak{D}^{- 1}$ のとき、かつそのときに限るので、$Z^{\ast} = \varpi Z^{\#}$ である。$\varpi$ は $1 - h$ として作用し $(1 - h)Z^{\#} \subset Z$ なので \cite[proof of Lemma 4.2]{Neb13b}、$Z^{\ast} \subset Z$ である。また $H(Z,Z) \subset \mathfrak{D}^{- 1}$ は $\widetilde{H}(Z,Z) \subset \varpi^{- 1}\mathcal{O}$ を与えるので $\varpi Z \subset Z^{\ast}$ である。指数は $\left\lbrack Z:Z^{\ast} \right\rbrack = \left\lbrack Z^{\#}:\varpi Z^{\#} \right\rbrack/\left\lbrack Z^{\#}:Z \right\rbrack = p^{z - s}$ である。
+
+$Z/Z^{\ast}$ 上で $a(x,y) = \varpi\widetilde{H}(x,y)\operatorname{mod}\varpi \in {\mathbb{F}}_{p}$ とおく。これは $\widetilde{H}(Z^{\ast},Z) \subset \mathcal{O}$ と $\widetilde{H}(Z,Z^{\ast}) = \overline{\widetilde{H}(Z^{\ast},Z)} \subset \mathcal{O}$ により矛盾なく定義され、$\varpi\widetilde{H}(x,Z) \subset \varpi\mathcal{O}$ は $x \in Z^{\ast}$ を意味するので非退化である。$\overline{\varpi} = - \zeta_{p}^{- 1}\varpi \equiv - \varpi\:( \operatorname{mod}\varpi^{2} )$ なので $a(y,x) = - a(x,y)$ である。最後に $\widetilde{H}(x,x) \in {\mathbb{K}}^{+} \cap \varpi^{- 1}\mathcal{O}$ であり、$\varpi$ は ${\mathbb{K}}/{\mathbb{K}}^{+}$ で分岐するので ${\mathbb{K}}^{+}$ の元の $\varpi$ 進付値は偶数である。よって $\widetilde{H}(x,x) \in \mathcal{O}$ かつ $a(x,x) = 0$ である。したがって $a$ は非退化交代形式であり、$z - s$ は偶数である。
+
+$\widetilde{H}$ についての $Z^{\ast}$ の双対は $Z$ である（$\widetilde{H}(x,\varpi Z^{\#}) \subset \mathcal{O}$ であるのは $H( x,Z^{\#} ) \subset \mathfrak{D}^{- 1}$ のとき、かつそのときに限るからである）。よって $Z^{\ast} \subset U \subset Z$ に対し、$\widetilde{H}$-双対 $U^{\ast}$ は $U^{\ast} \subset Z$ を満たし、$U^{\ast}/Z^{\ast}$ は $a$ についての $U/Z^{\ast}$ の直交空間である。$U/Z^{\ast}$ が極大等方ならば、それは自身の直交空間に等しいので、$U^{\ast} = U$ である。
+\end{proof}
+
+\textbf{ユニモジュラー部分格子のルート。} $U$ を補題~\ref{p1:Lemma:4.4} のとおりとし、補題~\ref{p1:Lemma:4.4} の形式 $\widetilde{H}$ を備えるものとする。$x \in U$ がルートならば、$\mathcal{O}x$ は $U$ の直交因子で、$h$ が Coxeter 元として作用するルート格子 $A_{p - 1}$ に等長である。実際、ルート $xh^{i}$ は $\mathcal{O}x$ を張り、これは階数 $p - 1$ のルート格子で、固定ベクトルのない位数 $p$ の自己同型 $h$ を持つ。$h$ は $p$ 個の成分を置換することはできないので、$x$ を含む成分を保ち、したがってその成分は $\mathcal{O}x$ 全体である。位数 $p$ の自己同型を持つ階数 $p - 1$ の既約ルート格子は $A_{p - 1}$ だけであり、その上でこのような自己同型はすべて共役である（それらは $W( A_{p - 1} ) \times \{ \pm 1 \}$ における $p$-巡回置換である）。$(a,b) = \operatorname{Tr}_{{\mathbb{K}}/{\mathbb{Q}}}( a\overline{b} )/p$ を備えた $A_{p - 1} = \varpi\mathcal{O}$ に対し、補題~\ref{p1:Lemma:4.4} の形式は $\widetilde{H}(a,b) = ( \varpi\overline{\varpi} )^{(p - 3)/2}a\overline{b}/p$ なので、$\widetilde{H}(\varpi,\varpi) = ( \varpi\overline{\varpi} )^{(p - 1)/2}/p$ は単数である。よって $\widetilde{H}(x,x)$ は単数であり、$U$ はユニモジュラーなので $\mathcal{O}x$ は直和因子として分かれる。$U$ のルート $y$ は、$a \in \mathcal{O}x$、$b \perp \mathcal{O}x$ による $y = a + b$ であり、$(a,a) + (b,b) = 2$ で両項は $2{\mathbb{Z}}$ に属するので、$y \in \mathcal{O}x$ または $y \perp x$ である。よって
+
+\begin{equation}\label{p1:eq:4.2}
+U = A_{p - 1}^{k} \perp U',\quad|U(U)| = (2p)^{k}k!|U(U')|,
+\end{equation}
+
+であり、$U'$ はルートを持たず、$U$ で決まる。\eqref{p1:eq:4.2} を種にわたって足し合わせると、その質量は、より小さい階数の、ルートを持たない格子の質量で表される。命題~\ref{p1:Proposition:3.3}（理由~(iii)）と以下で使うルートを持たない格子の質量は、このようにして得られる（付録~\ref{p1:sec:D}）。
+
+\textbf{成分。} 型 $p - (z,f) - s$ の $h$ に対し、$F$ は階数 $f$、行列式 $p^{s}$ の偶 $p$-初等的格子であり、$Z$ は $h$ が $\zeta_{p}$ として作用する階数 $z$ の Hermite $\mathcal{O}$-格子である。どちらも最小値は4以上である。奇数の $p$ に対し、$F$ の種は $(f,s)$ で決まる。種は階数、符号数、判別形式で決まり \cite[Cor. 1.9.4]{Nik79}、${\mathbb{F}}_{p}^{s}$ 上の判別形式は \cite[Ch. 15, Thm 13(a)]{SPLAG} の存在条件によって定まるからである。また $Z$ の種は $(z,s)$ で決まる（命題~\ref{p1:Proposition:D.1}）。付録~\ref{p1:sec:B.4} では成分を列挙し、その一覧の完全性を証明する（表~\ref{p1:tab:B4}）。格子 $F$ については、Kneser 近傍によるその種の分類により、$\sum 1/|\operatorname{Aut} F|$ が種の質量に達したときに完了とし、2つの種については種のルートを持たない格子の質量による。格子 $Z$ については、そのユニモジュラー部分格子 $U$ を通じて行い、$U$ の一覧はルートを持たない Hermite 格子の質量によって完全である。そこから補題~\ref{p1:Lemma:4.4} によって $Z \supset U$ を $s$ について1段階ずつ求め、各段階で質量の恒等式を使う。
+
+\textbf{貼り合わせ。} 各組 $(F,Z)$ について、命題~\ref{p1:Proposition:4.1}(ii) の両側剰余類を、GAP で $O( q_{F} )$ における両側剰余類として計算した。この群の位数 $|O( q_{F} )|$ は補題~\ref{p1:Lemma:2.1}(i) で与えられ（記録された位数はそれと一致する、\S\ref{p1:sec:7.4}）、群は ${\mathbb{F}}_{p}^{s}$ 上の置換群として実現した。GAP が終了しなかったときは標準形によって計算した \calcref{C8,C9}。すべての場合に、恒等式 \eqref{p1:eq:4.1} は分数の等式として成り立つ。極値性は補題~\ref{p1:Lemma:4.3} で判定する。$F^{\#}$ がノルム $2/p$ のベクトルを持たないか、$Z^{\#}$ がノルム $2 - 2/p$ のベクトルを持たなければ、すべての貼り合わせは極値的である。これは $F \neq 0$ である16個の型のうち8個で成り立つ。
+
+\textbf{位数3。} 10個の型は $6617$ 個の極値的な組を持ち、そのうち $5383$ 個は $|C(h)| = 6$ である。最大の型である $3 - (12,8) - 8$ では、$F = \sqrt{3}E_{8}$ で ${\overline{G}}_{F} = W( E_{8} )$ であり、$Z$ は51個の類を動き、両側剰余類は $\text{GO}_{8}^{+}(3)$ における $W( E_{8} )$ の $56\,862$ 個の剰余類への $U(Z)$ の作用の軌道である。組は $15\,423$ 個あり、そのうち $5872$ 個が極値的である。$3 - (6,20) - 6$ では、$Z$ は Eisenstein 構造を備えた Coxeter–Todd 格子 $K_{12}$ であり、${\overline{G}}_{Z}$ は $O( q_{Z} ) \cong \text{ GO}_{6}^{-}(3)$ において指数2を持つので、各 $F$ は1個または2個の両側剰余類を与える。GAP によれば、$F^{\#}$ がノルム $2/3$ のベクトルを持たない22個の格子 $F$ のうちちょうど1つで2個が現れ、これは23個の極値的な組を与える。双対がノルム $2/3$ のベクトルを含む残りの2個の格子 $F$ では、どの貼り合わせも極値的でない。そのようなベクトルを含む類 $a \in F^{\#}/F$ は $q_{F}(a) = 2/3$ を持つので、すべての $\varphi$ に対し $q_{Z}( \varphi(a) ) = 4/3$ であり、$q = 4/3$ である $K_{12}^{\#}/K_{12}$ のすべての類はノルム $4/3$ のベクトルを含むので、補題~\ref{p1:Lemma:4.3} が適用される。実際、1つの類に属するノルム $4/3$ の異なる2つのベクトルの差は $K_{12}$ の零でないベクトルであり、そのノルムは4以上なので、それらの内積は $- 2/3$ 以下である。そのような $k$ 個の和のノルムは $4k/3 - 2k(k - 1)/3$ 以下なので、1つの類は高々3個しか含まない。よって $K_{12}^{\#}$ のノルム $4/3$ の $756$ 個のベクトルは少なくとも $252$ 個の類に現れ、それらはすべて $q = 4/3$ である。一方、Milgram の公式により（$|K_{12}^{\#}/K_{12}| = 3^{6}$、符号数12）、$q = 4/3$ である類はちょうど $252$ 個である \calcref{C10}。$3 - (16,0) - 0$ では $F = 0$ であり、$L = Z$ は ${\mathbb{Z}}\left\lbrack \zeta_{3} \right\rbrack$ 上の階数16のルートを持たない Hermite 格子である。そのような格子はちょうど11個ある \cite[Thm 1, Table 4, Rem. 3(a)]{Hen13}。我々は \cite{Hen13} の Gram 行列を使わずに、近傍法と符号からそのような格子を11個構成し、$C(h) = U(Z)$ を自ら計算し、位数 $|U(Z)|$ が \cite[Table 4]{Hen13} と一致すること、および $\sum 1/|U(Z)|$ が種のルートを持たない格子の質量に等しいことを確認した（付録~\ref{p1:sec:D}）。
+
+\textbf{位数 5, 7, 17, 31。} 9個の型は $218$ 個の極値的な組を持つ。$5 - (7,4) - 3$ では $F = \sqrt{5}A_{4}^{\#}$ であり、ノルム $2/5$ のベクトルを含む $F^{\#}/F$ の類はちょうど $q_{F} = 2/5$ の類である。よって、$\varphi$ によらず、$L_{\varphi}$ が極値的であるのは $Z^{\#}$ がノルム $8/5$ のベクトルを持たないとき、かつそのときに限る。23個の格子 $Z$ のうち13個がこれを満たし、$\operatorname{Aut} F \rightarrow O( q_{F} )$ は全射なので、それぞれが $C(h) \cong \operatorname{U}(Z)$ である組を1つ与える。$5 - (6,8) - 6$ では、$F_{1} = \sqrt{5}A_{4}^{\#}$ として $F = F_{1} \perp F_{1}$ であり、$\varphi$ の類は $D(Z) = V_{1} \perp V_{2}$ となる部分空間の非順序対 $\{ V_{1},V_{2} \}$ に対応する。4個の格子 $Z$ にわたって、条件を満たす対の $U(Z)$-軌道を数えると、155個の組が得られる。$5 - (8,0) - 0$ では $F = 0$ で $L = Z$ である。9個の類は ${\mathbb{Z}}\left\lbrack \zeta_{5} \right\rbrack$-構造を保つ $\varpi$-近傍によって見つけた。$1/|U(Z)|$ の和が種のルートを持たない格子の質量に等しいので、一覧は完全である（付録~\ref{p1:sec:D}）。$17 - (2,0) - 0$ では、$L = Z$ は階数2の Hermite ${\mathbb{Z}}\left\lbrack \zeta_{17} \right\rbrack$-格子である。その種は7個の Hermite 格子からなり、そのうち6個が極値的なトレース形式を持ち、この6個は等長を除いてちょうど4個の格子を与える \cite[Satz 3.6.9 and its proof]{Jur15}。これとは独立に、位数17の元の個数を $|\operatorname{Aut} L|$ で割ったものの、この4個の格子にわたる和は、種のルートを持たない格子の質量 $1/12$ に等しい \calcref{C9}。組は6個ある。$31 - (1,2) - 1$ では、$F$ は $\operatorname{Aut} F = \{ \pm 1 \} = O( q_{F} )$ を持つ二元形式 $\begin{pmatrix}
+4 & 1 \\
+1 & 8
+\end{pmatrix}$ であり、$Z$ はその種の $A_{30}$ 以外の階数1の格子を動く。階数1のすべての格子は位数62のユニタリ群 $\langle - \zeta_{31}\rangle$ を持ち、種の質量は $9/62$ なので（\S\ref{p1:sec:D.1}）、種は9個の類を持つ（相対類数 $h^{- ( {\mathbb{Q}}(\zeta_{31}) )} = 9$ \cite[p. 1226]{Sch98}）。よってルートを持たない8個の重みの合計は $4/31$ である（付録~\ref{p1:sec:D}）。貼り合わせは一意であり、これは $|C(h)| = 62$ である8個の組を与える。
+
+\begin{example}[型 $3 - (9,14) - 7$ についての恒等式 \eqref{p1:eq:4.1}]
+これは恒等式 \eqref{p1:eq:4.1} を手計算で追える場合である。表~\ref{p1:tab:B4} により、$F$ の種 $(14,7)$ と $Z$ の種 $(9,7)$ はそれぞれ最小値4以上の格子をちょうど1つ含むので、成分の組は1つである。それに対し $|\operatorname{Aut} F| = 8491392 = 2^{7}3^{6} \cdot 7 \cdot 13$、$|U(Z)| = 22674816 = 2^{7}3^{11}$ である。$F^{\#}/F \cong {\mathbb{F}}_{3}^{7}$ 上の、表~\ref{p1:tab:3} の形式 $Q$ は奇数次元7の非退化形式である。よって補題~\ref{p1:Lemma:2.1}(i) により $|O( q_{F} )| = |\text{GO}_{7}(3)| = 2 \cdot 3^{9}( 3^{2} - 1 )( 3^{4} - 1 )( 3^{6} - 1 ) = 18341406720$ である。したがって \eqref{p1:eq:4.1} の右辺は
+
+\[
+\frac{18341406720}{8491392 \cdot 22674816} = \frac{5}{52488}.
+\]
+
+である。計算した一覧は $|\operatorname{Stab}(\varphi)| = 11664$ と $104\,976$ を持つ2つの両側剰余類からなり、
+
+\[
+\frac{1}{11664} + \frac{1}{104976} = \frac{10}{104976} = \frac{5}{52488}.
+\]
+
+である。よって左辺はすでに右辺に等しい。すべての項は正なので、2つをどのような方法で見つけたとしても、第3の両側剰余類はない。どちらの貼り合わせも極値的である \calcref{C8}。2つの格子は \lbl{32.23328.12.9.1} と \lbl{32.839808.12.81.1} であり、$|\operatorname{Aut} L| = 2^{5}3^{6}$ と $2^{7}3^{8}$ を持つ。定理~\ref{p2:Theorem:6.1} がそれらを記述する。
+\end{example}
+
+\subsubsection{Gauss の組と、ルートを持たない格子の質量}\label{p1:sec:4.3}
+$\mathcal{O} = {\mathbb{Z}}\lbrack i\rbrack$ とする。\S\ref{p1:sec:2.4} により、$g^{2} = - 1$ となる組 $(L,g)$ は、トレース形式 $\operatorname{Tr} H$ が偶ユニモジュラーである Hermite 形式 $H$ を備えた、階数 $r = 16$ の $\mathcal{O}$-格子 $L$ と同じものである。組の等長写像は Hermite 格子の $\mathcal{O}$-線形な等長写像なので、$C(g) = \operatorname{U}(L,H)$、すなわちユニタリ群である。$L$ が極値的であるのは、ちょうど $(L,H)$ が\emph{ルート}、すなわち $\operatorname{Tr} H(x,x) = 2$ となるベクトルを持たないときである。よって
+
+\[
+M_{2} = \sum_{(L,H)}\frac{1}{|U(L,H)|},
+\]
+
+であり、和は、偶ユニモジュラーなトレース形式を持つ、階数 $r$ のルートを持たない Hermite $\mathcal{O}$-格子の同型類にわたる。これが\emph{ルートを持たない格子の質量}である。
+
+\begin{theorem}\label{p1:Theorem:4.5}
+$M_{2} = 4128748922231417/120324096000$ である。
+\end{theorem}
+
+証明は付録~\ref{p1:sec:C} にある。それは $\mathbb{Z}$-格子についての King の方法 \cite{Kin03} に従う。ルートを持たない格子の質量は、ルート格子 $T$ の埋め込みの質量 $A_{r}(T)$ の有限な交代和 \eqref{p1:eq:C.2} であり、係数は ${\mathbb{Z}}\lbrack i\rbrack$ 上のルート格子とそのルート部分格子の分類から来る。各 $A_{r}(T)$ は Siegel 型の公式 \eqref{p1:eq:C.3} によって局所密度の積として与えられる。分岐する素数2での局所密度は、$L/2L$ 上の数え上げに帰着する（命題~\ref{p1:Proposition:C.7}、定理~\ref{p1:Theorem:C.8}）。計算は厳密な有理数計算である \calcref{C11}。その実装は表~\ref{p1:tab:10} の仮定に含まれる。
+
+\begin{proposition}\label{p1:Proposition:4.6}
+一覧 \calcref{C12} は、階数16のルートを持たない $76\,742$ 個の Hermite ${\mathbb{Z}}\lbrack i\rbrack$-格子からなり、そのどの2つも、互いに等長でなく、複素共役でもない。複素共役と等長でない格子に対し $f = 2$、そうでないとき $f = 1$ とすると、一覧にわたる $f/|U|$ の和は定理~\ref{p1:Theorem:4.5} の値に等しい。よって一覧は、等長と複素共役を除いて、階数16のルートを持たない Hermite ${\mathbb{Z}}\lbrack i\rbrack$-格子をすべて含む。
+\end{proposition}
+
+$g^{2} = - 1$ となる組 $(L,g)$ とその組 $(L, - g)$ は、Hermite 格子 $(L,H)$ とその複素共役なので（\S\ref{p1:sec:2.4}）、等長と複素共役を除いた格子にわたって $M_{2} = \sum f/|U|$ である。これらが \S\ref{p1:sec:6.1} の位数4の Hermite の項目である。
+
+\emph{証明の方針。} 一覧を作った探索は、その完全性を証明しない。完全性は補題~\ref{p1:Lemma:7.1} から従い、それには3つの事実が要る。一覧の類が互いに異なること、各重み $f/|U|$ が正しいこと、そして重みの合計が、定理~\ref{p1:Theorem:4.5} が一覧とは独立に計算する $M_{2}$ になることである。欠けている類があれば正の重みが加わるので、欠けているものはない。証明ではこの3つの事実をこの順に確認する。
+
+\textbf{証明。} 格子は、\S\ref{p1:sec:4.1} と \S\ref{p1:sec:4.2} の一覧と奇素数位数の元または自明でない対合を持つ格子の集合に現れた格子の、位数4の Hermite の項目から、また種の中の近傍によるランダムウォークから集めた \calcref{C12}。2つの格子を別のものとしたのは、標準形、または組 $(L, \pm g)$ の不変量 $D$ が異なるときだけである。どちらも等長と複素共役で不変である（\S\ref{p1:sec:7.2}）。これで最初の主張が証明される。重み $f/|U|$ は3つの方法で得た。標準形の自己同型群によるもの、符号を除いて $g$ と可換な等長写像のバックトラック探索によるもの（それらの群 $N_{\pm}$ を返し、$f/|U| = 2/|N_{\pm}|$ である）、bliss で計算した $\operatorname{Aut} L$ によるものである。すべての格子は、少なくとも1つの方法による重みを持つ。$11\,421$ 個の格子には2つの方法を適用し（$11\,144$ 個には bliss と探索、$277$ 個には bliss と標準形）、それらは一致する。残りのうち $62\,449$ 個の重みは標準形だけによる。そこでは、互いに異なる色を持つ、標準的に選ばれた Gauss の直線の集合が $L$ を生成する。各直線は $U$ で保たれ、連結性と \S\ref{p1:sec:7.2} の位相の正規化の議論により $\operatorname{U}  = \{ \pm 1, \pm i \}$ となる。最終的な一覧の離散的な類については、正規化した2つの Gram 行列のハッシュが異なり、これは複素共役への等長写像がないことを示す。$2547$ 個の重みはバックトラック探索だけにより、$325$ 個は bliss だけによる \calcref{C12}。重みの和は定理~\ref{p1:Theorem:4.5} の値と分数として等しい \calcref{C12}。定理~\ref{p1:Theorem:4.5} は付録~\ref{p1:sec:C} で証明されるので、補題~\ref{p1:Lemma:7.1} により一覧は完全である。
+
+この一覧は、質量公式とは独立に、Gauss 格子のルートを持たない格子の質量の下界を与える。等号は、いま証明した有効性・相異性・群の重みの条件のもとで、完全性を確立する。
+

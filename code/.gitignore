@@ -1,0 +1,17 @@
+# build outputs (descent-driver/build.sh, halfwalk/build.sh) and the example's work folder
+descent-driver/fptop66
+descent-driver/glueorb
+descent-driver/orb12
+descent-driver/leafb
+descent-driver/fp2all
+descent-driver/fp32v2
+descent-driver/fp32v3
+descent-driver/fpwalsh*
+descent-driver/fpjoint*
+descent-driver/shelldual
+descent-driver/walshcheck.py
+fano-all/f11
+*.so
+__pycache__/
+local/
+examples/class2/work/

@@ -1,0 +1,32 @@
+% source-sha256: 62313899d0b7b77465bdcc970b77b9ebcb982869d3212bc0e45efde3b26544cf
+% Appendix (Lean).  Lean formalization (plan line L).  Every formalized statement carries a footnote made by \lean{name}{note}.
+\section{Statements formalized in Lean}\label{app:lean}
+
+The Lean code is in the directory \texttt{lean/} of the repository \cite{Code} and of the data \cite{Data}; it uses Lean~4 (v4.38.0-rc2) and Mathlib (commit \texttt{3b556f8}). It formalizes the logical part of the proof of Theorem~\ref{thm:classification}, the part that does not depend on computation: lattices are given by integral Gram matrices, and the computed values (the Gram matrices of $X$, the orders $|\Aut L|$, King's mass) enter as hypotheses. Table~\ref{tab:lean} lists the statements, in the namespace \texttt{Extremal32}. All of them are proved, without \texttt{sorry} and without \texttt{native\_decide}; the only axioms used are the three standard ones of Lean, \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\hspace{0pt}}p{0.26\textwidth}>{\raggedright\hspace{0pt}}p{0.28\textwidth}>{\raggedright\hspace{0pt}}p{0.19\textwidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.16\textwidth}@{}}
+\caption{Statements of this paper formalized in Lean.}\label{tab:lean}\\
+\toprule
+statement & Lean name & file & status \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+statement & Lean name & file & status \\
+\midrule
+\endhead
+Lemma~\ref{lem:mass}, abstract form: a subset of a finite set with the same sum of positive weights is the whole set & \texttt{list\_\allowbreak{}complete\_\allowbreak{}of\_\allowbreak{}mass}, \texttt{eq\_\allowbreak{}of\_\allowbreak{}sum\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}pos} & \texttt{Mass\allowbreak{}Completeness} & proved \\
+Lemma~\ref{lem:mass} for the classes of extremal lattices & \texttt{complete\_\allowbreak{}of\_\allowbreak{}mass} & \texttt{Completeness} & proved \\
+The same with the fingerprint, or any function of the frame distribution, as the invariant; its invariance is proved, not assumed & \texttt{complete\_\allowbreak{}of\_\allowbreak{}mass\_\allowbreak{}of\_\allowbreak{}frameDist} & \texttt{Completeness} & proved \\
+Lemma~\ref{lem:same-coset}, for an even bilinear form of minimum $4$ & \texttt{norm8\_\allowbreak{}same\_\allowbreak{}coset\_\allowbreak{}orth} & \texttt{FrameCoset} & proved \\
+Lemma~\ref{lem:same-coset} for a Gram matrix, and $k(c)\le32$ & \texttt{norm8\_\allowbreak{}same\_\allowbreak{}coset\_\allowbreak{}orth\_\allowbreak{}gram}, \texttt{frameSize\_\allowbreak{}le} & \texttt{FrameCoset} & proved \\
+Lemma~\ref{lem:fp-invariant}: the frame distribution is an isometry invariant & \texttt{frameDist\_\allowbreak{}of\_\allowbreak{}isometric} & \texttt{Fingerprint} & proved \\
+the orbit sum $\sum1/|\mathrm{Stab}|$ of Proposition~\ref{prop:frame-glue}(iii) & \texttt{sum\_\allowbreak{}orbits\_\allowbreak{}inv\_\allowbreak{}card\_\allowbreak{}stabilizer}, \texttt{orbit\_\allowbreak{}reps\_\allowbreak{}complete} & \texttt{OrbitSum} & proved \\
+\S\ref{p1:sec:2.1} and the proof of Lemma~\ref{lem:Fj}: for an even unimodular lattice of dimension $32$, extremal is the same as having no vector of norm~$2$; if the theta series is a modular form of weight $16$ for $\mathrm{SL}_2(\mathbb{Z})$, an extremal lattice has $146\,880$ vectors of norm~$4$ & \texttt{extremal\_\allowbreak{}iff\_\allowbreak{}rootless}, \texttt{kissing\_\allowbreak{}number} & \texttt{Theta} & proved; modularity of the theta series assumed \\
+the conditions of \ref{F1} decide extremality: a symmetric integer matrix with even diagonal and an $LDL^{\mathsf T}$ certificate with $d_i>0$ and $\prod d_i=1$, with no non-zero vector of norm at most $2$ (found by Fincke--Pohst enumeration), is the Gram matrix of an extremal lattice & \texttt{check\_\allowbreak{}sound}, \texttt{check\_\allowbreak{}correct} & \texttt{Checker} & proved; run on a sample of $1\,000$ entries (\ref{K-lean}) \\
+\bottomrule
+\end{longtable}
+}
+
+The definitions (\texttt{IsExtremal32}, \texttt{Isometric}, \texttt{Aut}, \texttt{frameSize}, \texttt{frameDist}, \texttt{mass}, \texttt{kingMass}) are in \texttt{Defs}; a definition that does not say what it should cannot be caught by a proof, so they are the part of the formalization to be read.

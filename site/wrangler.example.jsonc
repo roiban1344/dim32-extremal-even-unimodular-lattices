@@ -1,0 +1,8 @@
+{
+  // Copy to wrangler.jsonc and fill in the bucket. Without a "routes" entry the site is on the workers.dev address.
+  "name": "lattices-32",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "r2_buckets": [{"binding": "DB", "bucket_name": "BUCKET"}],
+  "vars": {"BASE": "/extremal32", "VERSION": "local", "PAGES": "pages/", "DATA": "data/"}
+}

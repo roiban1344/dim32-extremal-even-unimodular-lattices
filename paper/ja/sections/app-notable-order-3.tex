@@ -1,0 +1,93 @@
+% source-sha256: efc37e73c9794ca9762d05dd26064fe5a8f32efdebd8935d58de507bbebc79b3
+% 付録の本文の日本語直訳。
+\subsection{型 $3 - (9,14) - 7$ の元}\label{p2:sec:6}\label{p2:s6}
+
+型 $3 - (9,14) - 7$（\S\ref{p1:sec:3.3} の記法）の位数3の元は、階数14、行列式 $3^{7}$ の固定格子を持つ。ちょうど2個の極値格子がそのような元を持つこと、それらが3-近傍であること、そして大きいほうの格子では $Z( O_{3}(G) )$ の元の型が不変二次形式から読み取れることを示す。
+
+\begin{theorem}\label{p2:Theorem:6.1}
+32次元の極値偶ユニモジュラー格子のうち、型 $3 - (9,14) - 7$ の位数3の自己同型を持つものはちょうど2個ある。$F^{\ast}(\operatorname{Aut} L) = 2 \times 3_{-}^{1 + 4}$ と $\operatorname{Aut} L/F^{\ast} \cong \operatorname{GL}(2,3)$ を持つ \lbl{32.23328.12.9.1} と、$|\operatorname{Aut} L| = 2^{7}3^{8}$ で $O_{3}(G)$ が位数 $3^{3 + 4}$ の特殊群である \lbl{32.839808.12.81.1} である。それらは互いに3-近傍である。
+\end{theorem}
+
+\emph{証明の方針。} 証明は、成分の1つの組に対する恒等式 \eqref{p1:eq:4.1} である。2つの種のそれぞれは最小値4以上の格子をちょうど1つ含むので、組 $(F,Z)$ は1つであり、\eqref{p1:eq:4.1} の右辺は $|O( q_{F} )|$, $|\operatorname{Aut} F|$, $|U(Z)|$ から計算される。そのような元を持つことが知られている2個の格子は2つの項を寄与し、その和はすでに右辺になる。すべての項は正なので、他の両側剰余類はない。次に、3-近傍の関係を判別群の鏡映によって示す。
+
+\begin{proof}
+$L$ を32次元の極値偶ユニモジュラー格子とし、$h \in \operatorname{Aut} L$ を型 $3 - (9,14) - 7$ の元とする。\S\ref{p1:sec:4.1.1} と同様に $F = L^{h}$ とおき、$\omega$ が $h$ として作用する ${\mathbb{Z}}\lbrack\omega\rbrack$ 上の Hermite 格子を $Z = F^{\perp} \cap L$ とおく。$G_{F} = \operatorname{Aut} F$ とし、$\operatorname{Aut} Z$ における $h|_{Z}$ の中心化群を $G_{Z} = \operatorname{U}(Z)$ とする。このとき $F$ は、$F^{\#}/F \cong {\mathbb{F}}_{3}^{7}$ である階数14の偶3-初等的格子の種 $(14,7)$ に属し、$Z$ は Hermite 格子の種 $(9,7)$ に属し、どちらも最小値は4以上である。付録~\ref{p1:sec:B.4} の表~\ref{p1:tab:B4} により、この2つの種のそれぞれは、最小値4以上の類をちょうど1つ持つ。よって成分の組 $(F,Z)$ はちょうど1つであり、命題~\ref{p1:Proposition:4.1}(ii) により、$L'$ を32次元の偶ユニモジュラー格子として、これらの成分を持つ組 $(L',h)$ の同型類は、両側剰余類 ${\overline{G}}_{Z}\backslash\operatorname{Iso}( q_{F}, - q_{Z} )/{\overline{G}}_{F}$ に対応する。これらの成分に対し $|\operatorname{Aut} F| = 8\,491\,392 = 2^{7}3^{6}7 \cdot 13$ であり \calcref{A5}、$|U(Z)| = 22\,674\,816 = 2^{7}3^{11}$ である。後者は \calcref{C8} で計算され、その証明書 \texttt{odd-prime-masses.json} に記録されている（\S\ref{p1:sec:7.4}）。それは $|\operatorname{Aut} Z| = 45\,349\,632$ の半分である \calcref{A5}。
+
+\emph{\eqref{p1:eq:4.1} の右辺。} $Q(a) \in {\mathbb{F}}_{3}$ として $q_{F}(a) = 2Q(a)/3$ と書く（表~\ref{p1:tab:3}）。このとき $Q$ は $F^{\#}/F \cong {\mathbb{F}}_{3}^{7}$ 上の二次形式であり、その極形式は $3b_{F}\operatorname{mod}3$ である。判別双線形形式 $b_{F}$ が非退化なので、これは非退化である。よって $O( q_{F} ) = O(Q)$ は直交群全体 $\text{GO}_{7}(3)$ である。奇数の $q$ に対し、${\mathbb{F}}_{q}^{2m + 1}$ 上の非退化二次形式の直交群全体の位数は $2q^{m^{2}}\prod_{i = 1}^{m}( q^{2i} - 1 )$ である。そのような形式の2つの同型類は非平方のスカラー倍だけ異なり、同じ直交群を持つ。$q = 3$, $m = 3$ とすると
+
+\[
+|O( q_{F} )| = 2 \cdot 3^{9}( 3^{2} - 1 )( 3^{4} - 1 )( 3^{6} - 1 ) = 2 \cdot 19\,683 \cdot 8 \cdot 80 \cdot 728 = 18341406720.
+\]
+
+である。以下の格子が存在するので集合 $\operatorname{Iso}( q_{F}, - q_{Z} )$ は空でない。よって $|\operatorname{Iso}( q_{F}, - q_{Z} )| = |O( q_{F} )|$ であり、\eqref{p1:eq:4.1} の右辺は
+
+\[
+\frac{18341406720}{8491392 \cdot 22674816} = \frac{5}{52488}.
+\]
+
+である。\emph{2つの組がそれを尽くす。} \lbl{32.23328.12.9.1} では $O_{3}(G)$ の中心の位数は3である。その生成元 $h$ は型 $3 - (9,14) - 7$ であり、その類は $\{ h,h^{- 1}\}$、また $|C(h)| = 11\,664$ である。\lbl{32.839808.12.81.1} では $Z( O_{3}(G) )$ の8個の等方的な元（命題~\ref{p2:Proposition:6.2}）がこの型である。それらは1つの共役類をなし、それは $h$ とともに $h^{- 1}$ を含み、$|C(h)| = 104\,976$ である（表~\ref{p2:tab:8a}）。命題~\ref{p1:Proposition:4.1}(iii) により、各組 $(L,h)$ は \eqref{p1:eq:4.1} の左辺に $1/|C(h)|$ を寄与し、2個の格子の $|\operatorname{Aut} L|$ は異なるので、2つの組は等長でない。
+
+\[
+\frac{1}{11664} + \frac{1}{104976} = \frac{10}{104976} = \frac{5}{52488},
+\]
+
+なので、この2つの項の和がすでに右辺に等しい。左辺のすべての項は正なので、両側剰余類はちょうど2つであり、成分 $F$ と $Z$ を持つすべての組は上の2つの組のどちらかに等長である。特に両側剰余類は両方とも極値的である。この型の自己同型を持つすべての極値格子はこれらの成分を持つので、この2個の格子のどちらかであり、2個は互いに異なる。
+
+\calcref{C8} の証明書は、この組を項ごとに挙げている。$|O( q_{F} )| = 18\,341\,406\,720$、$|\operatorname{Aut} F| = 8\,491\,392$、$|U(Z)| = 22\,674\,816$、$|\operatorname{Stab}(\varphi)| = 11\,664$ と $104\,976$ を持つ2つの両側剰余類（どちらも極値的）、および極値的なものの質量 $5/52\,488$ である。これらは上の値と一致する。そのうち議論が使うのは $|U(Z)|$ だけである。
+
+\emph{3-近傍。} 2個の格子は、2つの両側剰余類の代表 $\varphi_{0},\varphi_{1}$ に対する $L( \varphi_{0} )$ と $L( \varphi_{1} )$ であり、判別群 $D_{F} \cong {\mathbb{F}}_{3}^{7}$ に沿って貼り合わせたものである。$r$ を、$q(v) \neq 0$ であるベクトル $v$ に関する $D_{F}$ の鏡映とし、したがって $r$ は $v^{\perp}$ を各点で固定するとする。$\varphi' = \varphi_{0} \circ r$ とおく。このとき $L( \varphi_{0} )$ と $L(\varphi')$ はどちらも、$F \oplus Z$ と、位数 $3^{6}$ の $v^{\perp}$ の上の貼り合わせを含むので、その共通部分はそれぞれにおいて指数3を持つ。$\varphi'$ の両側剰余類は ${\overline{G}}_{F} \cap \varphi'^{- 1}{\overline{G}}_{Z}\varphi'$ の位数で決まり、それは $\varphi_{0}$ に対し $1\,296$、$\varphi_{1}$ に対し $11\,664$ である。一般に、$\operatorname{Aut} F$ における $C(h) \cong \operatorname{Stab}(\varphi)$ の像は、$\operatorname{Aut} F \rightarrow O( q_{F} )$ による ${\overline{G}}_{F} \cap \varphi^{- 1}{\overline{G}}_{Z}\varphi$ の逆像である。ここではこの写像は単射なので（\calcref{C8} の証明書は自明な核を記録している）、$1\,296$ と $11\,664$ は、2個の格子に対する $\operatorname{Aut} F$ における $C(h)$ の像の位数でもあり、$8\,491\,392/6\,552$ と $8\,491\,392/728$ である（表~\ref{p2:tab:8a}）。729個の鏡映のうち72個が $\varphi_{0}$ を $\varphi_{1}$ の両側剰余類に移す。例えば、$q(v) = 2$ である $v = (2,1,0,1,0,0,0)$ に関する鏡映である \calcref{A7}。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.800pt,y=-0.800pt,every node/.style={font=\tiny,align=center,inner sep=2pt}]
+\node[draw,minimum height=32.0pt,text width=156.8pt,anchor=north west] (f) at (0.0,0.0) {$F$：種 $(14,7)$ の最小値 $\geq 4$ の唯一の格子 \\ 階数14、 $F^{\#}/F \cong {\mathbb{F}}_{3}^{7}$, $|\operatorname{Aut} F| = 8\,491\,392$};
+\node[draw,minimum height=32.0pt,text width=156.8pt,anchor=north west] (z) at (240.0,0.0) {$Z$：Hermite 格子の種 $(9,7)$ の最小値 $\geq 4$ の唯一の格子 \\ ${\mathbb{Z}}\lbrack\omega\rbrack$ 上の階数9、 $|U(Z)| = 22\,674\,816$};
+\node[draw,minimum height=32.0pt,text width=204.8pt,anchor=north west] (id) at (90.0,62.0) {\eqref{p1:eq:4.1} の右辺： $|O( q_{F} )|/( |\operatorname{Aut} F||U(Z)| ) = 5/52\,488$ \\ $= 1/11\,664 + 1/104\,976$：両側剰余類はちょうど2つ};
+\node[draw,very thick,minimum height=32.0pt,text width=132.8pt,anchor=north west] (l0) at (0.0,124.0) {$L( \varphi_{0} )$ = \lbl{32.23328.12.9.1} \\ $|C(h)| = 11\,664$};
+\node[draw,very thick,minimum height=32.0pt,text width=132.8pt,anchor=north west] (l1) at (270.0,124.0) {$L( \varphi_{0} \circ r ) \cong L( \varphi_{1} )$ \\ = \lbl{32.839808.12.81.1} \\ $|C(h)| = 104\,976$};
+\node[,minimum height=32.0pt,text width=73.6pt,anchor=north west] (nb) at (172.0,124.0) {3-近傍： \\ $D_{F}$ の729個の鏡映 $r$ の \\ うち72個に対する $\varphi_{0} \circ r$};
+\node[draw,minimum height=32.0pt,text width=172.8pt,anchor=north west] (cap) at (110.0,182.0) {$L( \varphi_{0} ) \cap L( \varphi_{0} \circ r )$：それぞれで指数3； \\ $F \oplus Z$ と $v^{\perp}$ の上の貼り合わせを含む};
+\draw[-{Stealth[length=4pt]},black!70] (100.0,40.0) -- (155.0,62.0);
+\draw[-{Stealth[length=4pt]},black!70] (340.0,40.0) -- (285.0,62.0);
+\draw[-{Stealth[length=4pt]},black!70] (142.0,102.0) -- (85.0,124.0);
+\draw[-{Stealth[length=4pt]},black!70] (298.0,102.0) -- (355.0,124.0);
+\draw[-{Stealth[length=4pt]},black!70] (110.0,202.0) -- (85.0,164.0);
+\draw[-{Stealth[length=4pt]},black!70] (330.0,202.0) -- (355.0,164.0);
+\end{tikzpicture}
+\caption{定理~\ref{p2:Theorem:6.1} の図示。2つの成分は一意なので（表~\ref{p1:tab:B4}）、\eqref{p1:eq:4.1} の右辺は1つの数であり、2個の格子がすでにそれを満たす。$q(v) \neq 0$ であるベクトル $v$ に関する判別群 $D_{F}$ の鏡映 $r$ は、$v$ の直線の上でだけ貼り合わせを変えるので、$L( \varphi_{0} )$ と $L( \varphi_{0} \circ r )$ は指数3の部分格子を共有する。729個の鏡映のうち72個に対して $L( \varphi_{0} \circ r ) \cong L( \varphi_{1} )$ である。}\label{p2:fig:2}
+\end{figure}
+
+\begin{proposition}\label{p2:Proposition:6.2}
+$L$ = \lbl{32.839808.12.81.1} に対し、群 $G$ は $\mathcal{Z} = Z( O_{3}(G) ) \cong {\mathbb{F}}_{3}^{3}$ に既約に作用し、スカラー倍を除いて一意な非退化二次形式 $Q_{3}$ を保つ。固定格子が $\sqrt{3}E_{8}$ である6個の元に対して $Q_{3}(w) = 1$ となるようにそれを正規化する。零でない $w \in \mathcal{Z}$ の型は、$Q_{3}(w) = 0$ のとき $3 - (9,14) - 7$（8個の元）、$Q_{3}(w) = 1$ のとき固定格子 $\sqrt{3}E_{8}$ を持つ $3 - (12,8) - 8$（6個）、$Q_{3}(w) = 2$ のとき $3 - (6,20) - 6$（12個）である \calcref{A8}。
+\end{proposition}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.332\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.268\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.295\linewidth}}
+\caption{型 $3 - (9,14) - 7$ の元 $h$ を持つ2個の格子 \calcref{A2,A5}。主組成因子は上から順に挙げ、$\ast$ は分裂しない因子を表す。$F$ は $h$ の固定格子（階数14）、$Z$ は $h^{2} + h + 1 = 0$ となる階数18の部分格子である。}\label{p2:tab:8a}\\
+\toprule
+\textrm{} & \textrm{\lbl{32.23328.12.9.1}} & \textrm{\lbl{32.839808.12.81.1}} \\
+\midrule
+\endfirsthead
+\caption[]{（続き）}\\
+\toprule
+\textrm{} & \textrm{\lbl{32.23328.12.9.1}} & \textrm{\lbl{32.839808.12.81.1}} \\
+\midrule
+\endhead
+$|\operatorname{Aut} L|$ & $23\,328 = 2^{5}3^{6}$ & $839\,808 = 2^{7}3^{8}$ \\
+$F^{\ast}(G)$ & $\langle - 1\rangle \times 3_{-}^{1 + 4}$、指数9 & $\langle - 1\rangle \times 3^{3 + 4}$、指数3 \\
+$G/F^{\ast}$ & $\operatorname{GL}(2,3)$、位数48 & 位数192、 $O_{2} = 2_{+}^{1 + 4}$、商 $S_{3}$ \\
+主組成因子 & $2,\allowbreak 3,\allowbreak 2^{2},\allowbreak 2^{\ast},\allowbreak 2,\allowbreak 3^{2},\allowbreak 3,\allowbreak 3,\allowbreak 3^{\ast}$ & $2,\allowbreak 3,\allowbreak 2^{2},\allowbreak 2^{2},\allowbreak 2^{\ast},\allowbreak 2^{\ast},\allowbreak 3^{4},\allowbreak 3^{3 \ast}$ \\
+共役類の個数 & 140 & 107 \\
+最小ベクトルの上の軌道 & 35個、長さは $108$ から $23\,328$ & 8個： $216,864,1944,3888,$ \\ $17\,496,17496,34992,69984$ \\
+$|C(h)|$ & $11\,664$ & $104\,976$ \\
+$\operatorname{Aut} F$ における $C(h)$ の像の指数 & $6\,552 = 2^{3}3^{2}7 \cdot 13$ & $728 = 2^{3}7 \cdot 13$ \\
+$U(Z)$ における $C(h)$ の像の指数 & $1\,944$ & $216$ \\
+\bottomrule
+\end{longtable}
+}
+
+組 $(F,Z)$ の一意性が要求するとおり、どちらの格子でも $F$ は同じ格子であり、$Z$ は同じ Hermite 格子である。$\mathbb{Z}$-格子としての $Z$ の自己同型群の位数は $45\,349\,632 = 2|U(Z)|$ であり、因子2は半線形な元から来る。$C(h)$ は $Z$ に忠実に作用し、その像は $h$ と可換なので $U(Z)$ に含まれる。$C(h) \rightarrow \operatorname{Aut} F$ の核の位数は9であり、それは $h$ と、$Z$ にだけ作用する位数3のもう1つの元で生成される。$|\operatorname{Aut} F|$ の素因数7と13は $|C(h)|$ を割らない。$\operatorname{Aut} F \times \operatorname{U}(Z)$ における $C(h)$ の像は、貼り合わせを保つ対からなる（命題~\ref{p1:Proposition:4.1}(iii)）。
+
+\lbl{32.839808.12.81.1} の $G/F^{\ast} = 2_{+}^{1 + 4}.S_{3}$ が $( \mathcal{Z},Q_{3} )$ の直交群にどのように移るか、また \lbl{32.23328.12.9.1}, \lbl{32.839808.12.81.1}, \lbl{32.62208.14.702.1} において $O_{3}/\Phi(O_{3}) = 3^{4}$ の上に現れる3つの3群 $3_{-}^{1 + 4}$, $3^{3 + 4}$, $3^{4}$ が互いにどのように関係するかは、未解決のまま残す。
+

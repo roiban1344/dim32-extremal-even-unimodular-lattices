@@ -1,0 +1,79 @@
+% Section 3, first part (from the first preprint, rewritten).
+\subsection{Detecting additional automorphisms}\label{p1:sec:3}\label{p1:s3}
+
+\subsubsection{The three kinds of structure}\label{p1:sec:3.1}
+
+A \emph{pair} $(L,h)$ consists of $L \in \mathcal{L}$ and $h \in \operatorname{Aut} L$. An isometry of pairs $(L,h) \rightarrow (L',h')$ is an isometry $L \rightarrow L'$ that conjugates $h$ to $h'$. For fixed $L$, these classes are exactly the conjugacy classes in $\operatorname{Aut} L$.
+
+\begin{proposition}\label{p1:Proposition:3.1}
+If $\operatorname{Aut} L \neq \{ \pm 1 \}$, then $L$ has an automorphism of odd prime order, an involution other than $\pm 1$, or an automorphism $g$ with $g^{2} = - 1$.
+\end{proposition}
+
+\begin{proof}
+Choose $x \in \operatorname{Aut} L \smallsetminus \{ \pm 1 \}$. If its order has an odd prime divisor $p$, a power of $x$ has order $p$. Otherwise its order is $2^{a}$. For $a = 1$, $x$ is the required involution. For $a \geq 2$, $x^{2^{a - 1}}$ is an involution. If it is not $- 1$, it is the required one; if it is $- 1$, put $g = x^{2^{a - 2}}$.
+\end{proof}
+
+\subsubsection{From pairs of a lattice and an automorphism to the classification}\label{p1:sec:3.2}
+
+Take complete lists of the pairs in Proposition~\ref{p1:Proposition:3.1}, identify their underlying integer lattices, and retain one representative per isometry class. Every lattice of $S$ occurs, and every valid representative belongs to $S$. Thus proving that these representatives are distinct and determining their full group orders proves Theorem~\ref{thm:nontrivial}. \S\ref{sec:pairs-to-lattices} and Appendix~\ref{p1:sec:6} give the group-theoretic reductions that make this identification feasible.
+
+\subsubsection{The types}\label{p1:sec:3.3}
+
+\begin{proposition}\label{p1:Proposition:3.2}
+Let $\sigma \neq \pm 1$ be an involution of $L \in \mathcal{L}$, $F = L^{\sigma} = \{ x \in L:x\sigma = x \}$, $K = L^{- \sigma}$ and $d = \operatorname{rank} F$. Then $F$ and $K$ are even 2-elementary lattices of minimum at least 4 with isomorphic discriminant groups $({\mathbb{Z}}/2)^{s}$, and
+
+\[
+d \in \{ 8,12,14,15,16,17,18,20,24 \}.
+\]
+
+\end{proposition}
+
+\begin{proof}
+$F$ and $K$ are primitive sublattices of $L$ and orthogonal complements of each other, so the projections of the unimodular lattice $L$ to $F \otimes {\mathbb{Q}}$ and $K \otimes {\mathbb{Q}}$ are $F^{\#}$ and $K^{\#}$, and $L/(F \perp K) \cong F^{\#}/F \cong K^{\#}/K$ \cite[§1.5, Prop. 1.6.1]{Nik79}. Since $2x = (x + x\sigma) + (x - x\sigma) \in F \perp K$ for $x \in L$, these groups are 2-elementary. As sublattices of $L$, $F$ and $K$ are even of minimum at least 4.
+
+The form $\psi(x,y) = (x,y)\operatorname{mod}2$ on $F/2F^{\#}$ is well defined and alternating since $F$ is even, and non-degenerate since $\{ x \in F:(x,F) \subset 2{\mathbb{Z}} \} = F \cap 2F^{\#} = 2F^{\#}$. Let $T$ with $2F^{\#} \subset T \subset F$ be the preimage of a maximal isotropic subspace; then $\left\lbrack T:2F^{\#} \right\rbrack = 2^{(d - s)/2}$ and $\det T = 4^{d}2^{- s}2^{- (d - s)} = 2^{d}$. Hence $U = 2^{- 1/2}T$ is an integral unimodular lattice of rank $d$ with $\min U \geq \min F/2 \geq 2$, that is, without vectors of norm 1 (this is \cite[Lemma 4.9]{Neb13b}). The same holds for $K$ with rank $32 - d$. Unimodular lattices without vectors of norm 1 exist in rank $n$ only for $n = 0,8,12$ and $n \geq 14$ \cite[Table 16.7]{SPLAG}. Since $\sigma \neq \pm 1$, $0 < d < 32$, and both $d$ and $32 - d$ must lie in that set.
+\end{proof}
+
+For an element $h$ of odd prime order $p$, let $F = L^{h}$ of rank $f$ and $Z = F^{\perp} \cap L$. Then $Z$ is a module over ${\mathbb{Z}}\left\lbrack \zeta_{p} \right\rbrack$ via $h$, of rank $z$ with $f + (p - 1)z = 32$, and $F^{\#}/F \cong Z^{\#}/Z \cong ({\mathbb{Z}}/p)^{s}$ \cite[Lemma 4.2]{Neb13b}. We call $p - (z,f) - s$ the \emph{type} of $h$ \cite[Def. 4.1]{Neb13b}.
+
+\begin{proposition}\label{p1:Proposition:3.3}
+The type of an element of odd prime order of a lattice in $\mathcal{L}$ is one of the 19 types in Table~\ref{p1:tab:4}.
+\end{proposition}
+
+\begin{proof}
+Let $h$ have type $p - (z,f) - s$. Then $p \leq 31$ and $1 \leq z \leq 32/(p - 1)$, $f = 32 - (p - 1)z$, $0 \leq s \leq \min(z,f)$ ($s \leq f$ since $F^{\#}/F \cong {\mathbb{F}}_{p}^{s}$ is a quotient of $F^{\#}/pF^{\#} \cong {\mathbb{F}}_{p}^{f}$, and $s \leq z$ by Proposition~\ref{p1:Proposition:D.1}), and $z - s$ is even by Lemma~\ref{p1:Lemma:4.4}. There are 93 such quadruples with $p \in \{ 3,5,7,\ldots,31 \}$. Appendix~\ref{p1:sec:B.1} (Table~\ref{p1:tab:B1}) excludes 74 of them, each for one of the following reasons; the remaining 19 are the types of Table~\ref{p1:tab:4}.
+
+\begin{enumerate}[label=(\roman*)]
+\item \emph{No genus} (7 quadruples): there is no genus of even $p$-elementary lattices of rank $f$ (or $(p - 1)z$) and determinant $p^{s}$; for odd $p$ such a genus exists if and only if the rank $n$ is even, $n + s(p - 1) \equiv 0\:( \operatorname{mod}4 )$, and $8~|~n$ when $s \in \{ 0,n \}$. This is \cite[Ch. 15, Thm 13(a) and Table 15.4]{SPLAG} for the genus $\text{II}_{n,0}( p^{\pm s} )$ in the notation there, where the signature is $(n,0)$ and $p^{\pm s}$ is the $p$-part of the discriminant group.
+\item \emph{Density} (59): $F$ or $Z$ has minimum at least 4 and determinant $p^{s}$, so its centre density is at least $p^{- s/2}$, which exceeds the Cohn–Elkies bound on the centre density in its dimension \cite[Table 3]{CE03}; the bounds of that table are proved by exact rational arithmetic \cite[§7]{CE03}. In each of the 59 cases $p^{- s/2}$ exceeds the printed bound by at least $3.7 \times 10^{- 3}$ (a factor of at least $1.034$), far more than the rounding of the table to five decimals \calcref{C2}.
+\item \emph{No rootless unimodular sublattice} (2): $Z$ contains a Hermitian unimodular lattice $U$ of the same rank (Lemma~\ref{p1:Lemma:4.4}), which has no roots since $L$ is extremal; but the mass of rootless Hermitian unimodular lattices of that rank is 0 \calcref{C2}.
+\item \emph{Linear programming} (6): the theta series of $F$ and $Z$ are modular forms for $\Gamma_{0}(p)$ with character, exchanged with those of $\sqrt{p}F^{\#}$ and $\sqrt{p}Z^{\#}$ by the Fricke involution; with the constraints from $\min F,\min Z \geq 4$, Lemma~\ref{p1:Lemma:4.2} and Lemma~\ref{p1:Lemma:4.3}, the exact linear program (over $\mathbb{Q}$) for their coefficients is infeasible; \S\ref{p1:sec:B.1.1} gives a rational certificate of infeasibility for each of the six \calcref{C2,C3}.
+
+\end{enumerate}
+\end{proof}
+
+\begin{remark}\label{rem:lp-crosscheck}
+The proof uses only the linear programs for the six quadruples of reason~(iv). They are also excluded by complete lists of components (proved complete by their masses): for five of them the genus of $F$ contains no lattice of minimum at least 4, and for $3 - (8,16) - 6$, whose certificate in \S\ref{p1:sec:B.1.1} uses only the conditions on $F$ (so that this genus of $F$ has no lattice of minimum at least 4 either), no unimodular sublattice $U$ of rank 8 admits a suitable overlattice $Z$ \calcref{C2}. This is a cross-check and is not used.
+\end{remark}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.156\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.663\linewidth}l}
+\caption{The possible detecting structures. For an involution, $d = \operatorname{rank} L^{\sigma}$; $\sigma$ and $- \sigma$ have types $(d,32 - d)$ and $(32 - d,d)$. For an element of odd prime order, the type is $p - (z,f) - s$ (Table~\ref{p1:tab:2}).}\label{p1:tab:4}\\
+\toprule
+\textrm{kind} & \textrm{types} & \textrm{see} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{kind} & \textrm{types} & \textrm{see} \\
+\midrule
+\endhead
+involution $\neq \pm 1$ & $(8,24)$, $(12,20)$, $(14,18)$, $(15,17)$, $(16,16)$ & \ref{p1:sec:4.1} \\
+order 3 & $3 - (6,20) - 6$, $3 - (8,16) - 8$, $3 - (9,14) - 7$, $3 - (9,14) - 9$, $3 - (10,12) - 6$, $3 - (10,12) - 8$, $3 - (10,12) - 10$, $3 - (12,8) - 8$, $3 - (13,6) - 5$, $3 - (16,0) - 0$ & \ref{p1:sec:4.2} \\
+order 5 & $5 - (4,16) - 4$, $5 - (5,12) - 5$, $5 - (6,8) - 4$, $5 - (6,8) - 6$, $5 - (7,4) - 3$, $5 - (8,0) - 0$ & \ref{p1:sec:4.2} \\
+order 7, 17, 31 & $7 - (4,8) - 4$, $17 - (2,0) - 0$, $31 - (1,2) - 1$ & \ref{p1:sec:4.2} \\
+${\mathbb{Z}}\lbrack i\rbrack$ & rank 16; $g^{2} = - 1$ & \ref{p1:sec:4.3} \\
+\bottomrule
+\end{longtable}
+}
+

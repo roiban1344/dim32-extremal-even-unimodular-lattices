@@ -1,0 +1,110 @@
+% Section 2, first part (from the first preprint, rewritten).
+\section{Preliminaries}\label{p1:sec:2}\label{p1:s2}\label{sec:prelim}
+
+We fix conventions (\S\ref{p1:sec:2.1}), recall masses (\S\ref{p1:sec:2.2}), discriminant forms, $2$-elementary lattices and gluing (\S\ref{p1:sec:2.3}), and Hermitian structures given by automorphisms whose minimal polynomial is cyclotomic (\S\ref{p1:sec:2.4}); \S\ref{sec:frames} defines frames. Everything except \S\ref{sec:frames} is standard, and we give references and the precise forms we use.
+
+\subsection{Lattices and automorphisms}\label{p1:sec:2.1}
+A \emph{lattice} is a free $\mathbb{Z}$-module $L$ of finite rank $n$ with a positive definite symmetric bilinear form $(x,y)$, given by a Gram matrix in a basis; $(x,x)$ is the \emph{norm} of $x$, and $\min L$ the smallest norm of a non-zero vector. The dual is $L^{\#} = \{ y \in L \otimes {\mathbb{Q}}:(y,L) \subset {\mathbb{Z}} \}$. $L$ is \emph{integral} if $L \subset L^{\#}$, \emph{even} if all norms are even, and \emph{unimodular} if $L = L^{\#}$. Even unimodular lattices exist exactly in ranks divisible by 8. As in Section~\ref{sec:intro}, an even unimodular lattice of dimension 32 is extremal if $\min L = 4$, that is, if it has no \emph{roots} (vectors of norm 2); ``rootless'' and ``extremal'' mean the same here. We say \emph{dimension} for the lattices of $\Lext$ and \emph{rank} for their sublattices and for modules over rings of integers.
+
+Two lattices are isometric if a $\mathbb{Z}$-linear bijection preserves the forms; $\Lext$ and $N=|\Lext|$ are as in Section~\ref{sec:intro}. $\operatorname{Aut} L$ is the finite group of isometries of $L$ onto itself; it contains $\pm 1$, and $- 1$ is central. For $h \in \operatorname{Aut} L$, $C(h)$ is its centralizer, $\lbrack h\rbrack$ its conjugacy class, and $L^{h} = \{ x \in L:xh = x \}$ its fixed lattice (we let $\operatorname{Aut} L$ act on the right).
+
+\subsection{Masses}\label{p1:sec:2.2}
+The \emph{mass} of a set of lattices is $\sum 1/|\operatorname{Aut} L|$ over its isometry classes. The mass of all even unimodular lattices of rank $n$ is given by the Smith–Minkowski–Siegel mass formula \cite[Ch. 16]{SPLAG}. King computed the mass of those without roots by inclusion–exclusion over the root systems they may contain \cite{Kin03}; for $n = 32$ it is the mass $m\approx5\,484\,461.65$ of $\Lext$, whose exact value is \eqref{p1:eq:2.1} in Section~\ref{sec:correctness}. Since $|\operatorname{Aut} L|\ge2$ for every $L$, a mass is not a number of lattices: $2m\le N$, with equality only if every group is $\{\pm1\}$.
+
+\subsection{Discriminant forms, 2-elementary lattices, gluing}\label{p1:sec:2.3}
+For an even lattice $M$, the \emph{discriminant group} $D(M) = M^{\#}/M$ carries the \emph{discriminant form} $q_{M}(x + M) = (x,x)\operatorname{mod}2{\mathbb{Z}}$ and the bilinear form $b_{M}(x + M,y + M) = (x,y)\operatorname{mod}{\mathbb{Z}}$, written $b$ when $M$ is clear \cite{Nik79}; $O( q_{M} )$ is its orthogonal group, and $\operatorname{Aut} M \rightarrow O( q_{M} )$ has image $\overline{\operatorname{Aut} M}$. $M$ is \emph{$p$-elementary} if $pM^{\#} \subset M$, so that $D(M) \cong {\mathbb{F}}_{p}^{s}$. For $p = 2$ we put $\delta = 0$ if $q_{M}$ takes values in ${\mathbb{Z}}/2{\mathbb{Z}}$ and $\delta = 1$ otherwise; the even 2-elementary lattices of given rank, $s$ and $\delta$ form one genus when they exist \cite[Thm 3.6.2]{Nik79}. For odd $p$ the genus of even $p$-elementary lattices is determined by the rank and $s$ (\cite[Ch. 15, Thm 13]{SPLAG}; see reason~(i) in the proof of Proposition~\ref{p1:Proposition:3.3}).
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.217\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.461\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.217\linewidth}}
+\caption{Normalizations of forms. $q$ always denotes the discriminant form of an even $\mathbb{Z}$-lattice with values in ${\mathbb{Q}}/2{\mathbb{Z}}$.}\label{p1:tab:3}\\
+\toprule
+\textrm{object} & \textrm{form} & \textrm{where} \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+\textrm{object} & \textrm{form} & \textrm{where} \\
+\midrule
+\endhead
+even $\mathbb{Z}$-lattice $M$ & $q_{M}(x + M) = (x,x)\operatorname{mod}2{\mathbb{Z}}$ on $D(M)$ & \S\ref{p1:sec:2.3} \\
+even $\mathbb{Z}$-lattice $M$ & $b_{M}(x + M,y + M) = (x,y)\operatorname{mod}{\mathbb{Z}}$ on $D(M)$ & \S\ref{p1:sec:2.3} \\
+$p$-elementary $D(M)$, $p$ odd & $Q(a) = (p/2)q_{M}(a) \in {\mathbb{F}}_{p}$, i.e. $Q(a) = j$ when $q_{M}(a) = 2j/p$ & \S\ref{p1:sec:4.2}, \S\ref{p1:sec:B.1.1}, $\beta_{3}$ in \S\ref{p1:sec:D.4} \\
+the same, convention $3q$ & $3q_{M}(a)\operatorname{mod}3 = 2Q(a)$; determinant characters differ by $(2/3)^{\dim} = ( - 1)^{\dim}$ & \S\ref{p1:sec:D.4.6} \\
+2-elementary $D(M)$ & $(\rho,\delta,\operatorname{Br})$: rank, $\delta$ as above, Brown invariant & \S\ref{p1:sec:2.3}, \S\ref{p1:sec:D.4.6} \\
+${\mathbb{Z}}\left\lbrack \zeta_{k} \right\rbrack$-structure (\S\ref{p1:sec:2.4}) & $(x,y) = \operatorname{Tr}_{{\mathbb{K}}/{\mathbb{Q}}}H(x,y)$ & \S\ref{p1:sec:2.4} \\
+Gaussian lattices (Appendix~\ref{p1:sec:C}) & the form written $h$ in Appendix~\ref{p1:sec:C} is $2H$ for the $H$ of \S\ref{p1:sec:2.4}, so $(x,y) = \text{ Re }h(x,y)$; roots $h(x,x) = 2$; $q(x) = h(x,x)\operatorname{mod}2$; $\omega(x,y) = h(x,y)\operatorname{mod}\varpi$ on $L/\varpi L$, $\varpi = 1 + i$ & \S\ref{p1:sec:2.4} ($H' = dH$, $d = 2$), \S\ref{p1:sec:4.3}, Appendix~\ref{p1:sec:C} \\
+${\mathbb{Z}}\left\lbrack \zeta_{p} \right\rbrack$, $p$ odd (\S\ref{p1:sec:4.2}, Appendix~\ref{p1:sec:D}) & $\widetilde{H} = \nu^{(p - 3)/2}H$ with $(x,y) = \operatorname{Tr}_{{\mathbb{K}}/{\mathbb{Q}}}H(x,y)$ and $\nu = \varpi\overline{\varpi}$; $a(x,y) = \varpi\widetilde{H}(x,y)\operatorname{mod}\varpi$ on $Z/Z^{\ast}$; Appendix~\ref{p1:sec:D} writes $h$ for $\widetilde{H}$ & Lemma~\ref{p1:Lemma:4.4}, \S\ref{p1:sec:D.1} \\
+Eisenstein lattices, $p = 3$ (\S\ref{p1:sec:D.4}) & $h = \widetilde{H} = H$, roots $h(x,x) = 1$; $\beta_{3}(x,y) = 3h(x,y)\operatorname{mod}\varpi$ on $D_{3}$; $\beta_{2}(x,y) = 2h(x,y)\operatorname{mod}2\mathcal{O}_{2}$ on $D_{2}$ & \S\ref{p1:sec:D.4.1} \\
+\bottomrule
+\end{longtable}
+}
+
+If $F$ and $Z$ are primitive sublattices of an even unimodular lattice $L$ with $Z = F^{\perp}$, the projections identify $D(F)$ and $D(Z)$ by an isomorphism $\varphi$ with $q_{Z} \circ \varphi = - q_{F}$, and $L = \{ x + y:x \in F^{\#},y \in Z^{\#},\varphi(x + F) = y + Z \}$; conversely every such $\varphi$ defines an even unimodular lattice \cite[§1.5, Prop. 1.6.1]{Nik79}. Even overlattices of an even lattice $M$ correspond to the subgroups of $D(M)$ on which $q_{M}$ vanishes \cite[Prop. 1.4.1]{Nik79}. \S\ref{p1:sec:4.1.1} turns this into a correspondence for pairs $(L,h)$ (Proposition~\ref{p1:Proposition:4.1}).
+
+\begin{lemma}[orders of $O(q)$]\label{p1:Lemma:2.1}
+Let $F$ be an even positive definite lattice of rank $d$ with discriminant form $q$ on $V = D(F)$.
+
+\begin{enumerate}[label=(\roman*)]
+\item If $F$ is $p$-elementary for an odd prime $p$, with $V \cong {\mathbb{F}}_{p}^{s}$, then $O(q)$ is the orthogonal group of the non-degenerate quadratic form $Q$ of Table~\ref{p1:tab:3}, so $|O(q)| = |\text{GO}_{s}(p)|$ for odd $s$ and $|O(q)| = |\text{GO}_{s}^{\varepsilon}(p)|$ for even $s$, where $\varepsilon = \chi(( - 1)^{s/2}\operatorname{disc} Q)$ and $\chi(\operatorname{disc} Q) = e^{2\pi id/8}\varepsilon_{p}^{- s}$; here $\chi$ is the Legendre symbol modulo $p$, and $\varepsilon_{p} = 1$ or $i$ according as $p \equiv 1$ or $3$ modulo 4.
+\item If $F$ is 2-elementary with invariants $s$ and $\delta$, then $|O(q)|$ is $|\text{GO}_{s}^{\varepsilon}(2)|$ if $\delta = 0$, with $\varepsilon = +$ if and only if $d \equiv 0$ (mod 8); $|\text{GO}_{s - 1}^{\varepsilon}(2)|$ if $\delta = 1$ and $s$ is odd, with $\varepsilon = +$ if and only if $d \equiv \pm 1$ (mod 8); $2|\operatorname{Sp}_{s - 2}(2)|$ if $\delta = 1$, $s$ is even and $d \equiv 2$ (mod 4); and $2^{s - 2}|\text{GO}_{s - 2}^{\varepsilon}(2)|$ if $\delta = 1$, $s$ is even and $d \equiv 0$ (mod 4), with $\varepsilon = +$ if and only if $d \equiv 0$ (mod 8).
+
+\end{enumerate}
+Here $\text{GO}$ is the full orthogonal group of a non-degenerate quadratic form and $\operatorname{Sp}$ the symplectic group: $|\text{GO}_{2m}^{\varepsilon}(r)| = 2r^{m(m - 1)}( r^{m} - \varepsilon )\prod_{i = 1}^{m - 1}( r^{2i} - 1 )$, $|\text{GO}_{2m + 1}(r)| = 2r^{m^{2}}\prod_{i = 1}^{m}( r^{2i} - 1 )$ for odd $r$, and $|\operatorname{Sp}_{2m}(r)| = r^{m^{2}}\prod_{i = 1}^{m}( r^{2i} - 1 )$; for $m = 0$, $|\text{GO}_{0}^{\varepsilon}(r)| = |\operatorname{Sp}_{0}(r)| = 1$ (the zero space), and the formula for $\text{GO}_{2m + 1}(r)$ gives $|\text{GO}_{1}(r)| = |\{ \pm 1 \}| = 2$.
+\end{lemma}
+
+\begin{proof}
+Write $\gamma(q) = \sum_{x \in V}e^{\pi iq(x)}$; by Milgram's formula \cite[Appendix~4]{MH73}, $\gamma(q) = |V|^{1/2}e^{2\pi id/8}$. For a non-degenerate quadratic form $P$ of dimension $2m$ over ${\mathbb{F}}_{2}$ of type $\varepsilon$, $\sum_{x}( - 1)^{P(x)} = \varepsilon 2^{m}$; and for a vector $w$, $P(x) + \beta(w,x) = P(x + w) + P(w)$, where $\beta$ is the polar form, so $P + \beta(w, \cdot )$ has the type of $P$ times $( - 1)^{P(w)}$.
+
+\emph{(i).} As $p$ is odd, $q$ and $Q$ determine each other, so $O(q) = O(Q)$. Diagonalizing $Q = \sum_{j}c_{j}x_{j}^{2}$ and using quadratic Gauss sums, $\gamma(q) = \chi(\operatorname{disc} Q)\varepsilon_{p}^{s}p^{s/2}$; compare with Milgram's formula. A form of even dimension $s$ has type $+$ if and only if $( - 1)^{s/2}\operatorname{disc} Q$ is a square.
+
+\emph{(ii).} Here $q$ takes values in $(1/2){\mathbb{Z}}/2{\mathbb{Z}}$, and $\beta = 2b$ is a non-degenerate symmetric bilinear form over ${\mathbb{F}}_{2}$. Since $x \mapsto \beta(x,x)$ is linear, there is a unique $u$ with $\beta(x,x) = \beta(x,u)$ for all $x$; it is fixed by $O(q)$, and $\delta = 0$ if and only if $u = 0$. Put $W = u^{\perp} = \{ x:q(x) \in {\mathbb{Z}}/2{\mathbb{Z}} \}$; on $W$, $Q = q|_{W}$ is an ${\mathbb{F}}_{2}$-valued quadratic form with polar form $\beta$, and the radical of $\beta|_{W}$ is $W \cap \langle u\rangle$.
+
+If $\delta = 0$, then $W = V$, $O(q) = O(Q)$ and $\gamma(q) = \varepsilon 2^{s/2}$.
+
+If $\delta = 1$ and $s$ is odd, then $u \notin W$, since otherwise $W/\langle u\rangle$ would carry a non-degenerate alternating form in the odd dimension $s - 2$. So $V = W \perp \langle u\rangle$ with $q(u) = \pm 1/2$, $Q$ is non-degenerate on $W$, and $O(q) = O(Q)$: isometries fix $u$, and an isometry of $Q$ extended by $u \mapsto u$ preserves $q$. Moreover $\gamma(q) = \varepsilon 2^{(s - 1)/2}( 1 + e^{\pm \pi i/2} )$, which gives $d \equiv \pm 1$ (mod 8) for $\varepsilon = +$ and $d \equiv 4 \pm 1$ (mod 8) for $\varepsilon = -$.
+
+If $\delta = 1$ and $s$ is even, then $u \in W$, since $\beta|_{W}$ is alternating on a space of odd dimension; so $q(u) \in \{ 0,1 \}$, and every $x \notin W$ has $q(x) \in \{ 1/2,3/2 \}$. Restriction gives $\operatorname{res}:O(q) \rightarrow O(Q)$. For $x \notin W$ put $P_{x}(w) = q(x + w) - q(x) = Q(w) + \beta(x,w)$ on $W$. Fix $e \notin W$ and $g \in O(Q)$. The vectors $v$ with $\beta(v,gw) = \beta(e,w)$ for all $w \in W$ are $v_{0}$ and $v_{0} + u$, both outside $W$; the map equal to $g$ on $W$ with $e \mapsto v$ lies in $O(q)$ if and only if $q(v) = q(e)$, and $q( v_{0} + u ) = q( v_{0} ) + q(u) + 1$.
+
+\emph{Case $q(u) = 0$.} Exactly one of $v_{0}$, $v_{0} + u$ has the value $q(e)$, so $\operatorname{res}$ is bijective. $Q$ induces a non-degenerate form $\overline{Q}$ on $W/\langle u\rangle$; $O(Q) \rightarrow O( \overline{Q} )$ is onto, with kernel $\{ w \mapsto w + \lambda(w)u \}$, $\lambda \in ( W/\langle u\rangle )^{\ast}$, of order $2^{s - 2}$. Hence $|O(q)| = 2^{s - 2}|\text{GO}_{s - 2}^{\varepsilon}(2)|$ with $\varepsilon$ the type of $\overline{Q}$. As $P_{e}(u) = 1$, the sum over $e + W$ in $\gamma(q)$ vanishes, so $\gamma(q) = 2\sum_{W/\langle u\rangle}( - 1)^{\overline{Q}} = \varepsilon 2^{s/2}$: $d \equiv 0$ (mod 4), and $\varepsilon = +$ if and only if $d \equiv 0$ (mod 8).
+
+\emph{Case $q(u) = 1$.} $v_{0}$ and $v_{0} + u$ have the same value, so $\ker\operatorname{res} = \{ 1,t \}$ with $t(x) = x + \beta(x,u)u$. For $x \notin W$, $P_{x}(u) = 0$, so $P_{x}$ is a non-degenerate form on $W/\langle u\rangle$, and $P_{x + w} = P_{x} + \beta(w, \cdot )$. By the remark above, the type of $P_{e + w}$ is that of $P_{e}$ times $( - 1)^{q(e + w) - q(e)}$; hence $q(x)$ is determined by the type of $P_{x}$, for all $x \notin W$. Now $P_{v_{0}} \circ g = P_{e}$, so $P_{v_{0}}$ and $P_{e}$ have the same type, $q( v_{0} ) = q(e)$, and $\operatorname{res}$ is onto. Since $Q(u) = 1$, restriction to $W/\langle u\rangle$ is an isomorphism $O(Q) \rightarrow \operatorname{Sp}( W/\langle u\rangle ) \cong \operatorname{Sp}_{s - 2}(2)$: a symplectic $h$ lifts uniquely, by sending $w$ to the lift of $h( \overline{w} )$ with value $Q(w)$. Hence $|O(q)| = 2|\operatorname{Sp}_{s - 2}(2)|$. Here the sum over $W$ in $\gamma(q)$ vanishes (pair $w$ with $w + u$), and the sum over $e + W$ is $\pm 2^{s/2}e^{\pi iq(e)}$, so $d \equiv 2$ (mod 4).
+\end{proof}
+
+\begin{example}[Lemma~\ref{p1:Lemma:2.1}(ii) in small cases]
+For $F = A_{1}^{2}$ ($d = 2$), $D(F) \cong {\mathbb{F}}_{2}^{2}$, and the three non-zero classes have $q = 1/2,1/2,1$. So $\delta = 1$, $s = 2$ and $d \equiv 2$ (mod 4), and the lemma gives $|O(q)| = 2|\operatorname{Sp}_{0}(2)| = 2$: the only non-trivial isometry exchanges the two classes with $q = 1/2$. For $F = D_{4}$ ($d = 4$), the three non-zero classes all have $q = 1$. So $\delta = 0$, $s = 2$, and since $d ≢ 0$ (mod 8) the type is $\varepsilon = -$; the lemma gives $|\text{GO}_{2}^{-}(2)| = 6$, all permutations of the three classes. For $F = \sqrt{2}E_{8}$, the component of type $(8,24)$ (\S\ref{p1:sec:4.1.3}), $q(x) = (x,x)/2\operatorname{mod}2$ on $E_{8}/2E_{8}$, so $s = 8$, $\delta = 0$, $d = 8$, and $|O(q)| = |\text{GO}_{8}^{+}(2)| = 348364800 = |W( E_{8} )|/2$, in accordance with \S\ref{p1:sec:4.1.3}. (The first two values can be checked by listing the six bijections of the three non-zero classes.)
+\end{example}
+
+\subsection{Hermitian structures}\label{p1:sec:2.4}
+If $g \in \operatorname{Aut} L$ has minimal polynomial the cyclotomic polynomial $\Phi_{k}$, then $L$ is a torsion-free module over ${\mathbb{Z}}\left\lbrack \zeta_{k} \right\rbrack$ by $\zeta_{k}x = xg$, of rank $32/\varphi(k)$, and $(x,y) = \operatorname{Tr} H(x,y)$ for a unique Hermitian form $H$. An isometry $L \rightarrow L'$ conjugating $g$ to $g'$ is the same as an isometry of Hermitian lattices, so the pairs $(L,g)$ up to conjugacy correspond to the isometry classes of Hermitian lattices, and $C(g)$ is the unitary group $U(L,H)$. The pair $( L,g^{- 1} )$ corresponds to the complex conjugate lattice $( L,\overline{H} )$; it is isometric to $(L,H)$ exactly when $g$ is conjugate to $g^{- 1}$ in $\operatorname{Aut} L$. For $k = 2^{a}$, $g^{- 1} = - g^{2^{a - 1} - 1}$, which is $- g$ for $a = 2$. For $k = 4$, the rootless mass $M_{2}$ is $\sum 1/|U(L,H)|$ over the Gaussian classes whose trace form is extremal (\S\ref{p1:sec:4.3}).
+
+Let $a \geq 2$, ${\mathbb{K}} = {\mathbb{Q}}(\zeta)$ with $\zeta$ a primitive $2^{a}$-th root of unity, $\mathcal{O} = {\mathbb{Z}}\lbrack\zeta\rbrack$ its ring of integers, ${\mathbb{K}}^{+} = {\mathbb{Q}}(\zeta + \zeta^{- 1})$ and $\mathcal{O}^{+} = \mathcal{O} \cap {\mathbb{K}}^{+}$. The element $\varpi = 1 - \zeta$ generates the unique prime of $\mathcal{O}$ above 2, and $\mathcal{O}/\varpi\mathcal{O} = {\mathbb{F}}_{2}$. Let $g \in \operatorname{Aut} L$ satisfy $g^{2^{a - 1}} = - 1$. Then $L$ is an $\mathcal{O}$-module via $\zeta x = xg$, torsion free of rank $r = 32/2^{a - 1}$, and since $g$ is an isometry there is a unique form $H:L \times L \rightarrow {\mathbb{K}}$, $\mathcal{O}$-linear in the first variable and Hermitian, with $(x,y) = \operatorname{Tr}_{{\mathbb{K}}/{\mathbb{Q}}}H(x,y)$. We call $r$ the rank of $L$ over $\mathcal{O}$.
+
+\begin{lemma}\label{p1:Lemma:2.2}
+If $L$ is even unimodular, then $r$ is even.
+\end{lemma}
+
+\begin{proof}
+Let $\mathfrak{D}$, $\mathfrak{D}^{+}$ and $\mathfrak{D}_{{\mathbb{K}}/{\mathbb{K}}^{+}}$ be the differents of ${\mathbb{K}}/{\mathbb{Q}}$, ${\mathbb{K}}^{+}/{\mathbb{Q}}$ and ${\mathbb{K}}/{\mathbb{K}}^{+}$, so that $\mathfrak{D} = \mathfrak{D}_{{\mathbb{K}}/{\mathbb{K}}^{+}}\mathfrak{D}^{+}$. Since $\mathcal{O} = \mathcal{O}^{+}\lbrack\zeta\rbrack$ and $\zeta$ is a root of $X^{2} - ( \zeta + \zeta^{- 1} )X + 1$, we have $\mathfrak{D}_{{\mathbb{K}}/{\mathbb{K}}^{+}} = ( \zeta - \zeta^{- 1} ) = ( 1 - \zeta^{2} ) = (1 - \zeta)(1 + \zeta)\mathcal{O} = \varpi^{2}\mathcal{O}$, because $- \zeta$ is also a primitive $2^{a}$-th root of unity. Put $\mathfrak{p}^{+} = \varpi^{2}\mathcal{O} \cap \mathcal{O}^{+}$, the prime of $\mathcal{O}^{+}$ above 2.
+
+Since $H(x,L)$ is an $\mathcal{O}$-module, $(x,L) \subset {\mathbb{Z}}$ if and only if $H(x,L) \subset \mathfrak{D}^{- 1}$. Choose a generator $d$ of $\mathfrak{D}$ and put $H' = dH$. Unimodularity gives $H'(L,L) \subset \mathcal{O}$, and if $H'(x,L) \subset \varpi\mathcal{O}$ then $H( \varpi^{- 1}x,L ) \subset \mathfrak{D}^{- 1}$, so $\varpi^{- 1}x \in L$. Hence $\omega(x,y) = H'(x,y)\operatorname{mod}\varpi$ is a non-degenerate form on $L/\varpi L \cong {\mathbb{F}}_{2}^{r}$. It is bilinear and symmetric, since complex conjugation and every unit act trivially on $\mathcal{O}/\varpi = {\mathbb{F}}_{2}$.
+
+It remains to show that $\omega$ is alternating. Fix $x \in L$ and put $\eta = H(x,x) \in {\mathbb{K}}^{+}$. For $\alpha \in \mathcal{O}$, evenness of $L$ applied to $\alpha x$ and to $(1 + \alpha)x$ gives $2\operatorname{Tr}_{{\mathbb{K}}^{+}/{\mathbb{Q}}}( \alpha\overline{\alpha}\eta ) \in 2{\mathbb{Z}}$ and $2\operatorname{Tr}_{{\mathbb{K}}^{+}/{\mathbb{Q}}}( ( \alpha + \overline{\alpha} )\eta ) \in 2{\mathbb{Z}}$. The elements $\alpha\overline{\alpha}$ and $\alpha + \overline{\alpha}$ ($\alpha \in \mathcal{O}$) span $\mathcal{O}^{+}$ over $\mathbb{Z}$: the traces $\alpha + \overline{\alpha}$ form an ideal containing $2$ and $\zeta + \zeta^{- 1}$, which is $\mathfrak{p}^{+}$ (for $a = 2$ it is $2{\mathbb{Z}}$, and for $a \geq 3$ the element $\zeta + \zeta^{- 1} \equiv - \varpi\overline{\varpi}\:( \operatorname{mod}2 )$ has valuation 1 at $\mathfrak{p}^{+}$), and $1 = 1 \cdot \overline{1}$ generates $\mathcal{O}^{+}/\mathfrak{p}^{+} = {\mathbb{F}}_{2}$. Hence $\operatorname{Tr}_{{\mathbb{K}}^{+}/{\mathbb{Q}}}(tc) \in {\mathbb{Z}}$ for all $t \in \mathcal{O}^{+}$, that is $\eta \in ( \mathfrak{D}^{+} )^{- 1}$, and $H'(x,x) = dc \in \mathfrak{D}( \mathfrak{D}^{+} )^{- 1} = \varpi^{2}\mathcal{O}$. So $\omega(x,x) = 0$. A non-degenerate alternating form exists only in even dimension.
+\end{proof}
+
+For $a = 6$ the rank is $r = 1$, so by Lemma~\ref{p1:Lemma:2.2} no even unimodular lattice of dimension 32 has an automorphism $g$ with $g^{32} = - 1$. For $a \geq 7$ the degree $2^{a - 1}$ of the minimal polynomial exceeds 32.
+
+\begin{remark}[normalizations of a Hermitian form]\label{rem:hermitian-norms}
+Table~\ref{p1:tab:3} lists three normalizations; here is the reason for each, with the smallest examples.
+
+\begin{itemize}
+\item \S\ref{p1:sec:2.4} uses the form $H$ with $(x,y) = \operatorname{Tr} H(x,y)$, the trace to $\mathbb{Q}$; it compares directly with the integer lattice.
+\item For ${\mathbb{Z}}\lbrack i\rbrack$ (\S\ref{p1:sec:4.3}, Appendix~\ref{p1:sec:C}) the form $h = 2H$ is used, so that $(x,y) = \text{ Re }h(x,y)$ and a root has $h(x,x) = 2$, as in the integer lattice. For example, in $A_{1}\lbrack i\rbrack = A_{1} \otimes {\mathbb{Z}}\lbrack i\rbrack$ (Proposition~\ref{p1:Proposition:C.1}, an $A_{1}^{2}$ over $\mathbb{Z}$) a root $x$ has $(x,x) = 2$, $H(x,x) = 1$ and $h(x,x) = 2$.
+\item For an element of odd prime order $p$ (Lemma~\ref{p1:Lemma:4.4}, Appendix~\ref{p1:sec:D}) the rescaled form $\widetilde{H} = \nu^{(p - 3)/2}H$ is used, because the lattices $U$ of Lemma~\ref{p1:Lemma:4.4} are unimodular for it, and the theory of unimodular Hermitian lattices then applies. For $p = 3$, $\widetilde{H} = H$; for example $A_{2} = {\mathbb{Z}}\lbrack\omega\rbrack$ with $(x,y) = \operatorname{Tr}( x\overline{y} )$ has $H(1,1) = 1$.
+
+\end{itemize}
+\end{remark}
+
+\begin{remark}[weights]\label{rem:weights}
+Every group order in this paper is the order of the full group $\operatorname{Aut} L$, which contains $-1$, so the smallest possible group is $\{\pm1\}$, of order 2. The lists of Section~\ref{sec:nontrivial} are lists of pairs $(L,h)$ up to isometry, with weight $1/|C(h)|$; a lattice occurs once for each conjugacy class of its structures, so a list of pairs may contain the same lattice several times, and Appendix~\ref{p1:sec:6} groups the pairs lattice by lattice. An involution $\sigma$ and $-\sigma$ give the same lattice with $F$ and $K$ exchanged (\S\ref{p1:sec:4.1.2}), and a Gaussian structure $g$ and $-g$ give complex conjugate Hermitian lattices (\S\ref{p1:sec:2.4}); this is why the weight $f/|\mathrm{U}|$ of \S\ref{p1:sec:4.3} has $f=2$ or $1$.
+\end{remark}
+

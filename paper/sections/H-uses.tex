@@ -1,0 +1,128 @@
+% Appendix: uses of the complete list (lab #479, verified against the rows; see the thread on importing the Codex study).
+\section{Some uses of the list}\label{app:uses}
+
+The statements of this appendix are of two kinds. Some are read off the rows of $X$: a number of neighbours from a frame distribution, or a lattice recognized by its frame distribution (\S\ref{sec:lookup}). Others need Theorem~\ref{thm:classification} itself, because they speak about every lattice of a kind. Each subsection says which. The finite computations were checked against the rows: every count below that the rows determine agrees with them.
+
+\subsection{Extremal neighbours from the frame distribution}\label{app:uses-neighbours}
+
+For $L\in\Lext$ and $c\in L/2L$ write $L_c=\{y\in L:(y,x)\in2\Z\}$ for any $x\in c$. Call $c$ \emph{singular} if $(x,x)\equiv0\pmod4$; this does not depend on $x\in c$. There are $(2^{16}-1)(2^{15}+1)=2\,147\,516\,415$ non-zero singular cosets.
+
+\begin{lemma}\label{lem:neighbours}
+Let $L\in\Lext$.
+\begin{enumerate}[label=(\roman*)]
+\item For every non-zero singular coset $c$ there is exactly one even unimodular lattice $N_c\ne L$ with $N_c\supset L_c$, namely $N_c=L_c+\Z x/2$ for any $x\in c$ with $(x,x)\equiv0\pmod8$. Every even unimodular $2$-neighbour of $L$ is $N_c$ for exactly one such $c$.
+\item The roots of $N_c$ are the vectors $v/2$ with $v\in c$ of norm~$8$. So $N_c$ has no roots if and only if $k(c)=0$.
+\item If $c$ contains a vector $x$ of norm~$4$, then $N_c$ is the image of $L$ under the reflection in $x$, hence isometric to $L$.
+\end{enumerate}
+Hence $L$ has exactly $\operatorname{nb}(L)=2^{31}+2^{15}-1-\sum_{k\ge1}a_k$ extremal even $2$-neighbours, counted by cosets, and $\operatorname{nb}(L)$ is read from the row of $L$.
+\end{lemma}
+
+\begin{proof}
+(i) Every sublattice of index $2$ of the unimodular lattice $L$ is $L_c$ for exactly one non-zero $c$. The group $L_c^{\#}/L_c$ has order $4$, so $L_c$ lies in exactly three lattices of determinant $1$: $L$ and $L_c+\Z w$ for the two other classes $w$. Pick $x\in c$. Replacing $x$ by $x+2y$ with $(x,y)$ odd changes $(x,x)$ by $4(x,y)+4(y,y)\equiv4\pmod8$, so if $c$ is singular we may take $(x,x)\equiv0\pmod8$. Then $(x/2,L_c)\subset\Z$ and $(x/2,x/2)$ is even, so $L_c+\Z x/2$ is even unimodular. For $y\in L\smallsetminus L_c$ the third lattice is $L_c+\Z(x/2+y)$, and $(x/2+y,x/2+y)=(x,x)/4+(x,y)+(y,y)$ is odd. If $c$ is not singular, $(x,x)/4\notin\Z$ for all $x\in c$, and neither lattice is even. (ii) $L$ has no roots, so a root $u$ of $N_c$ lies in $x/2+L_c$, and $v=2u\in c$ has norm~$8$. Conversely, if $v=x+2y\in c$ has norm~$8$, then $8\equiv(x,x)+4(x,y)\pmod8$ gives $(x,y)$ even, so $v/2=x/2+y\in N_c$. (iii) The reflection $s$ in $x$ maps $y$ to $y-\frac{(x,y)}2x$. For $y\in L_c$, $(x,y)$ is even, so $s(y)\in L_c$; hence $s(L)\supset s(L_c)=L_c$, and $s(L)\ne L$ since $s(y)\notin L$ for $(x,y)$ odd. By (i), $s(L)=N_c$. The count follows from (ii): every coset with $k(c)\ge1$ is singular and non-zero.
+\end{proof}
+
+The number $\operatorname{nb}(L)$ is the weight of the random walks of Section~\ref{sec:no-large-frames}. It is largest for $\mathrm{BW}_{32}$, where the list gives more.
+
+\begin{proposition}\label{prop:bw-neighbours}
+$\mathrm{BW}_{32}$ (\lbl{32.48126558103142400.32.2295.1}) has $\operatorname{nb}=970\,491\,240$ extremal even $2$-neighbours. Under $\Aut\mathrm{BW}_{32}$ they form four orbits:
+\begin{center}\small
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash\hspace{0pt}}p{0.15\linewidth}@{}}
+\toprule
+neighbour & orbit & back to $\mathrm{BW}_{32}$ & \\
+\midrule
+\lbl{32.48126558103142400.32.2295.1} & $73\,440$ & $73\,440$ & reflections in minimal vectors\\
+\lbl{32.91321742131200.32.135.1} & $63\,240$ & $120$ & \\
+\lbl{32.1509949440.32.1.1} & $63\,745\,920$ & $2$ & \\
+\lbl{32.53084160.20.432.1} & $906\,608\,640$ & $1$ & \S\ref{app:uses-lines}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The third column is the number of cosets $c$ of the neighbour $N$ with $N_c$ isometric to $\mathrm{BW}_{32}$.
+\end{proposition}
+
+\begin{proof}
+From the row of $\mathrm{BW}_{32}$, $\sum_{k\ge1}a_k=1\,177\,025\,175$, so Lemma~\ref{lem:neighbours} gives the total; $73\,440$ of the cosets contain a minimal line, and for them (iii) applies. The $2\,295$ cosets with $k(c)=32$ span a totally singular subspace $Z$ of dimension $16$ of $L/2L$. With the generators of $\Aut\mathrm{BW}_{32}$ in its row, acting on $L/2L$ through $(L/2L)/Z$ and then on the fibres, in exact arithmetic modulo~$2$, the non-zero singular cosets were split into seven sets, each an orbit of a subgroup of $\Aut\mathrm{BW}_{32}$, of sizes $2\,295$, $63\,240$, $73\,440$, $11\,383\,200$, $63\,745\,920$, $1\,165\,639\,680$ and $906\,608\,640$; they add up to $2\,147\,516\,415$. Three have $k(c)=32$, $8$ and $2$, one consists of the cosets of the minimal lines, and four have $k(c)=0$, of total size $970\,491\,240$. For one coset of each of the last four, the neighbour $N_c$ was built and its frame distribution computed; $a_{32}=135$, $(a_{32},a_{20})=(1,320)$ and $(a_{32},a_{20})=(0,432)$ occur in exactly one row of $X$ each, which identifies the neighbours (\S\ref{sec:lookup}). Since $k(c)$ and the isometry class of $N_c$ are invariant under $\Aut\mathrm{BW}_{32}$ and they differ between the seven sets, the seven sets are the orbits of the full group. Counting the pairs $(L,N)$ of $2$-neighbours with weight $1/(|\Aut L|\,|\Aut N|)$ in both directions gives $n/|\Aut\mathrm{BW}_{32}|=m/|\Aut N|$, where $n$ is the orbit size and $m$ the number in the third column; with the orders of the list this gives the third column.
+\end{proof}
+
+So a random extremal neighbour of $\mathrm{BW}_{32}$ other than a reflection is the lattice of \S\ref{app:uses-lines} with probability $906\,608\,640/970\,417\,800\approx0.934$. Nothing in the definition of $\mathrm{BW}_{32}$ singles out this lattice; the list shows that most of the neighbours go there.
+
+\subsection{Frames of size 20}\label{app:uses-twenty}
+
+By Lemma~\ref{lem:frame-sizes} a frame has size at most $18$, or $20$, $24$ or $32$. The frames of size $32$ are coordinate frames: the lattices with $k_{\max}=32$ are the code lattices of Section~\ref{sec:kmax}. Frames of size $20$ are the next case, and they are again described by binary codes.
+
+\begin{proposition}\label{prop:twenty}
+Exactly $70$ classes of $\Lext$ have a frame of size $20$. Their values of $k_{\max}$ are $20$, $24$ and $32$ for $62$, $6$ and $2$ of them. They have $1\,637$ frames of size $20$ in all, which fall into $81$ orbits under the automorphism groups. For every frame of size $20$ the complement of the frame is isometric to $\sqrt2D_{12}$, and its stabilizer in $\Aut L$ has order divisible by $32$; in particular no TAL has a frame of size $20$.
+\end{proposition}
+
+\begin{proof}
+The first three numbers are read from the rows ($a_{20}>0$). For each of the $70$ lattices, the $a_{20}$ cosets with $k(c)=20$ were listed, and for each the number of norm-$8$ vectors in $c+2L$ was recomputed by enumerating the vectors of norm at most $8$ in the lattice $2L+\Z x$ ($x\in c$): it is $40$, with no vector of norm $4$, in all $1\,637$ cases. The orbits of the group generated by the generators of $\Aut L$ in the row on these cosets are $81$; each generator maps the set of cosets to itself.
+
+For the complement, let $\pm v_1,\dots,\pm v_{20}$ be the frame, $u_i=v_i/2$, and $U$ the even $2$-neighbour with roots exactly $\pm u_i$ (Lemma~\ref{lem:neighbours}(ii)). As in the proof of Lemma~\ref{lem:frame-sizes}, a maximal totally isotropic subspace of $U/2U$ containing the $u_i$ gives an integral unimodular lattice $\Z^{20}\perp J$, with $J$ of rank $12$ and without vectors of norm~$1$; so $J\cong D_{12}^{+}$ \cite[Table~16.7]{SPLAG}. The orthogonal complement $H$ of the $u_i$ in $U$ contains $\sqrt2J$. Every class of $J/2J$ has a representative of norm at most $6$: in the integral part, reduce modulo $2J$ to at most six odd coordinates and fix the sum modulo $4$ by signs (use $0$ or $2e_1$ if there is no odd coordinate); in the half-integral part, take all coordinates $\pm\frac12$ and, if needed, one of them $\pm\frac32$. Hence a proper integral overlattice of $\sqrt2J$ has a non-zero vector of norm at most $3$, which $H$, being rootless and even, does not have. So $H=\sqrt2D_{12}^+$, and $L\cap\langle u_i\rangle^{\perp}$, the kernel in $H$ of the character that cuts $L\cap U$ out of $U$, is $\sqrt2D_{12}$. For the stabilizer, the gluing code $C=\{c\in\F_2^{20}:\sum c_iu_i/2\in U\}$ has $|C|^2=2^{20}/\det H$, so $\dim C=4$. For $c\in C$ the product of the reflections of $U$ in the roots $u_i$ with $c_i=1$ adds $(\sum c_iu_i,\cdot)\equiv0\pmod 2$ to the character $\chi$ with kernel $L\cap U$; so it fixes $\chi$, hence preserves $L\cap U$ and the other even unimodular lattice $L$ containing it, and fixes the frame. These $16$ automorphisms and $-1$ generate a group of order $32$ in the stabilizer of the frame in $\Aut L$.
+\end{proof}
+
+\emph{A construction from binary codes.} Let $B$ be a doubly even self-dual binary code of length $32$, $S$ the support of a word of weight $12$ that meets no word of weight $4$ of $B$, $T$ its complement, $D=\{w\in\F_2^T:(w,0)\in B\}$, and $\ell=a\cdot{-}$ a linear form on $D$ with $\ell(1_T)=1$, $\ell(b)=1$ for every word $b$ of weight $4$, and $\ell$ different from every coordinate evaluation. Put $N=(B+2\Z^{32})/\sqrt2$ and $h=(2a,1_S)/\sqrt2\in N$ (adjust one coordinate in $S$ by $2\sqrt2$ so that $(h,h)\equiv0\pmod8$), and let $U$ be the even $2$-neighbour of $N$ defined by $h$. The coordinate roots of $N$ on $S$ and those of the words of weight $4$ do not lie in $U$, and a root of $U$ outside $N$ has the form $(2\varepsilon e_i,\pm1_S)/(2\sqrt2)$, which lies in $U$ only if $\ell$ is the evaluation at $i$. So the roots of $U$ are exactly the twenty coordinate roots on $T$. Let $y\in U$ be a vector with $(y,r)$ odd for every root $r$, with $(y,y)\equiv0\pmod8$, and $L=\{u\in U:(u,y)\in2\Z\}+\Z y/2$. The kernel contains no root, and on the new coset every vector has all twenty coordinates on $T$ in $\frac1{2\sqrt2}(1+2\Z)$, hence norm at least $20/8>2$. So $L$ is extremal, and the twenty vectors $2\sqrt2e_i$, $i\in T$, form a frame of size $20$ of $L$ (all characters with $(y,r)$ odd for every root are conjugate under the reflections in the roots). For each of the $81$ orbits of Proposition~\ref{prop:twenty}, an explicit triple $(B,S,\ell)$ and an integral isometry from the lattice so built to the Gram matrix of the row were found and checked.
+
+For $B$ the Reed--Muller code $\mathrm{RM}(2,5)$ on $\F_2^5$, the support $S$ of the quadric $x_1x_2+x_3x_4=1$ and $\ell(w)=w(0)+w(e_1)+w(e_3)$, the result is the lattice \lbl{32.53084160.20.432.1}.
+
+\subsection{The lattice of the 27 lines}\label{app:uses-lines}
+
+The lattice $L_{27}$ with label \lbl{32.53084160.20.432.1} has, by its row,
+\[
+a_{12}=432,\quad a_{16}=270,\quad a_{17}=1\,152,\quad a_{20}=432,
+\]
+and $a_{13}=a_{14}=a_{15}=a_{18}=a_{19}=0$. The quotient of $\Aut L_{27}$ that acts on these frames is the Weyl group $W(E_6)$, of order $51\,840$: the $432$ frames of size $20$ fall into $27$ sets of $16$, indexed by the lines on a smooth cubic surface, and the $1\,152$ frames of size $17$ into $36$ sets of $32$, indexed by its double sixes. We give a construction of $L_{27}$ from the $27$ lines, and say where these numbers come from.
+
+\emph{The configuration.} Let $M$ be the $27\times27$ binary matrix with $M_{ij}=1$ when the lines $i\ne j$ are skew. Its row space $P$ over $\F_2$ has dimension $6$; the pairing of rows $i,j$ given by $M_{ij}$ is well defined and non-degenerate, and requiring every row to be singular defines a quadratic form of minus type on $P$ whose non-zero singular vectors are exactly the $27$ rows. The $36$ non-singular vectors correspond to the double sixes. These are checks on the $64$ vectors of $P$.
+
+\emph{The construction.} Let $B$ be the Barnes--Wall lattice of rank $16$, scaled to minimum $4$ and determinant $256$; in coordinates indexed by $\F_2^4$ it is $(2D_{16}+\mathrm{RM}(1,4))/\sqrt2$. Its dual has integral norms and minimum $2$, so $2B^{\#}\subset B$, and $V=B/2B^{\#}$ carries the quadratic form $q(\bar x)=(x,x)/2\bmod2$, of plus type and dimension $8$. Write $V=P\perp A$ with $A=\langle a,b\rangle$ an anisotropic plane. Put
+\[
+U=\{(x,z)\in B^{\#}\oplus B^{\#}:x-z\in B\},
+\]
+an even unimodular lattice of rank $32$ with minimum $4$, choose $y=(\tilde a,\tilde b)\in B\oplus B$ lifting $(a,b)$ with $(y,y)\equiv0\pmod8$, and let $L'=\{u\in U:(u,y)\in2\Z\}+\Z y/2$. Each component of a vector of $y+2U$ represents a non-singular class of $V$, so has norm at least $6$; the new coset therefore has minimum at least $12/4=3$, and by evenness $L'$ has no roots. An integral matrix $T$ with $|\det T|=1$ and $T^{t}GT=G_{L'}$, for the Gram matrix $G$ of the row of $L_{27}$, was found and checked, so $L'\cong L_{27}$. The construction uses no input from the list, and the isometry class does not depend on the choices of the plane and of the lifts (the stabilizer of the configuration in $\Aut B$ is transitive on the ordered pairs of non-singular vectors with polar product $1$, and the lifts can be changed independently modulo $2B$).
+
+\emph{The frames.} The classes of $(x,z)\in B^2$ with $\bar z=s\bar x$, where $s$ is the isometry of $V$ that fixes $P$ and interchanges $a$ and $b$, form a totally singular subspace of dimension $16$ of $L'/2L'$, and $(x,z)\mapsto\mathrm{pr}_P\bar x$ is well defined on it. Every frame of size at least $12$ lies in this subspace, and
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+image in $P$ & images & size of frame & frames per image\\
+\midrule
+$0$ & $1$ & $16$ & $270$\\
+a line & $27$ & $12$ & $16$\\
+a line & $27$ & $20$ & $16$\\
+a double six & $36$ & $17$ & $32$\\
+\bottomrule
+\end{tabular}
+\end{center}
+which agrees with the row. The sizes come from character sums of quadratic forms on $\F_2^4$. For a non-zero singular $v\in V$ the norm-$4$ lines of $B$ in the class $v$ are sixteen orthogonal lines that form an affine $4$-space modulo $2B$. Over a line $p$, the norm-$8$ vectors of the residue pair $(p,p)$ are sums of one line from each component, grouped by the difference $d\in\F_2^4$ of their affine coordinates; for fixed $d$ the passage from $2U$ to $2L'$ splits the $32$ lines by the value of $f_a(t)+f_b(t+d)$, where $f_h(t)=(\tilde h,x_t)/2\bmod 2$ is a quadratic function of the affine coordinate $t$ whose polar form has Pfaffian $q(h)$. Since $q(a+b)=1$ the sum is non-degenerate, its character sum has absolute value $4$, and the two level sets have $6$ and $10$ points; with both relative signs this gives frames of size $12$ and $20$. Over a double six the relative signs separate, giving sixteen lines in each class, and the residue pair obtained by adding $y$ contributes exactly one more line, because its two singular points have polar product $1$ and so complementary directions: $16+1=17$. The statements about $f_h$ are checked on all $135$ frames of $B$ and the $128$ relevant $h$, and the zero fibre (two blocks of $135$ frames of size $16$) on the $135$ classes of $B^{\#}/B$.
+
+$L_{27}$ is also the lattice of the construction of \S\ref{app:uses-twenty} for $\mathrm{RM}(2,5)$, and the last row of Proposition~\ref{prop:bw-neighbours}: all $432$ frames of size $20$ determine the same coset $c$ (the coset $x+p$ of the construction, the sum of a frame of size $20$ and the coset of the twelve axes on $S$), fixed by $\Aut L_{27}$, and $N_c\cong\mathrm{BW}_{32}$. That a classical configuration, a code construction and the largest orbit of neighbours of $\mathrm{BW}_{32}$ give the same lattice was not expected; it was found by looking the three lattices up in the list.
+
+\subsection{Quaternary codes from the lattices with trivial group}\label{app:uses-codes}
+
+A \emph{$4$-frame} of $L$ is a set of $32$ pairwise orthogonal lines of norm~$4$ (the term of coding theory; it is not a frame in the sense of \S\ref{sec:frames}). For a $4$-frame $\{\pm f_1,\dots,\pm f_{32}\}$ the code $C_F=\{((x,f_i)\bmod4)_i:x\in L\}\subset(\Z/4)^{32}$ satisfies $L=\frac12\{z\in\Z^{32}:z\bmod4\in C_F\}$ in the coordinates $f_i/2$ (Construction $A_4$ \cite{BSBM97}). Since $L$ is even unimodular, $C_F$ is self-dual and every Euclidean weight is divisible by $8$; since the minimum of $L$ is $4$ and $L$ has minimal vectors outside the frame, the minimum Euclidean weight is $16$. So $C_F$ is an extremal Type II $\Z/4$-code of length $32$, and every such code arises in this way. A monomial equivalence $C_F\to C_{F'}$ is an isometry of the lattices carrying $F$ to $F'$.
+
+\begin{proposition}\label{prop:z4-codes}
+Assume Theorem~\ref{thm:classification}. Every one of the $10\,900\,939$ TALs is the lattice of at least $10\,395=11!!$ pairwise monomially inequivalent extremal Type II $\Z/4$-codes of length $32$, and the monomial automorphism group of each of these codes is $\{\pm1\}$. Hence there are at least $10\,900\,939\cdot10\,395=113\,315\,260\,905$ such codes up to monomial equivalence.
+\end{proposition}
+
+The proof uses the frames twice: a frame of size $12$ splits into $10\,395$ different sets of $12$ orthogonal minimal lines, and the complement is completed once and for all. The triviality of $\Aut L$, which makes TALs hard to construct, is what makes the codes inequivalent.
+
+\begin{proof}
+\emph{Inequivalence.} If $\Aut L=\{\pm1\}$, an isometry $L\to L$ fixes every line, so distinct $4$-frames of $L$ give inequivalent codes, the monomial automorphism group of each is $\{\pm1\}$, and codes of non-isometric lattices are inequivalent. It remains to find $10\,395$ distinct $4$-frames in each TAL.
+
+\emph{Matchings.} Let $\pm v_1,\dots,\pm v_{12}$ be twelve lines of one frame. For a perfect matching of $\{1,\dots,12\}$, the vectors $(v_i\pm v_j)/2$ over its six pairs are twelve pairwise orthogonal minimal vectors (Lemma~\ref{lem:same-coset}), orthogonal to every vector orthogonal to the $v_i$; their supports on the $v_i$ recover the matching. So if the orthogonal complement of $v_1,\dots,v_{12}$ in $L$ contains twenty pairwise orthogonal minimal vectors, the $11!!=10\,395$ matchings give $10\,395$ distinct $4$-frames.
+
+\emph{Which lattices have such frames.} Every TAL other than the lattice $L_{11}$ of Appendix~\ref{app:fano} has a coset with $k(c)=12$ or $k(c)=13$. Every lattice that the enumeration built has one (Lemma~\ref{lem:frame-extends} and \S\ref{sec:pipeline}); the TALs it did not build are $L_{11}$ and one lattice found by the clean-up, which has $a_{13}=2$; and on the rows, $a_{12}+a_{13}>0$ for each of the $10\,900\,938$ TALs other than $L_{11}$.
+
+\emph{The case $k(c)=12$.} Let $U$ be the even $2$-neighbour with roots exactly $\pm r_i=\pm v_i/2$ (Lemma~\ref{lem:neighbours}), $\chi$ the character of $U$ with kernel $M=L\cap U$, so $\chi(r_i)=1$, and $H$ the orthogonal complement of the $r_i$ in $U$. The root lattice $\bigoplus\Z r_i$ is primitive in $U$: otherwise a non-empty sum of the $r_i$ lies in $2U$, and the product of the corresponding reflections preserves $\chi$, hence $L$, and is a non-trivial automorphism of $L$. So $H$ is an even rootless lattice of rank $20$ whose discriminant form is the opposite of that of $A_1^{12}$, that is, $2$-elementary with $\delta=1$; there are $66$ such lattices (Appendix~\ref{app:nontrivial}, type $(12,20)$). Let $D=2H^{-1}$ for a Gram matrix $H$ and write $\chi|_H=b^t\bmod2$. Writing $y=2x$ for $x\in L\smallsetminus M$ in the form $(\sum a_ir_i+Dw)/2$ with all $a_i$ odd and $w\equiv b\pmod2$, the conditions $\chi(2u)=0$ for $u\in U$ and $(y,y)\equiv0\pmod8$ give
+\[
+Db\equiv\operatorname{diag}(D)\pmod2,\qquad k+b^tDb\equiv0\pmod8,
+\]
+and if some $u\equiv b\pmod 2$ had $u^tDu=16-k$, a vector $y'\in y+2M$ of norm $8$ would make $y'/2$ a root of $L$. Over the $66$ lattices $H$, the characters $b$ allowed by these conditions number $8\,613$; they fall into $579$ classes under explicit isometries of $H$ (each checked to satisfy $g^tHg=H$), and for one $b$ in each class an integer $20\times20$ matrix $F$ with $FHF^t=4I_{20}$ and $Fb\equiv0\pmod2$ was found and checked. Its rows are twenty orthogonal minimal vectors of $\ker\chi\cap H\subset L$, orthogonal to the $v_i$. This covers every TAL with a frame of size $12$, without knowing which characters actually occur.
+
+\emph{The case $k(c)=13$.} Here $H$ has rank $19$ and determinant $2^{13}$. The form $(x,y)\bmod2$ on $H/2H$ has radical $2H^{\#}/2H$ of dimension $13$; the preimage $T$ of a Lagrangian subspace of the non-degenerate quotient of dimension $6$ has index $8$ in $H$, even inner products and $\det T=2^{19}$, so $T$ with its Gram matrix halved is an integral unimodular lattice of rank $19$ without vectors of norm~$1$. There are three such lattices: three examples were found, and the reciprocals of their automorphism group orders ($12\,485\,394\,432\,000$, $309\,013\,512\,192\,000$ and $1\,671\,768\,834\,048\,000$, by PARI) add up to $37\,813/450\,541\,700\,775\,936\,000$, the mass of the integral unimodular lattices of rank $19$ without vectors of norm $1$ (the mass of the genus $\mathrm{I}_{19}$, computed by Sage, minus the lattices with vectors of norm $1$, computed recursively). All rootless overlattices reached by three extensions of index $2$ from them, sorted by explicit integral isometries, give $3$, $6$, $9$ and finally $7$ lattices of determinant $2^{19},2^{17},2^{15},2^{13}$; these are the $7$ possible $H$. One omits one axis $r_i$ and looks for twenty orthogonal minimal vectors $(a r_i+v)/2$, $a\in\{0,1\}$, orthogonal to the other twelve axes. The class of $r_i/2$ is glued to a class $z_i/2$ of $H^{\#}/H$, and the thirteen $z_i\bmod2$ are orthonormal for the form $z^tHz'/2\bmod2$. For each of the $20$ classes of characters (out of $248$) and each candidate $z$, an integer matrix was checked as above, in $34\,872$ of the $34\,960$ cases. The remaining $88$ candidates occur for two characters only, and the form on them has rank $8$ and $4$. An orthonormal set has independent images and a non-degenerate Gram matrix, so at most $8$ of the thirteen $z_i$ lie among them, and at least $5$ axes can be omitted. (The rows with $a=1$ all have the same value of $\chi$, which can be made $0$ by replacing $r_i$ by $-r_i$.) No statement about the $88$ unsuccessful cases is used.
+
+\emph{The lattice $L_{11}$.} Eleven lines of a frame of size $11$ were fixed. For each of the $11$ choices of an omitted line, an integer matrix of $22$ orthogonal minimal vectors, orthogonal to the other ten, was checked. With the $9!!=945$ matchings of the remaining ten lines this gives $11\cdot945=10\,395$ $4$-frames. They are distinct: the lines of such a $4$-frame in the span of the eleven lines are the ten from the matching, since a further one would be orthogonal to ten of the eleven and so a rational multiple of the omitted one, with ratio of norms $2$, which is not a rational square. So the $4$-frame determines the omitted line and the matching.
+\end{proof}
+
+The bound counts only the $4$-frames that contain a matching on one chosen frame; a TAL has many more. Codes over $\Z/4$ of length $32$ were constructed from lattices before \cite{Har11}; we do not know of a bound of this kind.

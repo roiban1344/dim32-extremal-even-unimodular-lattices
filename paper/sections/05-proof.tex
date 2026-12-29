@@ -1,0 +1,146 @@
+% source-sha256: 3b6d29ebd0c522b3fe54188599c8ec9f48ed37c43b8ba1a276ca18419a24ac96
+% Section 5.  New text (plan task P3).  End of the method: Sections 3 and 4 closed by the mass formula.
+\section{Proof of the classification}\label{sec:correctness}
+
+Let $X$ be the list of \cite{Data}: $11\,044\,268$ Gram matrices $G_L\in\mathrm{M}_{32}(\Z)$. We write $L$ both for an entry of $X$ and for the lattice $\Z^{32}$ with the form $G_L$. The proof of Theorem~\ref{thm:classification} compares $X$ with the mass formula; it uses the classification of the lattices with nontrivial automorphisms (Section~\ref{sec:nontrivial}), but not how the other entries of $X$ were found (Section~\ref{sec:method}).
+
+\subsection{Completeness by mass}
+
+A lattice of the genus $\mathrm{II}_{32}$ of even unimodular lattices of dimension~$32$ is extremal if and only if it has no vectors of norm~$2$, so the classes of $\Lext$ are the rootless classes of $\mathrm{II}_{32}$. Their mass
+\begin{equation}\label{p1:eq:2.1}
+m=\sum_{[L]}\frac{1}{|\Aut L|}=\frac{1310037331282023326658917}{238863431761920000}
+\end{equation}
+(the sum over the isometry classes $[L]$ of $\Lext$) was computed by King \cite[Table~1]{Kin03} by inclusion--exclusion over the root systems; we recomputed it with our own implementation \calcref{C14}.
+
+\begin{lemma}[completeness by mass]\label{lem:mass}\lean{Extremal32.list\_complete\_of\_mass}{proved}
+Let $X$ be a finite set of pairwise non-isometric lattices in a genus $\mathcal{K}$, and let $\mathcal{K}'\subseteq\mathcal{K}$ be a set of classes closed under isometry with mass $m'=\sum_{L\in\mathcal{K}'}1/|\Aut L|$. If $X\subseteq\mathcal{K}'$ and $\sum_{L\in X}1/|\Aut L|=m'$, then $X$ represents every class of $\mathcal{K}'$.
+\end{lemma}
+
+\begin{proof}
+Every class of $\mathcal{K}'$ not represented in $X$ would add a positive term to $m'-\sum_{L\in X}1/|\Aut L|=0$.
+\end{proof}
+
+
+
+\subsection{The fingerprint}\label{sec:fingerprint}
+
+Let $(a_k)$ be the frame distribution of $L$ (Section~\ref{sec:frames}). Since $F_0=\sum_k a_k$ and $F_1=\sum_k k\,a_k$ are the same for all lattices of $\Lext$ (Lemma~\ref{lem:Fj}), $a_0$ and $a_1$ are determined by the $a_k$ with $k\ge2$. The \emph{fingerprint} of $L$ is the first $128$ bits ($32$ hexadecimal digits) of the SHA-256 hash \cite{FIPS180} of the ASCII text \texttt{[[1,}$a_2$\texttt{],[3,}$a_3$\texttt{],[6,}$a_4$\texttt{],}\dots\texttt{]}, the list of the pairs $\bigl[\binom k2,a_k\bigr]$ for the $k\ge2$ with $a_k>0$, in increasing order of $k$, with the integers in decimal and without spaces.
+
+\begin{lemma}\label{lem:fp-invariant}
+The frame distribution and the fingerprint are isometry invariants: if $L\cong L'$, they are equal for $L$ and $L'$.
+\end{lemma}
+
+\begin{proof}
+Let $u\colon L\to L'$ be an isometry. Then $u(2L)=2L'$, so $u$ induces a bijection $\bar u\colon L/2L\to L'/2L'$, and $u$ maps the vectors of norm~$8$ in $c$ bijectively onto those in $\bar u(c)$, compatibly with $v\mapsto -v$. Hence $k(\bar u(c))=k(c)$ for every $c$, and $a_k(L)=a_k(L')$ for every $k$. The fingerprint is a function of the frame distribution.
+\end{proof}
+
+In particular, two lattices with different fingerprints are not isometric. The converse also holds on $\Lext$ (Proposition~\ref{prop:fp-complete}). Note, however, that the proof below does not use it: it is known only from the complete list (Remark~\ref{rem:fp-surprise}), so using it would make the argument circular.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.9\linewidth,height=5.4cm,ymode=log,xmin=0,xmax=33,ymin=1e2,ymax=3e9,
+  xtick={1,4,8,12,16,20,24,28,32},xlabel={frame size $k$},ylabel={$a_k(L)$},
+  tick label style={font=\footnotesize},label style={font=\footnotesize},
+  axis x line*=bottom,axis y line*=left,ymajorgrids,grid style={black!12},
+  legend style={font=\footnotesize,draw=none,at={(0.98,0.97)},anchor=north east},legend cell align=left]
+\addplot[only marks,mark=*,mark size=1.8pt,black!75] coordinates {(1,749125496) (2,419660751) (3,169894576) (4,55177794) (5,15127400) (6,3581110) (7,741504) (8,132269) (9,19856) (10,2299) (11,224)};
+\addplot[only marks,mark=diamond*,mark size=3pt,black!40] coordinates {(2,1165639680) (8,11383200) (32,2295)};
+\legend{{$L_{11}=\lbl{32.2.11.224.1}$, $\Aut L_{11}=\{\pm1\}$},{$\mathrm{BW}_{32}$}}
+\end{axis}
+\end{tikzpicture}
+\caption{The frame distributions of two lattices: $L_{11}$, the lattice of Appendix~\ref{app:fano}, and the Barnes--Wall lattice $\mathrm{BW}_{32}$, whose frames have only the sizes $2$, $8$ and $32$. The fingerprint is a hash of this sequence. Both sequences satisfy the identities of Lemma~\ref{lem:Fj}; for instance $\sum_k k\,a_k=2\,422\,418\,400$.}\label{fig:frame-distributions}
+\end{figure}
+
+
+\begin{remark}\label{rem:fp-surprise}
+A priori the frame distribution is only an invariant, and there is no reason to expect it to separate the classes: it is a short vector of integers, subject to the four linear identities of Lemma~\ref{lem:Fj}, and it ignores how the frames in different cosets lie with respect to each other. That it nevertheless takes $11\,044\,268$ different values on the $11\,044\,268$ classes, so that it is a complete invariant on $\Lext$, came as a surprise to us. It is an observation about the finished list, not a theorem with a conceptual proof: it can only be stated once the classification is complete, and we do not know a reason for it (Section~\ref{sec:structure}). By contrast, the injectivity of a canonical form, such as the canonical forms of \S\ref{p1:sec:7.2}, holds by construction; the fingerprint was chosen for the search because it is fast to compute, not because it was expected to be injective.
+\end{remark}
+
+\subsection{The four facts}
+
+The proof of Theorem~\ref{thm:classification} consists of four facts about $X$, each established by computation with exact arithmetic.
+
+\begin{enumerate}[label=(V\arabic*)]
+\item\label{F1} \emph{Extremality.} Each $G_L$ is symmetric with integer entries and even diagonal, $\det G_L=1$, $G_L$ is positive definite, and $L$ has no non-zero vector of norm at most~$2$. All of this is decided by exact integers. Fraction-free elimination \cite{Bar68} gives the $32$ leading principal minors $\Delta_1,\dots,\Delta_{32}$ of $G_L$ as integers; $G_L$ is positive definite if and only if all are positive (Sylvester's criterion), and $\Delta_{32}=\det G_L$ must equal~$1$. The elimination also gives an upper triangular integer matrix $U$ with $U_{ii}=\Delta_i$ such that, for $y=Ux$ and $\Delta_0=1$, $x^{\mathsf T}G_Lx=\sum_i y_i^2/(\Delta_{i-1}\Delta_i)$. A Fincke--Pohst enumeration \cite{FP85} in integers then looks for all $x\ne0$ with $x^{\mathsf T}G_Lx\le2$. It fixes $x_{32},x_{31},\dots,x_1$ in this order. Let $E_i=\Delta_{i-1}\sum_{j\ge i}y_j^2/(\Delta_{j-1}\Delta_j)$, an integer that depends only on $x_i,\dots,x_{32}$; then $E_{33}=0$ and $\Delta_iE_i=y_i^2+\Delta_{i-1}E_{i+1}$, and $E_1=x^{\mathsf T}G_Lx$. Given $x_{i+1},\dots,x_{32}$, the values of $x_i$ to be tried are exactly those with
+\[y_i^2\le\Delta_{i-1}\,(2\Delta_i-E_{i+1}),\qquad y_i=\Delta_ix_i+\sum_{j>i}U_{ij}x_j,\]
+since this is the condition that the partial sum $E_i/\Delta_{i-1}$ is at most~$2$. The entry fails if the enumeration reaches $x_1$ with some $x\ne0$. This is check~1 of the verification kit. It was run on every entry of $X$ with the C version of the enumeration, which uses $64$-bit integers, tests every product for overflow, and passes an entry to the Python version, with integers of any size, if one occurs. The C version takes the first guess for the ends of the interval of $x_i$ from floating point and then moves them until the integer inequality above holds inside and fails outside, so no decision depends on rounding; all $11\,044\,268$ entries pass (run \texttt{kit-full-1} of \cite{CR}; the whole run of the kit, checks~0--4, took $3.9$ hours on $4$ cores).
+\item\label{F2} \emph{Distinctness.} The $11\,044\,268$ fingerprints of the entries of $X$ are pairwise different. By Lemma~\ref{lem:fp-invariant}, the entries of $X$ are pairwise non-isometric. The fingerprint of each entry was computed once from its Gram matrix, by the scanning programs of the search (Section~\ref{sec:method}). A second computation for every entry by an independent program would take about $1.8\times10^5$ core-hours, so the frame distribution was recomputed from the Gram matrix for samples instead: $100\,000$ entries, with no disagreement (\ref{K-fp}). So \ref{F2} rests on the correctness of the scanning programs. The recomputation in \ref{K-fp} used the scanner of the search; it bounds the proportion of entries whose stored distribution differs from what that scanner gives, and so detects errors of single runs and of the storage. An error of the method itself would appear in the second sample of \ref{K-fp}, which was recomputed by a program written independently.
+\item\label{F3} \emph{Automorphism groups.} The list $X$ contains the $143\,329$ lattices of $S$ of Theorem~\ref{thm:nontrivial}, with the orders $|\Aut L|$ determined there. The entries for $S$ were made from the classification: for a representative of each class, with Gram matrix $G$, order $|\Aut L|$ and generators $g$, the entry has the Gram matrix $U^{\mathsf T}GU$ for a unimodular $U$ found by LLL reduction, the same order, the generators $U^{-1}gU$, and the label of the lattice in the database \cite{D} of the classification. This was checked afterwards on the finished list, with that label as the key: the labels of the entries with $|\Aut L|>2$ and of the lattices of $S$ correspond one to one; the orders are equal; and the Gram matrix and the generators of the entry are those obtained from the representative by an integer matrix $U$ with $\det U=\pm1$. All of this holds for all $143\,329$ entries (\texttt{paper/tools/s\_rows\_check.py} of \cite{Code}). The orders themselves come from Theorem~\ref{thm:nontrivial}. The verification kit tests them from one side: for the $143\,316$ entries with $2<|\Aut L|\le10^6$ the stated generators generate a group of at least the stated order, and for the other $13$ it tests that the generators are automorphisms. That the orders are not larger is a statement about all automorphisms, for which the proof relies on Theorem~\ref{thm:nontrivial}. Every other entry has a fingerprint different from those of all lattices of $S$, hence by Lemma~\ref{lem:fp-invariant} is isometric to no lattice of $S$; by Theorem~\ref{thm:nontrivial} its automorphism group is $\{\pm1\}$. Theorem~\ref{thm:classification} therefore depends on Theorem~\ref{thm:nontrivial}, through the list $S$ and through the orders $|\Aut L|$.
+\item\label{F4} \emph{Mass.} $\sum_{L\in X}1/|\Aut L|=m$ as rational numbers. By \ref{F3} the sum is $\sum_{L\in S}1/|\Aut L|+\tfrac12\,(|X|-|S|)$; it is evaluated exactly by the verification kit from the orders stored in the rows of $X$; in the run \texttt{kit-full-1} the sum is exactly the fraction of \eqref{p1:eq:2.1}, so $m-\sum_{L\in X}1/|\Aut L|=0$.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification}]
+By \ref{F1}, every entry of $X$ is an extremal even unimodular lattice of dimension~$32$, so $X$ is a set of classes of $\Lext$. By \ref{F2} the entries are pairwise non-isometric, and by \ref{F3} the orders $|\Aut L|$ are known. By \ref{F4}, Lemma~\ref{lem:mass} applies with $\mathcal{K}'$ the set of classes of $\Lext$ and $m'=m$. Hence $X$ represents every class of $\Lext$ exactly once, and $N=|X|=11\,044\,268$.
+\end{proof}
+
+\begin{remark}\label{rem:count}
+The count $N$ is not a separate check. Given \ref{F3}, the equation of \ref{F4} reads $|X|=|S|+2\bigl(m-\sum_{L\in S}1/|\Aut L|\bigr)$, so once $S$ is known the number of entries is forced by the mass; it is $11\,044\,268$, and the number of lattices with $\Aut L=\{\pm1\}$ is $10\,900\,939$ (Corollary~\ref{cor:trivial}). Beyond the count, the list exhibits each of these classes.
+\end{remark}
+
+\begin{remark}
+The mass check also guards against an error in the fingerprint program, but only partly. If two isometric entries had different fingerprints, the sum in \ref{F4} would count one class twice; it could still equal $m$ only if classes of exactly the same total weight were missing from $X$. This error is excluded only by the correctness of the fingerprint program: Lemma~\ref{lem:walsh} for the method, and the comparison with the reference program for the implementation (Section~\ref{sec:checks}). Two non-isometric lattices with equal fingerprints, on the other hand, do not affect the proof: by \ref{F2} no two entries of $X$ are such a pair, and a lattice outside $X$ is excluded by \ref{F4} whatever its fingerprint.
+\end{remark}
+
+\begin{remark}\label{rem:aut-direction}
+Lemma~\ref{lem:mass} needs the true orders $|\Aut L|$. What the proof uses is the inequality in one direction: if a stated order were smaller than the true one, the stated sum in \ref{F4} would exceed the true sum, and the excess could hide a missing class. So the proof needs, for every entry, that the stated order is at least the true order; for the TALs this is $\Aut L\subseteq\{\pm1\}$. \ref{F3} obtains it from Theorem~\ref{thm:nontrivial}: an entry whose fingerprint differs from those of all lattices of $S$ is not in $S$. Note that the groups of the $10\,900\,939$ TALs are not computed from their Gram matrices: Theorem~\ref{thm:nontrivial} determines them, and so the proof does not need such a computation. Two checks bear on them without Theorem~\ref{thm:nontrivial}: Proposition~\ref{prop:fano-aut} proves $\Aut L_{11}=\{\pm1\}$ for the lattice of Section~\ref{sec:no-large-frames}, and \ref{K-autcert} certifies $\Aut L=\{\pm1\}$ for a uniform sample of TALs.
+\end{remark}
+
+\subsection{Dependencies}\label{sec:dependencies}
+
+Figure~\ref{fig:dependencies} shows how the two proofs of the count are built from their inputs, and Table~\ref{tab:dependencies} names, for each input of the first proof, the independent check that was run and what remains assumed.
+
+\begin{figure}[ht]
+\centering\small
+\begin{tikzpicture}[x=1cm,y=1cm,box/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,text width=2.8cm},
+  inp/.style={box,fill=black!6},res/.style={box,very thick},arr/.style={-{Stealth[length=2mm]}}]
+\node[inp] (X) at (0,0) {the list $X$\\ (Gram matrices)};
+\node[inp] (B) at (4.5,0) {Theorem~\ref{thm:nontrivial}\\ (Section~\ref{sec:nontrivial}, Appendices~\ref{app:nontrivial}--\ref{p1:sec:D})};
+\node[inp] (m) at (8.7,0) {King's mass $m$\\ \cite{Kin03}, recomputed};
+\node[box] (F1) at (-0.9,-2.1) {\ref{F1} extremality\\ (exact integer check)};
+\node[box] (F2) at (2.2,-2.1) {\ref{F2} distinct\\ fingerprints (Lemma~\ref{lem:walsh})};
+\node[box] (F3) at (3.4,-4.2) {\ref{F3} $|\Aut L|$ for every entry};
+\node[box] (F4) at (3.4,-6.1) {\ref{F4} $\sum 1/|\Aut L|=m$};
+\node[res] (A) at (0,-8) {Theorem~\ref{thm:classification}: $X$ is complete, $N=|X|$\\ (Lemma~\ref{lem:mass})};
+\node[res] (N2) at (8,-6.1) {second proof of $N$\\ (Appendix~\ref{app:count})};
+\draw[arr] (X) -- (F1);
+\draw[arr] (X) -- (F2);
+\draw[arr] (F2) -- (F3);
+\draw[arr] (B) -- (F3);
+\draw[arr] (F3) -- (F4);
+\draw[arr] (m) -- (F4);
+\draw[arr] (F4) -- (A);
+\draw[arr] (F1) -- (A);
+\draw[arr] (F2) -- (A);
+\draw[arr] (B) -- (N2);
+\draw[arr] (m) -- (N2);
+\end{tikzpicture}
+\caption{The two proofs of the count. Shaded boxes are inputs: the list $X$ is checked by \ref{F1} and \ref{F2}; Theorem~\ref{thm:nontrivial} and King's mass are used by both proofs, and nothing else is shared. Bold boxes are conclusions. The first proof exhibits every class; the second gives only the number. The inputs of Theorem~\ref{thm:nontrivial} itself are in Table~\ref{p1:tab:10}.}\label{fig:dependencies}
+\end{figure}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hspace{0pt}}p{0.2\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.36\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.36\linewidth}@{}}
+\caption{What the proof of Theorem~\ref{thm:classification} depends on.}\label{tab:dependencies}\\
+\toprule
+Input & Independent check & Assumed \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+Input & Independent check & Assumed \\
+\midrule
+\endhead
+King's mass $m$ & recomputed by our own inclusion--exclusion \calcref{C14} & the mass formula for $\mathrm{II}_{32}$ and the masses of the root systems used by both computations \\\addlinespace
+\ref{F1} extremality & exact integer check of the verification kit (Sylvester's criterion, Fincke--Pohst in integers); the search had checked each lattice with PARI (\texttt{matdet}, \texttt{qfminim}) & correctness of the implementation of the integer elimination and enumeration \\\addlinespace
+\ref{F2} fingerprints & the frame distribution is recomputed from the Gram matrix for a sample of $100\,000$ entries and, by an independent program, for a second sample of $29\,665$ entries, with no disagreement; all rows satisfy the identities of Lemma~\ref{lem:Fj}; and the reference program recomputes the fingerprints of lattices chosen by complement class and by file of Gram matrices (\ref{K-fp}); entries with equal fingerprints from different programs agree on the whole frame distribution & Lemma~\ref{lem:walsh}, and that the scanning programs computed the frame distribution correctly for every entry, which the samples test but do not prove \\\addlinespace
+\ref{F3} automorphism groups & for the entries of $S$, the comparison with the classification described in \ref{F3}; for Theorem~\ref{thm:nontrivial}, the checks of Appendix~\ref{sec:computations} and two mass identities computed from the groups and conjugacy classes of the lattices of $S$: $\sum_{L}|\{g\in\Aut L:g^2=-1\}|/|\Aut L|=M_2$ (Theorem~\ref{p1:Theorem:4.5}), and, for each of the $19$ types of elements of odd prime order and the $9$ types of involutions, $\sum_L|\{h\in\Aut L\text{ of that type}\}|/|\Aut L|$ equals the mass of the gluing classes of that type; all hold exactly (\ref{K-m2}, \ref{K-types}) & Theorem~\ref{thm:nontrivial}, with the assumptions listed in Table~\ref{p1:tab:10}; the groups of the entries outside $S$ are not computed directly \\\addlinespace
+\ref{F4} exact sum & the identity of Remark~\ref{rem:count}, which is a consistency check, not an independent one & exact rational arithmetic (Python \texttt{fractions}) \\
+\bottomrule
+\end{longtable}
+}
+
+Further checks that the proof does not need are collected in Section~\ref{sec:checks}.
+
+\subsection{A second proof of the count}
+
+The count $N=11\,044\,268$ has a second proof that does not use the list of the lattices with trivial automorphism group: it follows from the classification of $S$ (Theorem~\ref{thm:nontrivial}) and King's mass. That proof is given in Appendix~\ref{app:count}. The two proofs share Theorem~\ref{thm:nontrivial} and the value of $m$, and nothing else.

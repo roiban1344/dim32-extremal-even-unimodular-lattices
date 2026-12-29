@@ -1,0 +1,101 @@
+% Section 7.  New text (plan tasks P3, D6): results that need the whole list (not needed for the main theorems).
+\section{The structure of the list}\label{sec:structure}
+The numbers of this section, and the data of Figures~\ref{fig:aut-orders}, \ref{fig:frame-distributions} and~\ref{fig:kmax}, are read off the rows of \cite{Data} by the script \texttt{paper/\allowbreak tools/\allowbreak structure\_stats.py} of \cite{Code}, in about a minute on four cores.
+
+\subsection{The frame distribution is a complete invariant}
+\begin{proposition}\label{prop:fp-complete}
+Two extremal even unimodular lattices of dimension~$32$ with the same frame distribution are isometric.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:classification} every such lattice is isometric to an entry of $X$, and by \ref{F2} the entries of $X$ have pairwise different fingerprints, hence pairwise different frame distributions.
+\end{proof}
+
+This is the observation of Remark~\ref{rem:fp-surprise}: it is proved only by exhaustion, and it rests on the correctness of the fingerprint program (Section~\ref{sec:dependencies}). It does not hold with room to spare: the two lattices \lbl{32.19584.10.7344.1} and \lbl{32.58752.10.7344.1} have the same $a_k$ for every $k\ge9$, namely $a_9=29\,376$, $a_{10}=7\,344$ and $a_k=0$ for $k\ge11$, and are separated only by $a_8$ ($127\,908$ and $137\,088$) and the smaller sizes. Why the frame distribution separates all classes is not known.
+
+\subsection{The largest frame}\label{sec:kmax}
+Every lattice of $\Lext$ has $k_{\max}\ge10$, and the bound is attained.
+
+\begin{proposition}\label{prop:kmax}
+\begin{enumerate}[label=(\roman*)]
+\item Exactly five classes have $k_{\max}=10$. Their automorphism groups have orders $216$, $1728$, $4896$, $19\,584$ and $58\,752$; the last three have an element of order $17$ (the group of order $4896$ is $\mathrm{SL}_2(\F_{17})$).
+\item Exactly $72$ classes have $k_{\max}=11$: $71$ NTALs, and one TAL, the lattice $L_{11}$ of Section~\ref{sec:no-large-frames} and Appendix~\ref{app:fano}.
+\item Every other class has $k_{\max}\ge12$. Among the NTALs, $k_{\max}$ takes exactly the values $10$--$18$, $20$, $24$ and $32$, that is, every value from $10$ on that Lemma~\ref{lem:frame-sizes} allows, and the values $19$, $21$--$23$ and $25$--$31$, which the lemma forbids, do not occur; among the TALs it takes exactly the values $11$--$16$. The numbers of classes are
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+$k_{\max}$ & NTALs & TALs\\
+\midrule
+10 & 5 & ---\\
+11 & 71 & 1\\
+12 & 33\,809 & 1\,755\,862\\
+13 & 55\,213 & 7\,384\,749\\
+14 & 36\,090 & 1\,622\,481\\
+15 & 11\,060 & 131\,329\\
+16 & 5\,637 & 6\,517\\
+17 & 1\,050 & ---\\
+18 & 317 & ---\\
+20 & 62 & ---\\
+24 & 10 & ---\\
+32 & 5 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+\item Every NTAL with $k_{\max}\ge17$ ($1\,444$ classes) has an involution other than $-1$.
+\item For every $L\in\Lext$ the neighbour defect of $L$ (Section~\ref{sec:history}) is $32-k_{\max}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Statements (i)--(iv) are read from the rows of $X$: the frame distribution gives $k_{\max}$, and the group gives the orders and the involutions. For the NTALs these are the $143\,329$ rows of $S$. For the TALs these are the other $10\,900\,939$ rows, all of which were read.
+
+(v) does not use the list. The even $2$-neighbours of $L$ are the lattices $N_c$ of Lemma~\ref{lem:neighbours}, and the roots of $N_c$ are the $v/2$ with $v\in c$ of norm~$8$. These are $k(c)$ pairs $\pm v/2$, pairwise orthogonal by Lemma~\ref{lem:same-coset}, so the root system of $N_c$ is $k(c)A_1$, of rank $k(c)$. The largest of these ranks is $k_{\max}$.
+\end{proof}
+
+That the TALs have $k_{\max}\ge12$ with one exception is no accident of the data: the enumeration of Section~\ref{sec:pipeline} builds a lattice from a saturated frame of size $12$ or $13$, and the mass showed that only one lattice was left for the clean-up.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.95\linewidth,height=5.6cm,ymode=log,log origin=infty,
+  xmin=9.3,xmax=32.7,ymin=0.5,ymax=3e7,xtick={10,...,32},
+  xlabel={$k_{\max}(L)$},ylabel={number of classes},
+  tick label style={font=\footnotesize},label style={font=\footnotesize},
+  axis x line*=bottom,axis y line*=left,ymajorgrids,grid style={black!12},
+  legend style={font=\footnotesize,draw=none,at={(0.98,0.97)},anchor=north east},legend cell align=left,
+  ybar,bar width=3.4pt]
+\addplot[fill=black!70,draw=none] coordinates {(11,1) (12,1755862) (13,7384749) (14,1622481) (15,131329) (16,6517)};
+\addplot[fill=black!25,draw=none] coordinates {(10,5) (11,71) (12,33809) (13,55213) (14,36090) (15,11060) (16,5637) (17,1050) (18,317) (20,62) (24,10) (32,5)};
+\legend{TALs,NTALs}
+\end{axis}
+\begin{axis}[width=0.95\linewidth,height=5.6cm,xmin=9.3,xmax=32.7,ymin=0,ymax=1,axis lines=none]
+\addplot[only marks,mark=x,mark size=2.6pt,black] coordinates {(19,0.06) (21,0.06) (22,0.06) (23,0.06) (25,0.06) (26,0.06) (27,0.06) (28,0.06) (29,0.06) (30,0.06) (31,0.06)};
+\end{axis}
+\end{tikzpicture}
+\caption{The largest frame size $k_{\max}(L)$ over the $11\,044\,268$ classes, on a logarithmic scale (the numbers of Proposition~\ref{prop:kmax}). A cross marks a value that no class takes: $19$, $21$--$23$ and $25$--$31$ are excluded by Lemma~\ref{lem:frame-sizes}, which does not use the classification. Every value from $10$ on that the lemma allows occurs.}\label{fig:kmax}
+\end{figure}
+
+The table shows a sharp difference between the two kinds of lattices. The TALs are concentrated at $k_{\max}=13$ ($68\%$ of them), and none has $k_{\max}\ge17$; by~(iv), a frame of size $17$ or more forces an involution other than $-1$. The NTALs spread over the whole range, and their distribution is shifted upwards: $k_{\max}\ge14$ for $38\%$ of the NTALs and for $16\%$ of the TALs.
+
+What is expected and what is not. That large frames are the rule is a natural consequence of counting: a lattice has about $2.4\times10^9$ norm-$8$ lines in $2^{32}$ cosets (Lemma~\ref{lem:Fj}). The values $k_{\max}=32$ and $24$ are also expected: the five classes with $k_{\max}=32$ are the five code lattices of neighbour defect~$0$ of \cite{KV89}, and the ten with $k_{\max}=24$ are the ten lattices of neighbour defect~$8$ of \cite{KN93}, identified by their fingerprints (Appendix~\ref{app:literature}). This is the case $k_{\max}=32$ and $24$ of~(v), and the numbers of lattices agree with those of \cite{KV89,KN93}. Less expected is the lower end. Five lattices have no frame larger than $10$, and three of them have an element of order $17$, a prime that divides the order of only four groups in the whole list (Proposition~\ref{prop:primes}). So the five lattices with the fewest large frames are not random lattices but lattices with large groups. This does not extend to $k_{\max}=11$: the $71$ NTALs with $k_{\max}=11$ have groups of orders $4$ to $324$, most often $6$ ($22$ lattices). We stress the gaps in the range of $k_{\max}$: the values $19$, $21$, $22$, $23$ and $25$--$31$ never occur. These are exactly the values above $18$ excluded by Lemma~\ref{lem:frame-sizes}, whose proof uses only the integral unimodular lattices of rank at most $13$ without vectors of norm~$1$ and not the list. Conversely, every value from $10$ on that the lemma leaves open does occur (Figure~\ref{fig:kmax}), so the lemma is sharp and the gaps are explained by it.
+
+\subsection{Primes dividing \texorpdfstring{$|\Aut L|$}{|Aut L|}}\label{sec:primes}
+\begin{proposition}\label{prop:primes}
+The primes dividing $|\Aut L|$ for some $L\in\Lext$ are exactly $2,3,5,7,17,31$. The numbers of classes with an element of order $p$ are
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$p$ & 2 & 3 & 5 & 7 & 17 & 31\\
+\midrule
+classes & $11\,044\,268$ & $3\,691$ & $97$ & $13$ & $4$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The four classes with an element of order $17$ are $\mathrm{BW}_{32}$ and the three classes of Proposition~\ref{prop:kmax}(i) with $|\Aut L|=4896$, $19\,584$, $58\,752$. The two with an element of order $31$ have $|\Aut L|=48\,126\,558\,103\,142\,400$ ($\mathrm{BW}_{32}$) and $975\,175\,680$.
+\end{proposition}
+
+\begin{proof}
+$-1\in\Aut L$ for every $L$. An element of odd prime order $p$ makes $L$ an NTAL, so the remaining counts are read from the groups of $S$ (Theorem~\ref{thm:nontrivial}). That no other prime occurs is Proposition~\ref{prop:odd-pairs}.
+\end{proof}
+
+The NTALs are $1.3\%$ of the classes but only $0.62\%$ of the mass $m$: their groups are larger than $\{\pm1\}$, so each counts less. This is the expected direction. That the share is so small is also expected: Bannai showed that, counted by mass, almost all unimodular lattices of large dimension have $\Aut L=\{\pm1\}$ \cite{Ban90}; for the extremal lattices of dimension~$32$ the proportion is already $0.9938$.

@@ -1,0 +1,97 @@
+% source-sha256: 90c7a6558ac2bd0aa153c192ef30465c8cbb42a58f74ba554b4039921633e9ee
+% 第3節の日本語直訳（英語版 sections/03-nontrivial.tex と同じ版から）。
+\section{自明でない自己同型を持つ格子}\label{sec:nontrivial}
+
+この節では、定理~\ref{thm:classification} の一覧を使わずに定理~\ref{thm:nontrivial} を証明する。ここでは手順とその結果を述べる。場合分けと長い表は付録~\ref{app:nontrivial} に、成分の一覧とその完全性の証明は付録~\ref{p1:sec:B}--\ref{p1:sec:D} にある。
+
+方針は次のとおりである。$S$ のすべての $L$ は3つの構造のどれかを持つ（命題~\ref{p1:Proposition:3.1}）。そのような構造を持つ格子は、2つの小さい格子とその間の貼り合わせで決まり、与えられた2つの格子の貼り合わせは、質量の厳密な恒等式で数えられる（\S\ref{sec:gluing}）。そこで各構造について、小さい格子を列挙し、貼り合わせを列挙し、両方の一覧が完全であることを質量で証明する（\S\S\ref{sec:odd}--\ref{sec:gaussian}）。最後に、組 $(L,g)$ を、その格子 $L$ ごとに分ける（\S\ref{sec:pairs-to-lattices}）。
+
+最後の手順には説明が要る。\S\S\ref{sec:odd}--\ref{sec:gaussian} の一覧は組 $(L,h)$ の一覧であり、大きな群を持つ格子はそこに何度も現れる。$S$ の大部分ではこれは問題にならない。$143\,329$ 個のうち $130\,783$ 個の格子は位数 $64$ 以下の群を持ち、構造の数はごく少なく、それぞれが何回現れるかは有限群論がちょうど教えてくれる（命題~\ref{p1:Proposition:6.4} と~\ref{p1:Proposition:6.5}）。自己同型群の全体を計算するのは、残りの $12\,546$ 個の格子だけである。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt},
+  arr/.style={-{Stealth[length=2mm]}},lab/.style={font=\footnotesize,align=center,inner sep=2pt}]
+\node[box] (x) at (0,0) {$x\in\Aut L$, $x\ne\pm1$};
+\node[box] (odd) at (-4,-3.6) {an element of\\odd prime order\\(\S\ref{sec:odd})};
+\node[box] (pow) at (2.8,-1.9) {$x$ has order $2^n$;\\$\sigma=x^{2^{n-1}}$ is an involution};
+\node[box] (inv) at (0.6,-4.1) {an involution\\$\sigma\ne\pm1$\\(\S\ref{sec:involutions})};
+\node[box] (gau) at (5,-4.1) {$g=x^{2^{n-2}}$\\with $g^2=-1$\\(\S\ref{sec:gaussian})};
+\draw[arr] (x.south west) -- node[lab,left,pos=0.4,xshift=-3pt] {a power of $x$, if an odd\\prime divides its order} (odd);
+\draw[arr] (x.south east) -- node[lab,right,pos=0.4] {otherwise} (pow);
+\draw[arr] (pow) -- node[lab,left] {$\sigma\ne-1$} (inv);
+\draw[arr] (pow) -- node[lab,right] {$\sigma=-1$} (gau);
+\end{tikzpicture}
+\caption{命題~\ref{p1:Proposition:3.1} の3つの構造：$x\neq\pm1$ であるすべての自己同型は、冪をとることでそのいずれかを与える。}\label{fig:three}
+\end{figure}
+
+\input{sections/03a-structures}
+
+\subsection{固定格子に沿った貼り合わせ}\label{sec:gluing}
+$h\in\Aut L$ を素数位数 $p$ の元とし、$p=2$ なら $h\neq-1$ とする。その固定格子 $F=L^{h}$ と補空間 $Z=F^{\perp}\cap L$ は $L$ の原始的部分格子であり、$L$ は $F$、$Z$、および2つの射影が誘導する同型 $\varphi\colon F^{\#}/F\to Z^{\#}/Z$ から復元される。$\varphi$ は判別形式の符号を反転する。$G_Z$ を $\Aut Z$ における $h|_Z$ の中心化群とし（$p=2$ では $h|_Z=-1$ で $G_Z=\Aut Z$）、$\overline{G}_F$ と $\overline{G}_Z$ を $\Aut F$ と $G_Z$ の $O(q_F)$ と $O(q_Z)$ における像とする。命題~\ref{p1:Proposition:4.1}（付録~\ref{app:nontrivial}）は、$F$ と $(Z,h|_Z)$ を固定したとき、組 $(L,h)$ の同型類が両側剰余類 $\overline{G}_Z\backslash\mathrm{Iso}(q_F,-q_Z)/\overline{G}_F$ と全単射に対応すること、$\varphi$ の固定群が中心化群 $C(h)$ であること、および
+\begin{equation}\label{eq:gluing-mass}
+\sum_{[\varphi]}\frac{1}{|C(h_\varphi)|}=\frac{|O(q_F)|}{|\Aut F|\,|G_Z|}
+\end{equation}
+を示す。右辺は $F$ と $Z$ だけから計算され、左辺の各項は正である。したがって、項の和が右辺に等しい両側剰余類の一覧は、どのように見つけたかによらず、すべての両側剰余類を含む。この恒等式は以下のすべての貼り合わせの一覧に使い、同じ形の恒等式、すなわち種の質量公式が、成分 $F$ と $Z$ の一覧の完全性を証明する。
+
+貼り合わせは極値とは限らない。$F$ と $Z$ の最小値は $4$ 以上なので、$L_\varphi$ のノルム~$2$ のベクトルは $x\in F^\#\smallsetminus F$、$y\in Z^\#\smallsetminus Z$ による $x+y$ であり、それが存在するかどうかは、$F^\#/F$ のどの類が短いベクトルを含むかと、$\varphi$ がそれをどこへ送るかだけで決まる（補題~\ref{p1:Lemma:4.3} と \S\ref{p1:sec:4.1.3} の判定条件）。したがって極値性は、両側剰余類に付随する有限のデータから判定される。
+
+\subsection{奇素数位数の自己同型}\label{sec:odd}
+奇素数位数 $p$、型 $p-(z,f)-s$（命題~\ref{p1:Proposition:3.3}）の $h$ に対し、$F$ は階数 $f$、行列式 $p^{s}$ の偶 $p$-初等的格子であり、$Z$ は $h$ が $\zeta_p$ として作用する階数 $z$ の Hermite $\Z[\zeta_p]$-格子である。それぞれの種は型で決まるので、成分は、最小値 $4$ 以上という条件を加えて、階数 $32$ 以下の有限個の種を分類することで得られる。各一覧は質量で完全性を証明する。ノルム~$2$ のベクトルを除かなければならない場合は付録~\ref{p1:sec:D} のルートのない格子の質量で証明する。これは、種の質量から直和成分 $A_{p-1}$ を取り除いて得られる（式~\eqref{p1:eq:4.2}）。
+
+\begin{proposition}\label{prop:odd-pairs}
+$L\in\Lext$ と奇素数位数の $h$ の組 $(L,h)$ の同型類はちょうど $6\,835$ 個ある。$p=3$ のもの（10個の型）が $6\,617$ 個、$p\in\{5,7,17,31\}$ のもの（9個の型）が $218$ 個である。位数 $11$、$13$、$19$、$23$、$29$ の元は現れない。
+\end{proposition}
+
+証明は \S\ref{p1:sec:4.2} であり、成分は付録~\ref{p1:sec:B.4}（表~\ref{p1:tab:B4}）にある。除外される型と素数は命題~\ref{p1:Proposition:3.3} のものである。
+
+\subsection{$\pm1$ 以外の対合}\label{sec:involutions}
+型 $(d,32-d)$ の対合 $\sigma\neq\pm1$ について、成分 $F=L^\sigma$ と $K=L^{-\sigma}$ は偶かつ $2$-初等的で、最小値 $4$ 以上で、同じ不変量 $(s,\delta)$ を持つ。$\sigma$ と $-\sigma$ は同じ格子を与えるので $d\le16$ としてよく、現れるのは5つの型 $(8,24)$、$(12,20)$、$(14,18)$、$(15,17)$、$(16,16)$ だけである（命題~\ref{p1:Proposition:3.2}）。成分は付録~\ref{p1:sec:B.2} の $2$-初等的格子である。$d\le15$ では $F$ はちょうど1つで、$U$ をユニモジュラーとして $\sqrt2U$ の形をしている。貼り合わせが極値であるのは、ノルム~$1$ のベクトルを含む $F^\#/F$ の類が、ノルム~$1$ のベクトルを含む $K^\#/K$ の類へ送られることがないとき、かつそのときに限る。
+
+\begin{proposition}\label{prop:involution-pairs}
+5つの型の貼り合わせ類の数と、そのうち極値のものの数は表~\ref{tab:involutions} のとおりである。どの一覧も恒等式~\eqref{eq:gluing-mass} により完全である。
+\end{proposition}
+
+\begin{table}[ht]
+\centering\small
+\caption{$\pm1$ 以外の対合 $\sigma$ を持つ組 $(L,\sigma)$、型ごと。$(8,24)$ では各 $K$ がちょうど1つの貼り合わせを与えるので、極値的なものだけを挙げる。極値格子を与える階数~$24$ の $14\,482$ 個の格子 $K$ である。成分と質量は表~\ref{p1:tab:5} にある。}\label{tab:involutions}
+\begin{tabular}{lrr}
+\toprule
+型 & 貼り合わせ類 & 極値 \\
+\midrule
+$(15,17)$ & $82\,086$ & $20\,502$\\
+$(14,18)$ & $54\,649$ & $16\,590$\\
+$(12,20)$ & $27\,434$ & $13\,798$\\
+$(16,16)$ & $233\,544$ & $46\,805$\\
+$(8,24)$ & --- & $14\,482$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+証明は \S\ref{p1:sec:4.1} である。$(8,24)$ では、$W(E_8)$ が $O(q_F)$ の上への写像であり各 $K$ が1つの貼り合わせを与えるので、作業の中心は $14\,482$ 個の格子 $K$ の一覧にある。これらの $K$ には Niemeier 格子を通じて到達する。どの $K$ も階数~$24$ の $270$ 個の偶ユニモジュラーな上格子に含まれ、$L$ のノルム~$4$ のベクトルが球面 $7$-デザインをなすので、それらは平均してちょうど $80$ 個のルートを持ち、したがってそのうち1つは Leech 格子、$A_1^{24}$、$A_2^{12}$ のどれかである（定理~\ref{p1:Theorem:B.3}）。一覧は、最初の2つについては $P/2P$ の部分空間の列挙で、3つ目については軌道の恒等式で完全になる（付録~\ref{p1:sec:B.3}）。
+
+\subsection{平方が $-1$ の自己同型}\label{sec:gaussian}
+$g^2=-1$ となる自己同型 $g$ により $L$ は $\Z[i]$-加群になり、トレース形式が偶ユニモジュラーな階数~$16$ の Hermite $\Z[i]$-格子になる。ここには切り離すべき固定格子がなく、\S\ref{sec:gluing} の方法は使えない。代わりに、これらの Hermite 格子の一覧が完全であることを、その質量で直接証明する。極値のものは\emph{ルート}、すなわち $\operatorname{Tr}H(x,x)=2$ となるベクトルを持たない Hermite 格子であり、その質量は King の方法、すなわちルート部分格子にわたる包除原理を $\Z[i]$ 上で行って計算する。
+
+定理~\ref{p1:Theorem:4.5} は、トレース形式が偶ユニモジュラーな階数 $16$ の Hermite $\Z[i]$-格子の、ルートのない格子の質量は
+\[
+M_2=\frac{4128748922231417}{120324096000}
+\]
+であると述べる。
+
+
+証明は付録~\ref{p1:sec:C} である。命題~\ref{p1:Proposition:4.6} により、複素共役を除いて互いに同型でない $76\,742$ 個のそのような格子の一覧は総重み $M_2$ を持ち、したがって完全である。
+
+これは、分類の中で、うまくいくことを私たちが最も予想しなかった手順である。Gauss 構造を持ち他の構造を持たない格子の群は位数 $64$ 以下であり、\S\S\ref{sec:odd}--\ref{sec:involutions} の方法からはほとんど見えない。それらには、それら自身の質量公式を通じてしか到達できなかった。その公式には $\Z[i]$ の分岐素数~$2$ での局所密度が必要であり、それは $L/2L$ 上の数え上げに帰着する（付録~\ref{p1:sec:C.6}）。
+
+\subsection{組から格子へ}\label{sec:pairs-to-lattices}
+上の一覧は構造の一覧であり、ここでそれを下にある格子ごとにまとめる。対合 $\sigma\neq\pm1$ を、$C(\sigma)=\{\pm1,\pm\sigma\}$ かつ $\sigma$ が $-\sigma$ と共役でないとき\emph{自明}と呼ぶ。有限群論から次が従う（補題~\ref{p1:Lemma:6.2}、命題~\ref{p1:Proposition:6.4}、\ref{p1:Proposition:6.5}）。
+\begin{enumerate}[label=(\roman*)]
+\item $L\in S$ が奇素数位数の元を持たず、対合 $\sigma\neq\pm1$ を持ち、$\pm1$ 以外の対合がすべて自明ならば、$\Aut L=\{\pm1,\pm\sigma\}\cong C_2\times C_2$ であり、$L$ は対合の一覧にちょうど1回現れる。
+\item $L\in S$ が奇素数位数の元も $\pm1$ 以外の対合も持たなければ、$\Aut L$ は位数 $2^n$（$n\ge2$）の巡回群、または位数 $2^n$（$n\ge3$）の一般四元数群である。\S\ref{sec:gaussian} の一覧には、群が巡回群なら1回、四元数群なら3回現れる。ここで1回とは、$g^2=-1$ となる組 $\pm g$ の共役類1つをいう。この一覧は Hermite 格子とその複素共役を区別しないからである（\S\ref{p1:sec:6.1} の Hermite の項目）。
+\end{enumerate}
+$S$ の他の格子、すなわち奇素数位数の元または自明でない対合を持つ格子は、1つずつ同定する。自己同型群の全体を計算し、それによって各格子が持つすべての構造を得る。2つの格子をまとめるのは、一覧の中で正確な識別子を共有するか、明示的な等長写像で結ばれる場合だけである（補題~\ref{p1:Lemma:6.3}）。それらは $12\,546$ 個ある。その構造を一覧から取り除くと (i) と (ii) の格子の構造が残り、(i) と (ii) によってそれを数えれば格子が数えられる。$\Aut L\cong C_2\times C_2$ のものが $67\,284$ 個、巡回群または四元数群のものが $63\,499$ 個である（補題~\ref{p1:Lemma:6.6}）。したがって
+\[
+|S|=12\,546+67\,284+63\,499=143\,329
+\]
+であり、これで定理~\ref{thm:nontrivial} と命題~\ref{prop:small-groups} が証明される。詳細は \S\ref{p1:sec:6} にある。
