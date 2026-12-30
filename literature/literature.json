@@ -5,7 +5,7 @@
    "rows": 11044268
   },
   "sources": 22,
-  "occurrences": 173,
+  "occurrences": 179,
   "lattices": 105,
   "lattices_aut_gt_2": 40,
   "lattices_aut_2": 65,
@@ -79,8 +79,8 @@
    "read": "read",
    "object": "Gram matrices of extremal lattices of rank 32 (25 pages, 19 lattices)",
    "claimed": 19,
-   "rows": 19,
-   "identified": 19,
+   "rows": 25,
+   "identified": 25,
    "lattices": 19,
    "status": "all identified"
   },
@@ -816,6 +816,66 @@
    "evidence": "first paper, App. A, Table A1: bliss isometry checked in integers (calc. C33)",
    "fingerprint": "559caffc4f82100bf444b16f76e4f8a1",
    "label_v2": "32.12288.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page KV32RM",
+   "object": "page KV32RM",
+   "method": "fingerprint",
+   "evidence": "another page of the lattice of page BW32: the Gram matrix of the page is even, unimodular and extremal and has the fingerprint of that row",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page BN32r",
+   "object": "page BN32r",
+   "method": "fingerprint",
+   "evidence": "another page of the lattice of page BW32: the Gram matrix of the page is even, unimodular and extremal and has the fingerprint of that row",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page BN32s",
+   "object": "page BN32s",
+   "method": "fingerprint",
+   "evidence": "another page of the lattice of page BW32: the Gram matrix of the page is even, unimodular and extremal and has the fingerprint of that row",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page dim32f1",
+   "object": "page dim32f1",
+   "method": "fingerprint",
+   "evidence": "another page of the lattice of page BW32: the Gram matrix of the page is even, unimodular and extremal and has the fingerprint of that row",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page dim32f3",
+   "object": "page dim32f3",
+   "method": "fingerprint",
+   "evidence": "another page of the lattice of page BN32q: the Gram matrix of the page is even, unimodular and extremal and has the fingerprint of that row",
+   "fingerprint": "50c50b1b09c33a6f5d9cb0ccd62d9c3f",
+   "label_v2": "32.1244160000.1",
+   "status": "identified"
+  },
+  {
+   "source": "NS",
+   "locus": "page dim32f6",
+   "object": "page dim32f6",
+   "method": "fingerprint",
+   "evidence": "another page of the lattice of page L_32.2: the Gram matrix of the page is even, unimodular and extremal and has the fingerprint of that row",
+   "fingerprint": "4970cae9a39917c4d032b9be7d0f68b9",
+   "label_v2": "32.58752.1",
    "status": "identified"
   },
   {
@@ -2037,6 +2097,10 @@
     "BN97: Lambda''_32 = BW32",
     "Neb98q: lattice of the group of [NS] page dim32f1",
     "NS: page BW32",
+    "NS: page KV32RM",
+    "NS: page BN32r",
+    "NS: page BN32s",
+    "NS: page dim32f1",
     "Jur15: L_4",
     "Que81: extremal lattice with an automorphism of order 31 (1 of 2)",
     "Que92: extremal lattice with a Z[zeta_68]-structure",
@@ -2154,6 +2218,7 @@
     "BN97: Lambda'_32",
     "Neb98q: lattice of the group of [NS] page dim32f3",
     "NS: page BN32q",
+    "NS: page dim32f3",
     "Cou95: Lambda_1, Aut_Z[theta] = (⊗^4 SL_2(5)):S_4"
    ],
    "names": [
@@ -2423,6 +2488,7 @@
     "Hen13: row 75",
     "Neb98q: lattice of the group of [NS] page dim32f6",
     "NS: page L_32.2",
+    "NS: page dim32f6",
     "BB92: trace form lattice over Z[zeta_51]",
     "Jur15: L_3",
     "Que92: extremal lattice with a Z[zeta_68]-structure"

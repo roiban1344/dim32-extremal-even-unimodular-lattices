@@ -297,7 +297,7 @@ async function latticePage(text) {
   ${h2('gram', term('gram', DEF.gram[0]))}<div class="row"><select id="fmt" aria-label="${T.format}"><option value="text">${T.plain}</option><option value="sage">Sage</option><option value="magma">Magma</option><option value="gp">PARI/GP</option><option value="json">${T.jsonRow}</option></select>${copy('cp', T.copy)}<a class="button" href="${json}" download>${icon('download')}${T.jsonFile}</a></div><pre id="gm" tabindex="0" aria-label="${DEF.gram[0]}"></pre>
   ${d.generators ? `${h2('generators', T.generators)}<p class="note">${T.generatorsNote}</p><div class="row"><button id="gb"></button></div><pre id="gn" tabindex="0" aria-label="${T.generators}" hidden></pre>` : ''}
   ${d.literature.length ? `${h2('literature', T.literature)}<dl>${d.literature.map(cite).join('')}</dl>` : ''}
-  ${h2('source', T.sourceTitle)}<dl>${row(T.computation, T.source[d.source] || esc(d.source))}${d.label_v2 ? row(T.oldLabel, `<span class="mono">${esc(d.label_v2)}</span>`) : ''}</dl>`, `<a href="${json}" download>${icon('download')}${T.jsonFile}</a><a href="about#citation">${icon('info')}${T.cite}</a>`);
+  ${h2('source', T.sourceTitle)}<dl>${row(T.computation, T.source[d.source] || esc(d.source))}</dl>`, `<a href="${json}" download>${icon('download')}${T.jsonFile}</a><a href="about#citation">${icon('info')}${T.cite}</a>`);
   const M = Array.from({length: 32}, (_, i) => Array.from({length: 32}, (_, j) => { const a = Math.max(i, j), b = Math.min(i, j); return d.gram_lower[a * (a + 1) / 2 + b]; }));
   const lines = m => { const w = Math.max(...m.flat().map(n => String(n).length)) + 1; return m.map(x => x.map(n => String(n).padStart(w)).join('')).join('\n'); };
   const fm = {text: () => lines(M), sage: () => `matrix(ZZ, 32, 32, [${M.flat().join(', ')}])`, magma: () => `SymmetricMatrix(Integers(), [${d.gram_lower.join(', ')}])`, gp: () => `[${M.map(x => x.join(', ')).join('; ')}]`, json: () => raw};
@@ -310,7 +310,14 @@ async function latticePage(text) {
     $('gb').addEventListener('click', () => { const o = $('gn').hidden; $('gn').hidden = !o; $('gb').textContent = T.toggle(o, n); if (o) $('gn').textContent = d.generators.map(lines).join('\n\n'); });
   }
 }
-const cite = s => { const i = s.indexOf(': '), c = db.meta.sources[s.slice(0, i)]; return `<dt>${esc(s.slice(0, i))}</dt><dd>${esc(s.slice(i + 2))}${c ? `<span class="note">${esc(c)}</span>` : ''}</dd>`; };
+// Pages of the Catalogue of Lattices (source NS): the rows name one page of each lattice, SAME_PAGES has the other pages of the same lattice (compared by the fingerprints of their Gram matrices).
+const CATALOGUE = 'https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/', SAME_PAGES = {BW32: ['KV32RM', 'BN32r', 'BN32s', 'dim32f1'], BN32q: ['dim32f3'], 'L_32.2': ['dim32f6']};
+const catalogued = n => `<a href="${CATALOGUE}${n}.html">${n}</a>`;
+const cite = s => {
+  const i = s.indexOf(': '), key = s.slice(0, i), c = db.meta.sources[key], n = key === 'NS' && /^page ([\w.]+)$/.exec(s.slice(i + 2))?.[1];
+  const object = n ? `page ${catalogued(n)}${SAME_PAGES[n] ? `<br>${T.samePages(SAME_PAGES[n].map(catalogued).join(', '))}` : ''}` : esc(s.slice(i + 2));
+  return `<dt>${esc(key)}</dt><dd>${object}${c ? `<span class="note">${esc(c).replace(/https:\/\/[^\s,<]+/g, u => `<a href="${u}">${u}</a>`)}</span>` : ''}</dd>`;
+};
 function factor(g) { let n = g.aut; return g.primes.map(p => { let e = 0; while (n % BigInt(p) === 0n) { n /= BigInt(p); e++; } return e > 1 ? `${p}<sup>${e}</sup>` : p; }).join(' · '); }
 
 function tables() {
@@ -377,7 +384,7 @@ url = "${esc(new URL(`L/${ex}.json`, ROOT).href)}"
 row = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "python"})))
 g = row["gram_lower"]
 G = [[g[max(i,j)*(max(i,j)+1)//2 + min(i,j)] for j in range(32)] for i in range(32)]</pre>
-  ${h2('fields', T.fields)}<dl>${field('label', DEF.label[1])}${field('number', DEF.number[1])}${field('aut_order', T.field.aut_order)}${field('two_rank', T.field.two_rank(db.meta.noRank))}${field('element_types', T.field.element_types)}${field('k_max, a', T.field.a)}${field('fingerprint', DEF.fp[1])}${field('source', T.field.source('<span class="mono">database-v2, walk, cleanup, frame-13, frame-12</span>'))}${field('names', T.field.names)}${field('literature', T.field.literature)}${field('gram_lower', T.field.gram_lower)}${field('label_v2, small_group_id, group_name, generators', T.field.nontrivial)}</dl>`);
+  ${h2('fields', T.fields)}<dl>${field('label', DEF.label[1])}${field('number', DEF.number[1])}${field('aut_order', T.field.aut_order)}${field('two_rank', T.field.two_rank(db.meta.noRank))}${field('element_types', T.field.element_types)}${field('k_max, a', T.field.a)}${field('fingerprint', DEF.fp[1])}${field('source', T.field.source('<span class="mono">database-v2, walk, cleanup, frame-13, frame-12</span>'))}${field('names', T.field.names)}${field('literature', T.field.literature)}${field('gram_lower', T.field.gram_lower)}${field('small_group_id, group_name, generators', T.field.nontrivial)}${field('label_v2', T.field.label_v2('https://github.com/roiban1344/rank-32-extremal-even-unimodular-lattices'))}</dl>`);
   copyButton($('fa'), () => fetchAll); for (const b of V.querySelectorAll('[data-sha]')) copyButton(b, () => files[b.dataset.sha].sha256);
 }
 function about() {

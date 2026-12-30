@@ -50,6 +50,9 @@ async function run(browser, name, options) {
   const csv = fs.readFileSync(await d.path(), 'utf8').trim().split('\n'); assert.equal(csv.length, 794); assert.match(csv[1], /^32\.8\.\d+\.\d+\.\d+,\d+,8,Q8,\d+,\d+,/);
   await p.fill('#go-q', 'bw32'); await p.press('#go-q', 'Enter'); await p.waitForSelector('h1.lab');
   assert.equal(await p.innerText('h1'), '32.48126558103142400.32.2295.1'); assert.match(await p.innerText('#v'), /48,126,558,103,142,400/); assert.match(await p.innerText('#v'), /2-rank\s+(\d+|not yet computed)/); assert.match(await p.innerText('#v'), /Koch, B\. B\. Venkov/); await shot('bw32');
+  assert.equal(await p.locator('#source + dl dt').count(), 1); // the computation only
+  const pages = () => p.$$eval('#literature + dl dd > a', as => as.map(a => a.getAttribute('href').replace(/.*LATTICES\//, ''))); // the catalogue of Nebe and Sloane
+  assert.deepEqual(await pages(), ['BW32', 'KV32RM', 'BN32r', 'BN32s', 'dim32f1'].map(n => n + '.html'));
   assert.ok(await p.evaluate(() => { const a = document.querySelector('.ak'); return a.children.length === 32 && a.scrollWidth <= a.clientWidth; }), 'frame distribution'); await p.click('#fc'); await p.waitForSelector('#fc:has-text("Copied")');
   assert.match(await p.evaluate(() => navigator.clipboard.readText()), /^\[\d+, 1165639680, .*, 2295\]$/);
   await p.selectOption('#fmt', 'gp'); assert.match(await p.innerText('#gm'), /^\[4, 2,/); await p.click('#gb'); assert.ok(await p.isVisible('#gn'));
@@ -73,7 +76,7 @@ async function run(browser, name, options) {
   await p.fill('#fd', '[749125496, 419660751, 169894576, 55177794, 15127400, 3581110, 741504, 132269, 19856, 2299, 224]'); await p.click('#id'); await p.waitForSelector('#im a'); assert.equal(await p.innerText('#im a'), '32.2.11.224.1'); await shot('identify');
   await p.fill('#fd', '[749125496, -419660751, 169894576, 55177794, 15127400, 3581110, 741504, 132269, 19856, 2299, 224]'); await p.click('#id'); await p.waitForSelector('#im:has-text("integers ≥ 0")');
   for (const t of ['Tables', 'Data', 'About']) { await p.click(`header nav a:has-text("${t}")`); await p.waitForSelector(`h1:text("${t}")`); await shot(t.toLowerCase()); if (t !== 'Tables') assert.ok(await p.locator('#v a[href="https://doi.org/10.5281/zenodo.25716020"]').count()); }
-  await p.goto(U + 'data'); await p.waitForSelector('.ends'); const ends = await p.locator('.ends').allInnerTexts(); assert.equal(ends.length, 14); assert.match(ends[0], /^32\.2\.11\.224\.1\s–/); assert.match(ends[13], /–\s+32\.48126558103142400\.32\.2295\.1$/);
+  await p.goto(U + 'data'); await p.waitForSelector('.ends'); assert.match(await p.innerText('dt:text-is("label_v2") + dd'), /^\(deprecated\)/); const ends = await p.locator('.ends').allInnerTexts(); assert.equal(ends.length, 14); assert.match(ends[0], /^32\.2\.11\.224\.1\s–/); assert.match(ends[13], /–\s+32\.48126558103142400\.32\.2295\.1$/);
   // a condition whose file cannot be loaded: no earlier list and no CSV; the same conditions again after a retry
   await p.goto(U + '?literature=1'); await count('105'); await p.route('**/t9-*', r => r.abort()); await form(); await p.selectOption('#ff select[data-t="a"]', '9'); await enter('a', 0, '1');
   await p.waitForSelector('#again'); assert.match(await p.innerText('#cnt'), /^Error/); assert.equal(await p.locator('#tb a, #pg button').count(), 0); assert.ok(await p.isDisabled('#csv')); await shot('failed');

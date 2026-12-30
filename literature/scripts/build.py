@@ -116,6 +116,10 @@ for page, lat in (("BW32", BW), ("KV32F", KVF), ("KV32U", S1), ("KV32G", S2), ("
                   ("KV32G3", KN["G3"]), ("KV32C3", KN["C3"]), ("KV32G1", KN["G1"]), ("KV32C4", KN["C4"]), ("L_32.2", "v2:32.58752.1"),
                   ("KV32C5", KN["C5"]), ("KV32G2", KN["G2"])):
     occ("NS", f"page {page}", f"page {page}", lat, "isometry", f"{A1}: bliss isometry checked in integers (calc. C33)")
+for page, lat, first in (("KV32RM", BW, "BW32"), ("BN32r", BW, "BW32"), ("BN32s", BW, "BW32"), ("dim32f1", BW, "BW32"),
+                         ("dim32f3", LP, "BN32q"), ("dim32f6", "v2:32.58752.1", "L_32.2")):
+    occ("NS", f"page {page}", f"page {page}", lat, "fingerprint",
+        f"another page of the lattice of page {first}: the Gram matrix of the page is even, unimodular and extremal and has the fingerprint of that row")
 occ("BB92", "§2, m = 51", "trace form lattice over Z[zeta_51]", "v2:32.58752.1", "isometry", f"{A1}: isometric to L_3 of Jur15 (calc. C33)")
 for i, lat in JUR.items():
     occ("Jur15", "Satz 3.6.9", f"L_{i}", lat, "classification", f"{A1}: complete lists of type 17-(2,0)-0 on both sides, |Aut L| = |O(L_i)| distinct")

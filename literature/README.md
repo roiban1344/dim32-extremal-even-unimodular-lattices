@@ -16,7 +16,9 @@ the source. The comparison is not used in the proof of the classification.
 | `occurrences.csv` | lattice named in a source | `source`, `locus`, `object` (as named there), `status` (`identified`, `not identified`, `aggregate`), `method`, `fingerprint`, `label_v2`, `evidence` |
 | `lattices.csv` | distinct lattice | `fingerprint`, `label_v2` (the label in the earlier database, empty if Aut L = {±1}), `label_prefix` (the first four fields of the label), `aut_order`, `k_max`, `a_kmax`, `names`, `sources`, `objects` |
 
-Lists inside a cell are separated by ` | `. The key to the rows of the list is `fingerprint`: it is different for all
+Lists inside a cell are separated by ` | `. The catalogue `NS` has several pages for three of the
+lattices; the tables have all 25 pages, the field `literature` of the rows (data 2026-12-29) one page for each lattice.
+The key to the rows of the list is `fingerprint`: it is different for all
 11,044,268 rows. For example, this prints the label and the entry of each sample row that occurs in a source (run it in
 the directory that contains `data/` and `literature/`):
 

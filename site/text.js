@@ -70,7 +70,7 @@ const en = {
   format: 'Format', plain: 'Text', jsonRow: 'Row of the data file (JSON)', copy: 'Copy', copied: 'Copied', copyFailed: 'Copy failed', frameNote: `Number ${m`a_k`} of frames of each size ${m`k`}, up to the largest size ${K}.`, copyAll: 'Copy as a list', jsonFile: 'JSON file',
   generators: 'Generators of the automorphism group', generatorsNote: `Integer matrices ${m`g`} with ${m`gᵀGg = G`}, where ${m`G`} is the Gram matrix above; they act on columns.`,
   toggle: (open, n) => `${open ? 'Hide' : 'Show'} ${n} generator${n > 1 ? 's' : ''}`,
-  literature: 'Literature', sourceTitle: 'Source', computation: 'Computation', oldLabel: 'Label in the earlier database',
+  literature: 'Literature', samePages: l => `Other pages of the same lattice: ${l}`, sourceTitle: 'Source', computation: 'Computation',
 
   tablesIntro: 'Each number opens the list of these lattices.', byK: `By the size ${K} of the largest frames`, byAut: `By the order ${ORD} of the automorphism group`, lattices: 'Lattices',
 
@@ -101,7 +101,8 @@ const en = {
     names: 'Names used without a reference, such as BW32.',
     literature: 'Where the lattice occurs in the literature: a key of the source and the object as named there.',
     gram_lower: 'Lower triangle of the Gram matrix, row by row (528 integers).',
-    nontrivial: `Only if ${MATH.nontrivial}: label in the earlier database, Small Groups number and name of the group, where available, generators as 32 × 32 matrices.`,
+    nontrivial: `Only if ${MATH.nontrivial}: Small Groups number and name of the group, where available, generators as 32 × 32 matrices.`,
+    label_v2: url => `(deprecated) Only if ${MATH.nontrivial}: label in the database of the <a href="${url}">earlier repository</a>, version 2 (<code>database-v2</code>). “v2” is the version of that database; the current label is in the field <code>label</code>.`,
   },
 
   video: {name: 'Video', id: 'LCGTOqqLnXg', title: 'Classifying the 11,044,268 extremal even unimodular lattices in dimension 32', play: 'Play the video',
@@ -173,7 +174,7 @@ const ja = {
   format: '形式', plain: 'テキスト', jsonRow: 'データファイルの行（JSON）', copy: 'コピー', copied: 'コピー完了', copyFailed: 'コピー失敗', frameNote: `大きさ ${m`k`} ごとのフレームの個数 ${m`a_k`}。最大の大きさ ${K} まで。`, copyAll: 'リスト形式でコピー', jsonFile: 'JSON ファイル',
   generators: '自己同型群の生成元', generatorsNote: `上の Gram 行列 ${m`G`} に対して ${m`gᵀGg = G`} を満たす整数行列 ${m`g`}。列ベクトルに作用する。`,
   toggle: (open, n) => `生成元 ${n} 個を${open ? '非表示' : '表示'}`,
-  literature: '文献', sourceTitle: '生成方法', computation: '計算', oldLabel: '以前のデータベースでのラベル',
+  literature: '文献', samePages: l => `同じ格子の別ページ：${l}`, sourceTitle: '生成方法', computation: '計算',
 
   tablesIntro: '格子の個数の集計。各個数は、該当する格子の検索結果へのリンク。', byK: `最大フレームの大きさ ${K} ごとの個数`, byAut: `自己同型群の位数 ${ORD} ごとの個数`, lattices: '格子の個数',
 
@@ -204,7 +205,8 @@ const ja = {
     names: '出典を示さずに使う名前（BW32 など）。',
     literature: 'この格子が現れる文献。文献のキーと、その文献での呼び名。',
     gram_lower: 'Gram 行列の下三角部分を行ごとに並べたもの（528個の整数）。',
-    nontrivial: `${MATH.nontrivial} の場合のみ：以前のデータベースでのラベル、群の Small Groups Library の番号と名前（あるもののみ）、生成元（32 × 32 行列）。`,
+    nontrivial: `${MATH.nontrivial} の場合のみ：群の Small Groups Library の番号と名前（あるもののみ）、生成元（32 × 32 行列）。`,
+    label_v2: url => `（廃止）${MATH.nontrivial} の場合のみ：<a href="${url}">以前のリポジトリ</a>のデータベース、バージョン2（<code>database-v2</code>）でのラベル。「v2」はそのデータベースのバージョン番号。現在のラベルは項目 <code>label</code>。`,
   },
 
   video: {name: '解説動画', id: '0HsS9OmGbMU', title: '32次元の極値偶ユニモジュラー格子の分類', play: '動画を再生',
