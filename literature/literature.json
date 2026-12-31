@@ -5,7 +5,7 @@
    "rows": 11044268
   },
   "sources": 22,
-  "occurrences": 179,
+  "occurrences": 183,
   "lattices": 105,
   "lattices_aut_gt_2": 40,
   "lattices_aut_2": 65,
@@ -207,14 +207,14 @@
   {
    "source": "PSQ97",
    "citation": "V. Pless, P. Solé, Z. Qian, Cyclic self-dual Z4-codes, Finite Fields Appl. 3 (1997) 48-69",
-   "locus": "",
-   "read": "not obtained",
-   "object": "the extended cyclic codes C~31,2 and C~31,3 (residue codes of dimension 11)",
-   "claimed": 2,
-   "rows": 1,
-   "identified": 0,
-   "lattices": 0,
-   "status": "not obtained"
+   "locus": "§6(v)",
+   "read": "read",
+   "object": "the extended cyclic Type II codes C~31,1..C~31,5 of length 32: three new ones, the QR code and the RM code",
+   "claimed": 5,
+   "rows": 5,
+   "identified": 5,
+   "lattices": 2,
+   "status": "all identified"
   },
   {
    "source": "BSBM97",
@@ -2030,13 +2030,53 @@
   },
   {
    "source": "PSQ97",
-   "locus": "",
-   "object": "C~31,2 and C~31,3",
-   "method": "none",
-   "evidence": "source not obtained",
-   "status": "not identified",
-   "fingerprint": "",
-   "label_v2": ""
+   "locus": "§6(v)",
+   "object": "C~31,1 (residue code of dimension 6; = C5,1 of BSBM97)",
+   "method": "fingerprint",
+   "evidence": "lattice (1/2){x : x mod 4 in C} from the generator polynomials of the source (scripts/psq97.py); fingerprint computed here. The source says only that it is one of the two lattices of C~31,4 and C~31,5",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "PSQ97",
+   "locus": "§6(v)",
+   "object": "C~31,2 (residue code of dimension 11)",
+   "method": "fingerprint",
+   "evidence": "lattice (1/2){x : x mod 4 in C} from the generator polynomials of the source (scripts/psq97.py); fingerprint computed here. The source says only that it is one of the two lattices of C~31,4 and C~31,5",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
+  },
+  {
+   "source": "PSQ97",
+   "locus": "§6(v)",
+   "object": "C~31,3 (residue code of dimension 11)",
+   "method": "fingerprint",
+   "evidence": "lattice (1/2){x : x mod 4 in C} from the generator polynomials of the source (scripts/psq97.py); fingerprint computed here. The source says only that it is one of the two lattices of C~31,4 and C~31,5",
+   "fingerprint": "d9806536d3d109e5d09ba4e828a15783",
+   "label_v2": "32.975175680.1",
+   "status": "identified"
+  },
+  {
+   "source": "PSQ97",
+   "locus": "§6(v)",
+   "object": "C~31,4 (extended QR code)",
+   "method": "fingerprint",
+   "evidence": "lattice (1/2){x : x mod 4 in C} from the generator polynomials of the source (scripts/psq97.py); fingerprint computed here",
+   "fingerprint": "d9806536d3d109e5d09ba4e828a15783",
+   "label_v2": "32.975175680.1",
+   "status": "identified"
+  },
+  {
+   "source": "PSQ97",
+   "locus": "§6(v)",
+   "object": "C~31,5 (extended RM code)",
+   "method": "fingerprint",
+   "evidence": "lattice (1/2){x : x mod 4 in C} from the generator polynomials of the source (scripts/psq97.py); fingerprint computed here",
+   "fingerprint": "8e79cd916c2c53508c9d6a093599047a",
+   "label_v2": "32.48126558103142400.1",
+   "status": "identified"
   },
   {
    "source": "KV91",
@@ -2089,7 +2129,8 @@
     "Che13",
     "Har11",
     "BSBM97",
-    "OO"
+    "OO",
+    "PSQ97"
    ],
    "objects": [
     "KV89: code lattice of the code RM = RM(2,5)",
@@ -2111,7 +2152,10 @@
     "BSBM97: C5,1, residue code RM(1,5)",
     "Har11: C32,7 (residue code of dimension 7)",
     "Har11: C32,8 (residue code of dimension 8)",
-    "OO: code lattice of RM"
+    "OO: code lattice of RM",
+    "PSQ97: C~31,1 (residue code of dimension 6; = C5,1 of BSBM97)",
+    "PSQ97: C~31,2 (residue code of dimension 11)",
+    "PSQ97: C~31,5 (extended RM code)"
    ],
    "names": [
     "BW32",
@@ -2238,7 +2282,8 @@
     "NS",
     "Que81",
     "Har11",
-    "OO"
+    "OO",
+    "PSQ97"
    ],
    "objects": [
     "KV89: code lattice of the code QR",
@@ -2247,7 +2292,9 @@
     "Har11: C32,13 (residue code of dimension 13)",
     "Har11: C32,14 (residue code of dimension 14)",
     "Har11: D32,1",
-    "OO: code lattice of QR"
+    "OO: code lattice of QR",
+    "PSQ97: C~31,3 (residue code of dimension 11)",
+    "PSQ97: C~31,4 (extended QR code)"
    ],
    "names": [
     "QR32",

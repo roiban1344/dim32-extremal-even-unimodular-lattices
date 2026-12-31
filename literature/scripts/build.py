@@ -50,8 +50,8 @@ SOURCES = [
      "seven orders |Aut L| of the 19 extremal lattices of rank 32 in the Magma database", None),
     ("GH99", "P. Gaborit, M. Harada, Construction of extremal Type II codes over Z4, Des. Codes Cryptogr. 16 (1999) 257-269", "", "not obtained",
      "extremal Type II Z4-codes of length 32 (with Har98 and PSQ97: 57 codes known in 2011 [Har11, §3.1])", None),
-    ("PSQ97", "V. Pless, P. Solé, Z. Qian, Cyclic self-dual Z4-codes, Finite Fields Appl. 3 (1997) 48-69", "", "not obtained",
-     "the extended cyclic codes C~31,2 and C~31,3 (residue codes of dimension 11)", 2),
+    ("PSQ97", "V. Pless, P. Solé, Z. Qian, Cyclic self-dual Z4-codes, Finite Fields Appl. 3 (1997) 48-69", "§6(v)", "read",
+     "the extended cyclic Type II codes C~31,1..C~31,5 of length 32: three new ones, the QR code and the RM code", 5),
     ("BSBM97", "A. Bonnecaze, P. Solé, C. Bachoc, B. Mourrain, Type II codes over Z4, IEEE Trans. Inform. Theory 43 (1997) 969-976", "", "via",
      "the code C5,1 with residue code RM(1,5)", 1),
     ("BR96", "M. Blaschke-Requate, Dissertation, Universität Bielefeld 1996 (quoted by Scharlau-Schulze-Pillot, Extremal lattices, 2013 revision, p. 17)", "", "not obtained",
@@ -163,7 +163,11 @@ for name, lat in (("QR", QR), ("RM", BW), ("G", S2), ("U", S1), ("F", KVF)):
         "this one already separates the five lattices, and the classification does not use the comparison")
 occ("BR96", "", "seven extremal lattices of neighbour defect 12", None, "none", "source not obtained (no copy online). By Proposition 7.2(v) of the paper the neighbour defect is 32 - k_max, so the list has 62 lattices of neighbour defect 12 (k_max = 20); which seven the source means cannot be decided without it")
 occ("GH99", "", "extremal Type II Z4-codes of length 32", None, "none", "source not obtained (Springer, no open copy found)")
-occ("PSQ97", "", "C~31,2 and C~31,3", None, "none", "source not obtained")
+for i, what in enumerate(("residue code of dimension 6; = C5,1 of BSBM97", "residue code of dimension 11", "residue code of dimension 11",
+                          "extended QR code", "extended RM code"), 1):
+    occ("PSQ97", "§6(v)", f"C~31,{i} ({what})", f"fp:psq97_C31_{i}", "fingerprint",
+        "lattice (1/2){x : x mod 4 in C} from the generator polynomials of the source (scripts/psq97.py); fingerprint computed here"
+        + (". The source says only that it is one of the two lattices of C~31,4 and C~31,5" if i < 4 else ""))
 occ("KV91", "", "", None, "none", "source not obtained (MPIM preprint server down until about 2027-01-03)")
 occ("Kin03", "Table 1", "rootless mass of rank 32", None, "invariants",
     "aggregate: the sum of 1/|Aut L| over the 11,044,268 rows equals the mass exactly (final check of 2026-12-27)")
